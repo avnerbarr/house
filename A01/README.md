@@ -1,0 +1,63 @@
+# Two Blocks · A.01
+
+Extract the ZIP, open a terminal in the folder containing index.html and run
+
+    python3 -m http.server 8000
+
+Open http://localhost:8000 in a WebGL 2 browser. The import map loads Three.js 0.170.0 and its add-ons from jsDelivr. Internet access is needed for those modules. All model geometry, finishes and furniture come from local files. No package installation or build step is required.
+
+## Suite and terrace revision
+
+The guest bathroom opens off the end of the music hall. It has a toilet and a vanity. The entrance opens directly onto the stair. The descending flight follows the kitchen partition to the half-landing. The two ground bedrooms now share one suite with separate doors to a 10.2 m² en suite and walk-in closet. The music hall contains a model upright piano. The upstairs work studio has a computer desk and speakers. Instruments and electronics are visual furnishings.
+
+The garden terrace replaces the loft above the seating deck. Its sliding door opens off the covered bedroom corridor. The basement has a 1.5 m deep projection beyond the façade for a glazed garden light well. The three neighboring buildings are illustrative exterior models. Their positions and heights are assumptions.
+
+## Extended upper floor
+
+This design revision opens the kitchen into the former Guest WC and retains the ground-floor en suite. The new studio and family lounge occupy the east wing. Walk through the landing and use the right half of the studio slider to reach the terrace over the entrance. Two rooms have single beds and desks. The guest bedroom retains a double bed. The solid shared wall runs along Z = 0 opposite the front path. Rooflights replace its upper windows. The full basement is one unfurnished open floor with the existing stair core. The balcony, stairwell and double-height living void remain. The timber screens, pergola, new glazing and raised roof cap are design proposals. Structural supports, foundations, loads and drainage require professional design.
+
+## Perimeter and Person mode
+
+The 2.4 m boundary follows the site edge. The 4.68 m telescoping vehicle gate and adjacent 1.2 m pedestrian gate share the parking side. The paved route follows the façade to the existing entrance. Click either gate or use Rooms & finishes → Open gates. Both start closed. The short paved approaches are the limit of the walkable model. The wall and gate dimensions are design assumptions.
+
+Person keeps the house assembled and cuts away overhead geometry along the camera sightline. Whole house frames the property and marks the person's position in orange. Follow person resumes the close view. The level selector still controls which floor you walk on.
+
+## Rendering performance
+
+During movement the renderer uses lighter transparent glass and caps the drawing buffer at 1.5 megapixels and 1.25× display density. After 220 ms of stillness it restores physical transmission and display density up to 2×. Static sun shadows refresh after scene changes. The person uses a contact shadow. Daylight excludes the artificial lights from the shader. Stationary views skip redundant renders.
+
+## First person
+
+Choose First person or press F for 1.65 m eye height. Press F again to return to Person. Switching between these views keeps your location and horizontal viewing direction. If the avatar needs more clearance, Person finds a nearby clear spot.
+
+## Explore
+
+- Toggle Daylight and Warm Evening in the top bar. In First person, look up to see the recessed downlights. Nearby vanity mirrors render the room when viewed up close.
+- Click a door slab or lever to swing it open or closed. The collision boundary follows the leaf. If the ruler is active, clicks measure instead. Plan also lets you toggle doors by clicking the leaf.
+
+- House opens the assembled above-ground floors and garden. Separate floors displays all three levels, including the basement, with extra space between them. Measurements across separated levels include this extra space.
+- Choose Ground floor, Upper floor or Basement. Full site shows the pool, sun deck, lawn and driveway.
+- Plan shows exterior wall spans in metres, excluding projecting decks and rails. Room tags show X × Z and polygon area in m². “max” marks the full extents of an irregular shape. Zoom if a label is crowded out. Dimensions toggles the overlay, which hides while measuring or showing IDs.
+- In House and Floor, drag to orbit, right-drag to pan and scroll to zoom. Plan uses parallel projection. Drag to pan. The corner icon resets the framing.
+- Person follows an original 1.80 m adult at model scale. Click or tap clear floor to walk, use WASD or the arrow keys for direct movement, drag to turn the camera, and scroll or pinch to zoom. Select a room to move there. The ruler takes priority while active. Foreground walls and tall furnishings cut away when they block the view and return as the camera moves.
+- The person routes around visible furniture, closed doors, the pool and the upper void. Open a door before selecting a destination behind it. The Pool shortcut places the person on the deck. Use the level selector for shortcuts or walk the staircase with WASD.
+- First person places your eyes at 1.65 m. Double-click clear floor on your level to follow a route around furniture. Open doors with one click. WASD cancels the route. Drag to look around and use WASD or hold the on-screen arrows. Keyboard up/down moves forward/back and left/right turns. Lock mouse is optional. Escape releases it. Movement checks a 17 cm half-width against solid wall runs, window sills, glass panels, hinged door leaves, the stair run and void guards. Manual first-person movement can pass through furniture. From the ground floor in Plan, the right flight leads up and the left flight leads down. Walk to the rear landing, cross to the other side and turn back. The active level changes at the turn. The Stairwell shortcut faces the flight from the hall, reversing left and right compared with the overhead plan.
+- Rooms & finishes focuses the current camera on a room. In First person or House it takes you into the room at eye level. The Wardrobes field adjusts all bedroom wardrobes from 1 m to ceiling height. Checkboxes hide or show that room's furniture. The floor preset changes timber areas. Changes last for the browser session until reload.
+- Select the ruler and click two visible surfaces for straight-line 3D distance. A third click starts again. Click the ruler again to exit. For horizontal dimensions pick two points on the same floor. Cutaway wall caps, glazing symbols and furniture are also pickable. Measurements describe the model, including estimated geometry.
+- E or the tag icon shows model IDs. White labels identify rooms, green labels identify walls and orange labels identify openings. Zoom in to separate nearby objects.
+
+## Editing
+
+- data/structure.json owns the levels, polygons, wall centerlines, opening schedules, site bounds, upper void and material presets. Coordinates are in meters, with +X right, +Z down the sheet and +Y up. The origin is the northwest outside corner of the western building grid aligned across all levels. Each level uses local floor Y = 0.
+- Wall runs follow increasing X or Z and butt together at intersections. Opening offsets run from the start to the near jamb. For hinged leaves, start or end identifies the hinge jamb. The sign gives the side of the open leaf in local Z. Positive means +Z on horizontal walls and −X on vertical walls. Sliding stackAt marks the glazed half. Doors start open.
+- data/furniture.json places each item at its bottom center. Dimensions are width, height and depth. rotationY uses radians. The hob sits on its counter. ID references use room IDs, independent of display names.
+- src/builders contains the structural, furniture and shared procedural material builders. Cameras, measuring and HUD logic live in src/controls, src/tools and src/ui. src/main.js assembles the scene. src/lighting.js controls the environment, sunlight and downlights. House, Person and First person use a procedural skybox. Select Living space in First person to see the chandelier in the 5.82 m void. Select Outdoor kitchen for the grill, sink and shared table.
+- Run python3 check.py after edits to verify IDs, wall footprints, opening intervals, door sweeps and furniture support and clearance. This optional check uses only the Python standard library.
+
+## Drawing interpretation
+
+The supplied A.01 raster has three separately drawn plans. The living depth of 4.73 m spans about 280 pixels. The 2.00 m entrance spans about 118 pixels. Both indicate roughly 59.1 pixels per meter. Local grid lines were fitted to written sizes including the 4.26 × 4.17 m kitchen, 3.17 × 3.06 m upper bedrooms, 2.00 × 3.50 m main bathroom and 6.44 × 2.54 m utility room. Other coordinates follow the raster and can differ by a few centimeters.
+
+Typical exterior walls measure about 18 pixels (0.30 m), with interior partitions near 6 pixels (0.10 m). The central stair partition has been replaced with glass balustrades. The right-hand flight rises and the left-hand flight descends on the ground plan. Full walls use a 2.8 m ceiling. Floor shows full walls with ceilings removed. Plan cuts walls at 0.48 m with window symbols. First person restores ceilings.
+
+Opening positions and hinge sides follow visible symbols. Sill heights, head heights, sliding versus fixed glazing where ambiguous, furniture heights, finishes and planted areas are estimates. The 3.84 × 3.24 m upper opening gives the living seating area 5.82 m of clear height (two 2.80 m stories plus a 0.22 m slab). In First person, use Living space and Upper landing to view the opening from below and above. The site is schematic, with a flat pool surface and driveway. Flat roofs, 22 cm slabs, trees, hedges and landscaping are illustrative. The 2.30 m wardrobe default is an estimate. The cars are static. Surveyed boundaries and foundations are omitted. Use the model for visualization. Verify dimensions on site before construction.

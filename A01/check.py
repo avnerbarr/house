@@ -1,0 +1,145 @@
+"""Optional drawing checks. Run with python3 check.py from the project root."""
+import json
+import math
+from itertools import combinations
+from pathlib import Path
+
+data = json.loads(Path('data/structure.json').read_text())
+items = json.loads(Path('data/furniture.json').read_text())
+rooms = {r['id']:r for r in data['rooms']}
+walls = {w['id']:w for w in data['walls']}
+records = data['rooms'] + data['walls'] + data['openings'] + items
+assert len({r['id'] for r in records}) == len(records)
+
+def rect(x, z, width, depth):
+    return (x-width/2, z-depth/2, x+width/2, z+depth/2)
+
+def overlaps(a, b):
+    return all(min(a[i+2], b[i+2])-max(a[i], b[i]) > .0001 for i in (0,1))
+
+def footprint(w):
+    x,z = w['start']
+    u,v = w['end']
+    assert (x == u) != (v == z)
+    return rect((x+u)/2, (z+v)/2, (u-x) or w['thickness'], (v-z) or w['thickness'])
+
+for a,b in combinations(walls.values(),2):
+    if a['level'] == b['level']:
+        assert not overlaps(footprint(a),footprint(b)), (a['id'],b['id'])
+
+clearance = []
+ends = {}
+for o in sorted(data['openings'], key=lambda o:o['offset']):
+    w = walls[o['wallId']]
+    start = o['offset']
+    end = start+o['width']
+    assert ends.get(w['id'],0) <= start and end <= math.dist(w['start'],w['end'])+.0001, o
+    ends[w['id']] = end
+    assert 0 <= o['sillHeight'] < o['sillHeight']+o['height'] <= w['height']
+    if o['type'] != 'door':
+        continue
+    x,z = w['start']
+    vertical = x == w['end'][0]
+    direction = o['swingDirection']
+    sign = 1 if direction.endswith('+') else -1
+    # Sample the open leaf and its entire swept area on a 1 cm grid.
+    for i in range(0, int(o['width']*100)-5):
+        reach = math.sqrt((o['width']-.05)**2 - (i/100)**2)
+        u = start+.024+i/100 if direction.startswith('start') else end-.024-i/100
+        v = sign*(w['thickness']+reach)/2
+        area = rect(x-v,z+u,reach,.04) if vertical else rect(x+u,z+v,.04,reach)
+        clearance.append((w['level'],o['id'],area))
+
+def bounds(item):
+    x,_,z = item['position']
+    w,_,d = item['dimensions']
+    a = item['rotationY']
+    c,s = abs(math.cos(a)), abs(math.sin(a))
+    return rect(x,z,w*c+d*s,w*s+d*c)
+
+for item in items:
+    level = rooms[item['roomId']]['level']
+    area = bounds(item)
+    assert min(item['dimensions']) > 0
+    if item['builder'] == 'art':
+        x,y,z = item['position']
+        assert any(w['level']==level and y+item['dimensions'][1]<=w['height'] and
+                   overlaps((area[0]-.002,area[1]-.002,area[2]+.002,area[3]+.002),footprint(w))
+                   for w in walls.values()), item['id']
+        continue
+    assert item['position'][1] == 0 or any(
+        base['roomId']==item['roomId'] and overlaps(area,bounds(base))
+        and math.isclose(base['position'][1]+base['dimensions'][1],item['position'][1])
+        for base in items), item['id']
+    for w in walls.values():
+        if w['level'] == level:
+            assert not overlaps(area,footprint(w)), (item['id'],w['id'])
+    for floor,opening,zone in clearance:
+        if floor == level:
+            assert not overlaps(area,zone), (item['id'],opening)
+
+for r in rooms.values():
+    assert r['floorMaterial'] in data['materials']
+    assert len(r['vertices']) >= 3
+print(f"Checked {len(rooms)} spaces, {len(walls)} walls, {len(data['openings'])} openings and {len(items)} items.")
+
+height = data['meta']['defaultCeilingHeight']
+assert all(w['height'] == height for w in walls.values())
+assert set(data['meta']['roofs']) == {'ground','upper'}
+for item in items:
+    if item['style'].get('wardrobe'):
+        assert item['dimensions'][1] <= height, item['id']
+
+# Keep the upstairs opening over the seating area and clear of the landing.
+assert rooms['living']['openToAbove']
+(x,z),corner,(a,b) = data['meta']['void']
+assert corner == [x,b] and x < a and z < b
+assert [a,b] in rooms['landing']['vertices'] and [x,b] in rooms['landing']['vertices']
+table = next(i for i in items if i['roomId']=='living' and i['builder']=='round')
+tx,_,tz = table['position']
+assert x < tx < a and z < tz < b
+
+# The upper slab covers both ground-floor wings and the recessed entrance.
+def inside(poly,x,z):
+    return sum((b>z)!=(d>z) and x<a+(c-a)*(z-b)/(d-b)
+               for (a,b),(c,d) in zip(poly,poly[1:]+poly[:1]))%2
+
+slab=data['meta']['roofs']['ground']
+for room in rooms.values():
+    if room['level']=='ground' and (not room['outside'] or room['id']=='porch'):
+        for x,z in room['vertices']:
+            for dx,dz in [(.005,.005),(-.005,.005),(.005,-.005),(-.005,-.005)]:
+                if inside(room['vertices'],x+dx,z+dz):
+                    assert inside(slab,x+dx,z+dz),room['id']
+assert inside(rooms['loggia']['vertices'],12.4,8)
+assert inside(rooms['lounge']['vertices'],22,4)
+
+# Sliding gate pockets and two separate clear approaches.
+boundary=data['meta']['boundary']
+car,width=boundary['vehicle']
+walk,pw=boundary['pedestrian']
+assert walk>pw and car-width/4-.03>walk+pw
+drive=rooms['drive']['vertices']
+for z in (walk,walk+pw,car,car+width):
+    assert inside(drive,max(x for x,z in drive)-.02,z)
+assert not any(o['wallId'] in boundary['sharedWall'] for o in data['openings'])
+assert all(w['type']=='exterior' for w in walls.values() if w['level']=='basement')
+assert {r['id'] for r in rooms.values() if r['level']=='basement'}=={'open-basement','basement-stairs'}
+assert not any(rooms[i['roomId']]['level']=='basement' for i in items)
+for x,z in [(1,1),(23,6),(15,9),(2,9)]:
+    assert inside(rooms['open-basement']['vertices'],x,z)
+
+# Suite, open entry and garden light well
+assert 'mother' not in rooms and 'W15' not in walls
+assert inside(rooms['master']['vertices'],18,4) and inside(rooms['master']['vertices'],20,4)
+assert inside(rooms['loft']['vertices'],2,1.8) and rooms['loft']['outside']
+left,top,right,bottom=rooms['open-basement']['rooflight']
+for x in (left,right):
+    for z in (top,bottom):
+        assert inside(rooms['open-basement']['vertices'],x,z) and not inside(slab,x,z)
+assert {i['builder'] for i in items} >= {'workstation','piano','bookcase','lamp'}
+
+assert rooms['guest-wc']['level']=='ground'
+assert {i['builder'] for i in items if i['roomId']=='guest-wc'} >= {'toilet','basin'}
+assert inside(rooms['guest-wc']['vertices'],*rooms['guest-wc']['eye'])
+assert not inside(rooms['hall']['vertices'],*rooms['guest-wc']['eye'])

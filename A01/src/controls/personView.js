@@ -1,0 +1,251 @@
+import {stairHeight,stairLevel} from './stairTravel.js';
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {personBuilder} from '../builders/person.js';
+import {route} from './navigation.js';
+
+export function personView(scene,canvas,transition){
+  const {root,animate}=personBuilder(scene);
+  // Moving feet use the local contact shadow. Do not bake the person into the sun map.
+  root.traverse(o=>o.castShadow=false);
+  const camera=new T.PerspectiveCamera(42,1,.04,150);
+  const orbit=new OrbitControls(camera,canvas);
+  orbit.enabled=false;orbit.enablePan=false;
+  orbit.minDistance=3.2;orbit.maxDistance=130;
+  orbit.minPolarAngle=.18;orbit.maxPolarAngle=1.26;
+  const goal=new T.Mesh(new T.RingGeometry(.145,.19,40),new T.MeshBasicMaterial({color:0x1aa482,side:T.DoubleSide}));
+  goal.name='destination';goal.rotation.x=-Math.PI/2;goal.visible=false;
+  scene.add(goal);
+  const pos=root.position,ray=new T.Raycaster(),focus=new T.Vector3(),offset=new T.Vector3();
+  let model,path=[],bounds,obstacles=[],occluders=[],lowered=[],floors=[],garden;
+  // Cut a camera-aligned opening through the stories above the current floor.
+  // Use the same half spaces for pointer picking and rendering.
+  const planes=Array.from({length:5},()=>new T.Plane());
+  const surfaces=new Set();
+  scene.traverse(o=>{
+    if(o.isMesh&&!o.material.isShaderMaterial&&!o.material.isShadowMaterial)surfaces.add(o.material);
+  });
+  const marker=new T.Mesh(new T.ConeGeometry(.34,.86,5),
+    new T.MeshBasicMaterial({color:0xea5924,depthTest:false,depthWrite:false}));
+  marker.rotation.z=Math.PI;
+  marker.renderOrder=100;
+  marker.visible=false;
+  scene.add(marker);
+  let overview=false,elevation=0,overhead=[];
+  function cut(active){
+    for(const mat of surfaces){
+      mat.clipIntersection=true;
+      mat.clippingPlanes=active?planes:null;
+    }
+  }
+  function clipped(point){
+    return !overview&&planes.every(p=>p.distanceToPoint(point)<0);
+  }
+  function frame(wide,heading){
+    overview=marker.visible=wide;
+    cut(!wide);
+    restore();
+    if(wide){
+      const [a,b,c,d]=model.site;
+      orbit.target.set((a+c)/2,1.4,(b+d)/2);
+      const dist=Math.max(35,(c-a+4)*1.48/camera.aspect);
+      orbit.maxDistance=Math.max(130,dist);
+      camera.position.copy(orbit.target).addScaledVector(new T.Vector3(.88,.79,1).normalize(),dist);
+    }else{
+      orbit.target.copy(pos);orbit.target.y+=.85;
+      const behind=heading?heading.clone().multiplyScalar(-4.63).setY(3.43):new T.Vector3(2.24,3.43,4.05);
+      camera.position.copy(orbit.target).add(behind);
+    }
+    orbit.update();
+    canvas.focus();
+  }
+  function restore(){
+    for(const obj of lowered){
+      if(obj.userData.roomId)obj.traverse(o=>o.layers.enable(0));
+      else obj.scale.y=1;
+    }
+    lowered=[];
+  }
+  function hide(){
+    restore();
+    if(root.visible)cut(false);
+    overview=marker.visible=root.visible=goal.visible=orbit.enabled=false;
+    path=[];
+  }
+  function blocked(x,z){
+    const [l,t,r,b]=bounds;
+    if(x<l||x>r||z<t||z>b)return true;
+    for(const [a,c,d,e] of model.blocks)
+      if(x>a-.22&&x<d+.22&&z>c-.22&&z<e+.22)return true;
+    for(const [a,c,d,e,obj] of obstacles)
+      if(obj.visible&&x>a&&x<d&&z>c&&z<e)return true;
+    return false;
+  }
+  function height(){
+    const y=stairHeight(model.stair,pos.x,pos.z);
+    if(y)return elevation+y;
+    ray.set(new T.Vector3(pos.x,elevation+.1,pos.z),new T.Vector3(0,-1,0));
+    return ray.intersectObjects(floors,false).find(h=>h.object.parent.visible)?.point.y??elevation;
+  }
+  function bind(m){
+    model=m;
+    const g=m.root;
+    elevation=g.position.y;
+    overhead=[];
+    for(const id of ['upper-roof','ground-roof']){
+      const slab=scene.getObjectByName(id).children[0];
+      slab.updateWorldMatrix(true,false);
+      overhead.push(slab);
+    }
+    if(g.name==='basement')overhead.push(scene.getObjectByName('garden'));
+    garden=g.name==='ground';
+    floors=g.getObjectByName('floors').children.filter(f=>f.visible);
+    g.updateWorldMatrix(true,true);
+    const walls=['interior','exterior'].flatMap(name=>g.getObjectByName(name).children);
+    occluders=[];
+    function watch(obj,box){
+      box.expandByVector(new T.Vector3(.26,0,.26));
+      occluders.push({obj,box,gateZ:obj.position.z});
+    }
+    for(const wall of walls){
+      const box=new T.Box3();
+      for(const part of wall.children)if(part.isMesh&&part.visible)box.expandByObject(part);
+      watch(wall,box);
+    }
+    for(const part of m.boundaryParts??[])watch(part,new T.Box3().setFromObject(part));
+    const area=new T.Box3().setFromObject(g.getObjectByName('floors'));
+    bounds=[area.min.x+.23,area.min.z+.23,area.max.x-.23,area.max.z-.23];
+    obstacles=[];
+
+    for(const obj of m.furniture.children){
+      if(obj.userData.builder==='rug'){
+        floors.push(obj.children[0]);
+        continue;
+      }
+      const box=new T.Box3();
+      obj.updateWorldMatrix(true,true);
+      for(const part of obj.children)if(part.material?.type!=='MeshBasicMaterial')box.expandByObject(part);
+      const {min,max}=box;
+      if(!['art','hob'].includes(obj.userData.builder))
+        obstacles.push([min.x-.21,min.z-.21,max.x+.21,max.z+.21,obj]);
+      if(max.y>elevation+.75)watch(obj,box);
+    }
+    if(garden){
+      const pool=m.rooms.find(r=>r.id==='pool').vertices;
+      for(const [start,end] of [[0,5],[2,4]]){
+        const [x,z]=pool[start],[a,b]=pool[end];
+        obstacles.push([x-.16,z-.16,(start===0?pool[1][0]:a)+.16,b+.16,g]);
+      }
+      for(const tree of g.getObjectByName('landscape').children.filter(o=>o.name.startsWith("tree-"))){
+        const {x,z}=tree.position;
+        obstacles.push([x-.35,z-.35,x+.35,z+.35,g]);
+      }
+    }
+  }
+  function show(m,room,heading){
+    bind(m);
+    let [x,z]=room.eye;
+    if(room.id==='pool')[x,z]=m.rooms.find(r=>r.id==='sun').eye;
+    pos.set(x,0,z);
+    // Search for clear standing room near a shortcut, including furnished bathrooms.
+    if(blocked(x,z)){
+      search:for(let r=.05;r<3;r+=.05)for(let i=0;i<32;i++){
+        const a=x+r*Math.cos(i*Math.PI/16),b=z+r*Math.sin(i*Math.PI/16);
+        if(!blocked(a,b)){pos.set(a,0,b);break search}
+      }
+    }
+    pos.y=height();
+    animate(0,1);
+    root.rotation.y=heading?Math.atan2(heading.x,heading.z):.8;
+    root.visible=orbit.enabled=true;
+    frame(false,heading);
+  }
+  function go(point){
+    path=route(pos,point,blocked,bounds);
+    goal.position.set(point.x,point.y+.022,point.z);
+    goal.visible=!!path.length;
+    document.querySelector('#hint').textContent=goal.visible?'Walking · Click another spot to redirect':'No clear path · Open the door or choose another spot';
+  }
+  function update(dt,keys){
+    dt=Math.min(.06,dt);
+    const forward=(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'));
+    const right=(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'));
+    const oldX=pos.x,oldZ=pos.z;
+    const speed=1.42*dt;
+    if(forward||right){
+      path=[];
+      const f=camera.getWorldDirection(new T.Vector3()).setY(0).normalize();
+      const step=new T.Vector3(-f.z,0,f.x).multiplyScalar(right).addScaledVector(f,forward).normalize().multiplyScalar(speed);
+      if(!blocked(pos.x+step.x,pos.z))pos.x+=step.x;
+      if(!blocked(pos.x,pos.z+step.z))pos.z+=step.z;
+    }else if(path.length){
+      const p=path[0],dx=p.x-pos.x,dz=p.z-pos.z;
+      const f=Math.min(1,speed/Math.hypot(dx,dz));
+      if(blocked(pos.x+dx*f,pos.z+dz*f))path=[];
+      else{
+        pos.x+=dx*f;pos.z+=dz*f;
+        if(f===1)path.shift();
+      }
+    }
+    if(goal.visible&&!path.length){
+      goal.visible=false;
+      document.querySelector('#hint').textContent='1.80 m · Click floor to walk · Drag to orbit · F for first person';
+    }
+    const dx=pos.x-oldX,dz=pos.z-oldZ,distance=Math.hypot(dx,dz);
+    if(distance>0){
+      const angle=Math.atan2(dx,dz)-root.rotation.y;
+      root.rotation.y+=Math.atan2(Math.sin(angle),Math.cos(angle))*Math.min(1,dt*15);
+      const change=stairLevel(model.stair,pos.x,pos.z,oldX);
+      if(change){
+        restore();
+        bind(transition(change));
+      }
+      pos.y=height();
+    }
+    animate(distance,dt);
+    if(overview){
+      marker.position.copy(pos);marker.position.y+=2.45;
+      orbit.update();
+      return;
+    }
+    offset.subVectors(camera.position,orbit.target);
+    orbit.target.copy(pos);orbit.target.y+=.85;
+    camera.position.addVectors(orbit.target,offset);
+    orbit.update();
+    restore();
+    focus.copy(pos);focus.y+=.06;
+    // Test from above so the top faces of the slabs also work with a close camera.
+    const sight=offset.subVectors(orbit.target,camera.position).normalize();
+    ray.set(orbit.target.clone().addScaledVector(sight,-36),sight);
+    ray.far=35;
+    const covered=ray.intersectObjects(overhead,false).some(h=>h.point.y>elevation+2.24);
+    ray.far=Infinity;
+    planes[0].normal.set(0,-1,0);
+    const onStairs=stairHeight(model.stair,pos.x,pos.z)!==0;
+    planes[0].constant=onStairs?pos.y+1.96:covered?elevation+2.24:100;
+    const gap=T.MathUtils.clamp(19/orbit.getDistance(),1.42,3.45);
+    for(let i=0;i<4;i++){
+      const n=planes[i+1].normal;
+      n.set(i===0?1:i===1?-1:0,0,i===2?1:i===3?-1:0);
+      n.y=-n.dot(sight)/sight.y;
+      planes[i+1].constant=-n.dot(orbit.target)-gap;
+      planes[i+1].normalize();
+    }
+    const direction=offset.subVectors(camera.position,focus);
+    const length=direction.length();
+    ray.set(focus,direction.normalize());
+    const hit=new T.Vector3();
+    for(const entry of occluders){
+      const {obj,box}=entry;
+      if(obj.name.includes('-gate-')&&entry.gateZ!==obj.position.z){
+        entry.gateZ=obj.position.z;
+        box.setFromObject(obj).expandByScalar(.26);
+      }
+      if(!obj.visible||!ray.ray.intersectBox(box,hit)||hit.distanceTo(focus)>length)continue;
+      lowered.push(obj);
+      if(obj.userData.roomId)obj.traverse(o=>o.layers.disable(0));
+      else obj.scale.y=.085;
+    }
+  }
+  return {bind,blocked,routeTo:(start,end)=>route(start,end,blocked,bounds),camera,show,hide,go,update,frame,clipped,position:pos,get walking(){return path.length>0},get elevation(){return elevation}};
+}

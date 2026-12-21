@@ -1,0 +1,94 @@
+// All room boundaries in A.01 are orthogonal. Pick a label point in the largest
+// horizontal strip, including for L-shaped rooms.
+export function roomSize({vertices}){
+  const xs=vertices.map(p=>p[0]),zs=vertices.map(p=>p[1]);
+  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...zs),bottom=Math.max(...zs);
+  const edges=vertices.map((p,i)=>[p,vertices[(i+1)%vertices.length]]);
+  const area=Math.abs(edges.reduce((sum,[[x,z],[a,b]])=>sum+x*b-z*a,0))/2;
+  const rows=[...new Set(zs)].sort((a,b)=>a-b);
+  let best=0,anchor;
+  for(let i=1;i<rows.length;i++){
+    const z=(rows[i]+rows[i-1])/2;
+    const cuts=edges.filter(([[,a],[,b]])=>(a>z)!==(b>z)).map(([[x]])=>x).sort((a,b)=>a-b);
+    for(let j=0;j<cuts.length;j+=2){
+      const score=(cuts[j+1]-cuts[j])*(rows[i]-rows[i-1]);
+      if(score>best){best=score;anchor=[(cuts[j]+cuts[j+1])/2,z]}
+    }
+  }
+  return {width:right-left,depth:bottom-top,area,anchor,irregular:Math.abs(area-(right-left)*(bottom-top))>.00001};
+}
+
+export function outsideFaces(walls){
+  const x=[],z=[];
+  for(const {start:[a,b],end:[c,d],thickness:t,type} of walls){
+    if(type!=='exterior')continue;
+    x.push(a-(a===c?t/2:0),c+(a===c?t/2:0));
+    z.push(b-(b===d?t/2:0),d+(b===d?t/2:0));
+  }
+  return [Math.min(...x),Math.min(...z),Math.max(...x),Math.max(...z)];
+}
+
+export function planDimensions(data){
+  const layer=document.querySelector('#dimensions'),button=document.querySelector('#dims');
+  const ctx=layer.getContext('2d');
+  const sizes=new Map(data.rooms.map(r=>[r.id,roomSize(r)]));
+  const bounds=new Map(data.meta.levels.map(id=>[id,outsideFaces(data.walls.filter(w=>w.level===id))]));
+  let enabled=true;
+  button.onclick=()=>button.setAttribute('aria-pressed',enabled=!enabled);
+  function dimension(x,y,length,value,vertical=false){
+    ctx.save();ctx.translate(x,y);
+    if(vertical)ctx.rotate(-Math.PI/2);
+    ctx.beginPath();
+    ctx.moveTo(-length/2,0);ctx.lineTo(length/2,0);
+    for(const u of [-length/2,length/2]){
+      ctx.moveTo(u,-8);ctx.lineTo(u,19);
+      ctx.moveTo(u-4,4);ctx.lineTo(u+4,-4);
+    }
+    ctx.stroke();
+    ctx.fillStyle='#203f39';ctx.fillRect(-35,-10,70,20);
+    ctx.fillStyle='white';ctx.font='600 12px system-ui';ctx.fillText(value.toFixed(2)+' m',0,0);
+    ctx.restore();
+  }
+  return (camera,model,hide)=>{
+    button.hidden=!camera.isOrthographicCamera;
+    layer.hidden=button.hidden||!enabled||hide;
+    if(layer.hidden)return;
+    const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio,2);
+    if(layer.width!==Math.round(w*dpr)||layer.height!==Math.round(h*dpr)){
+      layer.width=Math.round(w*dpr);layer.height=Math.round(h*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#203f39';
+    const scale=h*camera.zoom/(camera.top-camera.bottom);
+    const X=x=>w/2+(x-camera.position.x)*scale,Z=z=>h/2+(z-camera.position.z)*scale;
+    const [l,t,r,b]=bounds.get(model.root.name);
+    dimension(X((l+r)/2),Z(t)-24,(r-l)*scale,r-l);
+    const west=Math.min(l,...model.rooms.filter(room=>room.level==='upper').flatMap(room=>room.vertices.map(([x])=>x)));
+    dimension(X(west)-24,Z((t+b)/2),(b-t)*scale,b-t,true);
+    const used=[];
+    for(const room of model.rooms){
+      if(model.root.getObjectByName(room.id)?.visible===false)continue;
+      const {anchor:[a,c],width,depth,area,irregular}=sizes.get(room.id);
+      const x=X(a),center=Z(c);
+      const large=scale>=38&&width*scale>103;
+      const lines=[(irregular?'max ':'')+width.toFixed(2)+(large?' × ':'×')+depth.toFixed(2)+' m'];
+      if(large)lines.unshift(room.name);
+      if(large||scale>25)lines.push(area.toFixed(1)+' m²');
+      ctx.font='600 '+(large?12:10)+'px system-ui';
+      const dx=Math.max(...lines.map(s=>ctx.measureText(s).width))/2+(large?5:3),dy=lines.length*7+3;
+      if(x+dx<0||x-dx>w||center+dy<0||center-dy>h)continue;
+      const offset=depth*scale/2-dy;
+      const options=[center];
+      if(!irregular&&offset>0)options.push(center-offset,center+offset);
+      const y=options.find(y=>!used.some(([u,v,p,q])=>Math.abs(x-u)<dx+p+2&&Math.abs(y-v)<dy+q+2));
+      if(y===undefined)continue;
+
+      used.push([x,y,dx,dy]);
+      ctx.fillStyle='rgba(255,255,251,.94)';ctx.beginPath();ctx.roundRect(x-dx,y-dy,2*dx,2*dy,5);ctx.fill();
+      lines.forEach((s,i)=>{
+        ctx.fillStyle=s.endsWith('m²')?'#506861':'#153a34';
+        ctx.fillText(s,x,y+(i-(lines.length-1)/2)*14);
+      });
+    }
+  };
+}

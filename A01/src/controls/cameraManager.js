@@ -1,0 +1,177 @@
+import {stairHeight,stairLevel} from './stairTravel.js';
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js';
+
+import {personView} from './personView.js?v=suite2';
+
+export function cameraManager(canvas,scene,models){
+  let levelChanged=()=>{};
+  const levels=[models.basement,models.ground,models.upper];
+  function transition(delta){
+    building=levels[levels.indexOf(building)+delta];
+    levelChanged(building.root.name);
+    return building;
+  }
+  const resident=personView(scene,canvas,transition);
+  const orbitCam=new T.PerspectiveCamera(36,1,.05,180);
+  const plan=new T.OrthographicCamera(-1,1,1,-1,.1,100);
+  plan.up.set(0,0,-1);
+  const eye=new T.PerspectiveCamera(74,1,.035,140);
+  const walk=new PointerLockControls(eye,canvas);
+  const orbit=new OrbitControls(orbitCam,canvas), pan=new OrbitControls(plan,canvas);
+  pan.enableRotate=false;
+  pan.mouseButtons.LEFT=T.MOUSE.PAN;
+  pan.touches.ONE=T.TOUCH.PAN;
+  orbit.maxPolarAngle=Math.PI*.49;
+  const keys=new Set();
+  let camera,mode,building,span=12;
+  eye.rotation.order='YXZ';
+  const pad=document.querySelector('#pad');
+  let drag=null,path=[];
+  function go(point){
+    if(mode==='person')return resident.go(point);
+    path=resident.routeTo(eye.position,point);
+    document.querySelector('#hint').textContent=path.length?'Double-click floor to move · WASD to steer':'No clear path · Open the door or try another spot';
+  }
+  function clear(){
+    keys.clear();
+    drag=null;path=[];
+  }
+  window.addEventListener('keydown',e=>{
+    if(!['person','walk'].includes(mode)||e.target.matches('input,select')||e.metaKey||e.ctrlKey)return;
+    if(e.code.startsWith('Arrow'))e.preventDefault();
+    keys.add(e.code);
+  });
+  for(const button of pad.querySelectorAll('[data-key]')){
+    button.onpointerdown=e=>{
+      button.setPointerCapture(e.pointerId);
+      keys.add(button.dataset.key);
+    };
+    button.onlostpointercapture=()=>keys.delete(button.dataset.key);
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    if(mode!=='walk'||walk.isLocked)return;
+    canvas.focus();
+    canvas.setPointerCapture(e.pointerId);
+    drag=[e.clientX,e.clientY];
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!drag||walk.isLocked)return;
+    eye.rotation.y-=(e.clientX-drag[0])*.005;
+    eye.rotation.x=T.MathUtils.clamp(eye.rotation.x-(e.clientY-drag[1])*.005,-1.5,1.5);
+    drag=[e.clientX,e.clientY];
+  });
+  canvas.addEventListener('lostpointercapture',()=>drag=null);
+  document.querySelector('#lock').onclick=()=>{
+    if(canvas.requestPointerLock)canvas.requestPointerLock()?.catch(lockError);
+    else lockError();
+  };
+  function lockError(){
+    document.querySelector('#hint').textContent='Mouse lock unavailable · Drag to look · WASD or arrows to walk';
+  }
+  document.addEventListener('pointerlockerror',lockError);
+  window.addEventListener('keyup',e=>keys.delete(e.code));
+  window.addEventListener('blur',clear);
+  walk.addEventListener('unlock',()=>keys.clear());
+  function resize(){
+    const aspect=innerWidth/innerHeight;
+    for(const cam of [orbitCam,eye,resident.camera]){
+      cam.aspect=aspect;cam.updateProjectionMatrix();
+    }
+    Object.assign(plan,{left:-span*aspect/2,right:span*aspect/2,top:span/2,bottom:-span/2});
+    plan.updateProjectionMatrix();
+  }
+  function show(model,next,room,site,spread){
+    clear();
+    const transfer=model===building&&!room&&mode!==next&&
+      [mode,next].every(view=>view==='person'||view==='walk');
+    const heading=transfer?camera.getWorldDirection(new T.Vector3()).setY(0).normalize():null;
+    building=model;mode=next;
+    if(walk.isLocked)walk.unlock();
+    orbit.enabled=mode==='orbit'||mode==='house';pan.enabled=mode==='plan';
+    pad.hidden=mode!=='walk';
+    if(mode==='person'){
+      camera=resident.camera;
+      resident.show(model,transfer?{eye:[eye.position.x,eye.position.z]}:room??model.rooms[0],heading);
+      return;
+    }
+    if(mode==='walk'){
+      const r=room??model.rooms[0];
+      const elevation=model.root.position.y;
+      if(transfer){
+        const {x,z}=resident.position;
+        eye.position.set(x,elevation+1.65+stairHeight(model.stair,x,z,true),z);
+        eye.lookAt(eye.position.clone().add(heading));
+      }else{
+        eye.position.set(r.eye[0],elevation+1.65,r.eye[1]);
+        eye.lookAt(r.target[0],elevation+(r.targetHeight??1.18),r.target[1]);
+      }
+      resident.bind(model);
+      camera=eye;canvas.focus();
+      return;
+    }
+    const bounds=new T.Box2();
+    if(site&&!room&&!spread){
+      const [a,b,c,d]=model.site;
+      bounds.expandByPoint(new T.Vector2(a,b));
+      bounds.expandByPoint(new T.Vector2(c,d));
+    }
+    for(const r of room?[room]:model.rooms){
+      if(!room&&(!site||spread)&&['drive','pool','sun','bbq'].includes(r.id))continue;
+      for(const p of r.vertices)bounds.expandByPoint(new T.Vector2(...p));
+    }
+    const center=bounds.getCenter(new T.Vector2()),size=bounds.getSize(new T.Vector2());
+    const controls=pan.enabled?pan:orbit;
+    camera=controls.object;
+    controls.target.set(center.x,.4,center.y);
+    const aspect=innerWidth/innerHeight;
+    if(pan.enabled){
+      span=Math.max(size.y*innerHeight/Math.max(innerHeight-250,innerHeight*.5),size.x*innerWidth/Math.max(innerWidth-108,innerWidth*.72)/aspect);
+      camera.zoom=1;
+      camera.position.copy(controls.target).y=40;
+    }else{
+      const dist=Math.max((size.x+.13*size.y)*1.17/aspect,(size.y+.13*size.x+1)*1.22)/.65;
+      camera.position.copy(controls.target).addScaledVector(new T.Vector3(.095,.83,.55).normalize(),dist+1);
+    }
+    if(mode==='house'){
+      controls.target.y=spread?6:1.8;
+      const direction=new T.Vector3(spread?-.38:.55,spread?.75:.61,1).normalize();
+      const distance=spread?Math.max(40,54/aspect):Math.max(36,75/aspect+6);
+      camera.position.copy(controls.target).addScaledVector(direction,distance);
+    }
+    resize();controls.update();
+  }
+  function update(dt){
+    if(mode==='person')return resident.update(dt,keys);
+    if(mode!=='walk'||(!keys.size&&!path.length))return;
+    eye.rotation.y+=1.8*Math.min(dt,.05)*(keys.has('ArrowLeft')-keys.has('ArrowRight'));
+    const fwd=eye.getWorldDirection(new T.Vector3());
+    fwd.y=0;fwd.normalize();
+    const step=new T.Vector3(-fwd.z,0,fwd.x).multiplyScalar(keys.has('KeyD')-keys.has('KeyA'))
+      .addScaledVector(fwd,(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'))).normalize().multiplyScalar(2.35*Math.min(dt,.05));
+    const previousX=eye.position.x;
+    if(step.lengthSq()||keys.has('Escape'))path=[];
+    if(path.length){
+      const {x,z}=path[0];
+      step.set(x-eye.position.x,0,z-eye.position.z).clampLength(0,2.35*Math.min(dt,.05));
+      if(resident.blocked(eye.position.x+step.x,eye.position.z+step.z)){path=[];return}
+      eye.position.add(step);
+      if(Math.hypot(x-eye.position.x,z-eye.position.z)<.001)path.shift();
+    }else for(const axis of ['x','z']){
+      const p=eye.position.clone();
+      p[axis]+=step[axis];
+      if(!building.blocks.some(([l,t,r,b])=>p.x>l-.17&&p.x<r+.17&&p.z>t-.17&&p.z<b+.17))
+        eye.position.copy(p);
+    }
+    const {x,z}=eye.position;
+    const change=stairLevel(building.stair,x,z,previousX);
+    if(change)resident.bind(transition(change));
+    eye.position.y=building.root.position.y+1.65+stairHeight(building.stair,x,z,true);
+  }
+  resize();
+  return {show,resize,update,walk,resident,
+    onLevelChange(fn){levelChanged=fn},
+    get active(){return (mode==='person'&&(resident.walking||keys.size>0))||(mode==='walk'&&(keys.size>0||path.length>0))},
+    go,hidePerson:resident.hide,get camera(){return camera},get mode(){return mode}};
+}

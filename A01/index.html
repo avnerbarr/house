@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Two Blocks · House study</title>
+<link rel="stylesheet" href="styles.css?v=dims1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas tabindex="-1" aria-label="Interactive house model"></canvas>
+<canvas id="dimensions" aria-hidden="true" hidden></canvas>
+<button class="panel" id="dims" aria-pressed="true" hidden>Dimensions</button>
+<div id="labels" hidden></div><output id="distance" hidden></output>
+<header><svg viewBox="0 0 42 40" width="42" height="40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 11 19 2l12 6-17 9zM2 11v17l12 7V17m0 18 9-5V13m0 17 6 3 11-6V12l-9-4m-8 7 6 3 11-6M29 18v15"/></svg><div>Two Blocks<small>HOUSE STUDY &nbsp; / &nbsp; A.01</small></div></header>
+<nav class="panel">
+<button id="lighting" title="Toggle Daylight / Warm Evening">☀ Daylight</button>
+<select id="level" aria-label="Level"><option value="upper">Upper floor</option><option value="ground" selected>Ground floor</option><option value="basement">Basement</option></select>
+<button id="settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg> Rooms & finishes</button>
+</nav>
+<aside class="panel" hidden>
+<h3>Finishes</h3>
+<label>Walls<select id="walls"><option value="wall">Chalk</option><option value="sand">Sand</option><option value="sage">Sage</option></select></label>
+<label>Timber floors<select id="floors"><option value="oak">Honey oak</option><option value="ash">Pale ash</option><option value="walnut">Walnut</option><option value="stone">Stone</option></select></label>
+<label>Wardrobes (m)<input id="height" type="number" min="1" step="0.05"></label>
+<h3>Open gates</h3><div id="gates"></div>
+<h3>Go to room <small>FURNITURE</small></h3><div id="rooms"></div>
+</aside>
+<footer>
+<div id="hint" role="status">Loading model…</div>
+<div class="panel dock">
+<button data-mode="house"><svg viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7"/></svg>House</button>
+<button data-mode="orbit"><svg viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>Floor</button>
+<button data-mode="plan"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12h9V3m0 9h3m3 0h3M9 16v5"/></svg>Plan</button>
+<button data-mode="person" title="Third person · 1.80 m"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M4 20v-3a8 7 0 0 1 16 0v3z"/></svg>Person</button>
+<button data-mode="walk" title="Eye level · 1.65 m · F"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>First person</button>
+<i></i>
+<button id="measure" title="Measure between two points" aria-label="Measure"><svg viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 2 2m2-6 3 3"/></svg></button>
+<button id="ids" title="Show IDs (E)" aria-label="Show IDs"><svg viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1.5"/></svg></button>
+<button id="fit" title="Fit floor" aria-label="Fit floor"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div></footer>
+<button id="site" class="panel">Full site ↗</button>
+<div id="pad" class="panel" hidden>
+<button data-key="ArrowLeft" aria-label="Turn left">↶</button>
+<button data-key="KeyW" aria-label="Move forward">↑</button>
+<button data-key="ArrowRight" aria-label="Turn right">↷</button>
+<button data-key="KeyA" aria-label="Step left">←</button>
+<button data-key="KeyS" aria-label="Move back">↓</button>
+<button data-key="KeyD" aria-label="Step right">→</button>
+<button id="lock">Lock mouse</button>
+</div>
+<script type="module" src="src/main.js?v=dims2"></script>
+</body></html>

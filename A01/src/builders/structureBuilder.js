@@ -1,0 +1,196 @@
+import {buildStairs} from './stairs.js?v=suite2';
+import * as T from 'three';
+import {hingedDoor} from './doors.js';
+import {group,mesh,box} from './materials.js';
+
+export function structureBuilder(parent,data,level,M){
+  const root=group(parent,level), H=data.meta.defaultCeilingHeight;
+  const floors=group(root,'floors'), ceilings=group(root,'ceilings');
+  const walls={exterior:group(root,'exterior'),interior:group(root,'interior')};
+  const rooms=data.rooms.filter(r=>r.level===level);
+  const labels=[],blocks=[],sections=[],frames=[],doors=[],finishes=[];
+  const paint=M.wall.clone();
+  function surface(g,id,points,mat,y,...cuts){
+    const shape=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));
+    for(const rooflight of cuts){
+      if(!rooflight)continue;
+      const [x,z,a,b]=rooflight;
+      shape.holes.push(new T.Path([[x,z],[a,z],[a,b],[x,b]].map(([u,v])=>new T.Vector2(u,-v))));
+    }
+    const m=mesh(g,new T.ShapeGeometry(shape),mat,0,y,0);
+    m.rotation.x=-Math.PI/2;
+    m.name=m.userData.id=id;
+    m.castShadow=false;
+    return m;
+  }
+  const stair=buildStairs(root,level,data.meta,M,blocks);
+  for(const r of rooms){
+    if(r.id.endsWith('-stairs')){
+      labels.push([r.id,stair.middle,stair.turn,.2,'room']);
+      if(level==='upper'){
+        const c=surface(ceilings,r.id+'-ceiling',r.vertices,M.white,H);
+        c.geometry.setIndex([...c.geometry.index.array].reverse());
+        c.geometry.computeVertexNormals();
+      }
+      if(level==='basement')surface(floors,r.id,r.vertices,M.oak,0);
+      continue;
+    }
+    const finish=r.floorMaterial;
+    const floor=surface(floors,r.id,r.vertices,M[finish],0);
+    if(finish==='oak')finishes.push(floor);
+    labels.push([r.id,...r.eye,.08,'room']);
+    // The perforated slab supplies the lower ceiling around the double-height opening.
+    if(!r.outside&&!r.openToAbove){
+      const c=surface(ceilings,r.id+'-ceiling',r.vertices,M.white,H,r.rooflight);
+      c.geometry.setIndex([...c.geometry.index.array].reverse());
+      c.geometry.computeVertexNormals();
+    }
+  }
+  function barrier(points,id){
+    const g=group(root,id);
+    for(let i=1;i<points.length;i++){
+      const [x,z]=points[i-1],[a,b]=points[i];
+      const w=Math.abs(a-x)||.04,d=Math.abs(b-z)||.04;
+      box(g,M.glass,(a+x)/2,.5,(b+z)/2,w,.99,d);
+      box(g,M.metal,(a+x)/2,1.01,(b+z)/2,w,.04,d);
+      blocks.push([Math.min(a,x),Math.min(b,z),Math.max(a,x),Math.max(b,z)]);
+    }
+  }
+  if(level==='upper'){
+    barrier(data.meta.void.slice(1),'atrium');
+    const [,right,front,west]=rooms.find(r=>r.id==='loggia').vertices;
+    const corner=data.meta.roofs.upper.find(([x,z])=>x===right[0]&&z>right[1]);
+    barrier([corner,front,west],'terrace-rail');
+    const balcony=rooms.find(r=>r.id==='balcony').vertices;
+    const terrace=rooms.find(r=>r.id==='loft').vertices;
+    barrier([...balcony.slice(4),terrace[0],terrace[1]],'rail');
+    const [[x,z],,[a,b]]=data.meta.void;
+    blocks.push([x,z,a,b]);
+  }
+  if(level==='ground'){
+    const [a,b,c,d]=data.meta.site;
+    const well=data.rooms.find(r=>r.id==='open-basement').rooflight;
+    const [l,t,r,bottom]=well, mid=(l+r)/2, z=(t+bottom)/2;
+    const skylight=group(root,'basement-skylight');
+    box(skylight,M.glass,mid,-.032,z,r-l,.025,bottom-t).castShadow=false;
+    for(const x of [l,r,mid-.36,mid+.36])
+      box(skylight,M.metal,x,-.111,z,.04,.196,bottom-t);
+    for(const v of [t,bottom])box(skylight,M.metal,mid,-.111,v,r-l+.04,.196,.04);
+    surface(floors,'garden',[[a,b],[c,b],[c,d],[a,d]],M.lawn,-.055,data.meta.stairs.opening,well);
+    const pool=rooms.find(r=>r.id==='pool');
+    const rim=pool.vertices.map(([x,z],i)=>[x+(i===0||i===5?-.28:.28),z+(i>=4?.28:-.28)]);
+    surface(floors,'coping',rim,M.white,-.017);
+  }
+  function interior(x,z){
+    return rooms.some(r=>{
+      if(r.outside)return false;
+      let inside=false;
+      r.vertices.forEach(([a,b],i)=>{
+        const [c,d]=r.vertices[(i+1)%r.vertices.length];
+        if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside;
+      });
+      return inside;
+    });
+  }
+  for(const w of data.walls.filter(w=>w.level===level)){
+    const g=group(walls[w.type],w.id),[x,z]=w.start,[a,b]=w.end;
+    const vertical=x===a,len=Math.hypot(a-x,b-z),t=w.thickness;
+    g.position.set(x,0,z);
+    g.rotation.y=vertical?-Math.PI/2:0;
+    labels.push([w.id,(x+a)/2,(z+b)/2,w.height,'wall']);
+    function block(l,r){
+      blocks.push(vertical?[x-t/2,z+l,x+t/2,z+r]:[x+l,z-t/2,x+r,z+t/2]);
+    }
+    function segment(l,r,low=0,high=w.height){
+      if(r-l<.00001||high<=low)return;
+      const m=box(g,paint,(l+r)/2,0,0,r-l,1,t);
+      const cap=box(g,M.cut,(l+r)/2,0,0,r-l,.014,t);
+      sections.push({m,cap,low,high});
+      if(low===0){
+        block(l,r);
+        // Clip each run to occupied wall faces, excluding junctions and outside edges.
+        for(const side of [-1,1]){
+          const depth=side*(t/2+.008);
+          const count=Math.ceil((r-l)/.02);
+          let from=null;
+          for(let i=0;i<=count;i++){
+            const at=l+(r-l)*i/count,mid=at+(r-l)/count/2;
+            const inside=i<count&&interior(vertical?x-depth:x+mid,vertical?z+mid:z+depth);
+            if(inside&&from===null)from=at;
+            if(!inside&&from!==null){
+              box(g,M.white,(from+at)/2,.04,depth,at-from,.08,.016);
+              const shade=mesh(g,new T.PlaneGeometry(at-from,.19),M.edge,(from+at)/2,.001,depth+side*.103);
+              shade.rotation.order='YXZ';
+              shade.rotation.set(-Math.PI/2,side>0?Math.PI:0,0);
+              shade.raycast=()=>{};
+              from=null;
+            }
+          }
+        }
+      }
+    }
+    let cursor=0;
+    for(const o of data.openings.filter(o=>o.wallId===w.id).sort((a,b)=>a.offset-b.offset)){
+      const l=o.offset,s=o.width,r=l+s,y=o.sillHeight,h=o.height;
+      segment(cursor,l);segment(l,r,0,y);segment(l,r,y+h);
+      cursor=r;
+      const frame=group(g,o.id);
+      frame.position.x=l;
+      labels.push([o.id,vertical?x:x+l+s/2,vertical?z+l+s/2:z,y+h/2,'opening']);
+      if(o.type==='door'){
+        doors.push(hingedDoor(frame,o,t,M,blocks));
+      }else{
+        const slide=o.type==='sliding',n=Math.max(1,Math.round(s/1.05));
+        if(slide){
+          box(frame,M.stone,s/2,-.015,0,s,.03,t);
+          if(o.stackAt==='end')block(l+s/2,r);
+          else block(l,l+s/2);
+        }
+        const panes=group(frame,o.id+'-glazing');
+        const symbol=group(frame,o.id+'-plan');
+        if(!slide){
+          box(symbol,M.white,s/2,.504,0,s,.015,t);
+          for(const side of [-1,1])box(symbol,M.metal,s/2,.518,side*t*.27,s,.012,.016);
+          for(let i=0;i<=n;i++)box(symbol,M.metal,.01+(s-.02)*i/n,.518,0,.02,.012,t);
+        }
+        if(!slide)box(panes,M.white,s/2,.02,0,s,.04,t+.08);
+        panes.position.y=y;frames.push({panes,y,h,symbol});
+        for(let i=0;i<n;i++){
+          const span=s/n;
+          const u=slide?(o.stackAt==='end'?s/2:0)+(i+.5)*span/2:(i+.5)*span;
+          const width=slide?span/2:span;
+          for(const side of [-1,1])box(panes,M.glass,u,h/2,side*.014,width-.04,h-.08,.006);
+          for(const dir of [-1,1]){
+            box(panes,M.metal,u+dir*(width-.02)/2,h/2,0,.02,h,.055);
+            box(panes,M.metal,u,(h+dir*(h-.04))/2,0,width-.04,.04,.055);
+          }
+        }
+      }
+    }
+    segment(cursor,len);
+  }
+  function view(mode){
+    const full=mode!=='plan',height=full?Infinity:.48;
+    ceilings.visible=mode==='walk'||mode==='house';
+    const stairs=root.getObjectByName('steps');
+    if(stairs)stairs.scale.y=full?1:.15;
+    for(const {m,cap,low,high} of sections){
+      const top=Math.min(high,height);
+      m.visible=top>low;
+      m.scale.y=Math.max(.001,top-low);
+      m.position.y=(top+low)/2;
+      cap.visible=!full&&m.visible;
+      cap.position.y=top+.007;
+    }
+    for(const {panes,h,y,symbol} of frames){
+      symbol.visible=mode==='plan';
+      panes.visible=y<height&&(!symbol.visible||y===0);
+      panes.scale.y=Math.max(.001,Math.min(1,(height-y)/h));
+    }
+    for(const update of doors)update(!full);
+  }
+  return {root,rooms,blocks,labels,stair,view,site:data.meta.site,finish(wall,floor){
+    paint.color.copy(M[wall].color);
+    for(const m of finishes)m.material=M[floor];
+  }};
+}

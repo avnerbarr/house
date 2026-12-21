@@ -1,0 +1,2225 @@
+[
+  {
+    "id": "living-rug-1",
+    "roomId": "living",
+    "builder": "rug",
+    "position": [
+      7.4156,
+      0,
+      1.907
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      3.69,
+      0.012,
+      3.02
+    ],
+    "style": {
+      "material": "rug"
+    }
+  },
+  {
+    "id": "living-sofa-2",
+    "roomId": "living",
+    "builder": "sofa",
+    "position": [
+      7.6356,
+      0,
+      3.2637
+    ],
+    "rotationY": 3.141593,
+    "dimensions": [
+      2.3,
+      0.85,
+      0.84
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "living-sofa-3",
+    "roomId": "living",
+    "builder": "sofa",
+    "position": [
+      5.8437,
+      0,
+      2.2637
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1,
+      0.85,
+      0.84
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "living-sofa-4",
+    "roomId": "living",
+    "builder": "sofa",
+    "position": [
+      9.0068,
+      0,
+      1.4175
+    ],
+    "rotationY": -2.356194,
+    "dimensions": [
+      1,
+      0.85,
+      0.84
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "living-round-5",
+    "roomId": "living",
+    "builder": "round",
+    "position": [
+      7.2124,
+      0,
+      1.9749
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.83,
+      0.41,
+      0.83
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "living-tv-6",
+    "roomId": "living",
+    "builder": "tv",
+    "position": [
+      7.3478,
+      0,
+      0.554
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.48,
+      1.23,
+      0.45
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "living-plant-7",
+    "roomId": "living",
+    "builder": "plant",
+    "position": [
+      5.032,
+      0,
+      0.791
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.54,
+      1.2,
+      0.54
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "kitchen-cabinet-8",
+    "roomId": "kitchen",
+    "builder": "cabinet",
+    "position": [
+      0.6055,
+      0,
+      7.6315
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.8,
+      0.91,
+      0.6
+    ],
+    "style": {
+      "material": "oak"
+    }
+  },
+  {
+    "id": "kitchen-cabinet-9",
+    "roomId": "kitchen",
+    "builder": "cabinet",
+    "position": [
+      2.2857,
+      0,
+      8.8931
+    ],
+    "rotationY": 3.141593,
+    "dimensions": [
+      2.74,
+      0.91,
+      0.6
+    ],
+    "style": {
+      "material": "oak",
+      "oven": -0.17,
+      "dishwasher": 0.88
+    }
+  },
+  {
+    "id": "kitchen-cabinet-10",
+    "roomId": "kitchen",
+    "builder": "fridge",
+    "position": [
+      4.1018,
+      0,
+      8.7908
+    ],
+    "rotationY": 3.141593,
+    "dimensions": [
+      0.84,
+      2.17,
+      0.74
+    ],
+    "style": {
+      "material": "chrome"
+    }
+  },
+  {
+    "id": "kitchen-island-11",
+    "roomId": "kitchen",
+    "builder": "island",
+    "position": [
+      2.9137,
+      0,
+      6.82
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.42,
+      0.92,
+      0.81
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "kitchen-stool-12",
+    "roomId": "kitchen",
+    "builder": "stool",
+    "position": [
+      3.0834,
+      0,
+      6.1813
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.4,
+      0.68,
+      0.4
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "kitchen-stool-13",
+    "roomId": "kitchen",
+    "builder": "stool",
+    "position": [
+      3.7284,
+      0,
+      6.1813
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.4,
+      0.68,
+      0.4
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "kitchen-hob-16",
+    "roomId": "kitchen",
+    "builder": "hob",
+    "position": [
+      2.4555,
+      0.91,
+      8.8931
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      0.82,
+      0.035,
+      0.49
+    ],
+    "style": {
+      "material": "black"
+    }
+  },
+  {
+    "id": "deck-sofa-31",
+    "roomId": "deck",
+    "builder": "sofa",
+    "position": [
+      2.727,
+      0,
+      2.5184
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      1.98,
+      0.85,
+      0.84
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "deck-sofa-32",
+    "roomId": "deck",
+    "builder": "sofa",
+    "position": [
+      0.911,
+      0,
+      2.0089
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      0.86,
+      0.85,
+      0.84
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "deck-sofa-33",
+    "roomId": "deck",
+    "builder": "sofa",
+    "position": [
+      0.911,
+      0,
+      3.01
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      0.86,
+      0.85,
+      0.84
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "deck-table-34",
+    "roomId": "deck",
+    "builder": "table",
+    "position": [
+      1.7766,
+      0,
+      2.5184
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.6,
+      0.42,
+      1.19
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "deck-plant-35",
+    "roomId": "deck",
+    "builder": "plant",
+    "position": [
+      3.2871,
+      0,
+      0.8249
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.54,
+      1.2,
+      0.54
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "sun-lounger-36",
+    "roomId": "sun",
+    "builder": "lounger",
+    "position": [
+      -6.8062,
+      0,
+      5.5136
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.98,
+      0.49,
+      0.6
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "sun-lounger-37",
+    "roomId": "sun",
+    "builder": "lounger",
+    "position": [
+      -6.8062,
+      0,
+      7.4098
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.98,
+      0.49,
+      0.6
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "sun-round-38",
+    "roomId": "sun",
+    "builder": "round",
+    "position": [
+      -6.84,
+      0,
+      6.447
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.6,
+      0.45,
+      0.6
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "bed1-bed-39",
+    "roomId": "bed1",
+    "builder": "bed",
+    "position": [
+      1.3341,
+      0,
+      7.08
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1,
+      1,
+      1.93
+    ],
+    "style": {
+      "material": "clay",
+      "single": true
+    }
+  },
+  {
+    "id": "bed1-cabinet-42",
+    "roomId": "bed1",
+    "builder": "cabinet",
+    "position": [
+      3.2157,
+      0,
+      6.6525
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      1.98,
+      2.5,
+      0.48
+    ],
+    "style": {
+      "material": "oak",
+      "wardrobe": true
+    }
+  },
+  {
+    "id": "bed2-bed-43",
+    "roomId": "bed2",
+    "builder": "bed",
+    "position": [
+      5.693,
+      0,
+      7.08
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      1,
+      1,
+      1.93
+    ],
+    "style": {
+      "material": "blue",
+      "single": true
+    }
+  },
+  {
+    "id": "bed2-cabinet-46",
+    "roomId": "bed2",
+    "builder": "cabinet",
+    "position": [
+      3.8214,
+      0,
+      6.6525
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.98,
+      2.5,
+      0.48
+    ],
+    "style": {
+      "material": "oak",
+      "wardrobe": true
+    }
+  },
+  {
+    "id": "bed3-bed-47",
+    "roomId": "bed3",
+    "builder": "bed",
+    "position": [
+      10.0215,
+      0,
+      1.3408
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.78,
+      1.06,
+      2.05
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "bed3-nightstand-48",
+    "roomId": "bed3",
+    "builder": "nightstand",
+    "position": [
+      8.9066,
+      0,
+      0.6022
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.4,
+      0.53,
+      0.41
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "bed3-nightstand-49",
+    "roomId": "bed3",
+    "builder": "nightstand",
+    "position": [
+      11.1402,
+      0,
+      0.6022
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.4,
+      0.53,
+      0.41
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "bed3-cabinet-50",
+    "roomId": "bed3",
+    "builder": "cabinet",
+    "position": [
+      10.4792,
+      0,
+      3.5564
+    ],
+    "rotationY": 3.141593,
+    "dimensions": [
+      2,
+      2.5,
+      0.48
+    ],
+    "style": {
+      "material": "oak",
+      "wardrobe": true
+    }
+  },
+  {
+    "id": "mainbath-toilet-51",
+    "roomId": "mainbath",
+    "builder": "toilet",
+    "position": [
+      9.8859,
+      0,
+      8.578
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      0.42,
+      0.8,
+      0.66
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "mainbath-basin-52",
+    "roomId": "mainbath",
+    "builder": "basin",
+    "position": [
+      9.8351,
+      0,
+      6.4256
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.42,
+      0.92,
+      0.58
+    ],
+    "style": {
+      "material": "walnut",
+      "wallGap": 0.0151
+    }
+  },
+  {
+    "id": "mainbath-shower-53",
+    "roomId": "mainbath",
+    "builder": "shower",
+    "position": [
+      10.9876,
+      0,
+      8.3051
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.98,
+      2.08,
+      1.64
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "balcony-plant-55",
+    "roomId": "balcony",
+    "builder": "plant",
+    "position": [
+      -1.1833,
+      0,
+      8.851
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.54,
+      1.2,
+      0.54
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "living-art-66",
+    "roomId": "living",
+    "builder": "art",
+    "position": [
+      5.805,
+      1.15,
+      0.323
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      0.97,
+      1.24,
+      0.046
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "living-art-67",
+    "roomId": "living",
+    "builder": "art",
+    "position": [
+      9.85,
+      1,
+      0.323
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      1.22,
+      1.26,
+      0.046
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "arch"
+    }
+  },
+  {
+    "id": "bed3-art-69",
+    "roomId": "bed3",
+    "builder": "art",
+    "position": [
+      11.507,
+      1.3,
+      1.95
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      1.26,
+      0.77,
+      0.046
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "studio-plant-76",
+    "roomId": "studio",
+    "builder": "plant",
+    "position": [
+      16.02,
+      0,
+      0.93
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      0.62,
+      1.56,
+      0.62
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "studio-art-77",
+    "roomId": "studio",
+    "builder": "art",
+    "position": [
+      11.853,
+      1.02,
+      2.09
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.95,
+      1.32,
+      0.046
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "arch"
+    }
+  },
+  {
+    "id": "lounge-rug-78",
+    "roomId": "lounge",
+    "builder": "rug",
+    "position": [
+      20.56,
+      0,
+      3.34
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      4.48,
+      0.012,
+      3.36
+    ],
+    "style": {
+      "material": "rug"
+    }
+  },
+  {
+    "id": "lounge-sofa-79",
+    "roomId": "lounge",
+    "builder": "sofa",
+    "position": [
+      20.52,
+      0,
+      1.63
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      3.36,
+      0.88,
+      0.96
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "lounge-sofa-80",
+    "roomId": "lounge",
+    "builder": "sofa",
+    "position": [
+      18.57,
+      0,
+      3.51
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.9,
+      0.88,
+      0.91
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "lounge-sofa-81",
+    "roomId": "lounge",
+    "builder": "sofa",
+    "position": [
+      22.45,
+      0,
+      3.38
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      1.06,
+      0.88,
+      0.92
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "lounge-round-82",
+    "roomId": "lounge",
+    "builder": "round",
+    "position": [
+      20.53,
+      0,
+      3.35
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      1.16,
+      0.39,
+      1.16
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "lounge-plant-83",
+    "roomId": "lounge",
+    "builder": "plant",
+    "position": [
+      23.49,
+      0,
+      6.14
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      0.8,
+      1.86,
+      0.8
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "lounge-cabinet-84",
+    "roomId": "lounge",
+    "builder": "cabinet",
+    "position": [
+      20.45,
+      0,
+      0.54
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      1.46,
+      0.78,
+      0.42
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "loggia-sofa-85",
+    "roomId": "loggia",
+    "builder": "sofa",
+    "position": [
+      12.52,
+      0,
+      7.87
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      2.35,
+      0.86,
+      0.87
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "loggia-round-86",
+    "roomId": "loggia",
+    "builder": "round",
+    "position": [
+      13.76,
+      0,
+      7.87
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      0.83,
+      0.4,
+      0.83
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "loggia-plant-87",
+    "roomId": "loggia",
+    "builder": "plant",
+    "position": [
+      15.66,
+      0,
+      8.97
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      0.72,
+      1.46,
+      0.72
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "bed1-desk-179",
+    "roomId": "bed1",
+    "builder": "desk",
+    "position": [
+      1.23,
+      0,
+      4.968
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.42,
+      1.45,
+      0.59
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "bed1-chair-180",
+    "roomId": "bed1",
+    "builder": "chair",
+    "position": [
+      1.23,
+      0,
+      5.69
+    ],
+    "rotationY": 3.141593,
+    "dimensions": [
+      0.44,
+      0.78,
+      0.45
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "bed1-rug-181",
+    "roomId": "bed1",
+    "builder": "rug",
+    "position": [
+      1.23,
+      0,
+      5.97
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.58,
+      0.012,
+      1.05
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "bed2-desk-182",
+    "roomId": "bed2",
+    "builder": "desk",
+    "position": [
+      5.8,
+      0,
+      4.968
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.42,
+      1.45,
+      0.59
+    ],
+    "style": {
+      "material": "blue"
+    }
+  },
+  {
+    "id": "bed2-chair-183",
+    "roomId": "bed2",
+    "builder": "chair",
+    "position": [
+      5.8,
+      0,
+      5.69
+    ],
+    "rotationY": 3.141593,
+    "dimensions": [
+      0.44,
+      0.78,
+      0.45
+    ],
+    "style": {
+      "material": "blue"
+    }
+  },
+  {
+    "id": "bed2-rug-184",
+    "roomId": "bed2",
+    "builder": "rug",
+    "position": [
+      5.8,
+      0,
+      5.97
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.58,
+      0.012,
+      1.05
+    ],
+    "style": {
+      "material": "blue"
+    }
+  },
+  {
+    "id": "bed3-plant-185",
+    "roomId": "bed3",
+    "builder": "plant",
+    "position": [
+      8.62,
+      0,
+      1.61
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.5,
+      1.29,
+      0.5
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "kitchen-cabinet-186",
+    "roomId": "kitchen",
+    "builder": "cabinet",
+    "position": [
+      4.854,
+      0,
+      8.82
+    ],
+    "rotationY": 3.141593,
+    "dimensions": [
+      0.64,
+      2.17,
+      0.69
+    ],
+    "style": {
+      "material": "oak",
+      "pantry": true
+    }
+  },
+  {
+    "id": "kitchen-table-187",
+    "roomId": "kitchen",
+    "builder": "table",
+    "position": [
+      5.49,
+      0,
+      6.83
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.82,
+      0.76,
+      0.79
+    ],
+    "style": {
+      "material": "oak"
+    }
+  },
+  {
+    "id": "kitchen-chair-188",
+    "roomId": "kitchen",
+    "builder": "chair",
+    "position": [
+      4.8,
+      0,
+      6.42
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      0.46,
+      0.85,
+      0.46
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "kitchen-chair-189",
+    "roomId": "kitchen",
+    "builder": "chair",
+    "position": [
+      4.8,
+      0,
+      7.22
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      0.46,
+      0.85,
+      0.46
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "kitchen-chair-190",
+    "roomId": "kitchen",
+    "builder": "chair",
+    "position": [
+      6.18,
+      0,
+      6.42
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      0.46,
+      0.85,
+      0.46
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "kitchen-chair-191",
+    "roomId": "kitchen",
+    "builder": "chair",
+    "position": [
+      6.18,
+      0,
+      7.22
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      0.46,
+      0.85,
+      0.46
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "bbq-grill-192",
+    "roomId": "bbq",
+    "builder": "grill",
+    "position": [
+      -4.63,
+      0,
+      7.02
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.43,
+      1.43,
+      0.77
+    ],
+    "style": {
+      "material": "metal"
+    }
+  },
+  {
+    "id": "bbq-island-193",
+    "roomId": "bbq",
+    "builder": "island",
+    "position": [
+      -4.63,
+      0,
+      5.54
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.49,
+      0.92,
+      0.77
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "bbq-cabinet-194",
+    "roomId": "bbq",
+    "builder": "cabinet",
+    "position": [
+      -4.63,
+      0,
+      8.45
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      1.4,
+      0.92,
+      0.77
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "bbq-table-195",
+    "roomId": "bbq",
+    "builder": "table",
+    "position": [
+      -2.25,
+      0,
+      7.45
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      2.06,
+      0.76,
+      0.89
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "bbq-chair-196",
+    "roomId": "bbq",
+    "builder": "chair",
+    "position": [
+      -3.02,
+      0,
+      6.8
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      0.46,
+      0.84,
+      0.48
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "bbq-chair-197",
+    "roomId": "bbq",
+    "builder": "chair",
+    "position": [
+      -3.02,
+      0,
+      7.45
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      0.46,
+      0.84,
+      0.48
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "bbq-chair-198",
+    "roomId": "bbq",
+    "builder": "chair",
+    "position": [
+      -3.02,
+      0,
+      8.1
+    ],
+    "rotationY": 1.570796,
+    "dimensions": [
+      0.46,
+      0.84,
+      0.48
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "bbq-chair-199",
+    "roomId": "bbq",
+    "builder": "chair",
+    "position": [
+      -1.48,
+      0,
+      6.8
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      0.46,
+      0.84,
+      0.48
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "bbq-chair-200",
+    "roomId": "bbq",
+    "builder": "chair",
+    "position": [
+      -1.48,
+      0,
+      7.45
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      0.46,
+      0.84,
+      0.48
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "bbq-chair-201",
+    "roomId": "bbq",
+    "builder": "chair",
+    "position": [
+      -1.48,
+      0,
+      8.1
+    ],
+    "rotationY": -1.570796,
+    "dimensions": [
+      0.46,
+      0.84,
+      0.48
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "drive-car-202",
+    "roomId": "drive",
+    "builder": "car",
+    "position": [
+      26.96,
+      0,
+      8.78
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      4.44,
+      1.51,
+      1.83
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "drive-car-203",
+    "roomId": "drive",
+    "builder": "car",
+    "position": [
+      26.96,
+      0,
+      11.03
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      4.44,
+      1.51,
+      1.83
+    ],
+    "style": {
+      "material": "blue"
+    }
+  },
+  {
+    "id": "master-bed-374",
+    "roomId": "master",
+    "builder": "bed",
+    "position": [
+      18.42,
+      0,
+      5.7
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      1.94,
+      1.12,
+      2.2
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "master-rug-375",
+    "roomId": "master",
+    "builder": "rug",
+    "position": [
+      18.55,
+      0,
+      4.94
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      3.39,
+      0.012,
+      2.53
+    ],
+    "style": {
+      "material": "rug"
+    }
+  },
+  {
+    "id": "master-nightstand-376",
+    "roomId": "master",
+    "builder": "nightstand",
+    "position": [
+      17.1,
+      0,
+      6.55
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.49,
+      0.53,
+      0.48
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "master-nightstand-377",
+    "roomId": "master",
+    "builder": "nightstand",
+    "position": [
+      19.74,
+      0,
+      6.55
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.49,
+      0.53,
+      0.48
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "master-art-378",
+    "roomId": "master",
+    "builder": "art",
+    "position": [
+      18.42,
+      1.39,
+      6.797
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      1.75,
+      0.92,
+      0.046
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "arch"
+    }
+  },
+  {
+    "id": "master-cabinet-379",
+    "roomId": "master",
+    "builder": "cabinet",
+    "position": [
+      19.41,
+      0,
+      2.13
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.45,
+      0.82,
+      0.46
+    ],
+    "style": {
+      "material": "oak"
+    }
+  },
+  {
+    "id": "master-plant-380",
+    "roomId": "master",
+    "builder": "plant",
+    "position": [
+      20.19,
+      0.82,
+      2.15
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.36,
+      0.56,
+      0.36
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "master-lamp-381",
+    "roomId": "master",
+    "builder": "lamp",
+    "position": [
+      16.87,
+      0,
+      4.87
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.4,
+      1.6,
+      0.4
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "closet-cabinet-382",
+    "roomId": "closet",
+    "builder": "cabinet",
+    "position": [
+      22.57,
+      0,
+      4.01
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.99,
+      2.5,
+      0.6
+    ],
+    "style": {
+      "material": "oak",
+      "wardrobe": true
+    }
+  },
+  {
+    "id": "closet-cabinet-383",
+    "roomId": "closet",
+    "builder": "cabinet",
+    "position": [
+      23.83,
+      0,
+      5.57
+    ],
+    "rotationY": -1.5707963267948966,
+    "dimensions": [
+      2.44,
+      2.5,
+      0.6
+    ],
+    "style": {
+      "material": "walnut",
+      "wardrobe": true
+    }
+  },
+  {
+    "id": "closet-stool-384",
+    "roomId": "closet",
+    "builder": "stool",
+    "position": [
+      22.52,
+      0,
+      5.84
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.56,
+      0.45,
+      0.56
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "closet-rug-385",
+    "roomId": "closet",
+    "builder": "rug",
+    "position": [
+      22.76,
+      0,
+      5.56
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.28,
+      0.012,
+      1.84
+    ],
+    "style": {
+      "material": "rug"
+    }
+  },
+  {
+    "id": "bath-basin-386",
+    "roomId": "bath",
+    "builder": "basin",
+    "position": [
+      21.64,
+      0,
+      0.61
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.07,
+      0.91,
+      0.59
+    ],
+    "style": {
+      "material": "walnut",
+      "wallGap": 0.015
+    }
+  },
+  {
+    "id": "bath-basin-387",
+    "roomId": "bath",
+    "builder": "basin",
+    "position": [
+      22.72,
+      0,
+      0.61
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.07,
+      0.91,
+      0.59
+    ],
+    "style": {
+      "material": "walnut",
+      "wallGap": 0.015
+    }
+  },
+  {
+    "id": "bath-toilet-388",
+    "roomId": "bath",
+    "builder": "toilet",
+    "position": [
+      23.79,
+      0,
+      1.13
+    ],
+    "rotationY": -1.5707963267948966,
+    "dimensions": [
+      0.43,
+      0.8,
+      0.67
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "bath-shower-389",
+    "roomId": "bath",
+    "builder": "shower",
+    "position": [
+      23.37,
+      0,
+      2.82
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.5,
+      2.12,
+      1.5
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "bath-plant-390",
+    "roomId": "bath",
+    "builder": "plant",
+    "position": [
+      23.03,
+      0,
+      1.77
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.4,
+      1,
+      0.4
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "loft-sofa-391",
+    "roomId": "loft",
+    "builder": "sofa",
+    "position": [
+      1.48,
+      0,
+      0.91
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.48,
+      0.82,
+      0.96
+    ],
+    "style": {
+      "material": "linen"
+    }
+  },
+  {
+    "id": "loft-round-392",
+    "roomId": "loft",
+    "builder": "round",
+    "position": [
+      1.41,
+      0,
+      2.04
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.85,
+      0.38,
+      0.85
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "loft-plant-393",
+    "roomId": "loft",
+    "builder": "plant",
+    "position": [
+      3.35,
+      0,
+      0.86
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.76,
+      1.68,
+      0.76
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "loft-plant-394",
+    "roomId": "loft",
+    "builder": "plant",
+    "position": [
+      -1.09,
+      0,
+      2.82
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.63,
+      1.12,
+      0.63
+    ],
+    "style": {
+      "material": "clay"
+    }
+  },
+  {
+    "id": "loft-rug-395",
+    "roomId": "loft",
+    "builder": "rug",
+    "position": [
+      1.49,
+      0,
+      1.68
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.94,
+      0.012,
+      2.05
+    ],
+    "style": {
+      "material": "rug"
+    }
+  },
+  {
+    "id": "hall-piano-396",
+    "roomId": "hall",
+    "builder": "piano",
+    "position": [
+      13.66,
+      0,
+      0.68
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.61,
+      1.22,
+      0.72
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "hall-stool-397",
+    "roomId": "hall",
+    "builder": "stool",
+    "position": [
+      13.66,
+      0,
+      1.61
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "style": {
+      "material": "black"
+    }
+  },
+  {
+    "id": "hall-rug-398",
+    "roomId": "hall",
+    "builder": "rug",
+    "position": [
+      13.67,
+      0,
+      1.52
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.73,
+      0.012,
+      2.16
+    ],
+    "style": {
+      "material": "rug"
+    }
+  },
+  {
+    "id": "hall-art-399",
+    "roomId": "hall",
+    "builder": "art",
+    "position": [
+      13.66,
+      1.53,
+      0.323
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.48,
+      0.86,
+      0.046
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "rhythm"
+    }
+  },
+  {
+    "id": "hall-bookcase-400",
+    "roomId": "hall",
+    "builder": "bookcase",
+    "position": [
+      15.64,
+      0,
+      0.51
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.55,
+      2.46,
+      0.4
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "hall-lamp-401",
+    "roomId": "hall",
+    "builder": "lamp",
+    "position": [
+      12.35,
+      0,
+      0.62
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.44,
+      1.68,
+      0.44
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "hall-cabinet-402",
+    "roomId": "hall",
+    "builder": "cabinet",
+    "position": [
+      17.28,
+      0,
+      0.505
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.46,
+      0.88,
+      0.39
+    ],
+    "style": {
+      "material": "oak"
+    }
+  },
+  {
+    "id": "hall-art-403",
+    "roomId": "hall",
+    "builder": "art",
+    "position": [
+      17.28,
+      1.22,
+      0.323
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.14,
+      1,
+      0.046
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "entry-rug-404",
+    "roomId": "entry",
+    "builder": "rug",
+    "position": [
+      10.4,
+      0,
+      6.76
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      1.31,
+      0.012,
+      1.89
+    ],
+    "style": {
+      "material": "rug"
+    }
+  },
+  {
+    "id": "entry-art-405",
+    "roomId": "entry",
+    "builder": "art",
+    "position": [
+      10.48,
+      0.99,
+      9.177
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      1.57,
+      1.2,
+      0.046
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "arch"
+    }
+  },
+  {
+    "id": "studio-workstation-406",
+    "roomId": "studio",
+    "builder": "workstation",
+    "position": [
+      14,
+      0,
+      1.56
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.32,
+      1.51,
+      0.9
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "studio-chair-407",
+    "roomId": "studio",
+    "builder": "chair",
+    "position": [
+      14,
+      0,
+      2.46
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      0.56,
+      0.9,
+      0.54
+    ],
+    "style": {
+      "material": "green"
+    }
+  },
+  {
+    "id": "studio-rug-408",
+    "roomId": "studio",
+    "builder": "rug",
+    "position": [
+      14,
+      0,
+      2.14
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      3.09,
+      0.012,
+      2.76
+    ],
+    "style": {
+      "material": "rug"
+    }
+  },
+  {
+    "id": "studio-bookcase-409",
+    "roomId": "studio",
+    "builder": "bookcase",
+    "position": [
+      14,
+      0,
+      0.51
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.98,
+      2.41,
+      0.4
+    ],
+    "style": {
+      "material": "oak"
+    }
+  },
+  {
+    "id": "lounge-bookcase-410",
+    "roomId": "lounge",
+    "builder": "bookcase",
+    "position": [
+      17.92,
+      0,
+      0.53
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      2.26,
+      2.37,
+      0.44
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "lounge-lamp-411",
+    "roomId": "lounge",
+    "builder": "lamp",
+    "position": [
+      23.13,
+      0,
+      1.16
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.48,
+      1.71,
+      0.48
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "living-lamp-412",
+    "roomId": "living",
+    "builder": "lamp",
+    "position": [
+      9.89,
+      0,
+      1.24
+    ],
+    "rotationY": 0.0,
+    "dimensions": [
+      0.45,
+      1.68,
+      0.45
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "guest-vanity",
+    "roomId": "guest-wc",
+    "builder": "basin",
+    "position": [
+      19.56,
+      0,
+      0.585
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      1.06,
+      0.9,
+      0.54
+    ],
+    "style": {
+      "material": "walnut",
+      "wallGap": 0.015
+    }
+  },
+  {
+    "id": "guest-toilet",
+    "roomId": "guest-wc",
+    "builder": "toilet",
+    "position": [
+      20.59,
+      0,
+      1.045
+    ],
+    "rotationY": -1.5707963267948966,
+    "dimensions": [
+      0.43,
+      0.8,
+      0.68
+    ],
+    "style": {
+      "material": "white"
+    }
+  },
+  {
+    "id": "guest-fern",
+    "roomId": "guest-wc",
+    "builder": "plant",
+    "position": [
+      19.19,
+      0.9,
+      0.52
+    ],
+    "rotationY": 0,
+    "dimensions": [
+      0.2,
+      0.32,
+      0.2
+    ],
+    "style": {
+      "material": "clay"
+    }
+  }
+]

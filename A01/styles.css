@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{color:#233e38;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#eeeee8;accent-color:#21594d}
+body{margin:0;overflow:hidden}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas.measure{cursor:crosshair}
+header,nav,footer,aside,#site{position:fixed}
+header,nav,.dock,button,.row,label,h3{display:flex;align-items:center}
+header{left:3vw;top:30px;gap:12px;font:600 25px/1 Georgia,serif;letter-spacing:-.7px;pointer-events:none}
+small{display:block;font:600 10px/1.1 -apple-system,sans-serif;letter-spacing:1.7px;color:#61746d;margin-top:7px}
+.panel{background:#fffffff5;border:1px solid #203f3214;box-shadow:0 5px 20px #1c342814,0 1px 2px #0001;border-radius:15px;padding:6px}
+nav{right:3vw;top:25px}
+button,select{border:none;color:inherit;background:transparent;padding:0 14px;height:39px;font:550 14px -apple-system,sans-serif;cursor:pointer;border-radius:10px;gap:7px}
+button:hover,select:hover{background:#e6eee9}
+button[aria-pressed=true],button[aria-expanded=true]{background:#224f45;color:white}
+button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+nav select{margin-right:6px}
+aside{right:3vw;top:85px;width:288px;max-height:calc(100dvh - 200px);overflow:auto;z-index:3}
+aside.panel{padding:12px 18px}
+.row,label,h3{justify-content:space-between}
+h3{margin:10px 0;font:600 19px Georgia}
+h3 small{font-size:9px;letter-spacing:1px}
+.row,label{border-bottom:1px solid #0001;min-height:36px}
+.row button{padding:0 5px;height:34px;font-weight:450}
+input{width:17px;height:17px;margin-right:12px}
+footer{bottom:26px;left:50%;transform:translateX(-50%);text-align:center}
+.dock{gap:2px}
+.dock i{height:22px;border-right:1px solid #0002;margin:0 4px}
+.dock button[id]{padding:0 10px}
+#hint{display:inline-block;margin-bottom:11px;font-size:12px;color:#455851;padding:5px 10px;background:#f3f4eddb;border-radius:9px;white-space:nowrap}
+#site{left:3vw;bottom:30px;padding:0 15px}
+[hidden]{display:none!important}
+#labels{position:fixed;inset:0;pointer-events:none}
+#labels span,output{position:absolute;transform:translate(-50%,-50%);padding:3px 5px;border-radius:4px;color:white;background:#254f49;pointer-events:none;font:11px monospace}
+#labels .room{background:#fff;color:#243a32;font-weight:bold}
+#labels .opening,output{background:#b84d20}
+output{font-size:14px;margin-top:-18px}
+@media(max-width:750px){
+header{font-size:18px;top:15px}header small,header svg{display:none}
+nav{top:46px;left:3vw;right:auto}#site{bottom:auto;left:auto;top:8px;right:3vw;height:32px}
+aside{top:103px}button,select{font-size:12px;padding:0 7px}
+.dock button[id]{padding:0 6px}.dock{gap:0}footer{bottom:12px}
+#hint{font-size:10px}
+}
+canvas:focus{outline:none}
+#pad{position:fixed;bottom:30px;left:3vw;display:grid;grid-template-columns:repeat(3,40px);touch-action:none;user-select:none}
+#pad button{justify-content:center;font-size:20px;padding:0}
+#pad button:active{background:#224f45;color:white}
+#pad #lock{grid-column:1/4;font-size:12px;height:30px}
+#height{width:78px;height:32px;border:1px solid #ccd5d1;border-radius:6px;padding:5px;color:inherit}
+@media(max-width:930px){#pad,#site{bottom:119px;top:auto}#site{right:auto;left:3vw}}
+@media(max-width:580px){.dock [data-mode] svg{display:none}.dock button{font-size:12px;padding:0 6px}#hint{white-space:normal}#pad #lock{display:none}}
+#lighting{min-width:112px;justify-content:center}
+@media(max-width:840px){header{top:12px;font-size:19px}header small,header svg{display:none}nav{top:46px;right:auto;left:3vw}aside{top:104px}}
+@media(max-width:490px){#lighting{position:fixed;right:3vw;top:6px;height:32px;background:white}#lighting[aria-pressed=true]{background:#224f45}}
+@media(max-width:700px){.dock [data-mode] svg{display:none}.dock button{padding:0 6px;font-size:12px}}
+@media(max-width:415px){.dock button[id]{padding:0 3px}.dock button{padding:0 4px}.dock i{margin:0 1px}}
+.dock button{white-space:nowrap}
+@media(max-width:750px){.dock [data-mode] svg{display:none}}
+@media(max-width:410px){.dock button{font-size:11px;padding:0 3px}.dock button[id] svg{width:16px}}
+#dimensions{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#dims{position:fixed;right:3vw;bottom:30px;padding:0 14px}
+@media(max-width:1020px){#dims{bottom:119px}}

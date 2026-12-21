@@ -1,0 +1,136 @@
+import {skybox} from './sky.js';
+import * as T from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {mesh,group} from './builders/materials.js';
+
+function center(points){
+  let area=0,x=0,z=0;
+  points.forEach(([a,b],i)=>{
+    const [c,d]=points[(i+1)%points.length],cross=a*d-b*c;
+    x+=(a+c)*cross;z+=(b+d)*cross;area+=cross;
+  });
+  return [x/(3*area),z/(3*area)];
+}
+
+export function lighting(renderer,scene,models,meta,M){
+  const pmrem=new T.PMREMGenerator(renderer);
+  const studio=new RoomEnvironment();
+  scene.environment=pmrem.fromScene(studio,.035).texture;
+  studio.dispose();pmrem.dispose();
+  const bounce=new T.HemisphereLight(0xdbe9f4,0x8c7b6b,.45);
+  const sun=new T.DirectionalLight(0xffe2bc);
+  sun.position.set(-7,12,13);sun.target.position.set(8,0,4);
+  sun.castShadow=true;
+  Object.assign(sun.shadow.camera,{left:-23,right:23,top:20,bottom:-20,near:.2,far:60});
+  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.normalBias=.015;sun.shadow.bias=-.0005;
+  scene.add(sun,sun.target,bounce);
+  const trim=new T.CylinderGeometry(.089,.089,.015,32);
+  const disk=new T.CylinderGeometry(.064,.064,.006,32);
+  const bulb=new T.MeshStandardMaterial({color:0xfff9e8,emissive:0xffe4c4});
+  const lamps=[];
+  const brass=new T.MeshStandardMaterial({color:0xbd8644,roughness:.3,metalness:.76});
+  const globe=new T.SphereGeometry(.116,24,16);
+  function pendant(parent,x,z,drop,radius){
+    mesh(parent,new T.CylinderGeometry(.008,.008,drop,8),M.metal,x,-drop/2,z);
+    mesh(parent,new T.CylinderGeometry(.04,.04,.094,16),brass,x,-drop,z);
+    const lamp=mesh(parent,globe,bulb,x,-drop-radius,z);
+    lamp.scale.setScalar(radius/.116);lamp.castShadow=false;
+  }
+  function glow(parent,x,y,z,power,range){
+    const point=new T.PointLight(0xffd4a0,0,range,2);
+    point.position.set(x,y,z);parent.add(point);
+    lamps.push({point,power});
+  }
+  for(const model of Object.values(models)){
+    const ceiling=model.root.getObjectByName('ceilings');
+    for(const room of model.rooms.filter(r=>!r.outside)){
+      if(room.id.endsWith('-stairs')&&room.level!=='upper')continue;
+      const double=room.openToAbove;
+      const [x,z]=double?meta.void[0].map((v,i)=>(v+meta.void[2][i])/2):center(room.vertices);
+      const height=meta.defaultCeilingHeight+(double?meta.defaultCeilingHeight+meta.slab:0);
+      if(double){
+        const fixture=group(ceiling,'living-chandelier');
+        fixture.position.set(x,height,z);
+        mesh(fixture,new T.CylinderGeometry(.64,.64,.055,64),brass,0,-.028,0);
+        for(let i=0;i<13;i++){
+          const a=i*2.4,r=.55*Math.sqrt(i/12);
+          pendant(fixture,r*Math.cos(a),r*Math.sin(a),2.61-i*.137,.125+i%3*.021);
+        }
+        glow(model.root,x,height-2.52,z,12,6);
+        continue;
+      }
+      const positions=room.id==='open-basement'?
+        [2,6,10,14,18,22].flatMap(a=>(a>16?[1.6,5.1]:[1.6,4.5,7.7]).map(b=>[a,b])):
+        room.id==='kitchen'?[[2.5,7.15]]:room.id==='bed3'?[[10,2.86]]:[[x,z]];
+      for(const [a,b] of positions){
+        const lamp=group(ceiling,room.id+'-downlight');
+        lamp.position.set(a,height,b);
+        mesh(lamp,trim,M.white,0,-.008,0).castShadow=false;
+        mesh(lamp,disk,bulb,0,-.017,0).castShadow=false;
+        const lower=room.id==='open-basement';
+        if(lower&&!(b===4.5 || (a>16&&b===5.1) || ((a===6||a===22)&&b===1.6)))continue;
+        const point=new T.SpotLight(0xffe4c4,0,lower?6.6:4.6,lower?1.37:1.24,.7,2);
+        point.position.set(a,height-.21,b);
+        point.target.position.set(a,0,b);
+        model.root.add(point,point.target);
+        lamps.push({point,power:lower?9.6:6.8});
+      }
+    }
+  }
+
+  const [left,,,rear]=meta.stairs.opening;
+  for(const level of [models.basement,models.ground])
+    glow(level.root,left+1.29,2.27,rear-.36,1.84,2.74);
+  const dining=group(models.ground.root.getObjectByName('ceilings'),'dining-pendants');
+  dining.position.set(5.49,meta.defaultCeilingHeight,6.83);
+  for(const z of [-.49,0,.49]){
+    mesh(dining,trim,brass,0,-.01,z);
+    pendant(dining,0,z,.91,.129);
+  }
+  glow(models.ground.root,5.49,1.68,6.83,3.4,3.1);
+  const exterior=group(models.ground.root.getObjectByName('landscape'),'garden-lights');
+  for(const [x,z] of [[-4.72,4.6],[-4.72,9.38],[14.6,7.51],[20.7,9.72],[29.95,6.74]]){
+    mesh(exterior,new T.CylinderGeometry(.072,.096,.72,16),M.metal,x,.32,z);
+    mesh(exterior,new T.CylinderGeometry(.07,.07,.16,16),bulb,x,.76,z).castShadow=false;
+    mesh(exterior,trim,M.metal,x,.845,z);
+    glow(exterior,x,.75,z,3.8,4);
+    models.ground.blocks.push([x-.085,z-.085,x+.085,z+.085]);
+  }
+  // Keep the brightest pool of light on the terrace, clear of the slider.
+  const porch=group(models.upper.root.getObjectByName('ceilings'),'terrace-light');
+  mesh(porch,trim,brass,14.145,2.66,7.78);
+  mesh(porch,globe,bulb,14.145,2.55,7.78).castShadow=false;
+  glow(models.upper.root,14.145,2.35,7.78,6.1,4.4);
+  for(const model of Object.values(models)){
+    for(const item of model.furniture.children){
+      if(item.userData.builder==='lamp')glow(item,0,1.36,0,3.1,3.6);
+    }
+  }
+  const [l,t,r,b]=models.basement.rooms.find(room=>room.rooflight).rooflight;
+  const daylight=new T.PointLight(0xd9efff,7,5,2);
+  daylight.position.set((l+r)/2,2.66,(t+b)/2);
+  models.basement.root.add(daylight);
+  const sky=skybox();
+  scene.add(sky);
+  const button=document.querySelector('#lighting');
+  function change(evening){
+    daylight.visible=!evening;
+    sky.material.uniforms.evening.value=evening;
+    scene.background=new T.Color(evening?0x303e51:0xeeeee8);
+    scene.environmentIntensity=evening?.13:.37;
+    sun.intensity=evening?.16:2.55;
+    sun.color.setHex(evening?0xa4bbef:0xffe2bc);
+    M.strip.emissiveIntensity=evening?2.8:.52;
+    bulb.emissiveIntensity=evening?3.2:0;
+    for(const {point,power} of lamps){
+      point.visible=evening;
+      point.intensity=power;
+    }
+    button.setAttribute('aria-pressed',evening);
+    button.textContent=evening?'☾  Warm Evening':'☀  Daylight';
+  }
+  button.onclick=()=>change(button.getAttribute('aria-pressed')!=='true');
+  change(false);
+  return sky;
+}

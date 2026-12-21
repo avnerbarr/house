@@ -1,0 +1,184 @@
+import {extras} from './extras.js?v=suite2';
+import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {artwork,botanical,contact,panel,sink} from './details.js?v=suite2';
+import {group,mesh} from './materials.js';
+
+export function furnitureBuilder(root,items,M){
+  M.art??=artwork();
+  M.rhythm??=artwork('rhythm');
+  M.arch??=artwork('arch');
+  const furniture=group(root,'furniture');
+  for(const item of items){
+    const {id,roomId,dimensions:[w,h,d],builder,position,rotationY,style}=item;
+    const g=group(furniture,id);
+    g.userData.roomId=roomId;
+    g.userData.builder=builder;
+    g.position.set(...position);
+    g.rotation.y=rotationY;
+    const mat=style.material;
+    if(position[1]===0&&builder!=='rug')contact(g,w,d,roomId==='living'&&['round','sofa'].includes(builder)?.016:.002);
+    function part(m,x,y,z,a,b,c,r=.018){
+      return mesh(g,new RoundedBoxGeometry(a,b,c,2,r),M[m],x,y,z);
+    }
+    function cylinder(m,x,y,z,r,height,bottom=r){
+      return mesh(g,new T.CylinderGeometry(r,bottom,height,32),M[m],x,y,z);
+    }
+    function legs(height,inset=.08){
+      for(const i of [-1,1])for(const j of [-1,1])
+        cylinder('metal',i*(w/2-inset),height/2,j*(d/2-inset),.029,height,.022);
+    }
+    function counter(height){
+      const hasSink=builder==='island'||builder==='basin';
+      const body=height-(hasSink?.18:.04);
+      part(mat,0,body/2,0,w-.015,body,d-.044);
+      if(!hasSink)part('ceramic',0,height-.02,0,w,.04,d);
+      else{
+        for(const sign of [-1,1]){
+          part(mat,sign*(w/2-.022),height-.11,0,.027,.14,d-.025,.004);
+          part(mat,0,height-.11,sign*(d/2-.023),w-.025,.14,.018,.004);
+        }
+      }
+    }
+    switch(builder){
+      case 'art':
+        part(mat,0,h/2,-.004,w,h,d-.008,.004);
+        part('white',0,h/2,.016,w-.039,h-.039,.007,.001);
+        mesh(g,new T.PlaneGeometry(w-.14,h-.14),M[style.print??'art'],0,h/2,.02);
+        break;
+      case 'rug':
+        part(mat,0,h/2,0,w,h,d);
+        for(const sign of [-1,1])for(let i=0;i<3;i++)
+          part('linen',0,h+.001,sign*(d/2-.09-.042*i),w-.1,.002,.013);
+        break;
+      case 'sofa':{
+        legs(.13);
+        part(mat,0,.24,0,w,.22,d,.064);
+        part(mat,0,(h+.32)/2,-d*.38,w,h-.32,d*.24,.074);
+        const n=Math.max(1,Math.round(w/.76)),a=(w-.26)/n;
+        for(let i=0;i<n;i++){
+          const x=a*(i-(n-1)/2);
+          part(mat,x,.42,d*.117,a-.011,.17,d*.75,.055);
+          part(mat,x,.65,-d*.195,a-.012,.33,d*.17,.055).rotation.x=-.16;
+        }
+        for(const i of [-1,1])part(mat,i*(w-.13)/2,.48,.09,.13,.29,d-.2,.048);
+        if(n>1)for(const sign of [-1,1]){
+          const pillow=part(sign===1?'clay':'linen',sign*(w/2-.365),.691,.045,.38,.4,.19,.09);
+          pillow.rotation.set(-.24,sign*-.22,sign*.24);
+        }
+        break;
+      }
+      case 'bed':
+        part('walnut',0,.155,0,w,.31,d,.04);
+        part('linen',0,h/2,-d/2+.05,w,h,.1,.045);
+        part('white',0,.44,.05,w-.02,.26,d-.1,.07);
+        part('linen',0,.57,d*.14,w,.14,d*.72,.065);
+        part(mat,0,.65,d*.31,w,.047,d*.22,.02);
+        for(const side of [-1,1]){
+          part(mat,side*(w/2+.006),.49,d*.31,.037,.32,d*.22,.017);
+          part(mat,side*w*.19,.784,-d*.19,.56,.34,.17,.083).rotation.x=-.35;
+          for(let j=0;j<3;j++)part('linen',0,.674,d*.31+side*(.16+j*.016),w-.04,.002,.006);
+        }
+        for(const i of style.single?[0]:[-1,1])part('white',i*w*.24,.65,-d*.302,w*(style.single?.76:.43),.16,.46,.077);
+        break;
+      case 'nightstand':
+        part(mat,0,h/2,0,w,h,d);
+        cylinder('metal',0,h+.095,0,.025,.19);
+        cylinder('linen',0,h+.24,0,.11,.16,.15);
+        break;
+      case 'round':case 'stool':
+        cylinder('walnut',0,(h-.07)/2,0,w*.22,h-.07,w*.29);
+        cylinder(mat,0,h-.035,0,w/2,.07);
+        break;
+      case 'table':case 'lounger':
+        legs(h-.09);
+        part(mat,0,h-.045,0,w,.09,d,.028);
+        if(builder==='lounger')part(mat,-w*.35,h+.098,0,w*.28,.08,d,.04).rotation.z=-.25;
+        break;
+      case 'tv':
+        part(mat,0,.2,0,w,.4,d);
+        part('metal',0,.47,0,.24,.14,.09);
+        part('black',0,(h+.54)/2,0,w*.89,h-.54,.058);
+        for(const sign of [-1,1])part('metal',sign*w/6,.2,d/2,.006,.34,.006);
+        part('metal',0,.42,.15,.74,.04,.08);
+        break;
+      case 'cabinet':case 'island':{
+        if(h<1)counter(h);
+        else part(mat,0,h/2,-.012,w,h,d-.024);
+        const n=Math.ceil(w/.58);
+        for(let i=0;i<n;i++){
+          const x=w*((i+.5)/n-.5);
+          panel(g,M[mat],x,h*.49,d/2-.008,w/n-.012,h-.068,.021);
+          if(style.wardrobe)part('metal',x+.14*(i%2?-1:1),h*.48,d/2+.016,.013,.46,.032,.004);
+          else part('metal',x,h*.69,d/2+.014,.15,.014,.028,.004);
+        }
+        if(style.oven!==undefined){
+          const z=d/2+.048,x=style.oven;
+          part('black',x,.455,z,.73,.793,.092);
+          part('metal',x,.4,z+.049,.63,.5,.014);
+          part('chrome',x,.68,z+.078,.62,.033,.064);
+          for(const sign of [-1,1])cylinder('chrome',x+sign*.238,.783,z+.056,.034,.04).rotation.x=Math.PI/2;
+          part('chrome',style.dishwasher,.44,z,.605,.818,.083);
+          part('metal',style.dishwasher,.76,z+.045,.472,.043,.009);
+        }
+        if(style.pantry)for(let i=0;i<5;i++)part('metal',0,.32+i*.32,d/2+.021,w-.04,.012,.012);
+        if(builder==='cabinet')break;
+      }
+      // The island and bathroom vanities share the same sink fittings.
+      case 'basin':{
+        if(builder==='basin')counter(h);
+        sink(g,M,w,h,d,builder==='island',style.wallGap);
+        break;
+      }
+      case 'hob':{
+        part('black',0,h/2,0,w,h,d,.009);
+        for(const i of [-1,1])for(const j of [-1,1]){
+          const ring=new T.TorusGeometry(i===j?.096:.076,.002,6,48);
+          mesh(g,ring,M.chrome,i*.207,h+.001,j*.115).rotation.x=Math.PI/2;
+        }
+        for(let i=-2;i<=2;i++)cylinder('chrome',i*.028,h+.001,.207,.005,.002);
+        part('stone',0,.325,-.295,1.82,.65,.022,.005);
+        // The hood backs onto the kitchen wall above this counter.
+        part('chrome',0,.79,-.013,.9,.083,.51,.012);
+        part('metal',0,.745,.056,.79,.011,.322,.005);
+        part('chrome',0,1.36,-.147,.36,1.06,.319,.018);
+        for(let i=0;i<4;i++)part('metal',.26+.034*i,.79,.242,.016,.009,.005,.002);
+        break;
+      }
+      case 'toilet':
+        part('ceramic',0,h/2,-d*.36,w,h,d*.28,.045);
+        cylinder('chrome',0,h+.004,-d*.36,.031,.009);
+        cylinder('ceramic',0,.155,.024,.152,.31,.131).scale.z=1.28;
+        cylinder('ceramic',0,.318,.062,.202,.168,.149).scale.z=1.27;
+        part('ceramic',0,.421,.068,w,.038,.5,.018);
+        part('white',0,.45,.068,w-.016,.022,.477,.011);
+        break;
+      case 'shower':{
+        part('ceramic',0,.035,0,w,.07,d);
+        part('metal',0,.071,d*.32,w*.72,.004,.045,.002);
+        part('glass',0,h/2,-d/2+.01,w,h,.012,.002);
+        part('glass',-w/2+.01,h/2,d*.19,.012,h,d*.61,.002);
+        for(const x of [-1,1])part('chrome',x*(w/2-.013),h/2,-d/2+.01,.024,h,.025);
+        part('chrome',0,h-.013,-d/2+.01,w,.026,.024);
+        const rail=d/2-.067;
+        cylinder('chrome',0,1.5,rail,.013,1.06);
+        part('chrome',0,2.02,rail-.17,.028,.029,.355);
+        cylinder('chrome',0,1.99,rail-.34,.145,.04);
+        part('chrome',0,1,rail,.29,.049,.067);
+        for(const y of [1,1.9])part('chrome',0,y,rail+.032,.036,.036,.075);
+        break;
+      }
+      case 'washer':
+        part(mat,0,h/2,0,w,h,d);
+        cylinder('metal',0,h*.47,d/2,.244,.05).rotation.x=Math.PI/2;
+        cylinder('black',0,h*.47,d/2+.026,.19,.012).rotation.x=Math.PI/2;
+        break;
+      case 'tank':cylinder(mat,0,h/2,0,w/2,h);break;
+      case 'plant':
+        botanical(g,M,w,h);
+        break;
+      default:extras(item,g,M,part,cylinder,legs);
+    }
+  }
+  return furniture;
+}

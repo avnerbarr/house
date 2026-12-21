@@ -1,0 +1,48 @@
+import {batchDetails,renderLoop} from './rendering.js?v=suite2';
+import * as T from 'three';
+import {lighting} from './lighting.js?v=suite2';
+import {siteBuilder} from './builders/siteBuilder.js?v=suite2';
+import {materials} from './builders/materials.js';
+import {structureBuilder} from './builders/structureBuilder.js?v=suite2';
+import {furnitureBuilder} from './builders/furnitureBuilder.js?v=suite2';
+import {cameraManager} from './controls/cameraManager.js?v=dims1';
+import {measureAndDebug} from './tools/measureAndDebug.js?v=dims2';
+import {overlay} from './ui/overlay.js?v=dims1';
+
+async function start(){
+  const [data,items]=await Promise.all(['structure','furniture'].map(async name=>{
+    const response=await fetch('./data/'+name+'.json?v=guest1');
+    if(!response.ok)throw Error(response.status+' '+name);
+    return response.json();
+  }));
+  const canvas=document.querySelector('canvas');
+  const renderer=new T.WebGLRenderer({canvas,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.localClippingEnabled=true;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene();
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.05;
+  renderer.transmissionResolutionScale=.65;
+  const ground=new T.Mesh(new T.PlaneGeometry(150,150),new T.ShadowMaterial({opacity:.17}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
+  const models={},M=materials(data.materials);
+  for(const level of data.meta.levels){
+    const model=models[level]=structureBuilder(scene,data,level,M);
+    model.furniture=furnitureBuilder(model.root,items.filter(i=>model.rooms.some(r=>r.id===i.roomId)),M);
+  }
+  const arrange=siteBuilder(models,data.meta,M);
+  const sky=lighting(renderer,scene,models,data.meta,M);
+  batchDetails(scene);
+  const cameras=cameraManager(canvas,scene,models);
+  const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
+  overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
+  function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
+  window.addEventListener('resize',resize);resize();
+  renderLoop(renderer,scene,cameras,tools,sky,M);
+}
+start().catch(error=>{
+  document.querySelector('#hint').textContent='Could not load model · '+error.message;
+  console.error(error);
+});

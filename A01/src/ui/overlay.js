@@ -1,0 +1,111 @@
+export function overlay(models,cameras,tools,arrange,items,ceiling){
+  const $=s=>document.querySelector(s);
+  const level=$('#level'),panel=$('aside'),hint=$('#hint');
+  const modes=document.querySelectorAll('[data-mode]');
+  let site=false,spread=false,wide=false;
+  const wardrobes=items.filter(i=>i.style.wardrobe);
+  const height=$('#height');
+  height.value=wardrobes[0].dimensions[1];
+  height.max=ceiling;
+  height.onchange=()=>{
+    height.value=Math.max(1,Math.min(ceiling,Number(height.value)));
+    for(const i of wardrobes){
+      const model=Object.values(models).find(m=>m.rooms.some(r=>r.id===i.roomId));
+      model.root.getObjectByName(i.id).scale.y=height.value/i.dimensions[1];
+    }
+  };
+  const gateControls=models.ground.gates.map(gate=>{
+    const label=document.createElement('label'),input=document.createElement('input');
+    input.type='checkbox';
+    input.onchange=()=>gate.set(input.checked);
+    label.append(gate.name,input);
+    $('#gates').append(label);
+    return ()=>input.checked=gate.open;
+  });
+  function drawer(open){
+    if(open)gateControls.forEach(sync=>sync());
+    panel.hidden=!open;$('#settings').setAttribute('aria-expanded',open);
+  }
+  function instructions(){
+    hint.textContent=tools.active?'Click two surfaces · Repeat to measure again':
+      cameras.mode==='person'?'1.80 m · Click floor to walk · Drag to orbit · F for first person':
+      cameras.mode==='walk'?'Double-click floor to move · Drag to look · WASD · F for Person':
+      cameras.mode==='house'?(spread?'Basement · Ground · Upper floor':'House & garden · Drag to orbit · Scroll to zoom'):
+      cameras.mode==='plan'?'Zoom for detail · Max = widest spans · E for IDs':
+      'Drag to orbit · Scroll to zoom · Right-drag to pan';
+  }
+  function show(mode,room){
+    const house=mode==='house';
+    if(!house)spread=false;
+    const model=house?models.ground:models[level.value];
+    wide=false;
+    site=house||mode==='person'||mode==='walk'||
+      (model===models.ground&&(site||mode==='person'||['pool','sun','drive','bbq'].includes(room?.id)));
+    cameras.hidePerson();
+    arrange(mode,model,site,spread);
+    $('#site').hidden=!house&&mode!=='person'&&(level.value!=='ground'||mode==='walk');
+    $('#site').textContent=mode==='person'?'Whole house ↗':house?(spread?'House & garden':'Separate floors'):(site?'House only ↙':'Full site ↗');
+    cameras.show(model,mode,room,site,spread);
+    modes.forEach(b=>b.setAttribute('aria-pressed',mode===b.dataset.mode));
+    drawer(false);tools.refresh();instructions();
+  }
+  function roomList(){
+    const m=models[level.value];
+    $('#rooms').replaceChildren();
+    for(const r of m.rooms){
+      const row=document.createElement('div'),b=document.createElement('button');
+      row.className='row';b.textContent=r.name;
+      b.onclick=()=>show(cameras.mode==='house'?'walk':cameras.mode,r);
+      row.append(b);
+      const items=m.furniture.children.filter(g=>g.userData.roomId===r.id);
+      if(items.length){
+        const input=document.createElement('input');
+        input.type='checkbox';input.checked=!items[0].userData.off;
+        input.setAttribute('aria-label',r.name+' furniture');
+        input.onchange=()=>items.forEach(g=>{
+          g.userData.off=!input.checked;g.visible=input.checked&&(!['sun','drive','bbq'].includes(r.id)||site)&&!(cameras.mode==='plan'&&g.userData.builder==='art');
+        });
+        row.append(input);
+      }
+      $('#rooms').append(row);
+    }
+  }
+  cameras.onLevelChange(name=>{
+    level.value=name;
+    roomList();
+    tools.refresh();
+  });
+  function changeLevel(){
+    site=false;
+    roomList();
+    show(!cameras.mode?'house':cameras.mode==='house'?'orbit':cameras.mode);
+  }
+  level.onchange=changeLevel;
+  modes.forEach(b=>b.onclick=()=>{site=false;spread=false;show(b.dataset.mode)});
+  $('#settings').onclick=()=>drawer(panel.hidden);
+  $('#site').onclick=()=>{
+    if(cameras.mode==='person'){
+      wide=!wide;
+      cameras.resident.frame(wide);
+      $('#site').textContent=wide?'Follow person ↙':'Whole house ↗';
+      return;
+    }
+    if(cameras.mode==='house')spread=!spread;else site=!site;
+    show(cameras.mode);
+  };
+  $('#fit').onclick=()=>{site=false;show(cameras.mode==='walk'?'orbit':cameras.mode)};
+  $('#walls').onchange=$('#floors').onchange=()=>{
+    for(const m of Object.values(models))m.finish($('#walls').value,$('#floors').value);
+  };
+  $('#measure').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',tools.measure());instructions()};
+  $('#ids').onclick=e=>e.currentTarget.setAttribute('aria-pressed',tools.toggleIds());
+  window.addEventListener('keydown',e=>{
+    if(e.code==='KeyF'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.matches('input,select')){
+      const next=cameras.mode==='walk'?'person':'walk';
+      document.querySelector('[data-mode="'+next+'"]').click();
+    }
+    if(e.code==='KeyE'&&!e.repeat)$('#ids').click();
+    if(e.code==='Escape'){drawer(false);if(tools.active)$('#measure').click()}
+  });
+  changeLevel();
+}

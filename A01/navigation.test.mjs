@@ -1,0 +1,38 @@
+// Optional standalone regression check. The web app has no Node dependency.
+import assert from 'node:assert/strict';
+import {route} from './src/controls/navigation.js';
+
+const start={x:1,z:1}, end={x:4,z:1}, bounds=[0,0,5,5];
+const wall=(x,z)=>x>2&&x<2.6;
+const doorway=(x,z)=>wall(x,z)&&(z<2||z>2.5);
+assert.deepEqual(route(start,end,()=>false,bounds),[end]);
+assert.deepEqual(route(start,end,wall,bounds),[]);
+assert.deepEqual(route(start,{x:2.2,z:1},doorway,bounds),[]);
+const path=route(start,end,doorway,bounds);
+assert.deepEqual(path.at(-1),end);
+assert.ok(path.length>1);
+let a=start;
+for(const b of path){
+  for(let i=0;i<=100;i++)assert.ok(!doorway(a.x+(b.x-a.x)*i/100,a.z+(b.z-a.z)*i/100));
+  a=b;
+}
+
+import {stairHeight,stairLevel} from './src/controls/stairTravel.js';
+const stair={left:6.84,right:9.43,middle:8.135,start:5.6,turn:8,end:9.14,rise:1.51,count:8};
+for(const sign of [1,-1]){
+  const from=stair.middle+sign*.64,to=stair.middle-sign*.64;
+  assert.equal(stairHeight(stair,from,5.4),0);
+  assert.equal(stairLevel(stair,to,8.55,from),sign);
+  assert.equal(stairLevel(stair,to,4.3,from),0);
+  for(const smooth of [false,true]){
+    const h=stairHeight(stair,from,8.55,smooth);
+    assert.equal(h,sign*stair.rise);
+    assert.equal(h,2*h+stairHeight(stair,to,8.55,smooth));
+  }
+}
+
+import {roomSize,outsideFaces} from './src/tools/dimensions.js';
+const elbow=roomSize({vertices:[[0,0],[4,0],[4,1],[1,1],[1,3],[0,3]]});
+assert.deepEqual([elbow.width,elbow.depth,elbow.area,elbow.irregular],[4,3,6,true]);
+assert.ok(elbow.anchor[0]<1||elbow.anchor[1]<1);
+assert.deepEqual(outsideFaces([{type:'exterior',start:[0,0],end:[4,0],thickness:.3}]),[0,-.15,4,.15]);
