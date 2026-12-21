@@ -1,3 +1,4 @@
+import {animate} from '../motion.js';
 import {box,group} from './materials.js';
 
 export function boundary(ground,meta,M){
@@ -58,10 +59,15 @@ export function boundary(ground,meta,M){
     }
     const control={name:count>1?'Vehicle gate':'Pedestrian gate',set,open:false};
     ground.gates.push(control);
+    let progress=0;
     function set(value){
       control.open=value;
-      panels.forEach((leaf,i)=>leaf.position.set(right+.11+i*.116,0,value?z-size-.03:z+i*size));
-      bounds.splice(0,4,right+.045,value?z-size-.03:z,right+.175+(count-1)*.116,value?z-.03:z+width);
+      animate(control,progress,Number(value),count>1?1.65:.85,move);
+    }
+    function move(t){
+      progress=t;
+      panels.forEach((leaf,i)=>leaf.position.set(right+.11+i*.116,0,z+i*size-t*((i+1)*size+.03)));
+      bounds.splice(0,4,right+.045,panels[0].position.z,right+.175+(count-1)*.116,panels[count-1].position.z+size);
     }
     set(false);
   }

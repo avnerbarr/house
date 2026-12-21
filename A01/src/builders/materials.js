@@ -27,6 +27,18 @@ function textureSet(kind){
       const vein=Math.sin(x*.047+Math.sin(y*.022)*2)+Math.sin(y*.062+x*.019);
       tone=246+noise*6+vein*2;relief=185+noise*8;
       if(x%256<2||y%256<2){tone=181;relief=42;rough=255}
+    }else if(kind==='stone'){
+      const u=(x+128*Math.floor(y/128))%256,v=y%128;
+      const band=Math.sin(y*.21+Math.sin(x*.049)*.7)+.55*Math.sin(y*.73+x*.012);
+      const pore=noise<-.47?32:0;
+      tone=238+band*6+noise*16-pore;relief=151+band*9+noise*29-pore*3;
+      if(u<2||v<2){tone=172;relief=30}
+    }else if(kind==='lawn'){
+      const patch=Math.sin(x*.061+y*.037)*Math.cos(y*.049);
+      tone=223+patch*16+noise*63;relief=132+noise*188;
+    }else if(kind==='plaster'){
+      const mottling=Math.sin(x*.049)*Math.sin(y*.037)+Math.cos((x+y)*.086);
+      tone=246+mottling*2.8+noise*14;relief=150+noise*84+mottling*12;
     }else if(kind==='fabric'){
       relief=144+noise*56+35*(x%2-y%2);tone=223+relief*.12+noise*23;
     }else if(kind==='metal'){
@@ -46,13 +58,13 @@ function textureSet(kind){
     c.putImageData(images[i],0,0);
     const t=new T.CanvasTexture(c.canvas);
     t.wrapS=t.wrapT=T.RepeatWrapping;
-    t.repeat.setScalar(wood?1/3.84:tile?1/1.6:kind==='plaster'?3:1);
+    t.repeat.setScalar(wood?1/3.84:tile?1/1.6:kind==='stone'?.5:kind==='plaster'?.8:1);
     if(kind==='deck')t.rotation=Math.PI/2;
     t.anisotropy=4;
     return t;
   });
   map.colorSpace=T.SRGBColorSpace;
-  return {map,roughnessMap,bumpMap,bumpScale:tile?.0018:wood?.0012:kind==='water'?.025:.00045};
+  return {map,roughnessMap,bumpMap,bumpScale:kind==='stone'?.004:kind==='lawn'?.009:kind==='plaster'?.0012:tile?.0018:wood?.0012:kind==='water'?.025:.00045};
 }
 
 // Short-range occlusion along a junction. The long edges tile without end seams.
@@ -71,7 +83,7 @@ function edgeShade(){
 export function materials(presets){
   const maps={}, result={};
   for(const [key,{texture,...opts}] of Object.entries(presets)){
-    const kind=['wall','sand','sage'].includes(key)?'plaster':texture;
+    const kind=['wall','sand','sage'].includes(key)?'plaster':['stone','lawn'].includes(key)?key:texture;
     if(kind)Object.assign(opts,maps[kind]??=textureSet(kind));
     if(kind==='plaster')opts.roughness=.85;
     if(kind==='wood')opts.roughness=.55;

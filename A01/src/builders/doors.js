@@ -1,3 +1,4 @@
+import {animate} from '../motion.js';
 import * as T from 'three';
 import {box,group,mesh} from './materials.js';
 
@@ -16,6 +17,13 @@ export function hingedDoor(frame,o,t,M,blocks){
   leaf.position.set(start?.04:s-.04,0,sign*(t/2+.004));
   box(leaf,M.walnut,width/2,.01+height/2,0,width,height,.033);
   for(const side of [-1,1]){
+    if(o.id==='O04'){
+      for(let i=0;i<12;i++)
+        box(leaf,M.oak,(i+.5)*width/12,height/2,side*.023,width/12-.008,height-.04,.014);
+      for(const y of [.57,1.66])box(leaf,M.metal,width-.12,y,side*.064,.035,.035,.075);
+      box(leaf,M.metal,width-.12,1.115,side*.1,.034,1.14,.036);
+      continue;
+    }
     for(const [bottom,top] of [[.105,.85],[.98,height-.09]]){
       const z=side*.02;
       box(leaf,M.walnut,width/2,(bottom+top)/2,z,width-.17,top-bottom,.009);
@@ -38,7 +46,14 @@ export function hingedDoor(frame,o,t,M,blocks){
   let open=false;
   function toggle(){
     open=!open;
-    leaf.rotation.y=open?-sign*Math.PI/2:start?0:Math.PI;
+    const angle=open?-sign*Math.PI/2:start?0:Math.PI;
+    // Turn through the shorter arc for hinges on the right.
+    const delta=Math.atan2(Math.sin(angle-leaf.rotation.y),Math.cos(angle-leaf.rotation.y));
+    if(!bounds.length)rotate(angle);
+    else animate(leaf,leaf.rotation.y,leaf.rotation.y+delta,.55,rotate);
+  }
+  function rotate(angle){
+    leaf.rotation.y=angle;
     // Store collision in level coordinates even when the floors are separated.
     const a=leaf.localToWorld(new T.Vector3()),b=leaf.localToWorld(new T.Vector3(width,0,0));
     bounds.splice(0,4,Math.min(a.x,b.x)-.022,Math.min(a.z,b.z)-.022,Math.max(a.x,b.x)+.022,Math.max(a.z,b.z)+.022);

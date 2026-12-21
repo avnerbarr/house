@@ -55,6 +55,85 @@ export function siteBuilder(models,meta,M){
       }
     }
   }
+  // The gate side faces +X. Looking back from the road, +Z is left.
+  const {apron,vehicle,pedestrian}=meta.boundary;
+  const curb=right+apron,roadWidth=6.4;
+  const street=group(neighbors,'street');
+  street.position.x=curb;
+  const asphalt=new T.MeshStandardMaterial({color:0x52575a,roughness:.96});
+  const concrete=new T.MeshStandardMaterial({color:0xc8c5ba,roughness:.94});
+  const start=back-11,end=front+16,mid=(start+end)/2;
+  box(street,asphalt,roadWidth/2,-.12,mid,roadWidth,.16,end-start);
+  for(let z=start+1;z<end-2;z+=5)
+    box(street,M.white,roadWidth/2,-.037,z+1,.105,.006,2);
+
+  // Leave flush crossings at the existing aprons and the neighbor's drive.
+  const lotZ=front+6.5,driveZ=lotZ-1.8;
+  function sidewalk(x,a,b){
+    const count=Math.ceil((b-a)/1.6),length=(b-a)/count;
+    for(let i=0;i<count;i++)
+      box(street,concrete,x,-.07,a+(i+.5)*length,apron,.14,length-.014);
+  }
+  sidewalk(roadWidth+apron/2,start,end);
+  let cursor=start;
+  for(const [z,width] of [pedestrian,vehicle,[driveZ,3.6]]){
+    sidewalk(-apron/2,cursor,z);
+    cursor=z+width;
+  }
+  sidewalk(-apron/2,cursor,end);
+
+  const villa=group(neighbors,'left-neighbor');
+  villa.position.set(right-9,0,lotZ);
+  villa.rotation.y=Math.PI/2;
+  box(villa,M.lawn,0,-.16,0,13,.2,18);
+  box(villa,M.paver,0,-.056,6+apron/2,3.6,.10,6+apron);
+  box(villa,M.sand,0,1.46,-2,10,3.04,10);
+  box(villa,M.stone,0,3,-2,10.6,.2,10.6);
+  box(villa,M.wall,-.8,4.36,-3,7.8,2.6,7.6);
+  box(villa,M.metal,-.8,5.7,-3,8.2,.15,8);
+  box(villa,M.walnut,0,1.21,3.04,1.32,2.45,.12);
+  box(villa,M.metal,.49,1.15,3.13,.04,.58,.05);
+  for(const x of [-3.1,3.1]){
+    box(villa,glazing,x,1.44,3.02,2.65,1.94,.06);
+    box(villa,M.metal,x,1.44,3.07,.065,2,.08);
+  }
+  for(const x of [-2.6,1]){
+    box(villa,glazing,x,4.36,.82,2.9,1.83,.06);
+    for(let i=0;i<5;i++)box(villa,M.walnut,x-1.35+i*.19,4.36,.95,.08,2.12,.23);
+  }
+  for(const side of [-1,1]){
+    box(villa,M.stone,side*4.15,.32,8.8,4.7,.76,.33);
+    for(let i=0;i<7;i++)
+      mesh(villa,foliage,greens[i%4],side*(2.4+.59*i),.7,8.55).scale.set(.49,.53,.43);
+    for(const z of [-5,-2,1])
+      box(villa,glazing,side*5.01,1.48,z,.06,1.7,1.85);
+  }
+  // A stone portal frames the existing door and its sidelight.
+  const portico=group(ground.root,'portico');
+  for(const z of [7.23,9.13]){
+    box(portico,M.stone,11.96,1.36,z,.26,2.72,.29);
+    box(portico,M.strip,12.095,1.37,z,.012,2.43,.027);
+  }
+  box(portico,M.stone,11.96,2.49,8.18,.26,.43,1.62);
+  for(const x of [12.47,15.92]){
+    box(portico,M.stone,x,1.36,9.31,.34,2.72,.33);
+    box(portico,M.metal,x,.12,9.31,.38,.24,.37);
+    for(let i=-2;i<=2;i++)box(portico,M.walnut,x+i*.062,1.47,9.49,.043,2.46,.046);
+    ground.blocks.push([x-.19,9.12,x+.19,9.5]);
+  }
+  box(portico,M.metal,14.04,2.69,9.49,4.56,.19,.31);
+  for(let i=0;i<26;i++)
+    box(portico,M.oak,11.94+i*.165,2.726,7.68,.115,.075,3.35);
+  for(const z of [6.44,9.01])box(portico,M.strip,14.04,2.681,z,3.8,.022,.035);
+  const flowers=[0x9974ba,0xe4c7ff,0xf8edd7].map(color=>new T.MeshStandardMaterial({color}));
+  for(const [a,b] of beds){
+    for(let i=0;i<48;i++){
+      const x=a+.14+(b-a-.28)*i/47,z=10.21+.08*Math.sin(4*i);
+      const h=.47+.12*Math.sin(i*2.2);
+      mesh(landscape,foliage,greens[i%4],x,.34,z).scale.set(.095,h*.48,.1);
+      mesh(landscape,foliage,flowers[i%3],x,h+.075,z).scale.set(.058,.13,.058);
+    }
+  }
   const roofs=[];
   for(const [level,outline] of Object.entries(meta.roofs)){
     const roof=group(models[level].root,level+'-roof');
@@ -159,6 +238,7 @@ export function siteBuilder(models,meta,M){
     }
     for(const preview of previews)preview.visible=!assembled||spread;
     for(const roof of roofs)roof.visible=assembled&&!spread;
+    portico.visible=assembled&&!spread;
     neighbors.visible=assembled&&!spread;
     ground.root.getObjectByName('basement-skylight').visible=site&&!spread;
     accents.visible=assembled&&!spread;

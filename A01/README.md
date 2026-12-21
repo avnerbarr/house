@@ -10,7 +10,7 @@ Open http://localhost:8000 in a WebGL 2 browser. The import map loads Three.js 0
 
 The guest bathroom opens off the end of the music hall. It has a toilet and a vanity. The entrance opens directly onto the stair. The descending flight follows the kitchen partition to the half-landing. The two ground bedrooms now share one suite with separate doors to a 10.2 m² en suite and walk-in closet. The music hall contains a model upright piano. The upstairs work studio has a computer desk and speakers. Instruments and electronics are visual furnishings.
 
-The garden terrace replaces the loft above the seating deck. Its sliding door opens off the covered bedroom corridor. The basement has a 1.5 m deep projection beyond the façade for a glazed garden light well. The three neighboring buildings are illustrative exterior models. Their positions and heights are assumptions.
+The garden terrace replaces the loft above the seating deck. Its sliding door opens off the covered bedroom corridor. The basement has a 1.5 m deep projection beyond the façade for a glazed garden light well. The four neighboring buildings and the 6.4 m street beside the gates are illustrative exterior models. Their positions and heights are assumptions.
 
 ## Extended upper floor
 

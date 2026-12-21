@@ -1,4 +1,5 @@
 import {skybox} from './sky.js';
+import {animate} from './motion.js';
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {mesh,group} from './builders/materials.js';
@@ -19,9 +20,9 @@ export function lighting(renderer,scene,models,meta,M){
   studio.dispose();pmrem.dispose();
   const bounce=new T.HemisphereLight(0xdbe9f4,0x8c7b6b,.45);
   const sun=new T.DirectionalLight(0xffe2bc);
-  sun.position.set(-7,12,13);sun.target.position.set(8,0,4);
+  sun.position.set(-20,22,21);sun.target.position.set(8,0,4);
   sun.castShadow=true;
-  Object.assign(sun.shadow.camera,{left:-23,right:23,top:20,bottom:-20,near:.2,far:60});
+  Object.assign(sun.shadow.camera,{left:-30,right:30,top:26,bottom:-26,near:.2,far:85});
   sun.shadow.mapSize.set(2048,2048);
   sun.shadow.normalBias=.015;sun.shadow.bias=-.0005;
   scene.add(sun,sun.target,bounce);
@@ -111,22 +112,35 @@ export function lighting(renderer,scene,models,meta,M){
   const daylight=new T.PointLight(0xd9efff,7,5,2);
   daylight.position.set((l+r)/2,2.66,(t+b)/2);
   models.basement.root.add(daylight);
+  const portico=models.ground.root.getObjectByName('portico');
+  for(const x of [12.6,15.5]){
+    mesh(portico,trim,brass,x,2.67,8.2);
+    mesh(portico,disk,bulb,x,2.66,8.2);
+    glow(portico,x,2.43,8.2,7,4.6);
+  }
   const sky=skybox();
   scene.add(sky);
   const button=document.querySelector('#lighting');
-  function change(evening){
-    daylight.visible=!evening;
-    sky.material.uniforms.evening.value=evening;
-    scene.background=new T.Color(evening?0x303e51:0xeeeee8);
-    scene.environmentIntensity=evening?.13:.37;
-    sun.intensity=evening?.16:2.55;
-    sun.color.setHex(evening?0xa4bbef:0xffe2bc);
-    M.strip.emissiveIntensity=evening?2.8:.52;
-    bulb.emissiveIntensity=evening?3.2:0;
+  const warm=new T.Color(0xffe3c1),moon=new T.Color(0x9bbcff);
+  const day=new T.Color(0xeeeee8),dusk=new T.Color(0x303e51);
+  scene.background=day.clone();
+  function illuminate(t){
+    daylight.intensity=7*(1-t);
+    sky.material.uniforms.dusk.value=t;
+    scene.background.lerpColors(day,dusk,t);
+    scene.environmentIntensity=.42-.25*t;
+    sun.intensity=2.65-2.41*t;
+    sun.color.lerpColors(warm,moon,t);
+    bounce.intensity=.47-.29*t;
+    M.strip.emissiveIntensity=.52+3*t;
+    bulb.emissiveIntensity=3.2*t;
     for(const {point,power} of lamps){
-      point.visible=evening;
-      point.intensity=power;
+      point.visible=t>0;
+      point.intensity=power*t;
     }
+  }
+  function change(evening){
+    animate(sky,sky.material.uniforms.dusk.value,Number(evening),1.4,illuminate,false);
     button.setAttribute('aria-pressed',evening);
     button.textContent=evening?'☾  Warm Evening':'☀  Daylight';
   }

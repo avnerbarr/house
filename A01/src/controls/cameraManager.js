@@ -14,7 +14,7 @@ export function cameraManager(canvas,scene,models){
     return building;
   }
   const resident=personView(scene,canvas,transition);
-  const orbitCam=new T.PerspectiveCamera(36,1,.05,180);
+  const orbitCam=new T.PerspectiveCamera(36,1,.05,500);
   const plan=new T.OrthographicCamera(-1,1,1,-1,.1,100);
   plan.up.set(0,0,-1);
   const eye=new T.PerspectiveCamera(74,1,.035,140);
@@ -136,8 +136,9 @@ export function cameraManager(canvas,scene,models){
     }
     if(mode==='house'){
       controls.target.y=spread?6:1.8;
-      const direction=new T.Vector3(spread?-.38:.55,spread?.75:.61,1).normalize();
-      const distance=spread?Math.max(40,54/aspect):Math.max(36,75/aspect+6);
+      if(!spread){controls.target.x+=3;controls.target.z+=1.5}
+      const direction=new T.Vector3(spread?-.38:.85,spread?.75:.94,1).normalize();
+      const distance=spread?Math.max(40,54/aspect):Math.max(74,96/aspect+13);
       camera.position.copy(controls.target).addScaledVector(direction,distance);
     }
     resize();controls.update();

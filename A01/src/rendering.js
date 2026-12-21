@@ -1,3 +1,4 @@
+import {advance} from './motion.js';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -8,7 +9,7 @@ export function batchDetails(scene){
     const name=group.name;
     if(group.userData.builder){
       if(['hob','rug'].includes(group.userData.builder))return;
-    }else if(!['neighbors','steps','sunshades','landscape','living-chandelier'].includes(name)
+    }else if(!['neighbors','street','left-neighbor','portico','steps','sunshades','landscape','living-chandelier'].includes(name)
       &&!/-flight$|-hinge$|-glazing$|-casing$|-gate-\d+$|^tree-/.test(name))return;
     const batches=new Map();
     for(const part of group.children){
@@ -68,6 +69,7 @@ export function renderLoop(renderer,scene,cameras,tools,sky,M){
     const walking=cameras.active;
     cam.updateMatrix();
     const changed=!cam.matrix.equals(cameraMatrix)||!cam.projectionMatrix.equals(projection);
+    if(advance(now,renderer)){dirty=true;lastMotion=now}
     if(walking||(!dirty&&changed))lastMotion=now;
     const fast=now-lastMotion<220;
     if(!dirty&&!changed&&!fast&&!moving)return;
