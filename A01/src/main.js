@@ -1,3 +1,5 @@
+import {areaPanel} from './ui/areas.js';
+import {compact} from './compact.js';
 import {courtyard} from './courtyard.js';
 import {batchDetails,renderLoop} from './rendering.js?v=suite2';
 import * as T from 'three';
@@ -16,10 +18,12 @@ async function start(){
     if(!response.ok)throw Error(response.status+' '+name);
     return response.json();
   }));
-  if(document.body.dataset.option==='B'||new URLSearchParams(location.search).get('option')==='B'){
+  const option=document.body.dataset.option??new URLSearchParams(location.search).get('option');
+  if(option==='B'||option==='C'){
     courtyard(data,items);
-    document.title='Olive Court · Two Blocks B.01';
-    document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; B.01</small>';
+    if(option==='C'){compact(data,items);areaPanel(data.rooms)}
+    document.title='Olive Court · Two Blocks '+option+'.01';
+    document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; '+option+'.01</small>';
   }
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true});

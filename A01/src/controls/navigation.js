@@ -1,9 +1,15 @@
 // Line of sight is tested at intervals shorter than the avatar's clearance.
 function clear(a,b,blocked){
-  const steps=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.045);
+  // Leave a small margin around shortcuts so different walking speeds
+  // cannot put a footstep on a corner between path samples.
+  const dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);
+  if(!length)return !blocked(a.x,a.z);
+  const steps=Math.ceil(length/.04);
+  const ox=.025*dz/length,oz=-.025*dx/length;
   for(let i=1;i<=steps;i++){
     const f=i/steps;
-    if(blocked(a.x+(b.x-a.x)*f,a.z+(b.z-a.z)*f))return false;
+    const x=a.x+dx*f,z=a.z+dz*f;
+    if(blocked(x,z)||blocked(x+ox,z+oz)||blocked(x-ox,z-oz))return false;
   }
   return true;
 }

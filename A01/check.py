@@ -8,16 +8,18 @@ from pathlib import Path
 
 data = json.loads(Path('data/structure.json').read_text())
 items = json.loads(Path('data/furniture.json').read_text())
-if '--court' in sys.argv:
+if '--court' in sys.argv or '--compact' in sys.argv:
     # Exercise the same layout transformation as the WebGL viewer.
     result = subprocess.run(
         ['node', '--input-type=module', '-e', """
             import fs from 'node:fs';
             import {courtyard} from './src/courtyard.js';
-            const [data,items]=JSON.parse(fs.readFileSync(0,'utf8'));
+            import {compact} from './src/compact.js';
+            const [data,items,optionC]=JSON.parse(fs.readFileSync(0,'utf8'));
             courtyard(data,items);
+            if(optionC)compact(data,items);
             console.log(JSON.stringify([data,items]));
-        """], input=json.dumps([data,items]), capture_output=True, text=True, check=True)
+        """], input=json.dumps([data,items,'--compact' in sys.argv]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
 rooms = {r['id']:r for r in data['rooms']}
 walls = {w['id']:w for w in data['walls']}
@@ -144,13 +146,18 @@ drive=rooms['drive']['vertices']
 for z in (walk,walk+pw,car,car+width):
     assert inside(drive,max(x for x,z in drive)-.02,z)
 assert not any(o['wallId'] in boundary['sharedWall'] for o in data['openings'])
-assert all(w['type']=='exterior' for w in walls.values() if w['level']=='basement')
-assert {r['id'] for r in rooms.values() if r['level']=='basement'}=={'open-basement','basement-stairs'}
+basement_rooms={'open-basement','basement-stairs'}
+interior_walls=set()
+if '--compact' in sys.argv:
+    basement_rooms.add('mamad')
+    interior_walls={'mamad-south','mamad-entry'}
+assert {w['id'] for w in walls.values() if w['level']=='basement' and w['type']!='exterior'}==interior_walls
+assert {r['id'] for r in rooms.values() if r['level']=='basement'}==basement_rooms
 if 'court' in data['meta']:
     assert any(i['roomId']=='open-basement' and i['builder']=='piano' for i in items)
 else:
     assert not any(rooms[i['roomId']]['level']=='basement' for i in items)
-for x,z in [(1,1),(23,6),(15,9),(2,9)]:
+for x,z in [(5,1),(23,6),(15,9),(2,9)]:
     assert inside(rooms['open-basement']['vertices'],x,z)
 
 # Suite, open entry and garden light well
@@ -167,3 +174,26 @@ assert rooms['guest-wc']['level']=='ground'
 assert {i['builder'] for i in items if i['roomId']=='guest-wc'} >= {'toilet','basin'}
 assert inside(rooms['guest-wc']['vertices'],*rooms['guest-wc']['eye'])
 assert not inside(rooms['hall']['vertices'],*rooms['guest-wc']['eye'])
+
+if '--compact' in sys.argv:
+    def area(room_id):
+        p = rooms[room_id]['vertices']
+        return abs(sum(x*b-z*a for (x,z),(a,b) in zip(p,p[1:]+p[:1])))/2
+
+    assert math.isclose(area('mamad'),12.06)
+    assert inside(rooms['mamad']['vertices'],1,1)
+    assert not inside(rooms['open-basement']['vertices'],1,1)
+    assert math.isclose(area('open-basement')+area('basement-stairs')+area('mamad'),194.46)
+    assert inside(rooms['basement-stairs']['vertices'],10,8.6)
+    assert inside(rooms['open-basement']['vertices'],8.8,6.5)
+    assert area('landing') < 11.5
+    assert area('bed1') > 15.5 and area('bed3') > 13.4
+    assert area('walk-in') > 6 and area('closet') > 9
+    assert {'dressing-suite','closet-door','service-door'} <= {o['id'] for o in data['openings']}
+    # The route along the terrace side of the family room must stay clear.
+    route = (11.83,4.45,16.54,5.65)
+    for item in items:
+        if rooms[item['roomId']]['level']=='upper' and item['builder']!='rug':
+            assert not overlaps(bounds(item),route),item['id']
+    print('Circulation including the entry and reserved lounge route, excluding stairs:',
+          round(sum(area(k) for k in ('entry','landing','hall')) + 4.71*1.2,1), 'm²')

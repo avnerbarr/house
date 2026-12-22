@@ -63,3 +63,8 @@ canvas:focus{outline:none}
 @media(max-width:1020px){#dims{bottom:119px}}
 #person-zoom{position:fixed;right:3vw;top:50%;transform:translateY(-50%);touch-action:manipulation}
 #person-zoom button{font-size:22px;width:40px;height:40px;padding:0;justify-content:center}
+.areas{border-bottom:1px solid #0002;padding:7px 0 12px}
+.areas summary{cursor:pointer;font-weight:600}
+.areas div{display:flex;justify-content:space-between;font-size:12px;line-height:1.7;font-variant-numeric:tabular-nums}
+.areas div:nth-of-type(1),.areas div:nth-of-type(6),.areas div:nth-of-type(10){margin-top:9px;font-weight:bold;background:#e2eee8}
+.areas p{font-size:11px;line-height:1.4;margin-bottom:0}

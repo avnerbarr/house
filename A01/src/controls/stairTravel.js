@@ -6,6 +6,12 @@ export function stairLevel(s,x,z,previousX){
 }
 
 export function stairHeight(s,x,z,smooth=false){
+  if(s.wallReturn){
+    const {toe,rear}=s.wallReturn;
+    if(z<s.turn||z>rear||x<s.middle||x>=toe)return 0;
+    const t=Math.min(1,(toe-x)/(toe-s.middle));
+    return s.rise*(smooth?t:(Math.floor(t*s.count)+1)/(s.count+1));
+  }
   if(x<s.left||x>s.right||z<=s.start||z>s.end)return 0;
   const t=Math.min(1,(z-s.start)/(s.turn-s.start));
   const fraction=smooth?t:(Math.floor(t*s.count)+1)/(s.count+1);

@@ -71,3 +71,13 @@ The layout in `src/courtyard.js` adapts the original data in memory. The court o
 To rebuild the separate viewer from A01 with Node.js, install esbuild 0.25.12 and three 0.170.0 in a separate dependency directory, then run `NODE_PATH=/path/to/dependencies/node_modules node build-court.cjs`.
 
 From A01, run `python3 check.py --court` with Node.js 24 available to validate the transformed drawing. Run `python3 check.py` for the original layout.
+
+## Olive Court · C.01
+
+Open the standalone `Olive-Court-C.html` or serve A01 with `?option=C`. Select Upper floor and Plan to inspect the shorter landing, study nook, extended office and shared lounge. The garden terrace still opens directly off the landing. A 1.20 m strip along the entrance terrace remains clear for circulation. The master bedroom has separate doors to the walk-in closet, en suite and laundry. The laundry retains its outside entrance.
+
+Using B.01's full gallery as circulation, the entry, landing, passage and gallery occupied 41.5 m². C.01 counts 29.5 m² including the 4.71 × 1.20 m route through the lounge. Of this difference, 4.6 m² comes from shorter or smaller halls and 7.5 m² from furnishing the gallery as living space. The closet comes from the bedroom's wardrobe alcove. These are planning estimates and exclude staircases.
+
+The basement stairs turn 90° at the landing and descend along the perimeter wall. The 194.46 m² basement includes 174.86 m² of open floor, 7.54 m² of stairs and a proposed 12.06 m² Mamad in the garden-side corner. These are conceptual dimensions. Verify stair headroom, structure and protected-room requirements with local professionals before construction.
+
+Use `python3 check.py --compact` and build with `NODE_PATH=/path/to/dependencies/node_modules node build-court.cjs --compact`. This writes the C viewer separately from B.

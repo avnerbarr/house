@@ -15,8 +15,15 @@ export function hingedDoor(frame,o,t,M,blocks){
   box(frame,M.oak,s/2,-.015,0,s,.03,t);
   const leaf=group(frame,o.id+'-hinge'), width=s-.081, height=h-.043;
   leaf.position.set(start?.04:s-.04,0,sign*(t/2+.004));
-  box(leaf,M.walnut,width/2,.01+height/2,0,width,height,.033);
+  const steel=o.id==='mamad-door';
+  box(leaf,steel?M.metal:M.walnut,width/2,.01+height/2,0,width,height,steel?.06:.033);
   for(const side of [-1,1]){
+    if(steel){
+      box(leaf,M.sage,width/2,height/2,side*.034,width-.087,height-.092,.008);
+      box(leaf,M.metal,width-.13,1.03,side*.054,.095,.29,.04);
+      box(leaf,M.chrome,width-.19,1.06,side*.096,.23,.034,.045);
+      continue;
+    }
     if(o.id==='O04'){
       for(let i=0;i<12;i++)
         box(leaf,M.oak,(i+.5)*width/12,height/2,side*.023,width/12-.008,height-.04,.014);
