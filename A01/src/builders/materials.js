@@ -17,20 +17,28 @@ function textureSet(kind){
     let tone=249+noise*10,relief=150+noise*42,rough=242+noise*24;
     if(wood){
       const row=y>>6,v=y%64,u=(x+row*307)%512;
-      const grain=v+3*Math.sin(u*.012+row)+Math.sin(u*.023+v*.17);
+      // Bend the fibres around a small, tapered knot on selected boards.
+      const dx=(u-115-boards[row]*12)/45,dy=(v-30)/10;
+      const knot=row%3===1?Math.exp(-dx*dx-dy*dy):0;
+      const grain=v+3*Math.sin(u*.012+row)+Math.sin(u*.023+v*.17)-dy*knot*14;
       tone=244-boards[row*2+((x+row*307)%1024>>9)]+noise*13+
         5*Math.sin(grain*2)+4*Math.sin(grain*5)-16*Math.pow(Math.cos(grain*.42),14);
-      relief=tone*.72;rough=230+noise*34;
+      const pores=Math.pow(Math.cos(grain*.42),14);
+      tone-=knot*49+pores*7;
+      relief=tone*.72-pores*24;rough=211+noise*29+pores*43+knot*24;
       if(v===0||u===0){tone=151;relief=22;rough=255}
       if(v===1||u===1)tone=252;
     }else if(tile){
       const vein=Math.sin(x*.047+Math.sin(y*.022)*2)+Math.sin(y*.062+x*.019);
-      tone=246+noise*6+vein*2;relief=185+noise*8;
+      const seam=Math.pow(Math.max(0,1-Math.abs(vein+noise*.065)),12);
+      tone=243+noise*6+vein*3-seam*21;relief=185+noise*8-seam*9;
+      rough=219+noise*18+seam*31;
       if(x%256<2||y%256<2){tone=181;relief=42;rough=255}
     }else if(kind==='stone'){
       const u=(x+128*Math.floor(y/128))%256,v=y%128;
       const band=Math.sin(y*.21+Math.sin(x*.049)*.7)+.55*Math.sin(y*.73+x*.012);
       const pore=noise<-.47?32:0;
+      rough=221+band*13+noise*17+pore;
       tone=238+band*6+noise*16-pore;relief=151+band*9+noise*29-pore*3;
       if(u<2||v<2){tone=172;relief=30}
     }else if(kind==='lawn'){
@@ -100,7 +108,7 @@ export function materials(presets){
   result.chrome=new T.MeshStandardMaterial({...maps.metal,color:0xe1ded6,roughness:.23,metalness:.91});
   result.ceramic=new T.MeshPhysicalMaterial({color:0xf8f6ed,roughness:.19,clearcoat:.38});
   // A transmissive pane forces a second opaque scene pass, even at rest.
-  result.glass=new T.MeshStandardMaterial({color:0xd5eeef,roughness:.1,metalness:.18,
+  result.glass=new T.MeshStandardMaterial({color:0xd5eeef,roughness:.1,metalness:.08,envMapIntensity:1.55,
     transparent:true,opacity:.18,depthWrite:false});
   return result;
 }

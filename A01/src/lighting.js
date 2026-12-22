@@ -18,7 +18,7 @@ export function lighting(renderer,scene,models,meta,M){
   const studio=new RoomEnvironment();
   scene.environment=pmrem.fromScene(studio,.035).texture;
   studio.dispose();pmrem.dispose();
-  const bounce=new T.HemisphereLight(0xdbe9f4,0x8c7b6b,.45);
+  const bounce=new T.HemisphereLight(0xd4e7ff,0xbd9269,.45);
   const sun=new T.DirectionalLight(0xffe2bc);
   sun.position.set(-20,22,21);sun.target.position.set(8,0,4);
   sun.castShadow=true;
@@ -132,6 +132,18 @@ export function lighting(renderer,scene,models,meta,M){
     mesh(portico,disk,bulb,x,2.66,8.2);
     glow(portico,x,2.43,8.2,7,4.6);
   }
+  // Broad, unshadowed fill just inside the courtyard glass and living void.
+  // Share a single daylight control with the basement skylight.
+  const fills=[];
+  if(meta.tropical){
+    for(const [x,y,z,power,range] of [[12.4,1.85,3.24,5,5.4],
+      [(meta.void[0][0]+meta.void[2][0])/2,3.4,(meta.void[0][1]+meta.void[2][1])/2,10,6.5]]){
+      const fill=new T.PointLight(0xffedd6,power,range,2);
+      fill.position.set(x,y,z);
+      models.ground.root.add(fill);
+      fills.push({fill,power});
+    }
+  }
   const sky=skybox();
   // Bound the evening shader cost even when all three storeys are visible.
   // Prefer nearby rooms, retaining a small bias for already lit fixtures.
@@ -162,12 +174,13 @@ export function lighting(renderer,scene,models,meta,M){
   scene.background=day.clone();
   function illuminate(t){
     daylight.intensity=7*(1-t);
+    for(const {fill,power} of fills)fill.intensity=power*(1-t);
     sky.material.uniforms.dusk.value=t;
     scene.background.lerpColors(day,dusk,t);
-    scene.environmentIntensity=.42-.25*t;
-    sun.intensity=2.65-2.41*t;
+    scene.environmentIntensity=.34-.20*t;
+    sun.intensity=3.05-2.81*t;
     sun.color.lerpColors(warm,moon,t);
-    bounce.intensity=.47-.29*t;
+    bounce.intensity=.55-.36*t;
     M.strip.emissiveIntensity=.52+3*t;
     bulb.emissiveIntensity=3.2*t;
     for(const {point,power} of lamps){

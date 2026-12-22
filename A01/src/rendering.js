@@ -1,3 +1,4 @@
+import {stillLighting} from './still.js';
 import {advance} from './motion.js';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -38,7 +39,8 @@ export function batchDetails(scene){
   });
 }
 
-export function renderLoop(renderer,scene,cameras,tools,sky){
+export function renderLoop(renderer,scene,cameras,tools,sky,compact){
+  const still=compact?stillLighting(renderer):null;
   const clock=new T.Clock();
   const cameraMatrix=new T.Matrix4(),projection=new T.Matrix4();
   let dirty=true,moving=false,lastMotion=-Infinity;
@@ -69,7 +71,7 @@ export function renderLoop(renderer,scene,cameras,tools,sky){
     if(walking||(!dirty&&changed))lastMotion=now;
     const fast=now-lastMotion<220;
     // Do not draw identical frames while waiting for the final sharp frame.
-    if(!walking&&!dirty&&!changed&&fast===moving)return;
+    if(!walking&&!dirty&&!changed&&fast===moving)return still?.refine();
     // Substep a slow frame so movement keeps its speed without tunnelling.
     let remaining=Math.min(dt,.15);
     do{
@@ -84,6 +86,7 @@ export function renderLoop(renderer,scene,cameras,tools,sky){
     sky.visible=['walk','person','house'].includes(cameras.mode);
     sky.selectLights(cam,cameras.mode);
     renderer.render(scene,cameras.camera);
+    still?.capture(scene,cameras.camera,fast);
     tools.update();
     dirty=false;
   });

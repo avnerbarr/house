@@ -48,7 +48,7 @@ async function start(){
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
   window.addEventListener('resize',resize);resize();
-  renderLoop(renderer,scene,cameras,tools,sky,M);
+  renderLoop(renderer,scene,cameras,tools,sky,option==='C');
 }
 start().catch(error=>{
   document.querySelector('#hint').textContent='Could not load model · '+error.message;

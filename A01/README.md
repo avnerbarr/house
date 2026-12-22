@@ -96,6 +96,14 @@ Both walking modes use the same furniture and wall clearance. Click the floor in
 
 When changing shared controls, run `node build-court.cjs --original`, `node build-court.cjs` and `node build-court.cjs --compact` from A01 with the build dependencies above. These regenerate A, B and C respectively.
 
+## Design C lighting
+
+Choose **Ray trace** in a 3D view. On smaller screens the switch is in **Rooms & finishes**. The viewer accumulates 32 samples after motion stops. Walking, orbiting or changing the scene resets the result. Plan view always skips tracing.
+
+The optional pass in `src/still.js` traces rays against visible depth and normals for contact shading and local color bounce. It reuses the original frame for fine detail and limits the lighting buffer to 420,000 pixels. Off-screen and hidden geometry cannot contribute to this pass. Glazing and mirrors retain their real-time rendering.
+
+To check a build, switch to First person on the upper landing, enable tracing and wait for **Traced ✓**. Hold W to see **Paused**, release and check that tracing finishes again. Repeat with evening lighting and Person mode, then switch tracing off, resize and turn it on again.
+
 ## GitHub Pages
 
 Run `python3 A01/build_pages.py /path/to/gh-pages-worktree` from the repository root after rebuilding the standalone files. This adds a design selector to the published copies and makes C the homepage. A and B retain their original layouts.
