@@ -13,7 +13,7 @@ export function stillLighting(renderer){
   function place(){document.querySelector(narrow.matches?'aside':'nav').prepend(toggle)}
   place();narrow.addEventListener('change',place);
   let enabled=false,frame=0,base;
-  const limit=32;
+  const limit=12;
   toggle.onclick=()=>{
     enabled=!enabled;
     toggle.setAttribute('aria-pressed',String(enabled));
@@ -106,7 +106,7 @@ export function stillLighting(renderer){
       uniforms.photo.value=base;
     }
     renderer.copyFramebufferToTexture(base);
-    const scale=Math.min(.65,Math.sqrt(420000/(w*h)));
+    const scale=Math.min(.52,Math.sqrt(200000/(w*h)));
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
     surface.setSize(width,height);indirect.setSize(width,height);
     uniforms.proj.value=cam.projectionMatrix;
@@ -141,6 +141,8 @@ export function stillLighting(renderer){
       renderer.autoClear=clear;
       renderer.setRenderTarget(null);
     }
+    // Present four progressive previews, keeping intermediate samples offscreen.
+    if(frame%3!==0){frame++;return}
     quad.material=composite;
     renderer.render(quad,camera);
     toggle.textContent=frame===limit?'Traced ✓':'Trace '+Math.round(frame/limit*100)+'%';

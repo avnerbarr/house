@@ -3,6 +3,11 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {group,mesh} from './materials.js';
 import {contact} from './details.js';
 
+export const residentHeight=1.85;
+const scale=residentHeight/1.8;
+// Hip height, head offset and pupil centre in the original model.
+export const eyeHeight=(.955+.686+.003)*scale;
+
 export function personBuilder(scene){
   const root=group(scene,'resident'),body=group(root,'body');
   const material=color=>new T.MeshStandardMaterial({color,roughness:.78});
@@ -93,8 +98,9 @@ export function personBuilder(scene){
     }
   }
   animate(0,0);
+  root.scale.setScalar(scale);
   const bounds=new T.Box3().setFromObject(root,true);
-  console.assert(Math.abs(bounds.max.y-1.8)<.002&&Math.abs(bounds.min.y)<.002,'Resident scale');
+  console.assert(Math.abs(bounds.max.y-residentHeight)<.002&&Math.abs(bounds.min.y)<.002,'Resident scale');
   root.visible=false;
   return {root,animate};
 }

@@ -1,7 +1,7 @@
 import {stairHeight,stairLevel} from './stairTravel.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {personBuilder} from '../builders/person.js';
+import {personBuilder,residentHeight} from '../builders/person.js';
 import {route,routeObstacles,clearance} from './navigation.js';
 
 export function personView(scene,canvas,transition,levels){
@@ -72,7 +72,7 @@ export function personView(scene,canvas,transition,levels){
       orbit.maxDistance=Math.max(130,dist);
       camera.position.copy(orbit.target).addScaledVector(new T.Vector3(.88,.79,1).normalize(),dist);
     }else{
-      orbit.target.copy(pos);orbit.target.y+=.85;
+      orbit.target.copy(pos);orbit.target.y+=residentHeight/2;
       const behind=heading?heading.clone().multiplyScalar(-4.63).setY(3.43):new T.Vector3(2.24,3.43,4.05);
       camera.position.copy(orbit.target).add(behind);
     }
@@ -245,7 +245,7 @@ export function personView(scene,canvas,transition,levels){
       return;
     }
     offset.subVectors(camera.position,orbit.target);
-    orbit.target.copy(pos);orbit.target.y+=.85;
+    orbit.target.copy(pos);orbit.target.y+=residentHeight/2;
     camera.position.addVectors(orbit.target,offset);
     orbit.update();
     restore();
@@ -261,7 +261,7 @@ export function personView(scene,canvas,transition,levels){
       return box.containsPoint(focus)||
         (ray.ray.intersectBox(box,hit)!==null&&hit.distanceToSquared(focus)<=distance);
     }
-    openStorey(!garden||model.interior(pos.x,pos.z)||obstructs(roofBounds,1.75));
+    openStorey(!garden||model.interior(pos.x,pos.z)||obstructs(roofBounds,residentHeight));
     for(const entry of occluders){
       const {obj,box}=entry;
       if(obj.name.includes('-gate-')&&entry.gateZ!==obj.position.z){
@@ -269,7 +269,7 @@ export function personView(scene,canvas,transition,levels){
         box.setFromObject(obj).expandByScalar(.26);
       }
       if(!obj.visible)continue;
-      if(!obstructs(box,.06)&&!obstructs(box,.87)&&!obstructs(box,1.7))continue;
+      if(!obstructs(box,.06)&&!obstructs(box,residentHeight/2)&&!obstructs(box,residentHeight-.05))continue;
       obj.traverse(o=>{
         if(o.isMesh&&o.layers.isEnabled(0)){
           hidden.push(o);

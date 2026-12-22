@@ -69,3 +69,13 @@ canvas:focus{outline:none}
 .areas div:nth-of-type(1),.areas div:nth-of-type(6),.areas div:nth-of-type(10){margin-top:9px;font-weight:bold;background:#e2eee8}
 .areas p{font-size:11px;line-height:1.4;margin-bottom:0}
 #trace{width:100px;justify-content:center;font-variant-numeric:tabular-nums}#trace:disabled{opacity:.5;cursor:default}aside #trace{width:100%;border:1px solid #224f4533}
+#solar{position:fixed;top:91px;left:3vw;z-index:2;font-variant-numeric:tabular-nums}
+#solar button{height:auto;flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
+#solar svg{width:43px;height:43px}
+#solar button[aria-expanded=true]{background:#fff;color:#224f45}
+#solar section{position:absolute;top:0;left:66px;width:min(238px,70vw);padding:8px 14px;font-size:13px}
+#solar input{width:100%;margin:10px 0 2px;cursor:pointer}
+#solar section span{float:right}
+#solar section div,#solar p{font-size:12px;color:#556963}
+#solar p{margin:10px 0 4px}
+@media(max-width:840px){#solar{top:105px}#solar svg{width:34px;height:34px}}

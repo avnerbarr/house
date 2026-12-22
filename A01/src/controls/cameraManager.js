@@ -1,3 +1,4 @@
+import {eyeHeight} from '../builders/person.js';
 import {stairHeight,stairLevel} from './stairTravel.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -103,11 +104,11 @@ export function cameraManager(canvas,scene,models){
       resident.bind(model);
       if(transfer){
         const {x,z}=resident.position;
-        eye.position.set(x,elevation+1.65+stairHeight(model.stair,x,z,true),z);
+        eye.position.set(x,elevation+eyeHeight+stairHeight(model.stair,x,z,true),z);
         eye.lookAt(eye.position.clone().add(heading));
       }else{
         const [x,z]=resident.standingPoint(r);
-        eye.position.set(x,elevation+1.65+stairHeight(model.stair,x,z,true),z);
+        eye.position.set(x,elevation+eyeHeight+stairHeight(model.stair,x,z,true),z);
         eye.lookAt(r.target[0],elevation+(r.targetHeight??1.18),r.target[1]);
       }
       camera=eye;canvas.focus();
@@ -170,7 +171,7 @@ export function cameraManager(canvas,scene,models){
     const {x,z}=eye.position;
     const change=stairLevel(building.stair,x,z,previousX);
     if(change)resident.bind(transition(change));
-    eye.position.y=building.root.position.y+1.65+stairHeight(building.stair,x,z,true);
+    eye.position.y=building.root.position.y+eyeHeight+stairHeight(building.stair,x,z,true);
   }
   resize();
   return {show,resize,update,walk,resident,

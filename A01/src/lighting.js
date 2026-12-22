@@ -1,3 +1,4 @@
+import {solarControls} from './solar.js';
 import {skybox} from './sky.js';
 import {animate} from './motion.js';
 import * as T from 'three';
@@ -172,6 +173,18 @@ export function lighting(renderer,scene,models,meta,M){
   const warm=new T.Color(0xffe3c1),moon=new T.Color(0x9bbcff);
   const day=new T.Color(0xeeeee8),dusk=new T.Color(0x303e51);
   scene.background=day.clone();
+  const direction=sky.material.uniforms.sunDirection.value;
+  const sunset=new T.Vector3(-.93,.065,-.36).normalize();
+  const lowSun=new T.Color(0xffab65);
+  let solarPosition;
+  if(meta.tropical){
+    const controls=solarControls(next=>{
+      solarPosition=next;
+      change(false,true);
+    });
+    solarPosition=controls.initial;
+    sky.updateCompass=cam=>controls.update(cam,button.getAttribute('aria-pressed')==='true');
+  }
   function illuminate(t){
     daylight.intensity=7*(1-t);
     for(const {fill,power} of fills)fill.intensity=power*(1-t);
@@ -180,6 +193,15 @@ export function lighting(renderer,scene,models,meta,M){
     scene.environmentIntensity=.34-.20*t;
     sun.intensity=3.05-2.81*t;
     sun.color.lerpColors(warm,moon,t);
+    if(solarPosition){
+      const {x,y,z}=solarPosition;
+      direction.set(x,y,z).lerp(sunset,t).normalize();
+      sun.position.copy(sun.target.position).addScaledVector(direction,42);
+      const strength=T.MathUtils.smoothstep(y,0,.45);
+      sun.intensity*=strength+(1-strength)*t;
+      sun.color.lerp(lowSun,(1-strength)*(1-t));
+      renderer.shadowMap.needsUpdate=true;
+    }
     bounce.intensity=.55-.36*t;
     M.strip.emissiveIntensity=.52+3*t;
     bulb.emissiveIntensity=3.2*t;
@@ -188,8 +210,8 @@ export function lighting(renderer,scene,models,meta,M){
       point.intensity=power*t;
     }
   }
-  function change(evening){
-    animate(sky,sky.material.uniforms.dusk.value,Number(evening),1.4,illuminate,false);
+  function change(evening,instant=false){
+    animate(sky,sky.material.uniforms.dusk.value,Number(evening),instant?0:1.4,illuminate,false);
     button.setAttribute('aria-pressed',evening);
     button.textContent=evening?'☾  Warm Evening':'☀  Daylight';
   }

@@ -3,7 +3,7 @@ import * as T from 'three';
 export function skybox(){
   const sky=new T.Mesh(new T.BoxGeometry(2,2,2),new T.ShaderMaterial({
     side:T.BackSide,depthWrite:false,
-    uniforms:{dusk:{value:0}},
+    uniforms:{sunDirection:{value:new T.Vector3(-.82,.65,.5).normalize()},dusk:{value:0}},
     vertexShader:`varying vec3 v;
       void main(){
         v=position;
@@ -12,6 +12,7 @@ export function skybox(){
       }`,
     fragmentShader:`varying vec3 v;
       uniform float dusk;
+      uniform vec3 sunDirection;
       float hash(vec2 p){return fract(sin(dot(p,vec2(32.3,93.51)))*43758.5453);}
       float noise(vec2 p){
         vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -27,7 +28,7 @@ export function skybox(){
         float cloud=noise(p)*.56+noise(p*2.13)*.28+noise(p*4.06)*.12+noise(p*9.)*.04;
         vec3 vapor=mix(vec3(1.),mix(vec3(.93,.43,.28),vec3(.16,.12,.23),smoothstep(.03,.47,n.y)),dusk);
         c=mix(c,vapor,smoothstep(.48,.79,cloud)*smoothstep(.0,.25,n.y));
-        float sun=max(0.,dot(n,normalize(vec3(-.82,mix(.65,.105,dusk),.5))));
+        float sun=max(0.,dot(n,sunDirection));
         c+=vec3(1.,.71,.36)*(pow(sun,48.)*.47+pow(sun,1200.)*1.7+smoothstep(.99977,.99986,sun)*4.);
         if(n.y>.18)c+=vec3(.8)*dusk*step(.9994,hash(floor(n.xz*480.)));
         // Layered, hazy ridgelines wrap continuously around the horizon.

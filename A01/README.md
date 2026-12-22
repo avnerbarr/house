@@ -28,7 +28,7 @@ During movement the renderer uses lighter transparent glass and caps the drawing
 
 ## First person
 
-Choose First person or press F for 1.65 m eye height. Press F again to return to Person. Switching between these views keeps your location and horizontal viewing direction. If the avatar needs more clearance, Person finds a nearby clear spot.
+Choose First person or press F for 1.69 m eye height. Press F again to return to Person. Switching between these views keeps your location and horizontal viewing direction. If the avatar needs more clearance, Person finds a nearby clear spot.
 
 ## Explore
 
@@ -39,9 +39,9 @@ Choose First person or press F for 1.65 m eye height. Press F again to return to
 - Choose Ground floor, Upper floor or Basement. Full site shows the pool, sun deck, lawn and driveway.
 - Plan shows exterior wall spans in metres, excluding projecting decks and rails. Room tags show X × Z and polygon area in m². “max” marks the full extents of an irregular shape. Zoom if a label is crowded out. Dimensions toggles the overlay, which hides while measuring or showing IDs.
 - In House and Floor, drag to orbit, right-drag to pan and scroll to zoom. Plan uses parallel projection. Drag to pan. The corner icon resets the framing.
-- Person follows an original 1.80 m adult at model scale. Click or tap clear floor to walk, use WASD or the arrow keys for direct movement, drag to turn the camera, and scroll or pinch to zoom. Select a room to move there. The ruler takes priority while active. Foreground walls and tall furnishings cut away when they block the view and return as the camera moves.
+- Person follows an original 1.85 m adult at model scale. Click or tap clear floor to walk, use WASD or the arrow keys for direct movement, drag to turn the camera, and scroll or pinch to zoom. Select a room to move there. The ruler takes priority while active. Foreground walls and tall furnishings cut away when they block the view and return as the camera moves.
 - The person routes around visible furniture, closed doors, the pool and the upper void. Open a door before selecting a destination behind it. The Pool shortcut places the person on the deck. Use the level selector for shortcuts or walk the staircase with WASD.
-- First person places your eyes at 1.65 m. Double-click clear floor on your level to follow a route around furniture. Open doors with one click. WASD cancels the route. Drag to look around and use WASD or hold the on-screen arrows. Keyboard up/down moves forward/back and left/right turns. Lock mouse is optional. Escape releases it. Movement checks a 17 cm half-width against solid wall runs, window sills, glass panels, hinged door leaves, the stair run and void guards. Manual first-person movement can pass through furniture. From the ground floor in Plan, the right flight leads up and the left flight leads down. Walk to the rear landing, cross to the other side and turn back. The active level changes at the turn. The Stairwell shortcut faces the flight from the hall, reversing left and right compared with the overhead plan.
+- First person places your eyes at 1.69 m. Double-click clear floor on your level to follow a route around furniture. Open doors with one click. WASD cancels the route. Drag to look around and use WASD or hold the on-screen arrows. Keyboard up/down moves forward/back and left/right turns. Lock mouse is optional. Escape releases it. Movement checks a 17 cm half-width against solid wall runs, window sills, glass panels, hinged door leaves, the stair run and void guards. Manual first-person movement can pass through furniture. From the ground floor in Plan, the right flight leads up and the left flight leads down. Walk to the rear landing, cross to the other side and turn back. The active level changes at the turn. The Stairwell shortcut faces the flight from the hall, reversing left and right compared with the overhead plan.
 - Rooms & finishes focuses the current camera on a room. In First person or House it takes you into the room at eye level. The Wardrobes field adjusts all bedroom wardrobes from 1 m to ceiling height. Checkboxes hide or show that room's furniture. The floor preset changes timber areas. Changes last for the browser session until reload.
 - Select the ruler and click two visible surfaces for straight-line 3D distance. A third click starts again. Click the ruler again to exit. For horizontal dimensions pick two points on the same floor. Cutaway wall caps, glazing symbols and furniture are also pickable. Measurements describe the model, including estimated geometry.
 - E or the tag icon shows model IDs. White labels identify rooms, green labels identify walls and orange labels identify openings. Zoom in to separate nearby objects.
@@ -98,9 +98,11 @@ When changing shared controls, run `node build-court.cjs --original`, `node buil
 
 ## Design C lighting
 
-Choose **Ray trace** in a 3D view. On smaller screens the switch is in **Rooms & finishes**. The viewer accumulates 32 samples after motion stops. Walking, orbiting or changing the scene resets the result. Plan view always skips tracing.
+Click the compass to adjust daylight from 06:00 to 19:30 IDT on July 15. It defaults to 16:00. Top of plan is assumed north. The sky and directional shadows use the NOAA fractional-year approximation for Tel Aviv (32.085° N, 34.782° E). Run `node solar.test.mjs` to check the solar vectors. Brightness, clouds, artificial fill and Warm Evening remain artistic approximations. This viewer does not measure irradiance.
 
-The optional pass in `src/still.js` traces rays against visible depth and normals for contact shading and local color bounce. It reuses the original frame for fine detail and limits the lighting buffer to 420,000 pixels. Off-screen and hidden geometry cannot contribute to this pass. Glazing and mirrors retain their real-time rendering.
+Choose **Ray trace** in a 3D view. On smaller screens the switch is in **Rooms & finishes**. The viewer accumulates 12 samples in four previews after motion stops. Walking, orbiting or changing the scene resets the result. Plan view always skips tracing.
+
+The optional pass in `src/still.js` traces rays against visible depth and normals for contact shading and local color bounce. It reuses the original frame for fine detail and limits the lighting buffer to 200,000 pixels. Off-screen and hidden geometry cannot contribute to this pass. Glazing and mirrors retain their real-time rendering.
 
 To check a build, switch to First person on the upper landing, enable tracing and wait for **Traced ✓**. Hold W to see **Paused**, release and check that tracing finishes again. Repeat with evening lighting and Person mode, then switch tracing off, resize and turn it on again.
 

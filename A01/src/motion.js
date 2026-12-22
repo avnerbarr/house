@@ -2,7 +2,7 @@
 const transitions=new Map();
 export function animate(key,from,to,seconds,apply,shadows=true){
   transitions.delete(key);
-  if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(seconds<=0||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){
     apply(to);
     return;
   }
