@@ -149,15 +149,15 @@ assert not any(o['wallId'] in boundary['sharedWall'] for o in data['openings'])
 basement_rooms={'open-basement','basement-stairs'}
 interior_walls=set()
 if '--compact' in sys.argv:
-    basement_rooms.add('mamad')
-    interior_walls={'mamad-south','mamad-entry'}
+    basement_rooms.update(['mamad','laundry'])
+    interior_walls={'mamad-south','mamad-entry','laundry-entry','laundry-back'}
 assert {w['id'] for w in walls.values() if w['level']=='basement' and w['type']!='exterior'}==interior_walls
 assert {r['id'] for r in rooms.values() if r['level']=='basement'}==basement_rooms
 if 'court' in data['meta']:
     assert any(i['roomId']=='open-basement' and i['builder']=='piano' for i in items)
 else:
     assert not any(rooms[i['roomId']]['level']=='basement' for i in items)
-for x,z in [(5,1),(23,6),(15,9),(2,9)]:
+for x,z in [(5,1),(23,6),(12,9),(2,9)]:
     assert inside(rooms['open-basement']['vertices'],x,z)
 
 # Suite, open entry and garden light well
@@ -183,13 +183,18 @@ if '--compact' in sys.argv:
     assert math.isclose(area('mamad'),12.06)
     assert inside(rooms['mamad']['vertices'],1,1)
     assert not inside(rooms['open-basement']['vertices'],1,1)
-    assert math.isclose(area('open-basement')+area('basement-stairs')+area('mamad'),194.46)
+    assert math.isclose(area('open-basement')+area('basement-stairs')+area('mamad')+area('laundry'),193.923)
     assert inside(rooms['basement-stairs']['vertices'],10,8.6)
     assert inside(rooms['open-basement']['vertices'],8.8,6.5)
     assert area('landing') < 11.5
     assert area('bed1') > 15.5 and area('bed3') > 13.4
     assert area('walk-in') > 6 and area('closet') > 9
-    assert {'dressing-suite','closet-door','service-door'} <= {o['id'] for o in data['openings']}
+    assert {'dressing-suite','closet-door','laundry-door'} <= {o['id'] for o in data['openings']}
+    assert rooms['laundry']['level']=='basement'
+    assert all(i['roomId']=='laundry' for i in items if i['builder']=='washer')
+    assert not inside(rooms['open-basement']['vertices'],14,8)
+    assert rooms['closet']['name']=='Walk-in closet'
+    assert not any(o['id']=='service-door' for o in data['openings'])
     # The route along the terrace side of the family room must stay clear.
     route = (11.83,4.45,16.54,5.65)
     for item in items:

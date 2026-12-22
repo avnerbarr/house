@@ -12,7 +12,7 @@ export function areas(rooms){
     ['Of which stairs',stairs],['Above ground excl. stairs',ground+upper-stairs],
     ['Basement incl. stairs',indoor('basement')],
     ['Open basement',named('open-basement')],['Proposed Mamad',named('mamad')],
-    ['Basement stairs',named('basement-stairs')],
+    ['Laundry',named('laundry')],['Basement stairs',named('basement-stairs')],
     ['Outdoor terraces & balcony',named('porch','deck','loggia','loft','balcony')],
     ['Entry terrace & deck',named('porch','deck')],
     ['Upper terraces',named('loggia','loft')],['Balcony',named('balcony')],

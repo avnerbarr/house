@@ -62,10 +62,41 @@ export function compact(data,items){
   room('master').vertices=[[16.3567,2.24],[20.95,2.24],[20.95,6.82],
     [16.54,6.82],[16.54,3.79],[16.3567,3.79]];
   door('dressing-suite','W17',3.85,.94,'start+');
-  rooms.push({id:'walk-in',level:'ground',name:'Walk-in closet',vertices:rect(17.55,.3,20.95,2.14),
+  rooms.push({id:'walk-in',level:'ground',name:'Dressing room',vertices:rect(17.55,.3,20.95,2.14),
     eye:[19.52,1.68],target:[18.22,.56],floorMaterial:'oak',outside:false});
   item('closet-cabinet-382').roomId='walk-in';
   place('shoe-rack','walk-in','cabinet',17.78,1.53,[1.02,.88,.39],'oak',Math.PI/2);
+
+  // Keep the bedroom connection private. Preserve the service bay as
+  // a raised window that could become the future flat's entrance.
+  Object.assign(room('closet'),{name:'Walk-in closet',floorMaterial:'oak',
+    eye:[22.2,5.55],target:[23.48,4.38],targetHeight:1.35});
+  Object.assign(opening('service-door'),{id:'closet-window',type:'window',
+    swingDirection:null,sillHeight:1.15,height:1.19});
+  opening('laundry-light').id='closet-light';
+  place('closet-rail','closet','cabinet',22.59,4.02,[3.02,2.5,.6],'oak');
+  place('closet-return','closet','cabinet',23.82,5.58,[2.38,2.5,.6],'oak',-Math.PI/2);
+  place('closet-drawers','closet','cabinet',22.44,6.54,[2.02,.85,.5],'walnut',Math.PI);
+  place('closet-runner','closet','rug',22.77,5.32,[1.15,.012,1.32],'rug');
+
+  // Enclose the recess beside the stair foot, keeping the landing clear.
+  const basement=room('open-basement');
+  const corner=basement.vertices.findIndex(([x,z])=>x===15.94&&z===9.2);
+  basement.vertices.splice(corner,1,[12.85,6.82],[12.85,9.2]);
+  rooms.push({id:'laundry',level:'basement',name:'Laundry',outside:false,
+    vertices:rect(12.95,6.92,15.94,9.2),floorMaterial:'tile',
+    eye:[14.25,8.37],target:[14.28,7.22],targetHeight:1.05});
+  for(const [id,start,end] of [
+    ['laundry-entry',[12.9,6.92],[12.9,9.2]],
+    ['laundry-back',[12.85,6.87],[15.94,6.87]]
+  ])walls.push({id,start,end,level:'basement',type:'interior',
+    thickness:.1,height:data.meta.defaultCeilingHeight});
+  door('laundry-door','laundry-entry',1.1,1,'end-');
+  for(const [id,x,z] of [['laundry-0',13.34,7.29],['laundry-1',14.03,7.29],
+    ['wash-basin',15.13,7.26],['laundry-shelf',15.64,8.43]]){
+    Object.assign(item(id),{roomId:'laundry',position:[x,0,z]});
+  }
+  item('laundry-shelf').dimensions=[1.4,.9,.54];
 
   // Retain the wide approach to the stair and fit coat storage behind the entry.
   items.splice(items.indexOf(item('entry-art-405')),1);

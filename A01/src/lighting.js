@@ -62,7 +62,7 @@ export function lighting(renderer,scene,models,meta,M){
         continue;
       }
       const positions=room.lights??(room.id==='open-basement'?
-        [2,6,10,14,18,22].flatMap(a=>(a>16?[1.6,5.1]:[1.6,4.5,7.7]).map(b=>[a,b])).filter(([u,v])=>!model.rooms.some(r=>r.id==='mamad'&&u===2&&v===1.6)):
+        [2,6,10,14,18,22].flatMap(a=>(a>16?[1.6,5.1]:[1.6,4.5,7.7]).map(b=>[a,b])).filter(([u,v])=>!model.rooms.some(r=>(r.id==='mamad'&&u===2&&v===1.6)||(r.id==='laundry'&&u===14&&v===7.7))):
         room.id==='kitchen'?[[2.5,7.15]]:room.id==='bed3'?[[10,2.86]]:[[x,z]]);
       for(const [a,b] of positions){
         const lamp=group(ceiling,room.id+'-downlight');
