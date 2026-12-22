@@ -180,6 +180,8 @@ if '--compact' in sys.argv:
         p = rooms[room_id]['vertices']
         return abs(sum(x*b-z*a for (x,z),(a,b) in zip(p,p[1:]+p[:1])))/2
 
+    assert not any(i['roomId']=='entry' and i['builder']=='cabinet' for i in items)
+    assert walls['well-0']['level']=='basement'
     assert 'mainbath' not in rooms and rooms['entry']['openToAbove']
     assert not {'W34','W35'} & walls.keys()
     assert all(i['roomId'] in rooms for i in items)

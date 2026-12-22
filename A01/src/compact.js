@@ -121,9 +121,8 @@ export function compact(data,items){
   }
   item('laundry-shelf').dimensions=[1.4,.9,.54];
 
-  // Retain the wide approach to the stair and fit coat storage behind the entry.
+  // Keep the foyer wall and the approach to the stairs clear.
   items.splice(items.indexOf(item('entry-art-405')),1);
-  place('coats','entry','cabinet',10.44,8.88,[1.94,2.4,.59],'oak',Math.PI);
 
   // The entry shares one continuous slab opening with the stairwell.
   // The landing's edge is 60 mm forward of the stair threshold.
