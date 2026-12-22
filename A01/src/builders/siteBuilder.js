@@ -39,7 +39,11 @@ export function siteBuilder(models,meta,M){
   const neighbors=group(ground.root,'neighbors');
   const glazing=new T.MeshStandardMaterial({color:0x52696d,roughness:.22,metalness:.38});
   for(const [x,z,w,h,finish] of [[14,-4,20,5.75,M.sand],[-6,-7,12,4.9,M.wall],[-22,5,10,5.6,M.stone]]){
-    box(neighbors,M.lawn,x,-.2,z,w+1,.23,12);
+    // Keep the rear lawns outside the plot. Their undersides sit below
+    // the basement ceiling and would otherwise show through above the piano.
+    const nearEdge=z<back?Math.min(back,z+6):z+6;
+    const farEdge=z-6;
+    box(neighbors,M.lawn,x,-.2,(farEdge+nearEdge)/2,w+1,.23,nearEdge-farEdge);
     box(neighbors,finish,x,h*.28,z,w,h*.56,8);
     box(neighbors,M.wall,x,h*.78,z-.6,w-1,h*.44,6.8);
     box(neighbors,M.metal,x,h,z-.6,w-.66,.11,7.1);
