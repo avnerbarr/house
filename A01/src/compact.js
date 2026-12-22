@@ -124,7 +124,21 @@ export function compact(data,items){
   // Retain the wide approach to the stair and fit coat storage behind the entry.
   items.splice(items.indexOf(item('entry-art-405')),1);
   place('coats','entry','cabinet',10.44,8.88,[1.94,2.4,.59],'oak',Math.PI);
-  room('entry').eye=[10.42,8.22];
+
+  // The entry shares one continuous slab opening with the stairwell.
+  // The landing's edge is 60 mm forward of the stair threshold.
+  const partitions=new Set(['W34','W35']);
+  for(const list of [openings,walls,items,rooms]){
+    for(let i=list.length-1;i>=0;i--){
+      const o=list[i];
+      if(o.id==='mainbath'||o.roomId==='mainbath'||partitions.has(o.id)||partitions.has(o.wallId))
+        list.splice(i,1);
+    }
+  }
+  const [,,edge,rear]=data.meta.stairs.opening;
+  data.meta.entryVoid=[edge,landing.vertices[5][1],room('entry').vertices[1][0],rear];
+  Object.assign(room('entry'),{name:'Double-height entrance',openToAbove:true,
+    eye:[10.36,5.7],target:[10.49,8.46],targetHeight:3.96});
 }
 
 // Spatial reservation only. The wall widths and fittings are schematic,

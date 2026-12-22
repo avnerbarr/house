@@ -180,6 +180,15 @@ if '--compact' in sys.argv:
         p = rooms[room_id]['vertices']
         return abs(sum(x*b-z*a for (x,z),(a,b) in zip(p,p[1:]+p[:1])))/2
 
+    assert 'mainbath' not in rooms and rooms['entry']['openToAbove']
+    assert not {'W34','W35'} & walls.keys()
+    assert all(i['roomId'] in rooms for i in items)
+    assert {i['builder'] for i in items if i['roomId']=='shower'} >= {'shower','toilet','basin'}
+    left,top,right,rear = data['meta']['entryVoid']
+    assert left == data['meta']['stairs']['opening'][2] and rear == data['meta']['stairs']['opening'][3]
+    assert [left,top] in rooms['landing']['vertices']
+    assert not any(inside(r['vertices'],(left+right)/2,(top+rear)/2)
+                   for r in rooms.values() if r['level']=='upper')
     assert 18 <= area('kitchen') <= 19 and 32 <= area('living') <= 34
     assert math.isclose(area('kitchen')+area('living'),51.863625)
     assert math.isclose(area('dining'),13.002)

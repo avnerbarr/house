@@ -80,6 +80,8 @@ Using B.01's full gallery as circulation, the entry, landing, passage and galler
 
 The basement stairs turn 90° at the landing and descend along the perimeter wall. The 193.92 m² net basement includes 167.50 m² of open floor, a 6.82 m² laundry, 7.54 m² of stairs and a proposed 12.06 m² Mamad in the garden-side corner. These are conceptual dimensions. Verify stair headroom, structure and protected-room requirements with local professionals before construction.
 
+The 5.82 m double-height entrance shares an opening with the stairwell. A glass guard protects the upper landing. The former 7 m² main bathroom is removed, leaving a shared shower room with a WC and basin upstairs. The opening is excluded from the upper floor area. Have a structural engineer review the opening and guard before construction.
+
 The kitchen is 18.62 m² with the 2.42 m island and a single tall pantry beside the fridge. The living area is 33.24 m² including the new bookcase and window seat by the stairs. Verify the revised window opening and sill before construction.
 
 The covered entrance courtyard on the existing deck has a low palm bed and a slatted bench. The planter starts 1.23 m from the hall slider. Keep it removable to allow the proposed front flat conversion.

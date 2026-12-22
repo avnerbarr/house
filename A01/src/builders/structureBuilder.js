@@ -58,6 +58,11 @@ export function structureBuilder(parent,data,level,M){
   }
   if(level==='upper'){
     barrier(data.meta.void.slice(1),'atrium');
+    if(data.meta.entryVoid){
+      const [left,top,right,bottom]=data.meta.entryVoid;
+      barrier([[left,top],[right,top]],'entry-guard');
+      blocks.push([left,top,right,bottom]);
+    }
     const [,right,front,west]=rooms.find(r=>r.id==='loggia').vertices;
     const corner=data.meta.roofs.upper.find(([x,z])=>x===right[0]&&z>right[1]);
     barrier([corner,front,west],'terrace-rail');

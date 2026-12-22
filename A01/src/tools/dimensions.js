@@ -66,6 +66,15 @@ export function planDimensions(data){
     const west=Math.min(l,...model.rooms.filter(room=>room.level==='upper').flatMap(room=>room.vertices.map(([x])=>x)));
     dimension(X(west)-24,Z((t+b)/2),(b-t)*scale,b-t,true);
     const used=[];
+    if(model.root.name==='upper'&&data.meta.entryVoid&&scale>25){
+      const [left,top,right,bottom]=data.meta.entryVoid;
+      const x=X((left+right)/2),y=Z((top+bottom)/2);
+      ctx.fillStyle='#36564d';
+      ctx.font='600 '+Math.min(12,scale*.28)+'px system-ui';
+      ctx.fillText('Open to',x,y-7);
+      ctx.fillText('entrance',x,y+7);
+      used.push([x,y,scale,16]);
+    }
     for(const room of model.rooms){
       if(model.root.getObjectByName(room.id)?.visible===false)continue;
       const {anchor:[a,c],width,depth,area,irregular}=sizes.get(room.id);

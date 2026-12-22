@@ -153,7 +153,14 @@ export function siteBuilder(models,meta,M){
     }
     if(level==='ground'){
       const [l,t,r,f]=meta.stairs.opening;
-      shape.holes.push(new T.Path([[l,t],[r,t],[r,f],[l,f]].map(([u,v])=>new T.Vector2(u,-v))));
+      // Merge adjoining openings to avoid coincident triangulation edges.
+      const hole=[[l,t],[r,t]];
+      if(meta.entryVoid){
+        const [left,top,right,bottom]=meta.entryVoid;
+        hole.push([left,top],[right,top],[right,bottom]);
+      }else hole.push([r,f]);
+      hole.push([l,f]);
+      shape.holes.push(new T.Path(hole.map(([u,v])=>new T.Vector2(u,-v))));
       const [[x,z],,[a,b]]=meta.void;
       shape.holes.push(new T.Path([
         new T.Vector2(x,-z),new T.Vector2(x,-b),new T.Vector2(a,-b),new T.Vector2(a,-z)
@@ -162,6 +169,14 @@ export function siteBuilder(models,meta,M){
     if(level==='upper')for(const room of upper.rooms.filter(r=>r.rooflight)){
       const [x,z,a,b]=room.rooflight;
       shape.holes.push(new T.Path([[x,z],[a,z],[a,b],[x,b]].map(([u,v])=>new T.Vector2(u,-v))));
+    }
+    // Trim the exposed slab edge where the two exterior wall faces step
+    // back by 60 mm. Keep the return out of the adjoining stair opening.
+    if(level==='ground'&&meta.entryVoid){
+      const [left,top,right,rear]=meta.entryVoid;
+      const y=height-meta.slab/2;
+      box(roof,M.oak,(left+right)/2,y,rear+.035,right-left,meta.slab+.006,.11);
+      box(roof,M.oak,right+.01,y,(top+rear)/2,.06,meta.slab+.006,rear-top);
     }
     const slab=new T.ExtrudeGeometry(shape,{depth:meta.slab-.006,bevelEnabled:false});
     mesh(roof,slab,M.wall,0,meta.defaultCeilingHeight+.003,0).rotation.x=-Math.PI/2;
