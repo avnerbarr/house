@@ -106,6 +106,9 @@ export function compact(data,items){
   // into the bedroom. The large walk-in provides the suite's storage.
   room('master').vertices=[[16.3567,2.24],[17.55,2.24],[17.55,.3],[20.95,.3],
     [20.95,6.82],[16.54,6.82],[16.54,inner],[16.3567,inner]];
+  // Centre the workstation on the rear wall, clear of both suite doors.
+  place('master-workstation','master','workstation',19.25,.75,[2.1,1.51,.8],'walnut');
+  place('master-chair','master','chair',19.25,1.56,[.56,.9,.54],'green',Math.PI);
   room('master').lights=[[19.25,1.28],[18.7,4.26]];
   items.splice(items.indexOf(item('closet-cabinet-382')),1);
 

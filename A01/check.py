@@ -204,6 +204,9 @@ if '--compact' in sys.argv:
     assert inside(rooms['living']['vertices'],5.9,7.7)
     assert not inside(rooms['kitchen']['vertices'],5.9,7.7)
     fittings = {i['id']:i for i in items}
+    desk,chair = fittings['master-workstation'],fittings['master-chair']
+    assert desk['roomId']==chair['roomId']=='master' and desk['builder']=='workstation'
+    assert bounds(desk)[3] < bounds(chair)[1] and bounds(chair)[3] < 2.24
     island = fittings['kitchen-island-11']
     assert island['dimensions'][0] == 2.42
     assert bounds(island)[0]-bounds(fittings['kitchen-cabinet-8'])[2] > 1
