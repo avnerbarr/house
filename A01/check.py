@@ -1,11 +1,24 @@
 """Optional drawing checks. Run with python3 check.py from the project root."""
 import json
 import math
+import subprocess
+import sys
 from itertools import combinations
 from pathlib import Path
 
 data = json.loads(Path('data/structure.json').read_text())
 items = json.loads(Path('data/furniture.json').read_text())
+if '--court' in sys.argv:
+    # Exercise the same layout transformation as the WebGL viewer.
+    result = subprocess.run(
+        ['node', '--input-type=module', '-e', """
+            import fs from 'node:fs';
+            import {courtyard} from './src/courtyard.js';
+            const [data,items]=JSON.parse(fs.readFileSync(0,'utf8'));
+            courtyard(data,items);
+            console.log(JSON.stringify([data,items]));
+        """], input=json.dumps([data,items]), capture_output=True, text=True, check=True)
+    data,items = json.loads(result.stdout)
 rooms = {r['id']:r for r in data['rooms']}
 walls = {w['id']:w for w in data['walls']}
 records = data['rooms'] + data['walls'] + data['openings'] + items
@@ -112,7 +125,15 @@ for room in rooms.values():
                 if inside(room['vertices'],x+dx,z+dz):
                     assert inside(slab,x+dx,z+dz),room['id']
 assert inside(rooms['loggia']['vertices'],12.4,8)
-assert inside(rooms['lounge']['vertices'],22,4)
+if 'court' in data['meta']:
+    assert inside(rooms['lounge']['vertices'],18,4)
+    assert inside(rooms['guest']['vertices'],22,4)
+    assert sum(i['roomId']=='dining' and i['builder']=='chair' for i in items)==8
+    for room in rooms.values():
+        if room['level']=='upper':
+            assert not inside(room['vertices'],13.3,1.5),room['id']
+else:
+    assert inside(rooms['lounge']['vertices'],22,4)
 
 # Sliding gate pockets and two separate clear approaches.
 boundary=data['meta']['boundary']
@@ -125,7 +146,10 @@ for z in (walk,walk+pw,car,car+width):
 assert not any(o['wallId'] in boundary['sharedWall'] for o in data['openings'])
 assert all(w['type']=='exterior' for w in walls.values() if w['level']=='basement')
 assert {r['id'] for r in rooms.values() if r['level']=='basement'}=={'open-basement','basement-stairs'}
-assert not any(rooms[i['roomId']]['level']=='basement' for i in items)
+if 'court' in data['meta']:
+    assert any(i['roomId']=='open-basement' and i['builder']=='piano' for i in items)
+else:
+    assert not any(rooms[i['roomId']]['level']=='basement' for i in items)
 for x,z in [(1,1),(23,6),(15,9),(2,9)]:
     assert inside(rooms['open-basement']['vertices'],x,z)
 

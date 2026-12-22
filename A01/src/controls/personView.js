@@ -21,8 +21,12 @@ export function personView(scene,canvas,transition){
   // Cut a camera-aligned opening through the stories above the current floor.
   // Use the same half spaces for pointer picking and rendering.
   const planes=Array.from({length:5},()=>new T.Plane());
+  // Reflector renders a second camera while the cutaway planes belong to
+  // the follow camera. Use the mirror's metal backing in this mode.
+  const mirrors=[];
   const surfaces=new Set();
   scene.traverse(o=>{
+    if(o.isReflector)mirrors.push(o);
     if(o.isMesh&&!o.material.isShaderMaterial&&!o.material.isShadowMaterial)surfaces.add(o.material);
   });
   const marker=new T.Mesh(new T.ConeGeometry(.34,.86,5),
@@ -31,7 +35,7 @@ export function personView(scene,canvas,transition){
   marker.renderOrder=100;
   marker.visible=false;
   scene.add(marker);
-  let overview=false,elevation=0,overhead=[];
+  let overview=false,elevation=0;
   function cut(active){
     for(const mat of surfaces){
       mat.clipIntersection=true;
@@ -59,6 +63,14 @@ export function personView(scene,canvas,transition){
     orbit.update();
     canvas.focus();
   }
+  const zoom=document.querySelector('#person-zoom');
+  for(const button of zoom.querySelectorAll('[data-zoom]')){
+    button.onclick=()=>{
+      camera.position.sub(orbit.target).multiplyScalar(Number(button.dataset.zoom)).add(orbit.target);
+      orbit.update();
+      canvas.focus();
+    };
+  }
   function restore(){
     for(const obj of lowered){
       if(obj.userData.roomId)obj.traverse(o=>o.layers.enable(0));
@@ -67,8 +79,12 @@ export function personView(scene,canvas,transition){
     lowered=[];
   }
   function hide(){
+    zoom.hidden=true;
     restore();
-    if(root.visible)cut(false);
+    if(root.visible){
+      cut(false);
+      for(const mirror of mirrors)mirror.visible=true;
+    }
     overview=marker.visible=root.visible=goal.visible=orbit.enabled=false;
     path=[];
   }
@@ -91,13 +107,6 @@ export function personView(scene,canvas,transition){
     model=m;
     const g=m.root;
     elevation=g.position.y;
-    overhead=[];
-    for(const id of ['upper-roof','ground-roof']){
-      const slab=scene.getObjectByName(id).children[0];
-      slab.updateWorldMatrix(true,false);
-      overhead.push(slab);
-    }
-    if(g.name==='basement')overhead.push(scene.getObjectByName('garden'));
     garden=g.name==='ground';
     floors=g.getObjectByName('floors').children.filter(f=>f.visible);
     g.updateWorldMatrix(true,true);
@@ -157,6 +166,8 @@ export function personView(scene,canvas,transition){
     pos.y=height();
     animate(0,1);
     root.rotation.y=heading?Math.atan2(heading.x,heading.z):.8;
+    for(const mirror of mirrors)mirror.visible=false;
+    zoom.hidden=false;
     root.visible=orbit.enabled=true;
     frame(false,heading);
   }
@@ -189,7 +200,7 @@ export function personView(scene,canvas,transition){
     }
     if(goal.visible&&!path.length){
       goal.visible=false;
-      document.querySelector('#hint').textContent='1.80 m · Click floor to walk · Drag to orbit · F for first person';
+      document.querySelector('#hint').textContent='Tap floor or use WASD · Drag to orbit · Scroll or pinch to zoom';
     }
     const dx=pos.x-oldX,dz=pos.z-oldZ,distance=Math.hypot(dx,dz);
     if(distance>0){
@@ -214,15 +225,12 @@ export function personView(scene,canvas,transition){
     orbit.update();
     restore();
     focus.copy(pos);focus.y+=.06;
-    // Test from above so the top faces of the slabs also work with a close camera.
+    // The sightline can pass through a stair opening while the camera
+    // itself is inside an upstairs room. Keep the local cutaway active.
     const sight=offset.subVectors(orbit.target,camera.position).normalize();
-    ray.set(orbit.target.clone().addScaledVector(sight,-36),sight);
-    ray.far=35;
-    const covered=ray.intersectObjects(overhead,false).some(h=>h.point.y>elevation+2.24);
-    ray.far=Infinity;
     planes[0].normal.set(0,-1,0);
     const onStairs=stairHeight(model.stair,pos.x,pos.z)!==0;
-    planes[0].constant=onStairs?pos.y+1.96:covered?elevation+2.24:100;
+    planes[0].constant=onStairs?pos.y+1.96:elevation+2.24;
     const gap=T.MathUtils.clamp(19/orbit.getDistance(),1.42,3.45);
     for(let i=0;i<4;i++){
       const n=planes[i+1].normal;

@@ -84,12 +84,14 @@ export function lighting(renderer,scene,models,meta,M){
   for(const level of [models.basement,models.ground])
     glow(level.root,left+1.29,2.27,rear-.36,1.84,2.74);
   const dining=group(models.ground.root.getObjectByName('ceilings'),'dining-pendants');
-  dining.position.set(5.49,meta.defaultCeilingHeight,6.83);
+  const [dx,dz]=meta.court?[9.59,1.98]:[5.49,6.83];
+  dining.position.set(dx,meta.defaultCeilingHeight,dz);
+  if(meta.court)glow(models.ground.root,12.4,.64,1.52,6.5,4.8);
   for(const z of [-.49,0,.49]){
     mesh(dining,trim,brass,0,-.01,z);
     pendant(dining,0,z,.91,.129);
   }
-  glow(models.ground.root,5.49,1.68,6.83,3.4,3.1);
+  glow(models.ground.root,dx,1.68,dz,3.4,3.1);
   const exterior=group(models.ground.root.getObjectByName('landscape'),'garden-lights');
   for(const [x,z] of [[-4.72,4.6],[-4.72,9.38],[14.6,7.51],[20.7,9.72],[29.95,6.74]]){
     mesh(exterior,new T.CylinderGeometry(.072,.096,.72,16),M.metal,x,.32,z);

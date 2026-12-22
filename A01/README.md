@@ -61,3 +61,13 @@ The supplied A.01 raster has three separately drawn plans. The living depth of 4
 Typical exterior walls measure about 18 pixels (0.30 m), with interior partitions near 6 pixels (0.10 m). The central stair partition has been replaced with glass balustrades. The right-hand flight rises and the left-hand flight descends on the ground plan. Full walls use a 2.8 m ceiling. Floor shows full walls with ceilings removed. Plan cuts walls at 0.48 m with window symbols. First person restores ceilings.
 
 Opening positions and hinge sides follow visible symbols. Sill heights, head heights, sliding versus fixed glazing where ambiguous, furniture heights, finishes and planted areas are estimates. The 3.84 × 3.24 m upper opening gives the living seating area 5.82 m of clear height (two 2.80 m stories plus a 0.22 m slab). In First person, use Living space and Upper landing to view the opening from below and above. The site is schematic, with a flat pool surface and driveway. Flat roofs, 22 cm slabs, trees, hedges and landscaping are illustrative. The 2.30 m wardrobe default is an estimate. The cars are static. Surveyed boundaries and foundations are omitted. Use the model for visualization. Verify dimensions on site before construction.
+
+## Olive Court · B.01
+
+Open the standalone `Olive-Court.html` in the repository root, or serve A01 and append `?option=B` to the viewer URL. The default A.01 drawing stays available without that parameter. Use Floor to orbit the cutaway, Plan to measure, or House → Rooms & finishes → Courtyard passage for a walk-through. Select Upper floor for the enlarged bedrooms, office, gallery, lounge and guest suite.
+
+The layout in `src/courtyard.js` adapts the original data in memory. The court opens through both roof slabs. Its tree sits in a conceptual planter above the basement. The laundry retains the original walk-in closet door from the master bedroom and has a second entrance from the parking path. The dressing room is reached through the guest bedroom. Kitchen pantry storage is a tall cabinet. Check structure, planter loading, drainage, daylight, fire safety and clearances with a local professional before construction.
+
+To rebuild the separate viewer from A01 with Node.js, install esbuild 0.25.12 and three 0.170.0 in a separate dependency directory, then run `NODE_PATH=/path/to/dependencies/node_modules node build-court.cjs`.
+
+From A01, run `python3 check.py --court` with Node.js 24 available to validate the transformed drawing. Run `python3 check.py` for the original layout.

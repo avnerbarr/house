@@ -1,3 +1,4 @@
+import {courtyard} from './courtyard.js';
 import {batchDetails,renderLoop} from './rendering.js?v=suite2';
 import * as T from 'three';
 import {lighting} from './lighting.js?v=suite2';
@@ -15,6 +16,11 @@ async function start(){
     if(!response.ok)throw Error(response.status+' '+name);
     return response.json();
   }));
+  if(document.body.dataset.option==='B'||new URLSearchParams(location.search).get('option')==='B'){
+    courtyard(data,items);
+    document.title='Olive Court · Two Blocks B.01';
+    document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; B.01</small>';
+  }
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));

@@ -1,3 +1,4 @@
+import {olive} from './olive.js';
 import {planting} from './planting.js';
 import {boundary} from './boundary.js?v=garden1';
 import * as T from 'three';
@@ -134,10 +135,20 @@ export function siteBuilder(models,meta,M){
       mesh(landscape,foliage,flowers[i%3],x,h+.075,z).scale.set(.058,.13,.058);
     }
   }
+  const tree=meta.court&&olive(ground,M);
+  const upperTree=tree?.clone();
+  if(upperTree){
+    upperTree.position.y=-height;
+    upper.root.add(upperTree);
+  }
   const roofs=[];
   for(const [level,outline] of Object.entries(meta.roofs)){
     const roof=group(models[level].root,level+'-roof');
     const shape=new T.Shape(outline.map(([x,z])=>new T.Vector2(x,-z)));
+    if(meta.court){
+      const [x,z,a,b]=meta.court;
+      shape.holes.push(new T.Path([[x,z],[a,z],[a,b],[x,b]].map(([u,v])=>new T.Vector2(u,-v))));
+    }
     if(level==='ground'){
       const [l,t,r,f]=meta.stairs.opening;
       shape.holes.push(new T.Path([[l,t],[r,t],[r,f],[l,f]].map(([u,v])=>new T.Vector2(u,-v))));
@@ -238,6 +249,10 @@ export function siteBuilder(models,meta,M){
     }
     for(const preview of previews)preview.visible=!assembled||spread;
     for(const roof of roofs)roof.visible=assembled&&!spread;
+    if(tree){
+      tree.scale.y=mode==='plan'?.085:1;
+      upperTree.visible=!assembled&&mode==='orbit';
+    }
     portico.visible=assembled&&!spread;
     neighbors.visible=assembled&&!spread;
     ground.root.getObjectByName('basement-skylight').visible=site&&!spread;

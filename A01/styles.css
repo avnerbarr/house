@@ -61,3 +61,5 @@ canvas:focus{outline:none}
 #dimensions{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #dims{position:fixed;right:3vw;bottom:30px;padding:0 14px}
 @media(max-width:1020px){#dims{bottom:119px}}
+#person-zoom{position:fixed;right:3vw;top:50%;transform:translateY(-50%);touch-action:manipulation}
+#person-zoom button{font-size:22px;width:40px;height:40px;padding:0;justify-content:center}
