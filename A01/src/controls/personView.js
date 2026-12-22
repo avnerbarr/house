@@ -4,7 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {personBuilder} from '../builders/person.js';
 import {route,routeObstacles,clearance} from './navigation.js';
 
-export function personView(scene,canvas,transition){
+export function personView(scene,canvas,transition,levels){
   const {root,animate}=personBuilder(scene);
   // Moving feet use the local contact shadow. Do not bake the person into the sun map.
   root.traverse(o=>o.castShadow=false);
@@ -17,18 +17,43 @@ export function personView(scene,canvas,transition){
   goal.name='destination';goal.rotation.x=-Math.PI/2;goal.visible=false;
   scene.add(goal);
   const pos=root.position,ray=new T.Raycaster(),focus=new T.Vector3(),offset=new T.Vector3();
-  let model,path=[],bounds,obstacles=[],occluders=[],lowered=[],floors=[],garden;
-  // Cut a camera-aligned opening through the stories above the current floor.
-  // Use the same half spaces for pointer picking and rendering.
-  const planes=Array.from({length:5},()=>new T.Plane());
-  // Reflector renders a second camera while the cutaway planes belong to
-  // the follow camera. Use the mirror's metal backing in this mode.
+  let model,path=[],bounds,obstacles=[],occluders=[],hidden=[],floors=[],garden;
+  // Mask whole meshes on the same layer used for picking and the tracing
+  // prepass. Leave visibility, collision bounds and material state intact.
   const mirrors=[];
-  const surfaces=new Set();
-  scene.traverse(o=>{
-    if(o.isReflector)mirrors.push(o);
-    if(o.isMesh&&!o.material.isShaderMaterial&&!o.material.isShadowMaterial)surfaces.add(o.material);
-  });
+  scene.traverse(o=>{if(o.isReflector)mirrors.push(o)});
+  const overhead=[],roofBounds=new T.Box3(),hit=new T.Vector3();
+  let open=false;
+  function openStorey(next){
+    if(open===next)return;
+    open=next;
+    for(const mesh of overhead){
+      if(open)mesh.layers.disable(0);
+      else mesh.layers.enable(0);
+    }
+  }
+  function collectOverhead(){
+    openStorey(false);
+    overhead.length=0;
+    roofBounds.makeEmpty();
+    const current=levels.indexOf(model);
+    for(let i=current;i<levels.length;i++){
+      const level=levels[i].root;
+      level.updateWorldMatrix(true,true);
+      const roof=level.getObjectByName(level.name+'-roof');
+      if(roof)roofBounds.expandByObject(roof);
+      for(const part of level.children){
+        if(i===current&&part!==roof&&part.name!=='sunshades'&&part.name!=='portico')continue;
+        // The downward flight joins this floor at the half landing.
+        const pieces=i===current+1&&part.name==='steps'
+          ?part.children.filter(o=>!o.name.endsWith('-down-flight')):[part];
+        for(const piece of pieces)piece.traverse(o=>{
+          if(o.isMesh&&o.layers.isEnabled(0))overhead.push(o);
+        });
+      }
+    }
+    roofBounds.expandByScalar(.25);
+  }
   const marker=new T.Mesh(new T.ConeGeometry(.34,.86,5),
     new T.MeshBasicMaterial({color:0xea5924,depthTest:false,depthWrite:false}));
   marker.rotation.z=Math.PI;
@@ -36,18 +61,9 @@ export function personView(scene,canvas,transition){
   marker.visible=false;
   scene.add(marker);
   let overview=false,elevation=0;
-  function cut(active){
-    for(const mat of surfaces){
-      mat.clipIntersection=true;
-      mat.clippingPlanes=active?planes:null;
-    }
-  }
-  function clipped(point){
-    return !overview&&planes.every(p=>p.distanceToPoint(point)<0);
-  }
   function frame(wide,heading){
     overview=marker.visible=wide;
-    cut(!wide);
+    openStorey(false);
     restore();
     if(wide){
       const [a,b,c,d]=model.site;
@@ -72,17 +88,14 @@ export function personView(scene,canvas,transition){
     };
   }
   function restore(){
-    for(const obj of lowered){
-      if(obj.userData.roomId)obj.traverse(o=>o.layers.enable(0));
-      else obj.scale.y=1;
-    }
-    lowered=[];
+    for(const mesh of hidden)mesh.layers.enable(0);
+    hidden.length=0;
   }
   function hide(){
     zoom.hidden=true;
     restore();
     if(root.visible){
-      cut(false);
+      openStorey(false);
       for(const mirror of mirrors)mirror.visible=true;
     }
     overview=marker.visible=root.visible=goal.visible=orbit.enabled=false;
@@ -105,6 +118,7 @@ export function personView(scene,canvas,transition){
   }
   function bind(m){
     model=m;
+    if(orbit.enabled)collectOverhead();
     const g=m.root;
     elevation=g.position.y;
     garden=g.name==='ground';
@@ -168,6 +182,7 @@ export function personView(scene,canvas,transition){
     return route(start,{x,z},routeObstacles(bounds,model.blocks,obstacles),bounds);
   }
   function show(m,room,heading){
+    orbit.enabled=true;
     bind(m);
     const [x,z]=standingPoint(room);
     pos.set(x,0,z);
@@ -176,7 +191,7 @@ export function personView(scene,canvas,transition){
     root.rotation.y=heading?Math.atan2(heading.x,heading.z):.8;
     for(const mirror of mirrors)mirror.visible=false;
     zoom.hidden=false;
-    root.visible=orbit.enabled=true;
+    root.visible=true;
     frame(false,heading);
   }
   function go(point){
@@ -234,25 +249,19 @@ export function personView(scene,canvas,transition){
     camera.position.addVectors(orbit.target,offset);
     orbit.update();
     restore();
-    focus.copy(pos);focus.y+=.06;
-    // The sightline can pass through a stair opening while the camera
-    // itself is inside an upstairs room. Keep the local cutaway active.
-    const sight=offset.subVectors(orbit.target,camera.position).normalize();
-    planes[0].normal.set(0,-1,0);
-    const onStairs=stairHeight(model.stair,pos.x,pos.z)!==0;
-    planes[0].constant=onStairs?pos.y+1.96:elevation+2.24;
-    const gap=T.MathUtils.clamp(19/orbit.getDistance(),1.42,3.45);
-    for(let i=0;i<4;i++){
-      const n=planes[i+1].normal;
-      n.set(i===0?1:i===1?-1:0,0,i===2?1:i===3?-1:0);
-      n.y=-n.dot(sight)/sight.y;
-      planes[i+1].constant=-n.dot(orbit.target)-gap;
-      planes[i+1].normalize();
+
+    // Only open the house when looking through it. Outdoors, a clear
+    // sightline keeps the complete facade, even when orbiting the garden.
+    focus.copy(pos);
+    function obstructs(box,y){
+      focus.y=pos.y+y;
+      offset.subVectors(camera.position,focus);
+      const distance=offset.lengthSq();
+      ray.set(focus,offset.normalize());
+      return box.containsPoint(focus)||
+        (ray.ray.intersectBox(box,hit)!==null&&hit.distanceToSquared(focus)<=distance);
     }
-    const direction=offset.subVectors(camera.position,focus);
-    const length=direction.length();
-    direction.normalize();
-    const hit=new T.Vector3();
+    openStorey(!garden||model.interior(pos.x,pos.z)||obstructs(roofBounds,1.75));
     for(const entry of occluders){
       const {obj,box}=entry;
       if(obj.name.includes('-gate-')&&entry.gateZ!==obj.position.z){
@@ -260,17 +269,14 @@ export function personView(scene,canvas,transition){
         box.setFromObject(obj).expandByScalar(.26);
       }
       if(!obj.visible)continue;
-      // A wall can cover the head even if the line from the feet is clear.
-      ray.set(focus,direction);
-      if(!ray.ray.intersectBox(box,hit)||hit.distanceTo(focus)>length){
-        ray.ray.origin.y+=1.56;
-        ray.ray.direction.subVectors(camera.position,ray.ray.origin).normalize();
-        if(!ray.ray.intersectBox(box,hit)||hit.distanceTo(ray.ray.origin)>length)continue;
-      }
-      lowered.push(obj);
-      if(obj.userData.roomId)obj.traverse(o=>o.layers.disable(0));
-      else obj.scale.y=.085;
+      if(!obstructs(box,.06)&&!obstructs(box,.87)&&!obstructs(box,1.7))continue;
+      obj.traverse(o=>{
+        if(o.isMesh&&o.layers.isEnabled(0)){
+          hidden.push(o);
+          o.layers.disable(0);
+        }
+      });
     }
   }
-  return {bind,blocked,standingPoint,routeTo,camera,show,hide,go,update,frame,clipped,position:pos,get walking(){return path.length>0},get elevation(){return elevation}};
+  return {bind,blocked,standingPoint,routeTo,camera,show,hide,go,update,frame,position:pos,get walking(){return path.length>0},get elevation(){return elevation}};
 }

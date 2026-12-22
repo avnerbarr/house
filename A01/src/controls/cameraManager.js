@@ -13,7 +13,7 @@ export function cameraManager(canvas,scene,models){
     levelChanged(building.root.name);
     return building;
   }
-  const resident=personView(scene,canvas,transition);
+  const resident=personView(scene,canvas,transition,levels);
   const orbitCam=new T.PerspectiveCamera(36,1,.05,500);
   const plan=new T.OrthographicCamera(-1,1,1,-1,.1,100);
   plan.up.set(0,0,-1);

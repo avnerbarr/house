@@ -53,7 +53,7 @@ export function measureAndDebug(scene,canvas,cameras,getModels,data){
     const targets=[];
     for(const model of getModels())model.root.traverseVisible(o=>{if(o.isMesh)targets.push(o)});
     const person=cameras.mode==='person';
-    const hit=ray.intersectObjects(targets,false).find(h=>!person||!cameras.resident.clipped(h.point));
+    const hit=ray.intersectObjects(targets,false)[0];
     if(!hit)return;
     if(!measuring){
       if(hit.object.userData.toggleDoor){

@@ -194,7 +194,7 @@ export function structureBuilder(parent,data,level,M){
     }
     for(const update of doors)update(!full);
   }
-  return {root,rooms,blocks,labels,stair,view,site:data.meta.site,finish(wall,floor){
+  return {root,rooms,blocks,labels,stair,view,interior,site:data.meta.site,finish(wall,floor){
     paint.color.copy(M[wall].color);
     for(const m of finishes)m.material=M[floor];
   }};
