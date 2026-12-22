@@ -41,7 +41,7 @@ export function structureBuilder(parent,data,level,M){
     labels.push([r.id,...r.eye,.08,'room']);
     // The perforated slab supplies the lower ceiling around the double-height opening.
     if(!r.outside&&!r.openToAbove){
-      const c=surface(ceilings,r.id+'-ceiling',r.vertices,M.white,H,r.rooflight);
+      const c=surface(ceilings,r.id+'-ceiling',r.ceilingVertices??r.vertices,M.white,H,r.rooflight);
       c.geometry.setIndex([...c.geometry.index.array].reverse());
       c.geometry.computeVertexNormals();
     }

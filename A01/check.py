@@ -217,8 +217,13 @@ if '--compact' in sys.argv:
     assert math.isclose(area('open-basement')+area('basement-stairs')+area('mamad')+area('laundry'),193.923)
     assert inside(rooms['basement-stairs']['vertices'],10,8.6)
     assert inside(rooms['open-basement']['vertices'],8.8,6.5)
-    assert area('landing') < 11.5
-    assert area('bed1') > 15.5 and area('bed3') > 13.4
+    assert math.isclose(footprint(walls['W23'])[1]-footprint(walls['W33'])[3],2)
+    assert math.isclose(data['meta']['void'][2][0]-data['meta']['void'][0][0],4.34)
+    assert not inside(rooms['dining']['ceilingVertices'],8.3,2.5)
+    assert inside(rooms['dining']['ceilingVertices'],8.8,2.5)
+    assert 'dressing' not in rooms and math.isclose(area('guest-bath'),8.976)
+    assert {i['builder'] for i in items if i['roomId']=='guest-bath'}=={'shower','toilet','basin'}
+    assert area('bed1') > 15.5 and 9 < area('bed3') < 9.2
     assert 'walk-in' not in rooms and area('closet') > 9
     assert inside(rooms['master']['vertices'],19.25,1.28)
     assert walls['W17']['end']==[17.55,2.19]

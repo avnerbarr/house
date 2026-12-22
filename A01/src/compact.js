@@ -51,12 +51,46 @@ export function compact(data,items){
     width:1.83,sillHeight:.92,height:1.45});
   for(const id of ['bed1-desk-179','bed1-chair-180','bed1-rug-181'])item(id).position[2]-=1.04;
 
-  // Take 44 cm from the wider part of the landing, preserving 1.20 m clear.
-  for(const id of ['W32','W49'])wall(id).end[1]=4.34;
-  wall('W33').start[1]=wall('W33').end[1]=4.2909;
-  room('bed3').vertices=rect(8.13,.3,11.53,4.2418);
-  landing.vertices[3][1]=landing.vertices[4][1]=4.34;
-  place('office-files','bed3','cabinet',10.38,4.02,[2,.85,.4],'walnut',Math.PI);
+  // Align the office with the balcony edge and extend the overlook.
+  // The living-room void also controls the slab cut, rail and walking bounds.
+  const overlook=data.meta.void[2];
+  overlook[0]=8.53;
+  const [edge,front]=overlook;
+  landing.vertices.splice(2,3,[edge,front],[11.83,front]);
+  landing.eye=[7.55,4.19];
+  landing.target=[6.58,1.85];
+  landing.targetHeight=-1.55;
+  wall('W32').start=[edge+.05,.3];
+  wall('W32').end=[edge+.05,front];
+  wall('W49').end[1]=front;
+  const officeWall=wall('W33'),back=front-officeWall.thickness;
+  officeWall.start=[edge+.1,(back+front)/2];
+  officeWall.end=[11.53,(back+front)/2];
+  Object.assign(opening('O21'),{offset:.15,width:.9});
+  Object.assign(room('bed3'),{vertices:rect(edge+.1,.3,11.53,back),
+    eye:[9.31,2.81],target:[10.11,.83]});
+  // The extra strip of open ceiling crosses the dining floor finish.
+  room('dining').ceilingVertices=[[edge,.3],...room('dining').vertices.slice(1),
+    [8.03,front],[edge,front]];
+  function refit(id,x,z,w,d,angle=0){
+    const part=item(id);
+    part.position=[x,0,z];
+    part.dimensions=[w,part.dimensions[1],d];
+    part.rotationY=angle;
+  }
+  refit('studio-workstation-406',10.08,.81,2.08,.9);
+  refit('studio-chair-407',10.08,1.71,.56,.54,Math.PI);
+  refit('studio-rug-408',10.08,1.48,2.42,1.94);
+  refit('studio-bookcase-409',10.65,3.23,1.57,.36,Math.PI);
+
+  // Reuse the guest suite door and skylight. Keep the shared shower room.
+  for(let i=items.length-1;i>=0;i--)if(items[i].roomId==='dressing')items.splice(i,1);
+  Object.assign(room('dressing'),{id:'guest-bath',name:'Guest en suite',floorMaterial:'tile',
+    eye:[21.22,2.24],target:[22.95,.86],targetHeight:1.04,lights:[[21.14,1.24],[23.44,1.38]]});
+  opening('dressing-door').id='guest-bath-door';
+  place('suite-vanity','guest-bath','basin',21.28,.62,[1.46,.9,.58],'oak');
+  place('suite-toilet','guest-bath','toilet',22.51,.68,[.42,.8,.69],'white');
+  place('guest-shower','guest-bath','shower',23.54,1.14,[1.1,2.12,1.6],'white',Math.PI);
 
   // A low seating group under the court glazing faces the terrace.
   // Keep the full 1.20 m strip from z=4.45 to 5.65 clear of furniture.
@@ -156,8 +190,8 @@ export function compact(data,items){
         list.splice(i,1);
     }
   }
-  const [,,edge,rear]=data.meta.stairs.opening;
-  data.meta.entryVoid=[edge,landing.vertices[5][1],room('entry').vertices[1][0],rear];
+  const [,,stairEdge,rear]=data.meta.stairs.opening;
+  data.meta.entryVoid=[stairEdge,wall('W23').start[1],room('entry').vertices[1][0],rear];
   Object.assign(room('entry'),{name:'Double-height entrance',openToAbove:true,
     eye:[10.36,5.7],target:[10.49,8.46],targetHeight:3.96});
 }
