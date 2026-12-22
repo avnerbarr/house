@@ -78,7 +78,7 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
   function changeLevel(){
     site=false;
     roomList();
-    show(!cameras.mode?(models.ground.root.getObjectByName('olive')?'orbit':'house'):cameras.mode==='house'?'orbit':cameras.mode);
+    show(!cameras.mode?(models.ground.rooms.some(r=>r.id==='court')?'orbit':'house'):cameras.mode==='house'?'orbit':cameras.mode);
   }
   level.onchange=changeLevel;
   modes.forEach(b=>b.onclick=()=>{site=false;spread=false;show(b.dataset.mode)});

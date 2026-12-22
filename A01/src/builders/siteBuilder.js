@@ -1,3 +1,4 @@
+import {tropical} from './tropical.js';
 import {olive} from './olive.js';
 import {planting} from './planting.js';
 import {boundary} from './boundary.js?v=garden1';
@@ -135,7 +136,7 @@ export function siteBuilder(models,meta,M){
       mesh(landscape,foliage,flowers[i%3],x,h+.075,z).scale.set(.058,.13,.058);
     }
   }
-  const tree=meta.court&&olive(ground,M);
+  const tree=meta.court&&(meta.tropical?tropical:olive)(ground,M);
   const upperTree=tree?.clone();
   if(upperTree){
     upperTree.position.y=-height;

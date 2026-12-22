@@ -124,7 +124,7 @@ export function cameraManager(canvas,scene,models){
     const center=bounds.getCenter(new T.Vector2()),size=bounds.getSize(new T.Vector2());
     const controls=pan.enabled?pan:orbit;
     camera=controls.object;
-    controls.target.set(center.x,.4,center.y);
+    controls.target.set(center.x,pan.enabled ? .4 : (room?.focusHeight??.4),center.y);
     const aspect=innerWidth/innerHeight;
     if(pan.enabled){
       span=Math.max(size.y*innerHeight/Math.max(innerHeight-250,innerHeight*.5),size.x*innerWidth/Math.max(innerWidth-108,innerWidth*.72)/aspect);
@@ -132,7 +132,7 @@ export function cameraManager(canvas,scene,models){
       camera.position.copy(controls.target).y=40;
     }else{
       const dist=Math.max((size.x+.13*size.y)*1.17/aspect,(size.y+.13*size.x+1)*1.22)/.65;
-      camera.position.copy(controls.target).addScaledVector(new T.Vector3(.095,.83,.55).normalize(),dist+1);
+      camera.position.copy(controls.target).addScaledVector(new T.Vector3(.095,.83,.55).normalize(),dist+(room?.focusHeight??1));
     }
     if(mode==='house'){
       controls.target.y=spread?6:1.8;

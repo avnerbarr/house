@@ -80,6 +80,8 @@ Using B.01's full gallery as circulation, the entry, landing, passage and galler
 
 The basement stairs turn 90° at the landing and descend along the perimeter wall. The 193.92 m² net basement includes 167.50 m² of open floor, a 6.82 m² laundry, 7.54 m² of stairs and a proposed 12.06 m² Mamad in the garden-side corner. These are conceptual dimensions. Verify stair headroom, structure and protected-room requirements with local professionals before construction.
 
+The 7.5 m² tropical courtyard has a raised palm bed, bromeliads and a timber screen. Select Tropical courtyard in Rooms & finishes to focus on it. Confirm planting depth, drainage and slab loading before construction.
+
 Use `python3 check.py --compact` and build with `NODE_PATH=/path/to/dependencies/node_modules node build-court.cjs --compact`. This writes the C viewer separately from B.
 
 ## GitHub Pages
