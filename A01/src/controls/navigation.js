@@ -1,3 +1,6 @@
+// Match shoulder width while leaving clearance through standard doorways.
+export const clearance=.28;
+
 // Line of sight is tested at intervals shorter than the avatar's clearance.
 function clear(a,b,blocked){
   // Leave a small margin around shortcuts so different walking speeds
@@ -48,4 +51,26 @@ export function route(start,end,blocked,bounds){
     }
   }
   return [];
+}
+
+// Build a fresh metre grid for each path request. Doors can swing and
+// furniture can be hidden between requests. Walking still checks live bounds.
+export function routeObstacles(bounds,blocks,furniture){
+  const [left,top,right,bottom]=bounds;
+  const width=Math.floor(right-left)+1,height=Math.floor(bottom-top)+1;
+  const cells=new Array(width*height);
+  function add(a,b,c,d){
+    const rect=[a,b,c,d];
+    for(let z=Math.max(0,Math.floor(b-top));z<=Math.min(height-1,d-top);z++)
+      for(let x=Math.max(0,Math.floor(a-left));x<=Math.min(width-1,c-left);x++)
+        (cells[z*width+x]??=[]).push(rect);
+  }
+  for(const [a,b,c,d] of blocks)add(a-clearance,b-clearance,c+clearance,d+clearance);
+  for(const [a,b,c,d,obj] of furniture)if(obj.visible)add(a,b,c,d);
+  return (x,z)=>{
+    if(x<left||x>right||z<top||z>bottom)return true;
+    const cell=cells[Math.floor(z-top)*width+Math.floor(x-left)];
+    if(cell)for(const r of cell)if(x>r[0]&&x<r[2]&&z>r[1]&&z<r[3])return true;
+    return false;
+  };
 }

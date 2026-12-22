@@ -93,7 +93,7 @@ export function sink(g,M,w,h,d,island,wallGap){
     const reflect=mirror.onBeforeRender;
     const pos=new T.Vector3();
     mirror.onBeforeRender=function(renderer,scene,camera,...args){
-      if(camera.position.distanceToSquared(this.getWorldPosition(pos))>12||renderer.getRenderTarget())return;
+      if(renderer.userDataMoving||camera.position.distanceToSquared(this.getWorldPosition(pos))>12||renderer.getRenderTarget())return;
       reflect.call(this,renderer,scene,camera,...args);
     };
     g.add(mirror);

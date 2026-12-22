@@ -180,6 +180,16 @@ if '--compact' in sys.argv:
         p = rooms[room_id]['vertices']
         return abs(sum(x*b-z*a for (x,z),(a,b) in zip(p,p[1:]+p[:1])))/2
 
+    assert 18 <= area('kitchen') <= 19 and 32 <= area('living') <= 34
+    assert math.isclose(area('kitchen')+area('living'),51.863625)
+    assert math.isclose(area('dining'),13.002)
+    assert inside(rooms['living']['vertices'],5.9,7.7)
+    assert not inside(rooms['kitchen']['vertices'],5.9,7.7)
+    fittings = {i['id']:i for i in items}
+    island = fittings['kitchen-island-11']
+    assert island['dimensions'][0] == 2.42
+    assert bounds(island)[0]-bounds(fittings['kitchen-cabinet-8'])[2] > 1
+    assert bounds(fittings['kitchen-cabinet-10'])[1]-bounds(island)[3] > 1.15
     assert math.isclose(area('mamad'),12.06)
     assert inside(rooms['mamad']['vertices'],1,1)
     assert not inside(rooms['open-basement']['vertices'],1,1)

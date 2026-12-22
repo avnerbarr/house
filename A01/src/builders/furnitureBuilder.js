@@ -19,7 +19,7 @@ export function furnitureBuilder(root,items,M){
     const mat=style.material;
     if(position[1]===0&&builder!=='rug')contact(g,w,d,roomId==='living'&&['round','sofa'].includes(builder)?.016:.002);
     function part(m,x,y,z,a,b,c,r=.018){
-      return mesh(g,new RoundedBoxGeometry(a,b,c,2,r),M[m],x,y,z);
+      return mesh(g,new RoundedBoxGeometry(a,b,c,1,r),M[m],x,y,z);
     }
     function cylinder(m,x,y,z,r,height,bottom=r){
       return mesh(g,new T.CylinderGeometry(r,bottom,height,32),M[m],x,y,z);

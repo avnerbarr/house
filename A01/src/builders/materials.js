@@ -99,8 +99,9 @@ export function materials(presets){
   result.sprout.color.setHex(0x779046);
   result.chrome=new T.MeshStandardMaterial({...maps.metal,color:0xe1ded6,roughness:.23,metalness:.91});
   result.ceramic=new T.MeshPhysicalMaterial({color:0xf8f6ed,roughness:.19,clearcoat:.38});
-  result.glass=new T.MeshPhysicalMaterial({color:0xd5eeef,transmission:.7,roughness:.08,ior:1.48,
-    transparent:true,opacity:.47,thickness:.008,depthWrite:false});
+  // A transmissive pane forces a second opaque scene pass, even at rest.
+  result.glass=new T.MeshStandardMaterial({color:0xd5eeef,roughness:.1,metalness:.18,
+    transparent:true,opacity:.18,depthWrite:false});
   return result;
 }
 export function group(parent,id){

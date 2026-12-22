@@ -38,28 +38,24 @@ export function batchDetails(scene){
   });
 }
 
-export function renderLoop(renderer,scene,cameras,tools,sky,M){
+export function renderLoop(renderer,scene,cameras,tools,sky){
   const clock=new T.Clock();
-  const panes=[];
-  scene.traverse(o=>{if(o.material===M.glass)panes.push(o)});
-  const movingGlass=M.glass.clone();
-  movingGlass.transmission=0;
-  movingGlass.opacity=.14;
   const cameraMatrix=new T.Matrix4(),projection=new T.Matrix4();
   let dirty=true,moving=false,lastMotion=-Infinity;
   renderer.shadowMap.autoUpdate=false;
-  function invalidate(){
+  function invalidate(event){
     dirty=true;
-    renderer.shadowMap.needsUpdate=true;
+    if(event?.target!==renderer.domElement)renderer.shadowMap.needsUpdate=true;
   }
   // Doors, finish controls, levels, lighting and furniture can change the static scene.
   for(const event of ['click','change','resize','pageshow'])window.addEventListener(event,invalidate);
   window.addEventListener('keydown',()=>{dirty=true});
   function quality(fast){
     moving=fast;
-    movingGlass.clippingPlanes=M.glass.clippingPlanes;movingGlass.clipIntersection=true;
-    for(const pane of panes)pane.material=fast?movingGlass:M.glass;
-    const ratio=fast?Math.min(devicePixelRatio,1.25,Math.sqrt(1500000/(innerWidth*innerHeight))):Math.min(devicePixelRatio,2);
+    renderer.userDataMoving=fast;
+    const walking=cameras.mode==='person'||cameras.mode==='walk';
+    const pixels=fast?(walking?540000:800000):2400000;
+    const ratio=Math.min(devicePixelRatio,fast?1:1.75,Math.sqrt(pixels/(innerWidth*innerHeight)));
     if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
   }
   invalidate();
@@ -72,13 +68,21 @@ export function renderLoop(renderer,scene,cameras,tools,sky,M){
     if(advance(now,renderer)){dirty=true;lastMotion=now}
     if(walking||(!dirty&&changed))lastMotion=now;
     const fast=now-lastMotion<220;
-    if(!dirty&&!changed&&!fast&&!moving)return;
-    cameras.update(dt);
+    // Do not draw identical frames while waiting for the final sharp frame.
+    if(!walking&&!dirty&&!changed&&fast===moving)return;
+    // Substep a slow frame so movement keeps its speed without tunnelling.
+    let remaining=Math.min(dt,.15);
+    do{
+      const step=Math.min(.04,remaining);
+      remaining-=step;
+      cameras.update(step,remaining>0);
+    }while(remaining>0);
     cam.updateMatrix();
     cameraMatrix.copy(cam.matrix);
     projection.copy(cam.projectionMatrix);
     if(fast!==moving||dirty)quality(fast);
     sky.visible=['walk','person','house'].includes(cameras.mode);
+    sky.selectLights(cam,cameras.mode);
     renderer.render(scene,cameras.camera);
     tools.update();
     dirty=false;

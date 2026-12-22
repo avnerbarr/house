@@ -64,3 +64,16 @@ for(const next of detour){
   }
   prev=next;
 }
+
+// Path searches and first-person movement must agree at cell edges,
+// including after furniture toggles and changes to a door's collision box.
+import {routeObstacles} from './src/controls/navigation.js';
+const doorBlock=[1.1,2,1.2,3],chair={visible:true};
+const snapshot=()=>routeObstacles(bounds,[doorBlock],[[2,1,3,2,chair]]);
+const closed=snapshot();
+assert.ok(closed(.99,2.5)&&closed(1.4,2.5)&&closed(2.5,1.2));
+assert.ok(!closed(.8,2.5)&&!closed(3,1.5));
+chair.visible=false;
+doorBlock[3]=2.1;
+assert.ok(!snapshot()(1.1,2.5)&&!snapshot()(2.5,1.2));
+assert.ok(closed(1.1,2.5)&&closed(2.5,1.2));

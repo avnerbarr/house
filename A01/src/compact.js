@@ -18,6 +18,25 @@ export function compact(data,items){
       style:{material,wardrobe:builder==='cabinet'}});
   }
 
+  // Share one tile-to-oak boundary. The tall units stay on the back wall
+  // and the former pantry run becomes a reading nook beside the stairs.
+  const seam=[[4.65,5.03],[4.65,8.32],[5.2,8.32],[5.2,9.2]];
+  Object.assign(room('kitchen'),{
+    vertices:[[.3,5.03],...seam,[.3,9.2]],eye:[4.48,5.45],target:[2.65,8.19],
+    lights:[[3.14,6.82],[1.6,7.88]]
+  });
+  const living=room('living');
+  living.vertices=[...living.vertices.slice(0,6),[6.74,9.2],...seam.slice().reverse(),[4.2375,5.03]];
+  items.splice(items.indexOf(item('pantry')),1);
+  item('kitchen-cabinet-186').dimensions[1]=2.44;
+  for(const id of ['kitchen-island-11','kitchen-stool-12','kitchen-stool-13'])
+    item(id).position[0]+=.23;
+  Object.assign(opening('O03'),{offset:5.29,width:1.22,sillHeight:.96,height:1.29});
+  place('reading-window','living','sofa',5.95,8.75,[1.34,.82,.82],'green',Math.PI);
+  place('reading-library','living','bookcase',6.55,6.95,[1.86,2.06,.32],'oak',-Math.PI/2);
+  place('reading-light','living','lamp',6.48,8.1,[.35,1.52,.35],'metal');
+  place('reading-rug','living','rug',5.65,7.65,[1.31,.012,2.5],'rug');
+
   // Stop the corridor at the paired bedroom doors. Keep public access to
   // the garden terrace through the right half of the shortened slider.
   const landing=room('landing');

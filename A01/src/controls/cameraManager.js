@@ -23,6 +23,7 @@ export function cameraManager(canvas,scene,models){
   pan.enableRotate=false;
   pan.mouseButtons.LEFT=T.MOUSE.PAN;
   pan.touches.ONE=T.TOUCH.PAN;
+  orbit.minDistance=1;orbit.maxDistance=240;
   orbit.maxPolarAngle=Math.PI*.49;
   const keys=new Set();
   let camera,mode,building,span=12;
@@ -41,7 +42,7 @@ export function cameraManager(canvas,scene,models){
   window.addEventListener('keydown',e=>{
     if(!['person','walk'].includes(mode)||e.target.matches('input,select')||e.metaKey||e.ctrlKey)return;
     if(e.code.startsWith('Arrow'))e.preventDefault();
-    keys.add(e.code);
+    if(/^(Arrow(Left|Right|Up|Down)|Key[WASD]|Escape)$/.test(e.code))keys.add(e.code);
   });
   for(const button of pad.querySelectorAll('[data-key]')){
     button.onpointerdown=e=>{
@@ -99,15 +100,16 @@ export function cameraManager(canvas,scene,models){
     if(mode==='walk'){
       const r=room??model.rooms[0];
       const elevation=model.root.position.y;
+      resident.bind(model);
       if(transfer){
         const {x,z}=resident.position;
         eye.position.set(x,elevation+1.65+stairHeight(model.stair,x,z,true),z);
         eye.lookAt(eye.position.clone().add(heading));
       }else{
-        eye.position.set(r.eye[0],elevation+1.65,r.eye[1]);
+        const [x,z]=resident.standingPoint(r);
+        eye.position.set(x,elevation+1.65+stairHeight(model.stair,x,z,true),z);
         eye.lookAt(r.target[0],elevation+(r.targetHeight??1.18),r.target[1]);
       }
-      resident.bind(model);
       camera=eye;canvas.focus();
       return;
     }
@@ -143,8 +145,8 @@ export function cameraManager(canvas,scene,models){
     }
     resize();controls.update();
   }
-  function update(dt){
-    if(mode==='person')return resident.update(dt,keys);
+  function update(dt,intermediate=false){
+    if(mode==='person')return resident.update(dt,keys,intermediate);
     if(mode!=='walk'||(!keys.size&&!path.length))return;
     eye.rotation.y+=1.8*Math.min(dt,.05)*(keys.has('ArrowLeft')-keys.has('ArrowRight'));
     const fwd=eye.getWorldDirection(new T.Vector3());
@@ -162,7 +164,7 @@ export function cameraManager(canvas,scene,models){
     }else for(const axis of ['x','z']){
       const p=eye.position.clone();
       p[axis]+=step[axis];
-      if(!building.blocks.some(([l,t,r,b])=>p.x>l-.17&&p.x<r+.17&&p.z>t-.17&&p.z<b+.17))
+      if(!resident.blocked(p.x,p.z))
         eye.position.copy(p);
     }
     const {x,z}=eye.position;

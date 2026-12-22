@@ -2,7 +2,7 @@ import {stairHeight,stairLevel} from './stairTravel.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {personBuilder} from '../builders/person.js';
-import {route} from './navigation.js';
+import {route,routeObstacles,clearance} from './navigation.js';
 
 export function personView(scene,canvas,transition){
   const {root,animate}=personBuilder(scene);
@@ -92,7 +92,7 @@ export function personView(scene,canvas,transition){
     const [l,t,r,b]=bounds;
     if(x<l||x>r||z<t||z>b)return true;
     for(const [a,c,d,e] of model.blocks)
-      if(x>a-.22&&x<d+.22&&z>c-.22&&z<e+.22)return true;
+      if(x>a-clearance&&x<d+clearance&&z>c-clearance&&z<e+clearance)return true;
     for(const [a,c,d,e,obj] of obstacles)
       if(obj.visible&&x>a&&x<d&&z>c&&z<e)return true;
     return false;
@@ -136,7 +136,7 @@ export function personView(scene,canvas,transition){
       for(const part of obj.children)if(part.material?.type!=='MeshBasicMaterial')box.expandByObject(part);
       const {min,max}=box;
       if(!['art','hob'].includes(obj.userData.builder))
-        obstacles.push([min.x-.21,min.z-.21,max.x+.21,max.z+.21,obj]);
+        obstacles.push([min.x-clearance,min.z-clearance,max.x+clearance,max.z+clearance,obj]);
       if(max.y>elevation+.75)watch(obj,box);
     }
     if(garden){
@@ -151,18 +151,26 @@ export function personView(scene,canvas,transition){
       }
     }
   }
+  function standingPoint(room,limit=3){
+    let [x,z]=room.eye;
+    if(room.id==='pool')[x,z]=model.rooms.find(r=>r.id==='sun').eye;
+    if(!blocked(x,z))return [x,z];
+    for(let r=.05;r<limit;r+=.05)for(let i=0;i<32;i++){
+      const a=x+r*Math.cos(i*Math.PI/16),b=z+r*Math.sin(i*Math.PI/16);
+      if(!blocked(a,b))return [a,b];
+    }
+    return [x,z];
+  }
+  function routeTo(start,end){
+    // A visible patch of floor beside a chair may be too small to stand on.
+    // Snap only within a shoulder width, then test the entire route normally.
+    const [x,z]=standingPoint({eye:[end.x,end.z]},.31);
+    return route(start,{x,z},routeObstacles(bounds,model.blocks,obstacles),bounds);
+  }
   function show(m,room,heading){
     bind(m);
-    let [x,z]=room.eye;
-    if(room.id==='pool')[x,z]=m.rooms.find(r=>r.id==='sun').eye;
+    const [x,z]=standingPoint(room);
     pos.set(x,0,z);
-    // Search for clear standing room near a shortcut, including furnished bathrooms.
-    if(blocked(x,z)){
-      search:for(let r=.05;r<3;r+=.05)for(let i=0;i<32;i++){
-        const a=x+r*Math.cos(i*Math.PI/16),b=z+r*Math.sin(i*Math.PI/16);
-        if(!blocked(a,b)){pos.set(a,0,b);break search}
-      }
-    }
     pos.y=height();
     animate(0,1);
     root.rotation.y=heading?Math.atan2(heading.x,heading.z):.8;
@@ -172,12 +180,13 @@ export function personView(scene,canvas,transition){
     frame(false,heading);
   }
   function go(point){
-    path=route(pos,point,blocked,bounds);
-    goal.position.set(point.x,point.y+.022,point.z);
+    path=routeTo(pos,point);
+    const target=path.at(-1)??point;
+    goal.position.set(target.x,point.y+.022,target.z);
     goal.visible=!!path.length;
     document.querySelector('#hint').textContent=goal.visible?'Walking · Click another spot to redirect':'No clear path · Open the door or choose another spot';
   }
-  function update(dt,keys){
+  function update(dt,keys,intermediate){
     dt=Math.min(.06,dt);
     const forward=(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'));
     const right=(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'));
@@ -214,6 +223,7 @@ export function personView(scene,canvas,transition){
       pos.y=height();
     }
     animate(distance,dt);
+    if(intermediate)return;
     if(overview){
       marker.position.copy(pos);marker.position.y+=2.45;
       orbit.update();
@@ -241,7 +251,7 @@ export function personView(scene,canvas,transition){
     }
     const direction=offset.subVectors(camera.position,focus);
     const length=direction.length();
-    ray.set(focus,direction.normalize());
+    direction.normalize();
     const hit=new T.Vector3();
     for(const entry of occluders){
       const {obj,box}=entry;
@@ -249,11 +259,18 @@ export function personView(scene,canvas,transition){
         entry.gateZ=obj.position.z;
         box.setFromObject(obj).expandByScalar(.26);
       }
-      if(!obj.visible||!ray.ray.intersectBox(box,hit)||hit.distanceTo(focus)>length)continue;
+      if(!obj.visible)continue;
+      // A wall can cover the head even if the line from the feet is clear.
+      ray.set(focus,direction);
+      if(!ray.ray.intersectBox(box,hit)||hit.distanceTo(focus)>length){
+        ray.ray.origin.y+=1.56;
+        ray.ray.direction.subVectors(camera.position,ray.ray.origin).normalize();
+        if(!ray.ray.intersectBox(box,hit)||hit.distanceTo(ray.ray.origin)>length)continue;
+      }
       lowered.push(obj);
       if(obj.userData.roomId)obj.traverse(o=>o.layers.disable(0));
       else obj.scale.y=.085;
     }
   }
-  return {bind,blocked,routeTo:(start,end)=>route(start,end,blocked,bounds),camera,show,hide,go,update,frame,clipped,position:pos,get walking(){return path.length>0},get elevation(){return elevation}};
+  return {bind,blocked,standingPoint,routeTo,camera,show,hide,go,update,frame,clipped,position:pos,get walking(){return path.length>0},get elevation(){return elevation}};
 }

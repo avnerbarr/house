@@ -122,6 +122,28 @@ export function lighting(renderer,scene,models,meta,M){
     glow(portico,x,2.43,8.2,7,4.6);
   }
   const sky=skybox();
+  // Bound the evening shader cost even when all three storeys are visible.
+  // Prefer nearby rooms, retaining a small bias for already lit fixtures.
+  const spot=lamps.filter(l=>l.point.isSpotLight);
+  const local=lamps.filter(l=>l.point.isPointLight);
+  const focus=new T.Vector3(),position=new T.Vector3();
+  function prioritize(list,count){
+    for(const lamp of list){
+      const light=lamp.point;
+      let parent=light.parent;
+      while(parent&&parent.visible)parent=parent.parent;
+      lamp.score=parent?Infinity:light.getWorldPosition(position).distanceToSquared(focus)*(light.visible?.88:1);
+    }
+    list.sort((a,b)=>a.score-b.score);
+    for(let i=0;i<list.length;i++)list[i].point.visible=i<count&&Number.isFinite(list[i].score);
+  }
+  sky.selectLights=(camera,mode)=>{
+    if(!sky.material.uniforms.dusk.value)return;
+    const distance=mode==='walk'?2:mode==='person'?5:Math.max(0,camera.position.y-1)/Math.max(.2,-camera.getWorldDirection(focus).y);
+    camera.getWorldDirection(focus).multiplyScalar(distance).add(camera.position);
+    prioritize(spot,10);
+    prioritize(local,8);
+  };
   scene.add(sky);
   const button=document.querySelector('#lighting');
   const warm=new T.Color(0xffe3c1),moon=new T.Color(0x9bbcff);
@@ -138,7 +160,7 @@ export function lighting(renderer,scene,models,meta,M){
     M.strip.emissiveIntensity=.52+3*t;
     bulb.emissiveIntensity=3.2*t;
     for(const {point,power} of lamps){
-      point.visible=t>0;
+      if(!t)point.visible=false;
       point.intensity=power*t;
     }
   }
