@@ -17,16 +17,16 @@ export function tropical(ground,M){
   return garden;
 }
 
-export function entranceCourt(ground,M){
+export function entranceCourt(ground,M,bedZ){
   const court=group(ground.root,'entrance-court');
   // The palm bed sits below the canopy. Keep 1.23 m along the hall slider.
   const bed=group(court,'entry-palms');
-  bed.position.set(14.45,0,5.92);
+  bed.position.set(14.45,0,bedZ);
   bed.scale.set(.83,1,.76);
   box(bed,M.stone,0,.19,0,1.78,.38,1.56);
   box(bed,M.walnut,0,.385,0,1.66,.02,1.44);
   plantBed(bed,M,true);
-  ground.blocks.push([13.71,5.32,15.19,6.52]);
+  ground.blocks.push([13.71,bedZ-.6,15.19,bedZ+.6]);
 
   // A slatted seat and backrest face the palms from the solid foyer wall.
   for(const z of [4.94,6.48])box(court,M.stone,12.15,.2,z,.42,.4,.18);

@@ -76,15 +76,15 @@ From A01, run `python3 check.py --court` with Node.js 24 available to validate t
 
 Open the standalone `Olive-Court-C.html` or serve A01 with `?option=C`. Select Upper floor and Plan to inspect the shorter landing, study nook, extended office and shared lounge. The garden terrace still opens directly off the landing. A 1.20 m strip along the entrance terrace remains clear for circulation. The master bedroom has separate doors to the en suite and 9.64 m² walk-in closet. A raised window replaces the former exterior laundry door. Reserve that opening for a future flat entrance.
 
-Using B.01's full gallery as circulation, the entry, landing, passage and gallery occupied 41.5 m². C.01 counts 29.5 m² including the 4.71 × 1.20 m route through the lounge. Of this difference, 4.6 m² comes from shorter or smaller halls and 7.5 m² from furnishing the gallery as living space. The former dressing area is open to the bedroom. These are planning estimates and exclude staircases.
+Using B.01's full gallery as circulation, the entry, landing, passage and gallery occupied 41.5 m². C.01 counts 31.1 m² including the 4.71 × 1.20 m route through the lounge. Of this difference, about 2.9 m² comes from shorter or smaller halls and 7.5 m² from furnishing the gallery as living space. The former dressing area is open to the bedroom. These are planning estimates and exclude staircases.
 
 The basement stairs turn 90° at the landing and descend along the perimeter wall. The 193.92 m² net basement includes 167.50 m² of open floor, a 6.82 m² laundry, 7.54 m² of stairs and a proposed 12.06 m² Mamad in the garden-side corner. These are conceptual dimensions. Verify stair headroom, structure and protected-room requirements with local professionals before construction.
 
 The 5.82 m double-height entrance shares an opening with the stairwell. A glass guard protects the upper landing. The former 7 m² main bathroom is removed, leaving a shared shower room with a WC and basin upstairs. The opening is excluded from the upper floor area. Have a structural engineer review the opening and guard before construction.
 
-The kitchen is 18.62 m² with the 2.42 m island and a single tall pantry beside the fridge. The living area is 33.24 m² including the new bookcase and window seat by the stairs. Verify the revised window opening and sill before construction.
+The kitchen is 18.62 m² with the 2.42 m island and a single tall pantry beside the fridge. The living area is 33.35 m² including the new bookcase and window seat by the stairs. Verify the revised window opening and sill before construction.
 
-The covered entrance courtyard on the existing deck has a low palm bed and a slatted bench. The planter starts 1.23 m from the hall slider. Keep it removable to allow the proposed front flat conversion.
+The ground-floor passage is 1.25 m wide along the inner courtyard. The slider moved 36 cm toward the entrance deck, leaving 14.63 m² of deck. The covered entrance courtyard on the existing deck has a low palm bed and a slatted bench. The planter starts 1.23 m from the hall slider. Keep it removable to allow the proposed front flat conversion.
 
 The 7.5 m² tropical courtyard has a raised palm bed, bromeliads and a timber screen. Select Tropical courtyard in Rooms & finishes to focus on it. Confirm planting depth, drainage and slab loading before construction.
 

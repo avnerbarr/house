@@ -1,4 +1,4 @@
-// Option C builds on Olive Court. The outside walls, stair core and courtyard stay put.
+// Option C builds on Olive Court. The stair core and inner courtyard stay put.
 export function compact(data,items){
   basementStudy(data);
   const {rooms,walls,openings}=data;
@@ -82,11 +82,30 @@ export function compact(data,items){
   wall('wardrobe-end').end[1]=2.14;
   wall('W16').start[1]=2.24;
   room('guest-wc').vertices=rect(14.93,.3,17.45,2.14);
-  room('hall').vertices[2][1]=room('hall').vertices[3][1]=2.24;
+  // Move the full slider toward the entrance deck. Carry the wider
+  // passage through the dining threshold without a projecting wall end.
+  const hall=room('hall'),porch=room('porch'),slider=wall('W07');
+  hall.clearWidth=1.25;
+  const inner=hall.vertices[0][1]+hall.clearWidth,outer=inner+slider.thickness;
+  const shift=outer-porch.vertices[0][1];
+  hall.vertices[2][1]=hall.vertices[3][1]=2.24;
+  hall.vertices[4][1]=hall.vertices[5][1]=inner;
+  hall.eye=[12.18,inner-hall.clearWidth/2];
+  hall.target=[16.2,hall.eye[1]];
+  hall.targetHeight=1.36;
+  porch.vertices[0][1]=porch.vertices[1][1]=outer;
+  slider.start[1]=slider.end[1]=inner+slider.thickness/2;
+  wall('W06').start[1]=wall('W08').start[1]=outer;
+  wall('W16').end[1]=inner;
+  for(const id of ['O04','O05'])opening(id).offset-=shift;
+  opening('O07').width-=shift;
+  living.vertices.splice(3,1,[11.83,3.79],[11.83,inner],[11.53,inner]);
+  data.meta.entryBedZ=outer+1.23+.60;
+
   // End the partition at the WC so the former dressing area opens fully
   // into the bedroom. The large walk-in provides the suite's storage.
   room('master').vertices=[[16.3567,2.24],[17.55,2.24],[17.55,.3],[20.95,.3],
-    [20.95,6.82],[16.54,6.82],[16.54,3.79],[16.3567,3.79]];
+    [20.95,6.82],[16.54,6.82],[16.54,inner],[16.3567,inner]];
   room('master').lights=[[19.25,1.28],[18.7,4.26]];
   items.splice(items.indexOf(item('closet-cabinet-382')),1);
 

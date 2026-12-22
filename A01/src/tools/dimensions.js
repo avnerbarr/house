@@ -81,6 +81,7 @@ export function planDimensions(data){
       const x=X(a),center=Z(c);
       const large=scale>=38&&width*scale>103;
       const lines=[(irregular?'max ':'')+width.toFixed(2)+(large?' × ':'×')+depth.toFixed(2)+' m'];
+      if(room.clearWidth)lines[0]=room.clearWidth.toFixed(2)+' m clear';
       if(large)lines.unshift(room.name);
       if(large||scale>25)lines.push(area.toFixed(1)+' m²');
       ctx.font='600 '+(large?12:10)+'px system-ui';

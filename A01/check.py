@@ -191,8 +191,15 @@ if '--compact' in sys.argv:
     assert [left,top] in rooms['landing']['vertices']
     assert not any(inside(r['vertices'],(left+right)/2,(top+rear)/2)
                    for r in rooms.values() if r['level']=='upper')
+    slider = footprint(walls['W07'])
+    glass = footprint(walls['ground-glass'])
+    assert math.isclose(slider[1]-glass[3], rooms['hall']['clearWidth'])
+    assert math.isclose(rooms['hall']['clearWidth'],1.25)
+    assert math.isclose(area('hall')+area('porch'),21.007086)
+    assert math.isclose(area('court'),7.5)
+    assert math.isclose(data['meta']['entryBedZ']-.6-slider[3],1.23)
     assert 18 <= area('kitchen') <= 19 and 32 <= area('living') <= 34
-    assert math.isclose(area('kitchen')+area('living'),51.863625)
+    assert math.isclose(area('kitchen')+area('living'),51.971625)
     assert math.isclose(area('dining'),13.002)
     assert inside(rooms['living']['vertices'],5.9,7.7)
     assert not inside(rooms['kitchen']['vertices'],5.9,7.7)
