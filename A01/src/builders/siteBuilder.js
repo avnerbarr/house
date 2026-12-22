@@ -1,4 +1,4 @@
-import {tropical} from './tropical.js';
+import {tropical,entranceCourt} from './tropical.js';
 import {olive} from './olive.js';
 import {planting} from './planting.js';
 import {boundary} from './boundary.js?v=garden1';
@@ -136,6 +136,7 @@ export function siteBuilder(models,meta,M){
       mesh(landscape,foliage,flowers[i%3],x,h+.075,z).scale.set(.058,.13,.058);
     }
   }
+  const entryGarden=meta.tropical&&entranceCourt(ground,M);
   const tree=meta.court&&(meta.tropical?tropical:olive)(ground,M);
   const upperTree=tree?.clone();
   if(upperTree){
@@ -254,6 +255,7 @@ export function siteBuilder(models,meta,M){
       tree.scale.y=mode==='plan'?.085:1;
       upperTree.visible=!assembled&&mode==='orbit';
     }
+    if(entryGarden)entryGarden.scale.y=mode==='plan'?.12:1;
     portico.visible=assembled&&!spread;
     neighbors.visible=assembled&&!spread;
     ground.root.getObjectByName('basement-skylight').visible=site&&!spread;

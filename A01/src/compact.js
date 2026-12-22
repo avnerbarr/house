@@ -5,6 +5,8 @@ export function compact(data,items){
   const find=list=>id=>list.find(o=>o.id===id);
   const room=find(rooms),wall=find(walls),opening=find(openings),item=find(items);
   data.meta.tropical=true;
+  Object.assign(room('porch'),{name:'Entrance courtyard',eye:[12.91,7.91],
+    target:[14.25,5.68],targetHeight:1.12,focusHeight:1.05});
 
   Object.assign(room('court'),{name:'Tropical courtyard',focusHeight:2.2,eye:[12.15,2.47],target:[13.53,1.35],targetHeight:1.8});
   const rect=(x,z,a,b)=>[[x,z],[a,z],[a,b],[x,b]];

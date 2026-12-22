@@ -13,6 +13,31 @@ export function tropical(ground,M){
   // Timber battens on the solid back wall behind the foliage.
   for(let i=0;i<25;i++)box(garden,M.walnut,-1.13+i*.09,1.32,-1.08,.052,2.48,.075);
 
+  plantBed(garden,M,false);
+  return garden;
+}
+
+export function entranceCourt(ground,M){
+  const court=group(ground.root,'entrance-court');
+  // The palm bed sits below the canopy. Keep 1.23 m along the hall slider.
+  const bed=group(court,'entry-palms');
+  bed.position.set(14.45,0,5.92);
+  bed.scale.set(.83,1,.76);
+  box(bed,M.stone,0,.19,0,1.78,.38,1.56);
+  box(bed,M.walnut,0,.385,0,1.66,.02,1.44);
+  plantBed(bed,M,true);
+  ground.blocks.push([13.71,5.32,15.19,6.52]);
+
+  // A slatted seat and backrest face the palms from the solid foyer wall.
+  for(const z of [4.94,6.48])box(court,M.stone,12.15,.2,z,.42,.4,.18);
+  for(let i=0;i<6;i++)box(court,M.oak,11.93+i*.088,.43,5.71,.077,.065,1.97);
+  for(let i=0;i<19;i++)box(court,M.walnut,11.9,.84,4.81+i*.1,.055,1.5,.065);
+  box(court,M.strip,11.92,1.54,5.71,.026,.022,1.88);
+  ground.blocks.push([11.83,4.72,12.44,6.7]);
+  return court;
+}
+
+function plantBed(garden,M,entry){
   const V=T.Vector3,up=new V(0,1,0);
   const radial=a=>new V(Math.cos(a),0,Math.sin(a));
   const offset=(p,d,t,h)=>p.clone().addScaledVector(d,t).addScaledVector(up,h);
@@ -43,13 +68,15 @@ export function tropical(ground,M){
   }
   const jade=new T.MeshStandardMaterial({color:0x71943f});
   const palmColors=[0x297354,0x478e41,0x6aa646,0x236347];
-  for(const [x,z,y,lean] of [[.1,-.16,4.04,.12],[-.17,-.05,2.74,-.26],[.28,.1,2.08,.24]]){
+  const palms=entry?[[.15,-.08,1.86,.16],[-.3,.02,1.55,-.14]]:[[.1,-.16,4.04,.12],[-.17,-.05,2.74,-.26],[.28,.1,2.08,.24]];
+  for(const [x,z,y,lean] of palms){
     const root=new V(x,.39,z),neck=new V(x+lean,y-.53,z),top=new V(x+lean,y,z);
     stem(root,neck,.075,.045,M.walnut);
     stem(neck,top,.055,.039,jade);
     for(let i=0;i<11;i++){
       const a=i*2.4+y,d=radial(a),side=radial(a+Math.PI/2);
-      const arch=t=>offset(top,d,t*(.97-i*.05),t*(1.33+.04*i)-t*t*(1.86-.12*i));
+      const size=entry?.62:1;
+      const arch=t=>offset(top,d,size*t*(.97-i*.05),size*t*(1.33+.04*i-t*(1.86-.12*i)));
       blade(arch,side,.028,0x98b64c);
       for(let j=1;j<15;j++){
         const t=j/16,p=arch(t),size=Math.sin(Math.PI*t)**.65;
@@ -73,7 +100,7 @@ export function tropical(ground,M){
     }
   }
   for(const [x,z,h] of [[-.48,-.35,1.46],[.59,-.31,1.58],[.43,.29,1.22],[-.34,.13,1.08]])
-    fan(x,z,h,.62,10,[0x247554,0x4e9f50,0x94be49,0x17624b],h);
+    fan(x,z,entry?h*.54:h,.62,10,[0x247554,0x4e9f50,0x94be49,0x17624b],h);
   for(let i=0;i<16;i++){
     const a=i*Math.PI/8,x=.71*Math.cos(a),z=.61*Math.sin(a);
     fan(x,z,.47,.32,11,[0x76ad37,0x408747,0x99c54e],a);
@@ -85,5 +112,4 @@ export function tropical(ground,M){
   geo.setIndex(indices);
   geo.computeVertexNormals();
   mesh(garden,geo,new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.58}),0,0,0);
-  return garden;
 }

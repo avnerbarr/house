@@ -87,6 +87,7 @@ export function lighting(renderer,scene,models,meta,M){
   const [dx,dz]=meta.court?[9.59,1.98]:[5.49,6.83];
   dining.position.set(dx,meta.defaultCeilingHeight,dz);
   if(meta.court)glow(models.ground.root,12.4,.64,1.52,6.5,4.8);
+  if(meta.tropical)glow(models.ground.root,13.65,.58,6.28,4.1,3.4);
   for(const z of [-.49,0,.49]){
     mesh(dining,trim,brass,0,-.01,z);
     pendant(dining,0,z,.91,.129);

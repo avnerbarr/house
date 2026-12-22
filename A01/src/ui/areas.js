@@ -14,7 +14,7 @@ export function areas(rooms){
     ['Open basement',named('open-basement')],['Proposed Mamad',named('mamad')],
     ['Laundry',named('laundry')],['Basement stairs',named('basement-stairs')],
     ['Outdoor terraces & balcony',named('porch','deck','loggia','loft','balcony')],
-    ['Entry terrace & deck',named('porch','deck')],
+    ['Entrance courtyard & deck',named('porch','deck')],
     ['Upper terraces',named('loggia','loft')],['Balcony',named('balcony')],
     ['Open courtyard (separate)',named('court')]
   ];
