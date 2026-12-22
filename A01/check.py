@@ -188,8 +188,11 @@ if '--compact' in sys.argv:
     assert inside(rooms['open-basement']['vertices'],8.8,6.5)
     assert area('landing') < 11.5
     assert area('bed1') > 15.5 and area('bed3') > 13.4
-    assert area('walk-in') > 6 and area('closet') > 9
-    assert {'dressing-suite','closet-door','laundry-door'} <= {o['id'] for o in data['openings']}
+    assert 'walk-in' not in rooms and area('closet') > 9
+    assert inside(rooms['master']['vertices'],19.25,1.28)
+    assert walls['W17']['end']==[17.55,2.19]
+    assert not any(o['id']=='dressing-suite' for o in data['openings'])
+    assert {'closet-door','laundry-door'} <= {o['id'] for o in data['openings']}
     assert rooms['laundry']['level']=='basement'
     assert all(i['roomId']=='laundry' for i in items if i['builder']=='washer')
     assert not inside(rooms['open-basement']['vertices'],14,8)

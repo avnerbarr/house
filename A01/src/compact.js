@@ -54,18 +54,17 @@ export function compact(data,items){
 
   // Shorten the primary suite lobby and use its depth for the WC.
   wall('W17').start=[14.93,2.19];
-  wall('W17').end=[20.95,2.19];
+  wall('W17').end=[17.55,2.19];
   wall('wardrobe-end').end[1]=2.14;
   wall('W16').start[1]=2.24;
   room('guest-wc').vertices=rect(14.93,.3,17.45,2.14);
   room('hall').vertices[2][1]=room('hall').vertices[3][1]=2.24;
-  room('master').vertices=[[16.3567,2.24],[20.95,2.24],[20.95,6.82],
-    [16.54,6.82],[16.54,3.79],[16.3567,3.79]];
-  door('dressing-suite','W17',3.85,.94,'start+');
-  rooms.push({id:'walk-in',level:'ground',name:'Dressing room',vertices:rect(17.55,.3,20.95,2.14),
-    eye:[19.52,1.68],target:[18.22,.56],floorMaterial:'oak',outside:false});
-  item('closet-cabinet-382').roomId='walk-in';
-  place('shoe-rack','walk-in','cabinet',17.78,1.53,[1.02,.88,.39],'oak',Math.PI/2);
+  // End the partition at the WC so the former dressing area opens fully
+  // into the bedroom. The large walk-in provides the suite's storage.
+  room('master').vertices=[[16.3567,2.24],[17.55,2.24],[17.55,.3],[20.95,.3],
+    [20.95,6.82],[16.54,6.82],[16.54,3.79],[16.3567,3.79]];
+  room('master').lights=[[19.25,1.28],[18.7,4.26]];
+  items.splice(items.indexOf(item('closet-cabinet-382')),1);
 
   // Keep the bedroom connection private. Preserve the service bay as
   // a raised window that could become the future flat's entrance.

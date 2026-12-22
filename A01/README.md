@@ -74,9 +74,9 @@ From A01, run `python3 check.py --court` with Node.js 24 available to validate t
 
 ## Olive Court · C.01
 
-Open the standalone `Olive-Court-C.html` or serve A01 with `?option=C`. Select Upper floor and Plan to inspect the shorter landing, study nook, extended office and shared lounge. The garden terrace still opens directly off the landing. A 1.20 m strip along the entrance terrace remains clear for circulation. The master bedroom has separate doors to the dressing room, en suite and 9.64 m² walk-in closet. A raised window replaces the former exterior laundry door. Reserve that opening for a future flat entrance.
+Open the standalone `Olive-Court-C.html` or serve A01 with `?option=C`. Select Upper floor and Plan to inspect the shorter landing, study nook, extended office and shared lounge. The garden terrace still opens directly off the landing. A 1.20 m strip along the entrance terrace remains clear for circulation. The master bedroom has separate doors to the en suite and 9.64 m² walk-in closet. A raised window replaces the former exterior laundry door. Reserve that opening for a future flat entrance.
 
-Using B.01's full gallery as circulation, the entry, landing, passage and gallery occupied 41.5 m². C.01 counts 29.5 m² including the 4.71 × 1.20 m route through the lounge. Of this difference, 4.6 m² comes from shorter or smaller halls and 7.5 m² from furnishing the gallery as living space. The dressing room comes from the bedroom's wardrobe alcove. These are planning estimates and exclude staircases.
+Using B.01's full gallery as circulation, the entry, landing, passage and gallery occupied 41.5 m². C.01 counts 29.5 m² including the 4.71 × 1.20 m route through the lounge. Of this difference, 4.6 m² comes from shorter or smaller halls and 7.5 m² from furnishing the gallery as living space. The former dressing area is open to the bedroom. These are planning estimates and exclude staircases.
 
 The basement stairs turn 90° at the landing and descend along the perimeter wall. The 193.92 m² net basement includes 167.50 m² of open floor, a 6.82 m² laundry, 7.54 m² of stairs and a proposed 12.06 m² Mamad in the garden-side corner. These are conceptual dimensions. Verify stair headroom, structure and protected-room requirements with local professionals before construction.
 
