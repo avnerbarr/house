@@ -96,6 +96,12 @@ Both walking modes use the same furniture and wall clearance. Click the floor in
 
 When changing shared controls, run `node build-court.cjs --original`, `node build-court.cjs` and `node build-court.cjs --compact` from A01 with the build dependencies above. These regenerate A, B and C respectively.
 
+## Design C garden and roof
+
+Use House to see the perimeter cypresses and 26 south-facing roof modules at a 12° tilt. The roof layout is conceptual. Check structural loads, wind uplift, waterproofing, shading and maintenance access before installation.
+
+Rooms & finishes → Flowers switches bloom colours in the borders, courtyards and five hanging baskets. It defaults to summer. Changing the palette leaves the July solar study unchanged.
+
 ## Design C lighting
 
 Click the compass to adjust daylight from 06:00 to 19:30 IDT on July 15. It defaults to 16:00. Top of plan is assumed north. The sky and directional shadows use the NOAA fractional-year approximation for Tel Aviv (32.085° N, 34.782° E). Run `node solar.test.mjs` to check the solar vectors. Brightness, clouds, artificial fill and Warm Evening remain artistic approximations. This viewer does not measure irradiance.

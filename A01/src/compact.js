@@ -5,6 +5,12 @@ export function compact(data,items){
   const find=list=>id=>list.find(o=>o.id===id);
   const room=find(rooms),wall=find(walls),opening=find(openings),item=find(items);
   data.meta.tropical=true;
+  data.meta.cypresses=[[-13.15,4.2,8.6],[-13.15,6.8,7.6],[-12.75,10.95,8.1],
+    [-5.15,1.08,7.2],[-3.34,11.38,7.6],[2.07,11.4,6.9],[8.62,11.42,7.8],
+    [16.91,11.42,6.8],[21.77,11.45,7.8],[25.67,1.31,7.6],[29.23,3.52,8.3]];
+  data.meta.flowerBeds=[[.42,2.91],[6.7,10.91]];
+  // First panel centre, row centre and number of south-facing modules.
+  data.meta.solarRows=[[1.56,4.97,8],[1.56,7.2,8],[17.37,3.28,5],[17.37,5.47,5]];
   Object.assign(room('porch'),{name:'Entrance courtyard',eye:[12.91,7.91],
     target:[14.25,5.68],targetHeight:1.12,focusHeight:1.05});
 

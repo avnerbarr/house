@@ -1,3 +1,4 @@
+import {summerGarden,photovoltaics} from './garden.js';
 import {tropical,entranceCourt} from './tropical.js';
 import {olive} from './olive.js';
 import {planting} from './planting.js';
@@ -27,7 +28,7 @@ export function siteBuilder(models,meta,M){
   }
   for(let i=0;i<6;i++)box(landscape,M.stone,13.49+i*.64,-.033,8.27,.55,.06,1.04);
   for(let i=0;i<7;i++)box(landscape,M.stone,-.43-i*.76,-.033,3.52,.66,.06,1);
-  const beds=[[.42,2.91],[6.7,10.91]];
+  const beds=meta.flowerBeds??[[.42,2.91],[6.7,10.91]];
   for(const [a,b] of beds){
     box(landscape,M.stone,(a+b)/2,.14,9.96,b-a,.39,.78);
     ground.blocks.push([a,9.57,b,10.35]);
@@ -199,6 +200,7 @@ export function siteBuilder(models,meta,M){
       box(roof,M.metal,(x+u)/2+Math.sign(dz)*.012,height-.032,(z+v)/2-Math.sign(dx)*.012,
         Math.abs(dx)+.035,.056,Math.abs(dz)+.035);
     }
+    if(level==='upper'&&meta.solarRows)photovoltaics(roof,meta,M,height);
     roofs.push(roof);
   }
   const accents=group(upper.root,'sunshades');
@@ -229,6 +231,7 @@ export function siteBuilder(models,meta,M){
   }
   box(accents,M.metal,east-1.42,-.175,south+.24,2.85,.09,.49);
   box(accents,M.metal,east+.21,-.175,south-1.29,.42,.09,2.59);
+  const grove=meta.cypresses&&summerGarden(ground,landscape,portico,accents,meta,M);
   const stairWall=upper.root.getObjectByName('W28').position;
   for(let i=0;i<17;i++)
     box(accents,M.walnut,stairWall.x+.08+i*.177,H/2,stairWall.z+.28,.082,H,.21);
@@ -274,6 +277,7 @@ export function siteBuilder(models,meta,M){
       tree.scale.y=mode==='plan'?.085:1;
       upperTree.visible=!assembled&&mode==='orbit';
     }
+    if(grove)grove.visible=site&&mode!=='plan'&&!spread;
     if(entryGarden)entryGarden.scale.y=mode==='plan'?.12:1;
     portico.visible=assembled&&!spread;
     neighbors.visible=assembled&&!spread;

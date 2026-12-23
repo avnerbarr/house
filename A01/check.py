@@ -176,6 +176,22 @@ assert inside(rooms['guest-wc']['vertices'],*rooms['guest-wc']['eye'])
 assert not inside(rooms['hall']['vertices'],*rooms['guest-wc']['eye'])
 
 if '--compact' in sys.argv:
+    # Each panel footprint must sit on the upper roof clear of all openings.
+    roof=data['meta']['roofs']['upper']
+    holes=[r['rooflight'] for r in rooms.values() if r['level']=='upper' and 'rooflight' in r]
+    holes.append(data['meta']['court'])
+    panels=[]
+    for x,z,n in data['meta']['solarRows']:
+        for i in range(n):
+            box=rect(x+i*1.24,z,1.16,1.82)
+            assert all(inside(roof,u,v) for u in box[::2] for v in box[1::2])
+            assert not any(overlaps(box,h) for h in holes+panels)
+            panels.append(box)
+    assert len(panels)==26
+    for x,z,h in data['meta']['cypresses']:
+        assert h>6 and not inside(data['meta']['roofs']['ground'],x,z)
+        for name in ('pool','drive','bbq','sun','porch'):
+            assert not inside(rooms[name]['vertices'],x,z)
     def area(room_id):
         p = rooms[room_id]['vertices']
         return abs(sum(x*b-z*a for (x,z),(a,b) in zip(p,p[1:]+p[:1])))/2
