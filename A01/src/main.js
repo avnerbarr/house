@@ -30,7 +30,7 @@ async function start(){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.localClippingEnabled=true;
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.shadowMap.type=option==='C'?T.PCFShadowMap:T.PCFSoftShadowMap;
   const scene=new T.Scene();
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.05;

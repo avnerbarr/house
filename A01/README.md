@@ -88,7 +88,7 @@ The ground-floor passage is 1.25 m wide along the inner courtyard. The slider mo
 
 The 7.5 m² tropical courtyard has a raised palm bed, bromeliads and a timber screen. Select Tropical courtyard in Rooms & finishes to focus on it. Confirm planting depth, drainage and slab loading before construction.
 
-Use `python3 check.py --compact` and build with `NODE_PATH=/path/to/dependencies/node_modules node build-court.cjs --compact`. This writes the C viewer separately from B.
+Use `python3 check.py --compact` and install with `npm ci --prefix render-tools` and build with `node build-court.cjs --compact`. This writes the C viewer separately from B.
 
 ## Editing a plan
 

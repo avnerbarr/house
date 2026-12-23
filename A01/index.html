@@ -3,7 +3,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,"><title>Two Blocks · House study</title>
 <link rel="stylesheet" href="styles.css?v=dims1">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script id="libraries">
+const version=new URLSearchParams(location.search).get('option')==='C'?'0.188.0':'0.170.0';
+const cdn='https://cdn.jsdelivr.net/npm/three@'+version+'/';
+const imports=document.createElement('script');
+imports.type='importmap';
+imports.textContent=JSON.stringify({imports:{three:cdn+'build/three.module.js','three/addons/':cdn+'examples/jsm/'}});
+document.head.append(imports);
+</script>
 </head>
 <body>
 <canvas tabindex="-1" aria-label="Interactive house model"></canvas>

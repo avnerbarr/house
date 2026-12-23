@@ -41,7 +41,7 @@ export function batchDetails(scene){
 
 export function renderLoop(renderer,scene,cameras,tools,sky,compact){
   const still=compact?stillLighting(renderer):null;
-  const clock=new T.Clock();
+  let previous=performance.now();
   const cameraMatrix=new T.Matrix4(),projection=new T.Matrix4();
   let dirty=true,moving=false,lastMotion=-Infinity;
   renderer.shadowMap.autoUpdate=false;
@@ -72,7 +72,8 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact){
   }
   invalidate();
   renderer.setAnimationLoop(()=>{
-    const dt=clock.getDelta(),now=performance.now();
+    const now=performance.now(),dt=(now-previous)/1000;
+    previous=now;
     const cam=cameras.camera;
     const walking=cameras.active;
     cam.updateMatrix();
