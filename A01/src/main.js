@@ -46,7 +46,7 @@ async function start(){
   const arrange=siteBuilder(models,data.meta,M);
   const sky=lighting(renderer,scene,models,data.meta,M,enhanced);
   batchDetails(scene);
-  const cameras=cameraManager(canvas,scene,models);
+  const cameras=cameraManager(canvas,scene,models,option==='C');
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
   tools.editor=planEditor(canvas,cameras,models,data,items,['B','C'].includes(option)?option:'A');
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);

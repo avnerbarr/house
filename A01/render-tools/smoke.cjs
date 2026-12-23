@@ -7,18 +7,39 @@ const path=require('node:path');
     args:['--enable-webgl','--enable-unsafe-swiftshader']});
   try{
     const errors=[];
-    const page=await browser.newPage({viewport:{width:1120,height:680},offline:true});
+    const touch=process.argv.includes('--touch'),basic=process.argv.includes('--basic');
+    const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1120,height:680},
+      hasTouch:touch,isMobile:touch,deviceScaleFactor:touch?3:1,offline:true});
     page.on('pageerror',e=>errors.push(e.message));
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,500))});
-    await page.goto(pathToFileURL(process.argv[2]||path.resolve(__dirname,'../../Olive-Court-C.html')).href);
+    const file=process.argv.slice(2).find(a=>!a.startsWith('--'));
+    const url=pathToFileURL(file||path.resolve(__dirname,'../../Olive-Court-C.html'));
+    if(basic)url.search='basic';
+    await page.goto(url.href);
     page.setDefaultTimeout(15000);
     async function photo(name){
       await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+      if(!touch&&!basic&&await page.locator('#trace').isEnabled()&&
+        (await page.locator('#trace').textContent()).startsWith('Realistic'))
+        await page.waitForFunction(()=>document.querySelector('#trace').textContent.includes('✓'));
       assert.deepEqual(errors,[]);
       assert.equal(await page.locator('canvas').first().evaluate(c=>c.getContext('webgl2').isContextLost()),false);
       if(process.env.SHOTS)await page.screenshot({path:path.join(process.env.SHOTS,name+'.jpg'),quality:93});
     }
     await page.locator('#trace').waitFor({state:'attached'});
+    if(touch||basic){
+      assert.equal(await page.locator('#trace').textContent(),'Interactive');
+      if(touch){
+        await page.tap('#settings');
+        await page.tap('#trace');
+        await page.tap('#settings');
+        await photo('touch');
+        await page.setViewportSize({width:844,height:390});
+        await photo('landscape');
+      }else await photo('basic');
+      console.log('Offline fallback passed',touch?'touch':'basic');
+      return;
+    }
     await page.click('[data-mode=orbit]');
     for(const level of ['basement','ground','upper']){
       await page.selectOption('#level',level);
@@ -46,6 +67,14 @@ const path=require('node:path');
     await page.click('#trace');
     await page.waitForFunction(()=>document.querySelector('#trace').textContent.includes('✓'));
     await photo('still');
+    if(!file){
+      await page.click('#trace');
+      assert.equal(await page.locator('#trace').textContent(),'Interactive');
+      await page.click('[data-mode=person]');
+      await photo('person');
+      await page.click('[data-mode=house]');
+      await photo('house');
+    }
     console.log('Offline WebGL2 floor, plan and still checks passed');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

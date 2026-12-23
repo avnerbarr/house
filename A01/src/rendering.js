@@ -62,11 +62,12 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact){
     else renderer.shadowMap.needsUpdate=true;
   });
   window.addEventListener('keydown',()=>{dirty=true});
+  const touch=compact&&matchMedia('(pointer:coarse)').matches;
   function quality(fast){
     moving=fast;
     renderer.userDataMoving=fast;
     const walking=cameras.mode==='person'||cameras.mode==='walk';
-    const pixels=fast?(walking?540000:800000):2400000;
+    const pixels=touch?(fast?380000:950000):fast?(walking?540000:800000):2400000;
     const ratio=Math.min(devicePixelRatio,fast?1:1.75,Math.sqrt(pixels/(innerWidth*innerHeight)));
     if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
   }

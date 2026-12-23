@@ -6,7 +6,7 @@ import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js'
 
 import {personView} from './personView.js?v=suite2';
 
-export function cameraManager(canvas,scene,models){
+export function cameraManager(canvas,scene,models,responsive){
   let levelChanged=()=>{};
   const levels=[models.basement,models.ground,models.upper];
   function transition(delta){
@@ -76,8 +76,14 @@ export function cameraManager(canvas,scene,models){
   window.addEventListener('keyup',e=>keys.delete(e.code));
   window.addEventListener('blur',clear);
   walk.addEventListener('unlock',()=>keys.clear());
+  let fitDistance,fitSpan;
   function resize(){
     const aspect=innerWidth/innerHeight;
+    if(responsive&&mode==='plan')span=fitSpan(aspect);
+    if(responsive&&orbit.enabled&&fitDistance&&aspect!==orbitCam.aspect){
+      const ratio=fitDistance(aspect)/fitDistance(orbitCam.aspect);
+      orbitCam.position.sub(orbit.target).multiplyScalar(ratio).add(orbit.target);
+    }
     for(const cam of [orbitCam,eye,resident.camera]){
       cam.aspect=aspect;cam.updateProjectionMatrix();
     }
@@ -130,20 +136,24 @@ export function cameraManager(canvas,scene,models){
     controls.target.set(center.x,pan.enabled ? .4 : (room?.focusHeight??.4),center.y);
     const aspect=innerWidth/innerHeight;
     if(pan.enabled){
-      span=Math.max(size.y*innerHeight/Math.max(innerHeight-250,innerHeight*.5),size.x*innerWidth/Math.max(innerWidth-108,innerWidth*.72)/aspect);
+      fitSpan=aspect=>Math.max(size.y*innerHeight/Math.max(innerHeight-250,innerHeight*.5),size.x*innerWidth/Math.max(innerWidth-108,innerWidth*.72)/aspect);
+      span=fitSpan(aspect);
       camera.zoom=1;
       camera.position.copy(controls.target).y=40;
     }else{
-      const dist=Math.max((size.x+.13*size.y)*1.17/aspect,(size.y+.13*size.x+1)*1.22)/.65;
-      camera.position.copy(controls.target).addScaledVector(new T.Vector3(.095,.83,.55).normalize(),dist+(room?.focusHeight??1));
+      // Reserve room for both toolbars in phone landscape.
+      fitDistance=aspect=>Math.max((size.x+.13*size.y)*1.17/aspect,
+        (size.y+.13*size.x+1)*(responsive&&aspect>1.9?1.57:1.22))/.65+(room?.focusHeight??1);
+      camera.position.copy(controls.target).addScaledVector(new T.Vector3(.095,.83,.55).normalize(),fitDistance(aspect));
     }
     if(mode==='house'){
       controls.target.y=spread?6:1.8;
       if(!spread){controls.target.x+=3;controls.target.z+=1.5}
       const direction=new T.Vector3(spread?-.38:.85,spread?.75:.94,1).normalize();
-      const distance=spread?Math.max(40,54/aspect):Math.max(74,96/aspect+13);
-      camera.position.copy(controls.target).addScaledVector(direction,distance);
+      fitDistance=aspect=>spread?Math.max(40,54/aspect):Math.max(74,96/aspect+13);
+      camera.position.copy(controls.target).addScaledVector(direction,fitDistance(aspect));
     }
+    orbitCam.aspect=aspect;
     resize();controls.update();
   }
   function update(dt,intermediate=false){

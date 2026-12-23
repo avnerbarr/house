@@ -8,7 +8,7 @@ Use main on origin. Start with git status -sb and git log -8 --oneline. Compare 
 - [x] 3. Bake HDR indirect lighting and light probes.
 - [x] 4. Add dynamic SSGI and local reflections.
 - [x] 5. Tune shadows, exposure and photographic output.
-- [ ] 6. Compare matched views and verify device fallbacks.
+- [x] 6. Compare matched views and verify device fallbacks.
 
 For each step run python3 check.py, python3 check.py --court, python3 check.py --compact and node --test *.test.mjs from A01. Smoke-test the offline viewer on macOS first. Check git diff --check, commit the step and this log together, push and verify. Windows and mobile remain compatibility targets until tested on hardware.
 
@@ -26,3 +26,32 @@ Mac offline test passed through Cinematic convergence. Room probes approximate f
 
 ### Step 5
 Mac offline checks passed, including first-person living room, floor cutaways, evening and cinematic refinement. The procedural HDR sky is filtered once and rotated with the sun. Dusk attenuates it. Desktop uses 4096 shadow maps when supported. Cinematic averages four stationary subpixel views. Moving views use built-in multisampling.
+
+## Verification and recovery
+
+Run the following from A01. Use a recent Node.js release, Python 3 and Chrome or a Chromium browser. Set BROWSER to the installed executable if Chrome is unavailable. SHOTS optionally names an output directory.
+
+```sh
+npm ci --prefix render-tools
+node --test *.test.mjs
+python3 check.py
+python3 check.py --court
+python3 check.py --compact
+node build-court.cjs --compact
+node render-tools/smoke.cjs
+node render-tools/smoke.cjs --touch
+node render-tools/smoke.cjs --basic
+```
+
+After interruption, inspect git status and the checklist before running anything. Dependencies only need reinstalling after a lockfile change or when missing. The generated atlas is checked in. Only rebake when inputs change. If the pre-push checks fail, inspect the current diff and fix the failing step without reverting earlier commits. Check the verified commit on origin before resuming.
+
+For an older browser or a low-memory device, start with Interactive. Add ?basic to the standalone file URL or &basic to the served ?option=C URL to skip the extra lighting shader and use the original studio environment. A WebGL 2 context is required. For mobile, serve the standalone HTML over HTTP or HTTPS so the browser runs the viewer instead of displaying a file preview.
+
+The Windows target is current Chrome or Edge with WebGL 2. The mobile targets are WebGL 2 Safari and Chrome. Touch starts with reduced pixel budgets. Missing floating-point render support skips environment prefiltering. Browser smoke tests on macOS do not establish native Safari, Windows, Android or iOS performance.
+
+### Matched living room view
+
+[Before](render-tools/comparison/before.jpg) and [after](render-tools/comparison/after.jpg) show the same camera at 16:00. The new view has softer highlight transitions on the plaster, lighter shadowed furniture and a more subdued palette. The stylized vegetation and furniture geometry remain visible.
+
+### Step 6
+All six steps complete. Matched baseline and final views in offline Brave on macOS arm64. Desktop orbit, plan, first person, person, house, solar, evening and quality checks passed. Verified basic mode and simulated touch at 390 × 844 and 844 × 390, including the corrected framing. Standalone A and B match baseline. Native Windows and mobile device checks and GPU frame-rate measurements remain unverified.

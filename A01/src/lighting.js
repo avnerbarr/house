@@ -15,12 +15,14 @@ function center(points){
 }
 
 export function lighting(renderer,scene,models,meta,M,enhanced){
-  const pmrem=new T.PMREMGenerator(renderer);
   const sky=skybox();
-  const studio=enhanced?new T.Scene():new RoomEnvironment();
-  if(enhanced)studio.add(sky);
-  scene.environment=pmrem.fromScene(studio,.035).texture;
-  studio.dispose?.();pmrem.dispose();
+  if(renderer.extensions.has('EXT_color_buffer_float')||renderer.extensions.has('EXT_color_buffer_half_float')){
+    const pmrem=new T.PMREMGenerator(renderer);
+    const studio=enhanced?new T.Scene():new RoomEnvironment();
+    if(enhanced)studio.add(sky);
+    scene.environment=pmrem.fromScene(studio,.035).texture;
+    studio.dispose?.();pmrem.dispose();
+  }
   const bounce=new T.HemisphereLight(0xd4e7ff,0xbd9269,.45);
   const sun=new T.DirectionalLight(0xffe2bc);
   sun.position.set(-20,22,21);sun.target.position.set(8,0,4);

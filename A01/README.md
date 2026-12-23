@@ -4,7 +4,7 @@ Extract the ZIP, open a terminal in the folder containing index.html and run
 
     python3 -m http.server 8000
 
-Open http://localhost:8000 in a WebGL 2 browser. The import map loads Three.js 0.170.0 and its add-ons from jsDelivr. Internet access is needed for those modules. All model geometry, finishes and furniture come from local files. No package installation or build step is required.
+Open http://localhost:8000 in a WebGL 2 browser. The import map loads Three.js 0.188.0 for C and 0.170.0 for A and B with matching add-ons from jsDelivr. Internet access is needed for those modules. All model geometry, finishes and furniture come from local files. No package installation or build step is required.
 
 ## Suite and terrace revision
 
@@ -116,7 +116,7 @@ Rooms & finishes → Flowers switches bloom colours in the borders, courtyards a
 
 Click the compass to adjust daylight from 06:00 to 19:30 IDT on July 15. It defaults to 16:00. Top of plan is assumed north. The sky and directional shadows use the NOAA fractional-year approximation for Tel Aviv (32.085° N, 34.782° E). Run `node solar.test.mjs` to check the solar vectors. Brightness, clouds, artificial fill and Warm Evening remain artistic approximations. This viewer does not measure irradiance.
 
-In a Design C 3D view, use the lighting quality button to cycle between **Interactive**, **Realistic** and **Cinematic**. On narrow screens look in **Rooms & finishes**. Interactive keeps the baked light and skips screen-space processing. Realistic and Cinematic use a reduced-resolution moving pass and refine 6 or 18 samples after motion stops. A check mark indicates convergence. Plan skips the effect. Touch-first devices start in Interactive. Add `?basic` to the standalone URL to skip the baked shader and start in Interactive.
+In a Design C 3D view, use the lighting quality button to cycle between **Interactive**, **Realistic** and **Cinematic**. On narrow screens look in **Rooms & finishes**. Interactive keeps the baked light and skips screen-space processing. Realistic and Cinematic use a reduced-resolution moving pass and refine 6 or 18 samples after motion stops. Cinematic also blends four subpixel views when stationary. A check mark indicates convergence. Plan skips the effect. Touch-first devices start in Interactive. Add `?basic` to the standalone URL to skip the baked shader and start in Interactive.
 
 The offline bake includes 25 cm projected HDR maps, interpolated irradiance probes and low-resolution room reflections of fixed walls, glass openings and rooflights. The screen-space pass adds nearby contact shading and color bounce from the visible view. Mirrors retain their dedicated rendering. See `RENDERING.md` for build and test instructions.
 
