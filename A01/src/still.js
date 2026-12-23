@@ -25,16 +25,17 @@ export function stillLighting(renderer){
     current?.dispose();current=null;
     if(!mode){
       base?.dispose();base=null;
-      surface.dispose();indirect.dispose();
+      surface.dispose();indirect.dispose();filtered.dispose();
     }
   };
   const surface=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1),
     minFilter:T.NearestFilter,magFilter:T.NearestFilter});
   const indirect=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
+  const filtered=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
   const normals=new T.MeshNormalMaterial();
   const uniforms={
     photo:{value:null},depth:{value:surface.depthTexture},normalMap:{value:surface.texture},
-    lightMapPass:{value:indirect.texture},proj:{value:null},inv:{value:null},sampleIndex:{value:0}
+    lightMapPass:{value:indirect.texture},clean:{value:filtered.texture},moving:{value:false},proj:{value:null},inv:{value:null},sampleIndex:{value:0}
   };
   const vertexShader=`varying vec2 coord;
     void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}`;
@@ -44,6 +45,7 @@ export function stillLighting(renderer){
     uniform sampler2D photo,depth,normalMap;
     uniform mat4 proj,inv;
     uniform float sampleIndex;
+    uniform bool moving;
     vec3 positionAt(vec2 uv,float d){
       vec4 p=inv*vec4(uv*2.-1.,d*2.-1.,1.);
       return p.xyz/p.w;
@@ -57,52 +59,74 @@ export function stillLighting(renderer){
         vec3 t=normalize(cross(n,abs(n.y)<.95?vec3(0,1,0):vec3(1,0,0)));
         // A rotated low-discrepancy sequence on the cosine-weighted hemisphere.
         float seed=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
-        float angle=6.2831853*fract(seed+sampleIndex*.618034);
-        float r=fract(seed*13.7+sampleIndex*.414214);
-        vec3 ray=sqrt(1.-r)*n+sqrt(r)*(cos(angle)*t+sin(angle)*cross(n,t));
-        float bias=max(.014,-p.z*.002);
-        for(int i=1;i<=12;i++){
-          float s=float(i)-.5*seed;
-          float travel=.022*s+.012*s*s;
-          vec3 q=p+n*bias+ray*travel;
-          if(q.z>=-.04)break;
-          vec4 clip=proj*vec4(q,1.);
-          vec2 uv=clip.xy/clip.w*.5+.5;
-          if(any(lessThan(uv,vec2(0)))||any(greaterThan(uv,vec2(1))))break;
-          float hit=texture2D(depth,uv).r;
-          float gap=positionAt(uv,hit).z-q.z;
-          if(gap>0.&&gap<.06+.025*s){
-            vec3 color=texture2D(photo,uv).rgb;
-            float weight=exp(-1.55*travel)*smoothstep(0.,.045,length(uv-coord)*10.);
-            contribution+=weight*(.52*color*color-.41);
-            break;
+        float count=moving?1.:2.;
+        for(int k=0;k<2;k++){
+          if(moving&&k==1)break;
+          float index=sampleIndex*count+float(k);
+          float angle=6.2831853*fract(seed+index*.618034);
+          float r=fract(seed*13.7+index*.414214);
+          vec3 ray=sqrt(1.-r)*n+sqrt(r)*(cos(angle)*t+sin(angle)*cross(n,t));
+          float bias=max(.014,-p.z*.002);
+          for(int i=1;i<=12;i++){
+            float s=float(i)-.5*seed;
+            float travel=.022*s+.012*s*s;
+            vec3 q=p+n*bias+ray*travel;
+            if(q.z>=-.04)break;
+            vec4 clip=proj*vec4(q,1.);
+            vec2 uv=clip.xy/clip.w*.5+.5;
+            if(any(lessThan(uv,vec2(0)))||any(greaterThan(uv,vec2(1))))break;
+            float hit=texture2D(depth,uv).r;
+            float gap=positionAt(uv,hit).z-q.z;
+            if(gap>0.&&gap<.06+.025*s){
+              // Reject same-plane self hits and surfaces facing away from the ray.
+              vec3 other=texture2D(normalMap,uv).xyz*2.-1.;
+              float facing=smoothstep(.0,.4,-dot(ray,other));
+              if(dot(n,other)>.98)continue;
+              vec3 color=texture2D(photo,uv).rgb;
+              float weight=exp(-1.55*travel)*smoothstep(0.,.045,length(uv-coord)*10.);
+              contribution+=facing*weight/count*(.52*color*color-.41);
+              break;
+            }
           }
         }
       }
       gl_FragColor=vec4(contribution,1./(sampleIndex+1.));
     }`});
-  const composite=new T.ShaderMaterial({uniforms,vertexShader,depthTest:false,
+  // Filter only indirect light at its native resolution. The main image stays sharp.
+  const denoise=new T.ShaderMaterial({uniforms,vertexShader,depthTest:false,
     fragmentShader:`
     varying vec2 coord;
-    uniform sampler2D photo,lightMapPass,depth;
+    uniform sampler2D lightMapPass,depth,normalMap;
     uniform mat4 inv;
+    uniform bool moving;
     float eyeZ(vec2 p){
       vec4 v=inv*vec4(p*2.-1.,texture2D(depth,p).r*2.-1.,1.);
       return v.z/v.w;
     }
     void main(){
-      vec3 c=texture2D(photo,coord).rgb;
-      // Filter the lighting alone so fine wood grain stays sharp.
       vec2 texel=1./vec2(textureSize(lightMapPass,0));
       float z=eyeZ(coord),weights=0.;
+      vec3 n=texture2D(normalMap,coord).xyz*2.-1.;
       vec3 sum=vec3(0.);
-      for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
-        vec2 p=coord+texel*vec2(float(i),float(j));
-        float weight=1./(1.+abs(eyeZ(p)-z)*18.);
+      int radius=moving?1:2;
+      for(int j=-radius;j<=radius;j++)for(int i=-radius;i<=radius;i++){
+        vec2 offset=vec2(float(i),float(j));
+        vec2 p=coord+texel*offset;
+        vec3 other=texture2D(normalMap,p).xyz*2.-1.;
+        float weight=smoothstep(.65,.96,dot(n,other))/(1.+abs(eyeZ(p)-z)*22.+.28*dot(offset,offset));
         sum+=texture2D(lightMapPass,p).rgb*weight;
         weights+=weight;
       }
-      vec3 delta=sum/weights-vec3(128./255.);
+      gl_FragColor=vec4(weights>0.?sum/weights:vec3(.5),1.);
+    }`});
+  const composite=new T.ShaderMaterial({uniforms,vertexShader,depthTest:false,
+    fragmentShader:`
+    varying vec2 coord;
+    uniform sampler2D photo,clean;
+    uniform bool moving;
+    void main(){
+      vec3 c=texture2D(photo,coord).rgb;
+      vec3 delta=(texture2D(clean,coord).rgb-vec3(128./255.))*(moving?.38:1.);
       gl_FragColor=vec4(c*(1.+delta)+max(delta,vec3(0))*.18,1.);
     }`});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),trace);
@@ -159,7 +183,8 @@ export function stillLighting(renderer){
     const budget=fast?80000:mode===1?180000:360000;
     const scale=Math.min(fast?.38:.65,Math.sqrt(budget/(w*h)));
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
-    surface.setSize(width,height);indirect.setSize(width,height);
+    surface.setSize(width,height);indirect.setSize(width,height);filtered.setSize(width,height);
+    uniforms.moving.value=fast;
     uniforms.proj.value=cam.projectionMatrix;
     uniforms.inv.value=cam.projectionMatrixInverse;
     const hidden=[],previous=scene.overrideMaterial;
@@ -196,6 +221,10 @@ export function stillLighting(renderer){
     }
     // Present progressive previews, keeping intermediate samples offscreen.
     if(frame!==limit&&frame%3!==0){frame++;return}
+    quad.material=denoise;
+    renderer.setRenderTarget(filtered);
+    renderer.render(quad,camera);
+    renderer.setRenderTarget(null);
     quad.material=composite;
     renderer.render(quad,camera);
     if(limit>1&&frame===limit)label(true);

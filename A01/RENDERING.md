@@ -61,3 +61,6 @@ Press P for local metrics. Offline trace export and smoke checks passed on Apple
 
 ### Step 8
 With inactive point-light slots held at zero intensity, first House to Person created zero new programs in three Mac runs. GPU fence completion was observed at 48.1, 46.6 and 46.8 ms in offline Brave on M3 Max at 1440 × 900. Startup was about 950 ms on these runs. Run the trace test to guard against a shader variant spike. Normal, touch and basic smoke tests passed.
+
+### Step 9
+Realistic and Cinematic take two rays per refinement frame. A depth and normal guided filter runs at indirect resolution only. The moving pass uses a lighter contribution. Compared first-person entrance in all three modes and passed Mac trace, smoke and geometry checks.
