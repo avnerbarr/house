@@ -1,6 +1,6 @@
 import {animate} from '../motion.js';
 import * as T from 'three';
-import {box,group,mesh} from './materials.js';
+import {box,group,mesh,timber} from './materials.js';
 
 export function hingedDoor(frame,o,t,M,blocks){
   const {width:s,height:h,swingDirection}=o;
@@ -25,8 +25,11 @@ export function hingedDoor(frame,o,t,M,blocks){
       continue;
     }
     if(o.id==='O04'){
-      for(let i=0;i<12;i++)
-        box(leaf,M.oak,(i+.5)*width/12,height/2,side*.023,width/12-.008,height-.04,.014);
+      for(let i=0;i<12;i++){
+        const x=(i+.5)*width/12;
+        if(M.joinery)timber(leaf,M.joinery,x,height/2,side*.023,width/12-.008,height-.04,.014,i);
+        else box(leaf,M.oak,x,height/2,side*.023,width/12-.008,height-.04,.014);
+      }
       for(const y of [.57,1.66])box(leaf,M.metal,width-.12,y,side*.064,.035,.035,.075);
       box(leaf,M.metal,width-.12,1.115,side*.1,.034,1.14,.036);
       continue;

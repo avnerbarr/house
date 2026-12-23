@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // Periodic value noise keeps veins continuous across slab boundaries.
 function stoneField(rand){
@@ -145,6 +146,10 @@ export function materials(presets){
   }
   if(result.marble){
     result.veneer=new T.MeshStandardMaterial({color:0xc8986d,roughness:.46,...textureSet('veneer')});
+    result.joinery=result.veneer.clone();
+    result.joinery.color.setHex(0xe1b489);
+    result.battens=result.veneer.clone();
+    result.battens.color.setHex(0x945939);
     result.polished=result.marble.clone();
     result.polished.roughness=.25;
     result.polished.envMapIntensity=1.18;
@@ -178,4 +183,16 @@ export function mesh(parent,geo,material,x,y,z){
 }
 export function box(parent,mat,x,y,z,w,h,d){
   return mesh(parent,new T.BoxGeometry(w,h,d),mat,x,y,z);
+}
+
+// Orient continuous grain along each board and sample a different cut for each slat.
+export function timber(parent,mat,x,y,z,w,h,d,cut){
+  const geo=new RoundedBoxGeometry(w,h,d,1,Math.min(.005,w*.18,d*.18));
+  const {position,uv}=geo.attributes;
+  for(let i=0;i<uv.count;i++){
+    const a=position.getX(i),b=position.getY(i),c=position.getZ(i);
+    const along=h>d?b:c,across=a+(h>d?c:b);
+    uv.setXY(i,across*1.36+cut*.38197,along+cut*.237);
+  }
+  return mesh(parent,geo,mat,x,y,z);
 }

@@ -64,3 +64,6 @@ With inactive point-light slots held at zero intensity, first House to Person cr
 
 ### Step 9
 Realistic and Cinematic take two rays per refinement frame. A depth and normal guided filter runs at indirect resolution only. The moving pass uses a lighter contribution. Compared first-person entrance in all three modes and passed Mac trace, smoke and geometry checks.
+
+### Step 10
+Checked the first-person entrance bench and door against the previous release. The bench uses a recessed timber backing and rounded edges, oriented grain and foot shading. Both tropical beds share a generated leaf texture. Mac Brave motion test on M3 Max had a median Realistic orbit interval of 16.7 ms, with zero new programs on House to Person. Trace, smoke, touch and basic checks passed. Safari has not been benchmarked for this change.

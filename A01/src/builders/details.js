@@ -50,6 +50,7 @@ export function contact(g,w,d,y){
   const m=mesh(g,new T.PlaneGeometry(w*1.32,d*1.32),shade,0,y,0);
   m.rotation.x=-Math.PI/2;
   m.raycast=()=>{};
+  return m;
 }
 
 export function panel(g,mat,x,y,z,w,h,d,cutout){

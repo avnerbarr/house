@@ -1,5 +1,6 @@
 import * as T from 'three';
-import {box,group,mesh} from './materials.js';
+import {contact} from './details.js';
+import {box,group,mesh,timber} from './materials.js';
 
 // Coordinates relative to the centre of the raised bed. Keep the sliding
 // doors and the standing space on the dining side clear.
@@ -29,9 +30,20 @@ export function entranceCourt(ground,M,bedZ){
   ground.blocks.push([13.71,bedZ-.6,15.19,bedZ+.6]);
 
   // A slatted seat and backrest face the palms from the solid foyer wall.
-  for(const z of [4.94,6.48])box(court,M.stone,12.15,.2,z,.42,.4,.18);
-  for(let i=0;i<6;i++)box(court,M.oak,11.93+i*.088,.43,5.71,.077,.065,1.97);
-  for(let i=0;i<19;i++)box(court,M.walnut,11.9,.84,4.81+i*.1,.055,1.5,.065);
+  const underSeat=contact(court,.64,2.05,.001);
+  underSeat.position.x=12.13;
+  underSeat.position.z=5.71;
+  underSeat.material=underSeat.material.clone();
+  underSeat.material.opacity=.4;
+  for(const z of [4.94,6.48]){
+    const foot=box(court,M.stone,12.15,.2,z,.42,.4,.18);
+    const uv=foot.geometry.attributes.uv;
+    for(let i=0;i<uv.count;i++)uv.setXY(i,.05+uv.getX(i)*.42,.05+uv.getY(i)*.4);
+    contact(court,.48,.24,.002).position.set(12.15,.002,z);
+  }
+  for(let i=0;i<6;i++)timber(court,M.joinery,11.93+i*.088,.43,5.71,.077,.065,1.97,i);
+  box(court,M.walnut,11.863,.84,5.71,.018,1.49,1.856);
+  for(let i=0;i<19;i++)timber(court,M.battens,11.9,.84,4.81+i*.1,.055,1.5,.065,i);
   box(court,M.strip,11.92,1.54,5.71,.026,.022,1.88);
   ground.blocks.push([11.83,4.72,12.44,6.7]);
   return court;
@@ -41,7 +53,7 @@ function plantBed(garden,M,entry){
   const V=T.Vector3,up=new V(0,1,0);
   const radial=a=>new V(Math.cos(a),0,Math.sin(a));
   const offset=(p,d,t,h)=>p.clone().addScaledVector(d,t).addScaledVector(up,h);
-  const points=[],colors=[],indices=[];
+  const points=[],colors=[],indices=[],uv=[];
   // Batch all the curved leaves into one mesh. Each cross-section folds
   // along a light central vein, shading from a dark base to a fresh tip.
   function blade(path,side,width,color,n=9){
@@ -52,7 +64,8 @@ function plantBed(garden,M,entry){
       for(const [j,u] of [-1,-.05,0,.05,1].entries()){
         const q=offset(p,side,u*w,w*Math.abs(u)*.34);
         points.push(q.x,q.y,q.z);
-        const k=(.48+.72*t)*(j===2?1.9:j===0?.8:1);
+        uv.push((u+1)/2,t);
+        const k=(.48+.72*t)*(j===2?1.19:j===0?.8:1);
         colors.push(tint.r*k,tint.g*k,tint.b*k);
         if(i&&j){
           const b=base+i*5+j;
@@ -108,8 +121,33 @@ function plantBed(garden,M,entry){
   }
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute(points,3));
+  geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
   geo.setIndex(indices);
   geo.computeVertexNormals();
-  mesh(garden,geo,new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.58}),0,0,0);
+  M.frond??=frondMaterial();
+  mesh(garden,geo,M.frond,0,0,0);
+}
+
+function frondMaterial(){
+  const canvas=document.createElement('canvas');
+  canvas.width=128;canvas.height=256;
+  const ctx=canvas.getContext('2d');
+  const tint=ctx.createLinearGradient(0,0,128,0);
+  for(const [stop,color] of [[0,'#bfc9ae'],[.44,'#ffffff'],[.5,'#dce5c6'],[.56,'#eff4e7'],[1,'#bccbb9']])
+    tint.addColorStop(stop,color);
+  ctx.fillStyle=tint;
+  ctx.fillRect(0,0,128,256);
+  ctx.strokeStyle='#f5ffc94d';
+  for(let y=16;y<318;y+=8)for(const side of [-1,1]){
+    ctx.beginPath();
+    ctx.moveTo(64,y);
+    ctx.quadraticCurveTo(64+side*43,y-24,64+side*66,y-59);
+    ctx.stroke();
+  }
+  ctx.fillStyle='#ffffda';
+  ctx.fillRect(63,0,2,256);
+  const map=new T.CanvasTexture(canvas);
+  map.colorSpace=T.SRGBColorSpace;
+  return new T.MeshStandardMaterial({map,side:T.DoubleSide,vertexColors:true,roughness:.55});
 }
