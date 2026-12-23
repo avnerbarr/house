@@ -133,17 +133,30 @@ export function lighting(renderer,scene,models,meta,M){
     mesh(portico,disk,bulb,x,2.66,8.2);
     glow(portico,x,2.43,8.2,7,4.6);
   }
-  // Broad, unshadowed fill just inside the courtyard glass and living void.
-  // Share a single daylight control with the basement skylight.
+  // Cool light at glass and skylights, warmer bounce from interior finishes.
+  // Keep only three nearby fills active regardless of the number of windows.
   const fills=[];
   if(meta.tropical){
-    for(const [x,y,z,power,range] of [[12.4,1.85,3.24,5,5.4],
-      [(meta.void[0][0]+meta.void[2][0])/2,3.4,(meta.void[0][1]+meta.void[2][1])/2,10,6.5]]){
-      const fill=new T.PointLight(0xffedd6,power,range,2);
-      fill.position.set(x,y,z);
-      models.ground.root.add(fill);
-      fills.push({fill,power});
+    function portal(level,x,y,z,power,range,color=0xe4f0ff){
+      const point=new T.PointLight(color,power,range,2);
+      point.position.set(x,y,z);
+      level.root.add(point);
+      fills.push({point,power});
     }
+    const {ground,upper}=models;
+    const [a,,b]=meta.void;
+    portal(ground,(a[0]+b[0])/2,3.4,(a[1]+b[1])/2,11,6.5,0xffecd4);
+    portal(ground,12.4,1.85,3.24,5,5.4);
+    portal(ground,.76,1.94,6.36,5,5.3);
+    portal(ground,5.88,1.86,8.88,2.6,3.4);
+    portal(ground,15.26,2.21,1.13,1.9,2.5);
+    portal(ground,23.74,2.24,2.22,3.1,3.4);
+    for(const room of upper.rooms.filter(r=>r.rooflight)){
+      const [l,t,r,b]=room.rooflight;
+      portal(upper,(l+r)/2,2.62,(t+b)/2,4.6,4);
+    }
+    glow(ground.root,6.29,1.42,7.68,.57,1.15);
+    glow(ground.root,1.45,1.43,8.76,.52,1.12);
   }
   const sky=skybox();
   // Bound the evening shader cost even when all three storeys are visible.
@@ -162,9 +175,11 @@ export function lighting(renderer,scene,models,meta,M){
     for(let i=0;i<list.length;i++)list[i].point.visible=i<count&&Number.isFinite(list[i].score);
   }
   sky.selectLights=(camera,mode)=>{
-    if(!sky.material.uniforms.dusk.value)return;
+
     const distance=mode==='walk'?2:mode==='person'?5:Math.max(0,camera.position.y-1)/Math.max(.2,-camera.getWorldDirection(focus).y);
     camera.getWorldDirection(focus).multiplyScalar(distance).add(camera.position);
+    prioritize(fills,3);
+    if(!sky.material.uniforms.dusk.value)return;
     prioritize(spot,10);
     prioritize(local,8);
   };
@@ -186,11 +201,12 @@ export function lighting(renderer,scene,models,meta,M){
     sky.updateCompass=cam=>controls.update(cam,button.getAttribute('aria-pressed')==='true');
   }
   function illuminate(t){
-    daylight.intensity=7*(1-t);
-    for(const {fill,power} of fills)fill.intensity=power*(1-t);
+    const skylight=(1-t)*(!solarPosition?1:.36+.64*Math.sqrt(solarPosition.y));
+    daylight.intensity=7*skylight;
+    for(const {point,power} of fills)point.intensity=power*skylight;
     sky.material.uniforms.dusk.value=t;
     scene.background.lerpColors(day,dusk,t);
-    scene.environmentIntensity=.34-.20*t;
+    scene.environmentIntensity=.15+.14*skylight;
     sun.intensity=3.05-2.81*t;
     sun.color.lerpColors(warm,moon,t);
     if(solarPosition){
@@ -202,7 +218,7 @@ export function lighting(renderer,scene,models,meta,M){
       sun.color.lerp(lowSun,(1-strength)*(1-t));
       renderer.shadowMap.needsUpdate=true;
     }
-    bounce.intensity=.55-.36*t;
+    bounce.intensity=.18+.34*skylight;
     M.strip.emissiveIntensity=.52+3*t;
     bulb.emissiveIntensity=3.2*t;
     for(const {point,power} of lamps){

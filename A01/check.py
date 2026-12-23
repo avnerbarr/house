@@ -198,16 +198,24 @@ if '--compact' in sys.argv:
     assert math.isclose(area('hall')+area('porch'),21.007086)
     assert math.isclose(area('court'),7.5)
     assert math.isclose(data['meta']['entryBedZ']-.6-slider[3],1.23)
-    assert 18 <= area('kitchen') <= 19 and 32 <= area('living') <= 34
+    assert math.isclose(area('kitchen'),25.6635)
     assert math.isclose(area('kitchen')+area('living'),51.971625)
     assert math.isclose(area('dining'),13.002)
-    assert inside(rooms['living']['vertices'],5.9,7.7)
-    assert not inside(rooms['kitchen']['vertices'],5.9,7.7)
+    assert not inside(rooms['living']['vertices'],5.9,7.7)
+    assert inside(rooms['kitchen']['vertices'],5.9,7.7)
     fittings = {i['id']:i for i in items}
     desk,chair = fittings['master-workstation'],fittings['master-chair']
     assert desk['roomId']==chair['roomId']=='master' and desk['builder']=='workstation'
     assert bounds(desk)[3] < bounds(chair)[1] and bounds(chair)[3] < 2.24
+    assert {k for k,r in rooms.items() if r['floorMaterial']=='marble'}=={'guest-wc','bath','guest-bath','shower'}
+    assert not {'reading-window','reading-library','reading-light','reading-rug'}.intersection(fittings)
     island = fittings['kitchen-island-11']
+    assert fittings['window-drawers']['dimensions'][1] < next(o['sillHeight'] for o in data['openings'] if o['id']=='O03')
+    drawers=fittings['window-drawers']
+    assert bounds(drawers)[2]-drawers['style']['blind'] < bounds(fittings['prep-station'])[0]-.04
+    for key in ('prep-station','tall-pantry'):
+        assert bounds(fittings[key])[0]-bounds(island)[2] > 1.7
+        assert not fittings[key]['style']['wardrobe']
     assert island['dimensions'][0] == 2.42
     assert bounds(island)[0]-bounds(fittings['kitchen-cabinet-8'])[2] > 1
     assert bounds(fittings['kitchen-cabinet-10'])[1]-bounds(island)[3] > 1.15

@@ -1,5 +1,16 @@
 import * as T from 'three';
 
+// Periodic value noise keeps veins continuous across slab boundaries.
+function stoneField(rand){
+  const field=Float32Array.from({length:256*256},()=>rand()-.5);
+  return (u,v,n)=>{
+    const x=u*n,y=v*n,i=Math.floor(x),j=Math.floor(y);
+    const a=x-i,b=y-j,s=a*a*(3-2*a),t=b*b*(3-2*b),mask=n-1;
+    const p=(j&mask)*256,q=((j+1)&mask)*256,l=i&mask,r=(i+1)&mask;
+    return (1-t)*((1-s)*field[p+l]+s*field[p+r])+t*((1-s)*field[q+l]+s*field[q+r]);
+  };
+}
+
 function textureSet(kind){
   const wood=kind==='wood'||kind==='deck', tile=kind==='tile';
   const size=wood?1024:512;
@@ -11,6 +22,7 @@ function textureSet(kind){
   const images=maps.map(c=>c.createImageData(size,size));
   let seed=47;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+  const field=kind==='marble'||kind==='plaster'||kind==='stone'?stoneField(rand):null;
   const boards=Array.from({length:32},()=>rand()*21);
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
     const noise=rand()-.5;
@@ -28,6 +40,27 @@ function textureSet(kind){
       relief=tone*.72-pores*24;rough=211+noise*29+pores*43+knot*24;
       if(v===0||u===0){tone=151;relief=22;rough=255}
       if(v===1||u===1)tone=252;
+    }else if(kind==='veneer'){
+      const u=x*Math.PI*2/size,v=y*Math.PI*2/size;
+      const grain=u+.03*Math.sin(v+u*3)+.012*Math.cos(v*2-u*7);
+      const line=Math.pow(Math.abs(Math.sin(grain*21)),12);
+      tone=235+noise*14+7*Math.sin(grain*4)+6*Math.sin(grain*83)-line*22;
+      rough=218+line*27+noise*27;
+      relief=tone*.66-line*16;
+    }else if(kind==='marble'){
+      const u=x/size,v=y/size;
+      const cloud=field(u,v,4),fine=field(u,v,32),dust=field(u,v,128);
+      const warp=cloud*.34+field(u,v,8)*.16+field(u,v,16)*.064+
+        fine*.036+field(u,v,64)*.018+dust*.009;
+      const phase=u+2*v+warp;
+      const fault=Math.abs(phase-Math.round(phase));
+      const branch=Math.abs(Math.sin(Math.PI*(3*u-v+warp*1.42)));
+      const vein=52*Math.exp(-fault*110)+24*Math.exp(-fault*18)
+        +26*Math.exp(-branch*33)*(1+cloud);
+      tone=239+cloud*23+fine*10+dust*9+noise*5-vein;
+      rough=214+fine*20+noise*12+vein*.44;
+      relief=148+noise*6-vein*.12;
+      if(x%256===0||y%256===0){tone=184;rough=252;relief=85}
     }else if(tile){
       const vein=Math.sin(x*.047+Math.sin(y*.022)*2)+Math.sin(y*.062+x*.019);
       const seam=Math.pow(Math.max(0,1-Math.abs(vein+noise*.065)),12);
@@ -39,16 +72,18 @@ function textureSet(kind){
       const band=Math.sin(y*.21+Math.sin(x*.049)*.7)+.55*Math.sin(y*.73+x*.012);
       const pore=noise<-.47?32:0;
       rough=221+band*13+noise*17+pore;
-      tone=238+band*6+noise*16-pore;relief=151+band*9+noise*29-pore*3;
+      tone=235+field(x/size,y/size,8)*28+band*6+noise*16-pore;relief=151+band*9+noise*29-pore*3;
       if(u<2||v<2){tone=172;relief=30}
     }else if(kind==='lawn'){
       const patch=Math.sin(x*.061+y*.037)*Math.cos(y*.049);
       tone=223+patch*16+noise*63;relief=132+noise*188;
     }else if(kind==='plaster'){
-      const mottling=Math.sin(x*.049)*Math.sin(y*.037)+Math.cos((x+y)*.086);
+      const mottling=field(x/size,y/size,4)*4+field(x/size,y/size,16)*2;
       tone=246+mottling*2.8+noise*14;relief=150+noise*84+mottling*12;
     }else if(kind==='fabric'){
-      relief=144+noise*56+35*(x%2-y%2);tone=223+relief*.12+noise*23;
+      const weave=((x>>1)+(y>>1))%2?x%4:y%4;
+      relief=118+noise*35+42*Math.sin(weave*Math.PI/3);
+      tone=209+relief*.19+noise*16;rough=249+noise*10;
     }else if(kind==='metal'){
       tone=235+noise*17+10*Math.sin(y*112);relief=tone-50;
     }else if(kind==='water'){
@@ -67,12 +102,14 @@ function textureSet(kind){
     const t=new T.CanvasTexture(c.canvas);
     t.wrapS=t.wrapT=T.RepeatWrapping;
     t.repeat.setScalar(wood?1/3.84:tile?1/1.6:kind==='stone'?.5:kind==='plaster'?.8:1);
+    if(kind==='marble')t.repeat.setScalar(1/2.8);
+    if(kind==='veneer')t.repeat.set(.95,.39);
     if(kind==='deck')t.rotation=Math.PI/2;
     t.anisotropy=4;
     return t;
   });
   map.colorSpace=T.SRGBColorSpace;
-  return {map,roughnessMap,bumpMap,bumpScale:kind==='stone'?.004:kind==='lawn'?.009:kind==='plaster'?.0012:tile?.0018:wood?.0012:kind==='water'?.025:.00045};
+  return {map,roughnessMap,bumpMap,bumpScale:kind==='marble'?.0016:kind==='stone'?.004:kind==='lawn'?.009:kind==='plaster'?.0012:tile?.0018:wood?.0012:kind==='water'?.025:.00045};
 }
 
 // Short-range occlusion along a junction. The long edges tile without end seams.
@@ -99,6 +136,12 @@ export function materials(presets){
     if(key==='oak')opts.color=0xe1bd93;
     if(key==='metal')Object.assign(opts,{roughness:.32,metalness:.86,color:0x566063});
     result[key]=new T.MeshStandardMaterial(opts);
+  }
+  if(result.marble){
+    result.veneer=new T.MeshStandardMaterial({color:0xc8986d,roughness:.46,...textureSet('veneer')});
+    result.polished=result.marble.clone();
+    result.polished.roughness=.25;
+    result.polished.envMapIntensity=1.18;
   }
   result.edge=edgeShade();
   result.leaf.side=T.DoubleSide;

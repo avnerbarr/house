@@ -82,7 +82,7 @@ The basement stairs turn 90° at the landing and descend along the perimeter wal
 
 The 5.82 m double-height entrance shares an opening with the stairwell. A glass guard protects the upper landing. The former 7 m² main bathroom is removed, and the shared shower room with a WC and basin remains upstairs. The former guest dressing room is now an 8.98 m² tiled en suite with a shower, WC and vanity under the existing skylight. The opening is excluded from the upper floor area. Have a structural engineer review the opening and guard before construction.
 
-The kitchen is 18.62 m² with the 2.42 m island and a single tall pantry beside the fridge. The living area is 33.35 m² including the new bookcase and window seat by the stairs. Verify the revised window opening and sill before construction.
+The 25.66 m² kitchen includes the former reading nook, with a pantry, drawer units below the window and a prep counter along the stairs. The 2.42 m island has 1.78 m clearance to that counter. The remaining living area is 26.31 m². The four bathrooms have veined marble walls, floors and vanity tops. Verify the revised window opening and sill before construction.
 
 The ground-floor passage is 1.25 m wide along the inner courtyard. The slider moved 36 cm toward the entrance deck, leaving 14.63 m² of deck. The covered entrance courtyard on the existing deck has a low palm bed and a slatted bench. The planter starts 1.23 m from the hall slider. Keep it removable to allow the proposed front flat conversion.
 

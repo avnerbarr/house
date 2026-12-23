@@ -16,7 +16,7 @@ export function furnitureBuilder(root,items,M){
     g.userData.builder=builder;
     g.position.set(...position);
     g.rotation.y=rotationY;
-    const mat=style.material;
+    const mat=roomId==='kitchen'&&style.material==='oak'&&M.veneer?'veneer':style.material;
     if(position[1]===0&&builder!=='rug')contact(g,w,d,roomId==='living'&&['round','sofa'].includes(builder)?.016:.002);
     function part(m,x,y,z,a,b,c,r=.018){
       return mesh(g,new RoundedBoxGeometry(a,b,c,1,r),M[m],x,y,z);
@@ -32,7 +32,7 @@ export function furnitureBuilder(root,items,M){
       const hasSink=builder==='island'||builder==='basin';
       const body=height-(hasSink?.18:.04);
       part(mat,0,body/2,0,w-.015,body,d-.044);
-      if(!hasSink)part('ceramic',0,height-.02,0,w,.04,d);
+      if(!hasSink)part(roomId==='kitchen'&&M.marble?'marble':'ceramic',0,height-.02,0,w,.04,d);
       else{
         for(const sign of [-1,1]){
           part(mat,sign*(w/2-.022),height-.11,0,.027,.14,d-.025,.004);
@@ -105,12 +105,44 @@ export function furnitureBuilder(root,items,M){
       case 'cabinet':case 'island':{
         if(h<1)counter(h);
         else part(mat,0,h/2,-.012,w,h,d-.024);
-        const n=Math.ceil(w/.58);
+        // Leave a blind corner behind the perpendicular prep counter.
+        const blind=style.blind??0;
+        const run=w-blind;
+        const n=Math.ceil(run/.58);
         for(let i=0;i<n;i++){
-          const x=w*((i+.5)/n-.5);
+          const x=blind/2+run*((i+.5)/n-.5);
+          if(style.drawers||style.upper){
+            for(let j=0;j<3;j++){
+              const y=.095+(.5+j)*.255;
+              panel(g,M[mat],x,y,d/2-.008,run/n-.012,.239,.021);
+              part('metal',x,y+.067,d/2+.017,.24,.012,.032,.003);
+            }
+            continue;
+          }
           panel(g,M[mat],x,h*.49,d/2-.008,w/n-.012,h-.068,.021);
-          if(style.wardrobe)part('metal',x+.14*(i%2?-1:1),h*.48,d/2+.016,.013,.46,.032,.004);
+          if(style.wardrobe||style.tall)part('metal',x+.14*(i%2?-1:1),h*.48,d/2+.016,.013,.46,.032,.004);
           else part('metal',x,h*.69,d/2+.014,.15,.014,.028,.004);
+        }
+        function uppers(x,span){
+          const count=Math.ceil(span/.59);
+          const back=-d/2+.012;
+          part('walnut',x,2,back+.16,span,.88,.32,.006);
+          for(let j=0;j<count;j++){
+            const center=x+span*((j+.5)/count-.5);
+            panel(g,M.veneer,center,1.995,back+.33,span/count-.012,.88,.024);
+          }
+          part('metal',x,1.552,back+.29,span-.025,.014,.04,.003);
+          part('strip',x,1.548,back+.255,span-.04,.012,.028,.002);
+        }
+        if(style.upper){
+          uppers(0,w);
+          panel(g,M.marble,0,1.23,-d/2+.017,w-.01,.63,.018);
+        }
+        if(style.hoodUnits){
+          // Leave the extractor and flue free between the two wall units.
+          const left=style.oven-.48,right=style.oven+.48;
+          uppers((left-w/2)/2,left+w/2);
+          uppers((right+w/2)/2,w/2-right);
         }
         if(style.oven!==undefined){
           const z=d/2+.048,x=style.oven;
@@ -127,7 +159,7 @@ export function furnitureBuilder(root,items,M){
       // The island and bathroom vanities share the same sink fittings.
       case 'basin':{
         if(builder==='basin')counter(h);
-        sink(g,M,w,h,d,builder==='island',style.wallGap);
+        sink(g,M,w,h,d,builder==='island',style.wallGap,style.marble||builder==='island');
         break;
       }
       case 'hob':{
@@ -137,7 +169,7 @@ export function furnitureBuilder(root,items,M){
           mesh(g,ring,M.chrome,i*.207,h+.001,j*.115).rotation.x=Math.PI/2;
         }
         for(let i=-2;i<=2;i++)cylinder('chrome',i*.028,h+.001,.207,.005,.002);
-        part('stone',0,.325,-.295,1.82,.65,.022,.005);
+        part(M.marble?'marble':'stone',0,.325,-.295,1.82,.65,.022,.005);
         // The hood backs onto the kitchen wall above this counter.
         part('chrome',0,.79,-.013,.9,.083,.51,.012);
         part('metal',0,.745,.056,.79,.011,.322,.005);
@@ -154,7 +186,7 @@ export function furnitureBuilder(root,items,M){
         part('white',0,.45,.068,w-.016,.022,.477,.011);
         break;
       case 'shower':{
-        part('ceramic',0,.035,0,w,.07,d);
+        part(M.marble?'marble':'ceramic',0,.035,0,w,.07,d);
         part('metal',0,.071,d*.32,w*.72,.004,.045,.002);
         part('glass',0,h/2,-d/2+.01,w,h,.012,.002);
         part('glass',-w/2+.01,h/2,d*.19,.012,h,d*.61,.002);

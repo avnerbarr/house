@@ -15,27 +15,29 @@ export function compact(data,items){
   }
   function place(id,roomId,builder,x,z,dimensions,material,rotationY=0){
     items.push({id,roomId,builder,position:[x,0,z],dimensions,rotationY,
-      style:{material,wardrobe:builder==='cabinet'}});
+      style:{material,wardrobe:builder==='cabinet'&&roomId!=='kitchen'}});
   }
 
-  // Share one tile-to-oak boundary. The tall units stay on the back wall
-  // and the former pantry run becomes a reading nook beside the stairs.
-  const seam=[[4.65,5.03],[4.65,8.32],[5.2,8.32],[5.2,9.2]];
+  // Continue the kitchen floor through the former window seat to the stair wall.
+  const seam=[[4.65,5.03],[4.65,5.6],[6.74,5.6]];
   Object.assign(room('kitchen'),{
-    vertices:[[.3,5.03],...seam,[.3,9.2]],eye:[4.48,5.45],target:[2.65,8.19],
-    lights:[[3.14,6.82],[1.6,7.88]]
+    vertices:[[.3,5.03],...seam,[6.74,9.2],[.3,9.2]],eye:[4.66,5.18],target:[4.32,8.82],
+    targetHeight:1.32,lights:[[3.14,6.82],[1.6,7.88],[5.45,7.38]]
   });
   const living=room('living');
-  living.vertices=[...living.vertices.slice(0,6),[6.74,9.2],...seam.slice().reverse(),[4.2375,5.03]];
+  living.vertices=[...living.vertices.slice(0,6),...seam.slice().reverse(),[4.2375,5.03]];
   items.splice(items.indexOf(item('pantry')),1);
   item('kitchen-cabinet-186').dimensions[1]=2.44;
   for(const id of ['kitchen-island-11','kitchen-stool-12','kitchen-stool-13'])
     item(id).position[0]+=.23;
   Object.assign(opening('O03'),{offset:5.29,width:1.22,sillHeight:.96,height:1.29});
-  place('reading-window','living','sofa',5.95,8.75,[1.34,.82,.82],'green',Math.PI);
-  place('reading-library','living','bookcase',6.55,6.95,[1.86,2.06,.32],'oak',-Math.PI/2);
-  place('reading-light','living','lamp',6.48,8.1,[.35,1.52,.35],'metal');
-  place('reading-rug','living','rug',5.65,7.65,[1.31,.012,2.5],'rug');
+  place('window-drawers','kitchen','cabinet',5.96,8.89,[1.54,.91,.6],'oak',Math.PI);
+  place('prep-station','kitchen','cabinet',6.43,7.66,[1.82,.91,.6],'oak',-Math.PI/2);
+  place('tall-pantry','kitchen','cabinet',6.43,6.19,[1.08,2.44,.6],'oak',-Math.PI/2);
+  Object.assign(item('window-drawers').style,{drawers:true,blind:.67});
+  item('prep-station').style.upper=true;
+  item('tall-pantry').style.tall=true;
+  item('kitchen-cabinet-9').style.hoodUnits=true;
 
   // Stop the corridor at the paired bedroom doors. Keep public access to
   // the garden terrace through the right half of the shortened slider.
@@ -91,6 +93,15 @@ export function compact(data,items){
   place('suite-vanity','guest-bath','basin',21.28,.62,[1.46,.9,.58],'oak');
   place('suite-toilet','guest-bath','toilet',22.51,.68,[.42,.8,.69],'white');
   place('guest-shower','guest-bath','shower',23.54,1.14,[1.1,2.12,1.6],'white',Math.PI);
+
+  data.materials.marble={color:'#fffaf3',roughness:.44,texture:'marble'};
+  for(const id of ['bath','guest-wc','shower','guest-bath']){
+    room(id).floorMaterial='marble';
+    for(const i of items.filter(i=>i.roomId===id&&i.builder==='basin')){
+      i.style.wallGap=i.position[2]-i.dimensions[2]/2-.3;
+      i.style.marble=true;
+    }
+  }
 
   // A low seating group under the court glazing faces the terrace.
   // Keep the full 1.20 m strip from z=4.45 to 5.65 clear of furniture.

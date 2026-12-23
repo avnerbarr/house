@@ -64,12 +64,12 @@ export function panel(g,mat,x,y,z,w,h,d,cutout){
   return mesh(g,geo,mat,x,y,z);
 }
 
-export function sink(g,M,w,h,d,island,wallGap){
+export function sink(g,M,w,h,d,island,wallGap=.015,marble=false){
   const x=island?-w*.25:0,steel=island?M.chrome:M.ceramic;
   const hole=new T.Path();
   hole.moveTo(x-.235,-.16);hole.lineTo(x-.235,.16);hole.lineTo(x+.235,.16);
   hole.lineTo(x+.235,-.16);hole.closePath();
-  panel(g,M.ceramic,0,h-.02,0,w,.001+d,.04,hole).rotation.x=-Math.PI/2;
+  panel(g,marble&&M.marble?M.marble:M.ceramic,0,h-.02,0,w,.001+d,.04,hole).rotation.x=-Math.PI/2;
   box(g,steel,x,h-.158,0,.5,.016,.352);
   for(const sign of [-1,1]){
     box(g,steel,x+sign*.243,h-.096,0,.017,.115,.352);

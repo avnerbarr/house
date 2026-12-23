@@ -10,6 +10,8 @@ export function structureBuilder(parent,data,level,M){
   const rooms=data.rooms.filter(r=>r.level===level);
   const labels=[],blocks=[],sections=[],frames=[],doors=[],finishes=[];
   const paint=M.wall.clone();
+  const wet=rooms.filter(r=>r.floorMaterial==='marble');
+  const linings=[];
   function surface(g,id,points,mat,y,...cuts){
     const shape=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));
     for(const rooflight of cuts){
@@ -111,6 +113,30 @@ export function structureBuilder(parent,data,level,M){
       const m=box(g,paint,(l+r)/2,0,0,r-l,1,t);
       const cap=box(g,M.cut,(l+r)/2,0,0,r-l,.014,t);
       sections.push({m,cap,low,high});
+      // Intersect each solid wall section with the bathroom's inner face.
+      // Reuse the opening splits so even the sill and lintel line up.
+      for(const room of wet){
+        const [[west,north],,[east,south]]=room.vertices;
+        const start=vertical?z:x;
+        const from=Math.max(l,(vertical?north:west)-start);
+        const to=Math.min(r,(vertical?south:east)-start);
+        if(to<=from)continue;
+        for(const side of [-1,1]){
+          const face=vertical?x-side*t/2:z+side*t/2;
+          const edge=vertical?(side>0?east:west):(side>0?north:south);
+          if(Math.abs(face-edge)>.001)continue;
+          const geo=new T.PlaneGeometry(to-from,high-low);
+          const uv=geo.attributes.uv;
+          for(let i=0;i<uv.count;i++){
+            const along=side>0?from+uv.getX(i)*(to-from):to-uv.getX(i)*(to-from);
+            uv.setXY(i,start+along,(low+uv.getY(i)*(high-low)));
+          }
+          const sheet=mesh(g,geo,M.polished,(from+to)/2,(low+high)/2,side*(t/2+.003));
+          sheet.rotation.y=side<0?Math.PI:0;
+          sheet.castShadow=false;
+          linings.push(sheet);
+        }
+      }
       if(low===0){
         block(l,r);
         // Clip each run to occupied wall faces, excluding junctions and outside edges.
@@ -176,6 +202,7 @@ export function structureBuilder(parent,data,level,M){
   }
   function view(mode){
     const full=mode!=='plan',height=full?Infinity:.48;
+    for(const sheet of linings)sheet.visible=full;
     ceilings.visible=mode==='walk'||mode==='house';
     const stairs=root.getObjectByName('steps');
     if(stairs)stairs.scale.y=full?1:.15;
