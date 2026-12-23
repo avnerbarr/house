@@ -24,14 +24,23 @@
 <h3>Open gates</h3><div id="gates"></div>
 <h3>Go to room <small>FURNITURE</small></h3><div id="rooms"></div>
 </aside>
+<div id="selection" hidden></div>
+<div class="panel" id="layout" role="group" aria-label="Plan layout" hidden>
+<button id="move" aria-pressed="false">Move</button>
+<button id="undo" title="Undo last change (Ctrl or Cmd + Z)">Undo</button>
+<button id="reset-layout" title="Restore all original positions">Reset</button>
+<button id="export-layout" title="Save all floors as JSON">Export</button>
+<button id="load-layout" title="Open a layout JSON file">Load</button>
+<input hidden type="file" id="layout-file" accept=".json,application/json">
+</div>
 <footer>
 <div id="hint" role="status">Loading model…</div>
 <div class="panel dock">
 <button data-mode="house"><svg viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7"/></svg>House</button>
 <button data-mode="orbit"><svg viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>Floor</button>
 <button data-mode="plan"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12h9V3m0 9h3m3 0h3M9 16v5"/></svg>Plan</button>
-<button data-mode="person" title="Third person · 1.80 m"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M4 20v-3a8 7 0 0 1 16 0v3z"/></svg>Person</button>
-<button data-mode="walk" title="Eye level · 1.65 m · F"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>First person</button>
+<button data-mode="person" title="Third person · 1.85 m"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M4 20v-3a8 7 0 0 1 16 0v3z"/></svg>Person</button>
+<button data-mode="walk" title="Eye level · 1.69 m · F"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>First person</button>
 <i></i>
 <button id="measure" title="Measure between two points" aria-label="Measure"><svg viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 2 2m2-6 3 3"/></svg></button>
 <button id="ids" title="Show IDs (E)" aria-label="Show IDs"><svg viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1.5"/></svg></button>

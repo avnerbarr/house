@@ -56,6 +56,11 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact){
   // Doors, finish controls, levels, lighting and furniture can change the static scene.
   for(const event of ['click','change','resize','pageshow'])window.addEventListener(event,invalidate);
   document.addEventListener('input',event=>{if(event.target.closest('#solar')){invalidate(event);lastMotion=performance.now()}});
+  window.addEventListener('layoutchange',event=>{
+    dirty=true;
+    if(event.detail.preview)lastMotion=performance.now();
+    else renderer.shadowMap.needsUpdate=true;
+  });
   window.addEventListener('keydown',()=>{dirty=true});
   function quality(fast){
     moving=fast;
@@ -94,6 +99,7 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact){
     sky.updateCompass?.(cameras.camera);
     still?.capture(scene,cameras.camera,fast);
     tools.update();
+    tools.editor.update();
     dirty=false;
   });
 }

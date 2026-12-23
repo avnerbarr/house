@@ -1,3 +1,4 @@
+import {planEditor} from './tools/planEditor.js';
 import {areaPanel} from './ui/areas.js';
 import {compact} from './compact.js';
 import {courtyard} from './courtyard.js';
@@ -45,6 +46,7 @@ async function start(){
   batchDetails(scene);
   const cameras=cameraManager(canvas,scene,models);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
+  tools.editor=planEditor(canvas,cameras,models,data,items,['B','C'].includes(option)?option:'A');
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
   window.addEventListener('resize',resize);resize();

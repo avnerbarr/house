@@ -31,6 +31,7 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
       cameras.mode==='person'?'Tap floor or use WASD · Drag to orbit · Scroll or pinch to zoom':
       cameras.mode==='walk'?'Double-click floor to move · Drag to look · WASD · F for Person':
       cameras.mode==='house'?(spread?'Basement · Ground · Upper floor':'House & garden · Drag to orbit · Scroll to zoom'):
+      tools.editor.editing?'Drag furniture · Arrow keys move 5 cm · Esc to finish':
       cameras.mode==='plan'?'Zoom for detail · Max = widest spans · E for IDs':
       'Drag to orbit · Scroll to zoom · Right-drag to pan';
   }
@@ -41,6 +42,7 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
     wide=false;
     site=house||mode==='person'||mode==='walk'||
       (model===models.ground&&(site||mode==='person'||['pool','sun','drive','bbq'].includes(room?.id)));
+    tools.editor.show(mode);
     cameras.hidePerson();
     arrange(mode,model,site,spread);
     $('#site').hidden=!house&&mode!=='person'&&(level.value!=='ground'||mode==='walk');

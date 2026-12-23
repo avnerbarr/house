@@ -79,3 +79,13 @@ canvas:focus{outline:none}
 #solar section div,#solar p{font-size:12px;color:#556963}
 #solar p{margin:10px 0 4px}
 @media(max-width:840px){#solar{top:105px}#solar svg{width:34px;height:34px}}
+#layout{position:fixed;display:flex;top:90px;left:50%;transform:translateX(-50%);gap:2px}
+#layout button{height:33px;padding:0 11px}
+#layout button:disabled{opacity:.4;cursor:default;background:none}
+#export-layout{margin-left:5px;border-left:1px solid #203f3222;border-radius:0 9px 9px 0}
+#selection{position:fixed;pointer-events:none;border:2px solid #00856c;background:#30dfb32b;box-shadow:0 0 0 1px white;border-radius:4px}
+#selection.invalid{border-color:#bb321f;background:#ef50273d}
+.editing #dimensions,.editing #dims{display:none}
+canvas.editing{cursor:move}
+@media(max-width:840px){#layout{top:105px;left:auto;right:3vw;transform:none}#layout button{padding:0 7px}}
+@media(max-width:390px){#layout button{padding:0 5px;font-size:11px}}

@@ -90,6 +90,16 @@ The 7.5 m² tropical courtyard has a raised palm bed, bromeliads and a timber sc
 
 Use `python3 check.py --compact` and build with `NODE_PATH=/path/to/dependencies/node_modules node build-court.cjs --compact`. This writes the C viewer separately from B.
 
+## Editing a plan
+
+In Plan, choose **Move** and drag a visible furniture item with a mouse or finger. Drag empty floor to pan. Select an item and use the arrow keys for 5 cm steps. Choose **Done** or press Escape to finish. The new positions appear immediately in the model and both walking modes rebuild their collision maps when opened.
+
+**Export** downloads one JSON file containing changed positions on all floors. **Load** replaces all furniture positions from a file for the current design. **Undo** (Ctrl/Cmd+Z) reverses a move, load or reset. **Reset** restores the published layout. Export before refreshing, leaving the page or switching designs. Changes stay in this tab until then and do not change the published house. Finishes, camera and visibility settings are excluded.
+
+Furniture stays on its original floor. The hob travels with its cabinet. Structural elements and wall art stay fixed. The editor checks walls and floor support, but permits overlapping furniture such as rugs under tables. Check door swings, fittings and walking clearances after rearranging. Room visibility switches still refer to the original furniture groups.
+
+Run `node layout.test.mjs` for placement and file validation across all three designs.
+
 ## Walking and viewer builds
 
 Both walking modes use the same furniture and wall clearance. Click the floor in Person or double-click in First person. Destinations can move up to 30 cm to find clear floor beside furniture. Run `node navigation.test.mjs` to check navigation.
