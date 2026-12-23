@@ -16,6 +16,9 @@ function center(points){
 
 export function lighting(renderer,scene,models,meta,M,enhanced){
   const sky=skybox();
+  // Keep the daylight shader's point-light count constant as storeys enter and leave view.
+  const spare=meta.tropical?Array.from({length:3},()=>new T.PointLight(0,0,1)):[];
+  if(spare.length)scene.add(...spare);
   if(renderer.extensions.has('EXT_color_buffer_float')||renderer.extensions.has('EXT_color_buffer_half_float')){
     const pmrem=new T.PMREMGenerator(renderer);
     const studio=enhanced?new T.Scene():new RoomEnvironment();
@@ -181,7 +184,13 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
       lamp.score=parent?Infinity:light.getWorldPosition(position).distanceToSquared(focus)*(light.visible?.88:1);
     }
     list.sort((a,b)=>a.score-b.score);
-    for(let i=0;i<list.length;i++)list[i].point.visible=i<count&&Number.isFinite(list[i].score);
+    let active=0;
+    for(let i=0;i<list.length;i++){
+      const point=list[i].point;
+      point.visible=i<count&&Number.isFinite(list[i].score);
+      if(point.visible)active++;
+    }
+    return active;
   }
   sky.selectLights=(camera,mode)=>{
 
@@ -192,7 +201,8 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     sky.indirect?.(solarPosition?.hour,sky.material.uniforms.dusk.value,mode!=='plan');
     const distance=mode==='walk'?2:mode==='person'?5:Math.max(0,camera.position.y-1)/Math.max(.2,-camera.getWorldDirection(focus).y);
     camera.getWorldDirection(focus).multiplyScalar(distance).add(camera.position);
-    prioritize(fills,3);
+    const active=prioritize(fills,3)+Number(models.basement.root.visible);
+    spare.forEach((light,i)=>light.visible=i<4-active);
     if(!sky.material.uniforms.dusk.value)return;
     prioritize(spot,10);
     prioritize(local,8);

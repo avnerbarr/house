@@ -58,3 +58,6 @@ All six steps complete. Matched baseline and final views in offline Brave on mac
 
 ### Step 7
 Press P for local metrics. Offline trace export and smoke checks passed on Apple M3 Max with Brave Metal. Two runs produced 16 new programs on first House to Person and zero on repeat. One first switch took 3081 ms, including 2956 ms in the scene render. Use node render-tools/trace.cjs to retest.
+
+### Step 8
+With inactive point-light slots held at zero intensity, first House to Person created zero new programs in three Mac runs. GPU fence completion was observed at 48.1, 46.6 and 46.8 ms in offline Brave on M3 Max at 1440 × 900. Startup was about 950 ms on these runs. Run the trace test to guard against a shader variant spike. Normal, touch and basic smoke tests passed.

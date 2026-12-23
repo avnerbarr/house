@@ -39,6 +39,8 @@ const fs=require('node:fs');
     assert(data.startup.materials>0&&data.startup.first.calls>0);
     assert.equal(data.switches.length,6);
     assert(data.frames.length<=240);
+    // A change in light count used to recompile every physical material here.
+    assert(data.switches[1].newPrograms<5,'House to Person recompiled the scene');
     for(const s of data.switches){
       assert.equal(s.first.mode,s.to);
       assert(s.gpuReady>=s.nextFrame&&s.nextFrame>=s.submitted&&s.setup>=0&&s.first.calls>0);
