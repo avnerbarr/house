@@ -74,7 +74,7 @@ From A01, run `python3 check.py --court` with Node.js 24 available to validate t
 
 ## Olive Court · C.01
 
-Open the standalone `Olive-Court-C.html` or serve A01 with `?option=C`. Select Upper floor and Plan to inspect the 2.00 m landing beside the 9.11 m² office, the study nook and the shared lounge. The garden terrace still opens directly off the landing. A 1.20 m strip along the entrance terrace remains clear for circulation. The master bedroom has separate doors to the en suite and 9.64 m² walk-in closet. A raised window replaces the former exterior laundry door. Reserve that opening for a future flat entrance.
+Open the standalone `Olive-Court-C.html` or serve A01 with `?option=C`. Select Upper floor and Plan to inspect the 2.00 m landing beside the 9.72 m² open office overlooking the living room, the study nook and the shared lounge. The garden terrace still opens directly off the landing. A 1.20 m strip along the entrance terrace remains clear for circulation. The master bedroom has separate doors to the en suite and 9.64 m² walk-in closet. A raised window replaces the former exterior laundry door. Reserve that opening for a future flat entrance.
 
 Using B.01's full gallery as circulation, the entry, landing, passage and gallery occupied 41.5 m². C.01 counts 34.1 m² including the 4.71 × 1.20 m route through the lounge. The landing overlooks the living room through a 4.34 m glass guard. The former dressing area is open to the bedroom. These are planning estimates and exclude staircases.
 

@@ -3,7 +3,77 @@ import {mesh,box} from './materials.js';
 
 export function extras(item,g,M,part,cylinder,legs){
   const {dimensions:[w,h,d],style:{material:mat}}=item;
+  function ball(color,x,y,z,r){
+    mesh(g,new T.SphereGeometry(r,16,12),M[color],x,y,z);
+  }
   switch(item.builder){
+    case 'ping-pong':
+      legs(h-.06,.18);
+      part(mat,0,h-.03,0,w,.06,d,.006);
+      for(const s of [-1,1]){
+        part('white',s*(w/2-.015),h,0,.02,.003,d);
+        part('white',0,h,s*(d/2-.015),w,.003,.02);
+        part('metal',s*.82,h+.06,0,.025,.2,.025);
+        cylinder(s>0?'clay':'black',s*.34,h+.012,s*.95,.085,.024);
+        part('oak',s*.34,h+.012,s*1.08,.036,.023,.13);
+      }
+      part('white',0,h,0,.009,.003,d);
+      part('metal',0,h+.076,0,1.64,.152,.008);
+      part('white',0,h+.153,0,1.66,.012,.012);
+      ball('white',.19,h+.02,.91,.02);
+      break;
+    case 'treadmill':
+      part('metal',0,.1,0,w,.18,d,.06);
+      part(mat,0,.19,.12,.66,.034,1.68);
+      part(mat,0,.22,-.84,w,.15,.3,.05);
+      for(const s of [-1,1]){
+        part('chrome',s*.4,.67,-.61,.074,1.1,.08).rotation.x=-.18;
+        part(mat,s*.4,1.04,-.24,.088,.08,.62);
+        part('clay',s*.394,.195,.25,.021,.016,1.32);
+      }
+      part(mat,0,1.22,-.52,w,.31,.09).rotation.x=-.42;
+      part('blue',0,1.24,-.46,.42,.19,.018).rotation.x=-.42;
+      break;
+    case 'weights':
+      for(const s of [-1,1]){
+        part(mat,s*.77,.4,0,.055,.8,.06);
+        part(mat,s*.77,.04,0,.08,.08,d);
+      }
+      for(const y of [.29,.7]){
+        part(mat,0,y,0,w,.045,.35);
+        for(let i=-2;i<=2;i++){
+          cylinder('chrome',i*.3,y+.103,0,.019,.255).rotation.x=Math.PI/2;
+          for(const s of [-1,1])cylinder('black',i*.3,y+.103,s*.1,.08,.065).rotation.x=Math.PI/2;
+        }
+      }
+      break;
+    case 'gym-bench':
+      for(const s of [-1,1]){
+        part('metal',0,.045,s*.52,w,.09,.09);
+        part('metal',0,.245,s*.52,.075,.4,.08);
+      }
+      part('metal',0,.37,0,.075,.08,1.28);
+      part(mat,0,.45,-.23,.35,.1,1.02,.04);
+      part(mat,0,.45,.52,.38,.1,.44,.04);
+      break;
+    case 'play-tent':
+      for(const s of [-1,1]){
+        part(mat,s*.32,.68,0,.04,1.48,d).rotation.z=s*.45;
+        for(const z of [-.55,.55])
+          cylinder('oak',s*.31,.71,z,.026,1.54).rotation.z=s*.45;
+        part(s>0?'sage':'linen',s*.21,.116,-.18,.43,.2,.49,.09);
+      }
+      cylinder('oak',0,1.35,0,.035,d).rotation.x=Math.PI/2;
+      break;
+    case 'blocks':
+      for(const s of [-1,1]){
+        for(let i=0;i<2;i++)part(i?'blue':mat,s*.19,.09+i*.15,0,.16,.15,.16);
+        cylinder('clay',s*.19,.486,0,0,.18,.12);
+      }
+      part('sage',0,.354,0,.56,.08,.17);
+      ball('clay',-.36,.135,.18,.12);
+      part('blue',.37,.1,-.18,.16,.17,.16).rotation.y=.4;
+      break;
     case 'bookcase':{
       const pitch=(h-.51)/5;
       part(mat,0,h/2,-d/2+.02,w,h,.04);

@@ -59,7 +59,7 @@ export function structureBuilder(parent,data,level,M){
     }
   }
   if(level==='upper'){
-    barrier(data.meta.void.slice(1),'atrium');
+    barrier(data.meta.atriumRail??data.meta.void.slice(1),'atrium');
     if(data.meta.entryVoid){
       const [left,top,right,bottom]=data.meta.entryVoid;
       barrier([[left,top],[right,top]],'entry-guard');

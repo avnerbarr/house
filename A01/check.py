@@ -241,13 +241,21 @@ if '--compact' in sys.argv:
     assert math.isclose(area('open-basement')+area('basement-stairs')+area('mamad')+area('laundry'),193.923)
     assert inside(rooms['basement-stairs']['vertices'],10,8.6)
     assert inside(rooms['open-basement']['vertices'],8.8,6.5)
-    assert math.isclose(footprint(walls['W23'])[1]-footprint(walls['W33'])[3],2)
+    office = rooms['bed3']['vertices']
+    assert math.isclose(footprint(walls['W23'])[1]-office[2][1],2)
     assert math.isclose(data['meta']['void'][2][0]-data['meta']['void'][0][0],4.34)
     assert not inside(rooms['dining']['ceilingVertices'],8.3,2.5)
     assert inside(rooms['dining']['ceilingVertices'],8.8,2.5)
     assert 'dressing' not in rooms and math.isclose(area('guest-bath'),8.976)
     assert {i['builder'] for i in items if i['roomId']=='guest-bath'}=={'shower','toilet','basin'}
-    assert area('bed1') > 15.5 and 9 < area('bed3') < 9.2
+    assert area('bed1') > 15.5 and math.isclose(area('bed3'),9.72)
+    edge,front = data['meta']['void'][2]
+    assert not {'W32','W33'}.intersection(walls)
+    assert not any(o['id']=='O21' for o in data['openings'])
+    assert office[3] == rooms['landing']['vertices'][2] == [edge,front]
+    assert office[2] == [footprint(walls['W49'])[0],front]
+    assert walls['W49']['end'] == [11.68,front]
+    assert data['meta']['atriumRail'] == data['meta']['void'][1:] + [[edge,.3]]
     assert 'walk-in' not in rooms and area('closet') > 9
     assert inside(rooms['master']['vertices'],19.25,1.28)
     assert walls['W17']['end']==[17.55,2.19]
@@ -256,6 +264,19 @@ if '--compact' in sys.argv:
     assert rooms['laundry']['level']=='basement'
     assert all(i['roomId']=='laundry' for i in items if i['builder']=='washer')
     assert not inside(rooms['open-basement']['vertices'],14,8)
+    recreation = {i['id']:bounds(i) for i in items
+                  if i['roomId']=='open-basement' and i['builder'] not in ('rug','art')}
+    # Keep the stair foot, laundry approach, cross-aisle and Mamad approach open.
+    for aisle in [(10.535,4.2,12.8,9.2),(4.15,4.2,15.94,5.5),(4.15,1.9,5.55,4.2)]:
+        assert not any(overlaps(aisle,b) for b in recreation.values())
+    zones = []
+    for key,side,end in [('billiards',1.5,1.5),('ping-pong',1,1.5)]:
+        l,t,r,b = recreation[key]
+        zone = (l-side,t-end,r+side,b+end)
+        assert 15.94 <= zone[0] and zone[1] >= .3 and zone[2] <= 24.14 and zone[3] <= 6.82
+        assert not any(overlaps(zone,v) for k,v in recreation.items() if k!=key)
+        zones.append(zone)
+    assert not overlaps(*zones)
     assert rooms['closet']['name']=='Walk-in closet'
     assert not any(o['id']=='service-door' for o in data['openings'])
     # The route along the terrace side of the family room must stay clear.

@@ -68,14 +68,9 @@ export function compact(data,items){
   landing.eye=[7.55,4.19];
   landing.target=[6.58,1.85];
   landing.targetHeight=-1.55;
-  wall('W32').start=[edge+.05,.3];
-  wall('W32').end=[edge+.05,front];
+  data.meta.atriumRail=[...data.meta.void.slice(1),[edge,.3]];
   wall('W49').end[1]=front;
-  const officeWall=wall('W33'),back=front-officeWall.thickness;
-  officeWall.start=[edge+.1,(back+front)/2];
-  officeWall.end=[11.53,(back+front)/2];
-  Object.assign(opening('O21'),{offset:.15,width:.9});
-  Object.assign(room('bed3'),{vertices:rect(edge+.1,.3,11.53,back),
+  Object.assign(room('bed3'),{vertices:rect(edge,.3,11.53,front),
     eye:[9.31,2.81],target:[10.11,.83]});
   // The extra strip of open ceiling crosses the dining floor finish.
   room('dining').ceilingVertices=[[edge,.3],...room('dining').vertices.slice(1),
@@ -89,7 +84,7 @@ export function compact(data,items){
   refit('studio-workstation-406',10.08,.81,2.08,.9);
   refit('studio-chair-407',10.08,1.71,.56,.54,Math.PI);
   refit('studio-rug-408',10.08,1.48,2.42,1.94);
-  refit('studio-bookcase-409',10.65,3.23,1.57,.36,Math.PI);
+  items.splice(items.indexOf(item('studio-bookcase-409')),1);
 
   // Reuse the guest suite door and skylight. Keep the shared shower room.
   for(let i=items.length-1;i>=0;i--)if(items[i].roomId==='dressing')items.splice(i,1);
@@ -194,12 +189,29 @@ export function compact(data,items){
   }
   item('laundry-shelf').dimensions=[1.4,.9,.54];
 
+  // Keep the stair approach and cross-aisle between the gym and lounge open.
+  Object.assign(basement,{eye:[11.4,5.2],target:[18.8,3.1],targetHeight:.95});
+  place('billiards',basement.id,'billiards',21.85,3.56,[2.54,.82,1.42],'green',Math.PI/2);
+  place('ping-pong',basement.id,'ping-pong',17.85,3.76,[1.525,.76,2.74],'blue');
+  place('treadmill',basement.id,'treadmill',6.52,1.54,[.9,1.38,1.98],'black');
+  place('weights',basement.id,'weights',9.05,.66,[1.65,.89,.56],'metal');
+  place('gym-bench',basement.id,'gym-bench',9.05,2.48,[.46,.5,1.48],'black');
+  place('exercise-mat',basement.id,'rug',10.87,2.42,[.76,.012,1.91],'sage');
+
+  place('media-console',basement.id,'tv',.59,6.65,[2.45,1.78,.48],'walnut',Math.PI/2);
+  place('media-sofa',basement.id,'sofa',3.51,6.65,[2.64,.91,.97],'green',-Math.PI/2);
+  place('media-rug',basement.id,'rug',2.39,6.65,[2.44,.012,3.1],'rug');
+  place('media-table',basement.id,'round',2.13,6.65,[.8,.39,.8],'oak');
+  place('play-mat',basement.id,'rug',5.43,7.73,[2.27,.012,2.82],'sand');
+  place('play-tent',basement.id,'play-tent',5.06,8.55,[1.34,1.43,1.18],'clay',Math.PI);
+  place('blocks',basement.id,'blocks',5.91,6.88,[.99,.58,.64],'oak');
+
   // Keep the foyer wall and the approach to the stairs clear.
   items.splice(items.indexOf(item('entry-art-405')),1);
 
   // The entry shares one continuous slab opening with the stairwell.
   // The landing's edge is 60 mm forward of the stair threshold.
-  const partitions=new Set(['W34','W35']);
+  const partitions=new Set(['W32','W33','W34','W35']);
   for(const list of [openings,walls,items,rooms]){
     for(let i=list.length-1;i>=0;i--){
       const o=list[i];
