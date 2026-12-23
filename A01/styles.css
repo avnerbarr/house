@@ -68,7 +68,7 @@ canvas:focus{outline:none}
 .areas div{display:flex;justify-content:space-between;font-size:12px;line-height:1.7;font-variant-numeric:tabular-nums}
 .areas div:nth-of-type(1),.areas div:nth-of-type(6),.areas div:nth-of-type(10){margin-top:9px;font-weight:bold;background:#e2eee8}
 .areas p{font-size:11px;line-height:1.4;margin-bottom:0}
-#trace{width:100px;justify-content:center;font-variant-numeric:tabular-nums}#trace:disabled{opacity:.5;cursor:default}aside #trace{width:100%;border:1px solid #224f4533}
+#trace{width:119px;justify-content:center;font-variant-numeric:tabular-nums}#trace:disabled{opacity:.5;cursor:default}aside #trace{width:100%;border:1px solid #224f4533}
 #solar{position:fixed;top:91px;left:3vw;z-index:2;font-variant-numeric:tabular-nums}
 #solar button{height:auto;flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
 #solar svg{width:43px;height:43px}

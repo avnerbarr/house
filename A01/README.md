@@ -116,9 +116,9 @@ Rooms & finishes → Flowers switches bloom colours in the borders, courtyards a
 
 Click the compass to adjust daylight from 06:00 to 19:30 IDT on July 15. It defaults to 16:00. Top of plan is assumed north. The sky and directional shadows use the NOAA fractional-year approximation for Tel Aviv (32.085° N, 34.782° E). Run `node solar.test.mjs` to check the solar vectors. Brightness, clouds, artificial fill and Warm Evening remain artistic approximations. This viewer does not measure irradiance.
 
-Choose **Ray trace** in a 3D view. On smaller screens the switch is in **Rooms & finishes**. The viewer accumulates 12 samples in four previews after motion stops. Walking, orbiting or changing the scene resets the result. Plan view always skips tracing.
+In a Design C 3D view, use the lighting quality button to cycle between **Interactive**, **Realistic** and **Cinematic**. On narrow screens look in **Rooms & finishes**. Interactive keeps the baked light and skips screen-space processing. Realistic and Cinematic use a reduced-resolution moving pass and refine 6 or 18 samples after motion stops. A check mark indicates convergence. Plan skips the effect. Touch-first devices start in Interactive. Add `?basic` to the standalone URL to skip the baked shader and start in Interactive.
 
-The optional pass in `src/still.js` traces rays against visible depth and normals for contact shading and local color bounce. It reuses the original frame for fine detail and limits the lighting buffer to 200,000 pixels. Off-screen and hidden geometry cannot contribute to this pass. Glazing and mirrors retain their real-time rendering.
+The offline bake includes 25 cm projected HDR maps, interpolated irradiance probes and low-resolution room reflections of fixed walls, glass openings and rooflights. The screen-space pass adds nearby contact shading and color bounce from the visible view. Mirrors retain their dedicated rendering. See `RENDERING.md` for build and test instructions.
 
 To check a build, switch to First person on the upper landing, enable tracing and wait for **Traced ✓**. Hold W to see **Paused**, release and check that tracing finishes again. Repeat with evening lighting and Person mode, then switch tracing off, resize and turn it on again.
 

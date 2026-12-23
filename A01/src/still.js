@@ -5,19 +5,24 @@ import * as T from 'three';
 export function stillLighting(renderer){
   const toggle=document.createElement('button');
   toggle.id='trace';
-  toggle.setAttribute('aria-label','Ray trace');
-  toggle.title='Progressive screen-space ray tracing when stationary in 3D';
-  toggle.setAttribute('aria-pressed','false');
-  toggle.textContent='Ray trace';
+  const modes=['Interactive','Realistic','Cinematic'];
+  const basic=new URLSearchParams(location.search).has('basic');
+  let mode=basic||matchMedia('(pointer:coarse)').matches?0:1;
+  function label(done=false){
+    toggle.textContent=modes[mode]+(done?' ✓':'');
+    toggle.title='Lighting quality. Switch to '+modes[(mode+1)%3];
+    toggle.setAttribute('aria-label',modes[mode]+' lighting. Switch to '+modes[(mode+1)%3]);
+  }
+  label();
   const narrow=matchMedia('(max-width: 990px)');
   function place(){document.querySelector(narrow.matches?'aside':'nav').prepend(toggle)}
   place();narrow.addEventListener('change',place);
-  let enabled=false,frame=0,base;
-  const limit=12;
+  let frame=0,base,limit;
+
   toggle.onclick=()=>{
-    enabled=!enabled;
-    toggle.setAttribute('aria-pressed',String(enabled));
-    if(!enabled){
+    mode=(mode+1)%3;
+    label();
+    if(!mode){
       base?.dispose();base=null;
       surface.dispose();indirect.dispose();
     }
@@ -78,16 +83,25 @@ export function stillLighting(renderer){
   const composite=new T.ShaderMaterial({uniforms,vertexShader,depthTest:false,
     fragmentShader:`
     varying vec2 coord;
-    uniform sampler2D photo,lightMapPass;
+    uniform sampler2D photo,lightMapPass,depth;
+    uniform mat4 inv;
+    float eyeZ(vec2 p){
+      vec4 v=inv*vec4(p*2.-1.,texture2D(depth,p).r*2.-1.,1.);
+      return v.z/v.w;
+    }
     void main(){
       vec3 c=texture2D(photo,coord).rgb;
       // Filter the lighting alone so fine wood grain stays sharp.
-      vec2 offset=.65/vec2(textureSize(lightMapPass,0));
-      vec3 average=texture2D(lightMapPass,coord+offset).rgb+
-                   texture2D(lightMapPass,coord-offset).rgb+
-                   texture2D(lightMapPass,coord+vec2(offset.x,-offset.y)).rgb+
-                   texture2D(lightMapPass,coord+vec2(-offset.x,offset.y)).rgb;
-      vec3 delta=average*.25-vec3(128./255.);
+      vec2 texel=1./vec2(textureSize(lightMapPass,0));
+      float z=eyeZ(coord),weights=0.;
+      vec3 sum=vec3(0.);
+      for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+        vec2 p=coord+texel*vec2(float(i),float(j));
+        float weight=1./(1.+abs(eyeZ(p)-z)*18.);
+        sum+=texture2D(lightMapPass,p).rgb*weight;
+        weights+=weight;
+      }
+      vec3 delta=sum/weights-vec3(128./255.);
       gl_FragColor=vec4(c*(1.+delta)+max(delta,vec3(0))*.18,1.);
     }`});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),trace);
@@ -96,9 +110,9 @@ export function stillLighting(renderer){
   function capture(scene,cam,fast){
     frame=0;
     toggle.disabled=!cam.isPerspectiveCamera;
-    const label=enabled&&fast?'Paused':'Ray trace';
-    if(toggle.textContent!==label)toggle.textContent=label;
-    if(!enabled||fast||toggle.disabled)return;
+    label();
+    if(!mode||toggle.disabled)return;
+    limit=fast?1:mode===1?6:18;
     const {width:w,height:h}=renderer.domElement;
     if(!base||base.image.width!==w||base.image.height!==h){
       base?.dispose();
@@ -106,7 +120,8 @@ export function stillLighting(renderer){
       uniforms.photo.value=base;
     }
     renderer.copyFramebufferToTexture(base);
-    const scale=Math.min(.52,Math.sqrt(200000/(w*h)));
+    const budget=fast?80000:mode===1?180000:360000;
+    const scale=Math.min(fast?.38:.65,Math.sqrt(budget/(w*h)));
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
     surface.setSize(width,height);indirect.setSize(width,height);
     uniforms.proj.value=cam.projectionMatrix;
@@ -127,6 +142,7 @@ export function stillLighting(renderer){
       for(const o of hidden)o.visible=true;
     }
     frame=1;
+    if(fast)refine();
   }
   function refine(){
     if(!frame||frame>limit)return;
@@ -142,10 +158,10 @@ export function stillLighting(renderer){
       renderer.setRenderTarget(null);
     }
     // Present four progressive previews, keeping intermediate samples offscreen.
-    if(frame%3!==0){frame++;return}
+    if(frame!==limit&&frame%3!==0){frame++;return}
     quad.material=composite;
     renderer.render(quad,camera);
-    toggle.textContent=frame===limit?'Traced ✓':'Trace '+Math.round(frame/limit*100)+'%';
+    if(limit>1&&frame===limit)label(true);
     frame++;
   }
   return {capture,refine};

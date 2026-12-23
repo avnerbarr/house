@@ -35,6 +35,7 @@ const path=require('node:path');
     await page.click('[data-mode=plan]');
     await photo('plan');
     await page.click('[data-mode=orbit]');
+    if((await page.locator('#trace').textContent()).includes('Interactive'))await page.click('#trace');
     await page.click('#trace');
     await page.waitForFunction(()=>document.querySelector('#trace').textContent.includes('✓'));
     await photo('still');

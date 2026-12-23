@@ -11,3 +11,8 @@ for(let floor=0;floor<3;floor++){
   assert.notDeepEqual(maps[0],maps[2]);
   assert.notDeepEqual(maps[1],maps[3]);
 }
+const indices=Buffer.from(atlas.indices,'base64');
+const count=Buffer.from(atlas.probes,'base64').length/(atlas.size*atlas.size*2);
+assert.equal(indices.length,atlas.width*atlas.depth*3);
+assert.equal(Math.max(...indices),count);
+assert(count>0&&count<=255);

@@ -6,7 +6,7 @@ Use main on origin. Start with git status -sb and git log -8 --oneline. Compare 
 - [x] 1. Pin r188, verify compatibility and retain a fallback.
 - [x] 2. Refine materials and surface detail.
 - [x] 3. Bake HDR indirect lighting and light probes.
-- [ ] 4. Add dynamic SSGI and local reflections.
+- [x] 4. Add dynamic SSGI and local reflections.
 - [ ] 5. Tune shadows, exposure and photographic output.
 - [ ] 6. Compare matched views and verify device fallbacks.
 
@@ -20,3 +20,6 @@ Mac offline checks passed on r188. C uses physical fabric and coated timber and 
 
 ### Step 3
 Run node render-tools/bake.mjs from A01 after geometry or fixture changes. The offline bake approximates diffuse transport from visible window, skylight and evening sources with one local bounce. Projected 25 cm floor and ceiling maps plus a middle probe layer store RGB irradiance up to 4 in square-root encoding. Door openings are fixed for the bake. The time slider and evening change the blend. Direct sun stays live. Append ?basic to bypass the baked shader. Mac offline tests now include morning and evening. The Node suite checks bake freshness.
+
+### Step 4
+Mac offline test passed through Cinematic convergence. Room probes approximate fixed architecture at 48 × 24 per room. Interactive skips screen-space passes. Realistic and Cinematic sample during motion with depth-aware filtering and accumulate while idle. They do not reproject previous moving frames. Use the lighting quality button to switch.
