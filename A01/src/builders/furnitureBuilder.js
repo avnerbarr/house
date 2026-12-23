@@ -59,6 +59,10 @@ export function furnitureBuilder(root,items,M){
         for(let i=0;i<n;i++){
           const x=a*(i-(n-1)/2);
           part(mat,x,.42,d*.117,a-.011,.17,d*.75,.055);
+          if(M.marble){
+            part(mat,x,.49,d*.487,a-.058,.012,.012,.006);
+            for(const side of [-1,1])part(mat,x+side*(a/2-.011),.49,d*.12,.012,.012,d*.65,.006);
+          }
           part(mat,x,.65,-d*.195,a-.012,.33,d*.17,.055).rotation.x=-.16;
         }
         for(const i of [-1,1])part(mat,i*(w-.13)/2,.48,.09,.13,.29,d-.2,.048);

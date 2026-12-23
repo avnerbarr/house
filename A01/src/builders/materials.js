@@ -135,7 +135,13 @@ export function materials(presets){
     if(key==='tile')Object.assign(opts,{roughness:.35,color:0xe4ded4});
     if(key==='oak')opts.color=0xe1bd93;
     if(key==='metal')Object.assign(opts,{roughness:.32,metalness:.86,color:0x566063});
-    result[key]=new T.MeshStandardMaterial(opts);
+    if(presets.marble&&kind==='fabric'){
+      result[key]=new T.MeshPhysicalMaterial({...opts,sheen:.38,sheenColor:opts.color,sheenRoughness:.84});
+    }else if(presets.marble&&(kind==='wood'||kind==='marble')){
+      const stone=kind==='marble';
+      result[key]=new T.MeshPhysicalMaterial({...opts,clearcoat:stone?.29:.16,
+        clearcoatRoughness:stone?.24:.38,clearcoatRoughnessMap:opts.roughnessMap});
+    }else result[key]=new T.MeshStandardMaterial(opts);
   }
   if(result.marble){
     result.veneer=new T.MeshStandardMaterial({color:0xc8986d,roughness:.46,...textureSet('veneer')});

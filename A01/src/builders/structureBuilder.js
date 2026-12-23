@@ -112,6 +112,13 @@ export function structureBuilder(parent,data,level,M){
       if(r-l<.00001||high<=low)return;
       const m=box(g,paint,(l+r)/2,0,0,r-l,1,t);
       const cap=box(g,M.cut,(l+r)/2,0,0,r-l,.014,t);
+      // Match plaster scale and phase on either side of a window or door.
+      if(data.meta.tropical){
+        const {uv,position}=m.geometry.attributes;
+        for(let i=0;i<uv.count;i++)
+          uv.setXY(i,(vertical?z:x)+(l+r)/2+position.getX(i)+position.getZ(i),
+            low+(position.getY(i)+.5)*(high-low));
+      }
       sections.push({m,cap,low,high});
       // Intersect each solid wall section with the bathroom's inner face.
       // Reuse the opening splits so even the sill and lintel line up.
