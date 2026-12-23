@@ -1,3 +1,4 @@
+import {performancePanel} from './performance.js';
 import {stillLighting} from './still.js';
 import {advance} from './motion.js';
 import * as T from 'three';
@@ -39,13 +40,15 @@ export function batchDetails(scene){
   });
 }
 
-export function renderLoop(renderer,scene,cameras,tools,sky,compact){
+export function renderLoop(renderer,scene,cameras,tools,sky,compact,startup){
   const still=compact?stillLighting(renderer):null;
+  const metrics=compact?performancePanel(renderer,cameras,startup):null;
   let previous=performance.now();
   const cameraMatrix=new T.Matrix4(),projection=new T.Matrix4();
   let dirty=true,moving=false,lastMotion=-Infinity;
   renderer.shadowMap.autoUpdate=false;
   function invalidate(event){
+    if(event?.target?.closest?.('#performance'))return;
     if(event?.type==='click'&&event.target.closest?.('#solar,#trace')){
       if(event.target.closest('#trace'))dirty=true;
       return;
@@ -61,7 +64,7 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact){
     if(event.detail.preview)lastMotion=performance.now();
     else renderer.shadowMap.needsUpdate=true;
   });
-  window.addEventListener('keydown',()=>{dirty=true});
+  window.addEventListener('keydown',e=>{if(!compact||e.code!=='KeyP')dirty=true});
   const touch=compact&&matchMedia('(pointer:coarse)').matches;
   function quality(fast){
     moving=fast;
@@ -83,7 +86,15 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact){
     if(walking||(!dirty&&changed))lastMotion=now;
     const fast=now-lastMotion<220;
     // Do not draw identical frames while waiting for the final sharp frame.
-    if(!walking&&!dirty&&!changed&&fast===moving)return still?.refine();
+    if(!walking&&!dirty&&!changed&&fast===moving){
+      if(still?.pending){
+        metrics.begin();
+        still.refine();
+        metrics.end(now,now,now,performance.now(),'refine',false);
+      }
+      return;
+    }
+    metrics?.begin();
     // Substep a slow frame so movement keeps its speed without tunnelling.
     let remaining=Math.min(dt,.15);
     do{
@@ -97,11 +108,16 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact){
     if(fast!==moving||dirty)quality(fast);
     sky.visible=['walk','person','house'].includes(cameras.mode);
     sky.selectLights(cam,cameras.mode);
+    const shadow=renderer.shadowMap.needsUpdate;
+    const sceneStart=performance.now();
     renderer.render(scene,cameras.camera);
+    const sceneEnd=performance.now();
     sky.updateCompass?.(cameras.camera);
     still?.capture(scene,cameras.camera,fast);
+    const effectEnd=performance.now();
     tools.update();
     tools.editor.update();
+    metrics?.end(now,sceneStart,sceneEnd,effectEnd,fast?'moving':'full',shadow);
     dirty=false;
   });
 }

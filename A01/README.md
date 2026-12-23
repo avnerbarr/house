@@ -125,3 +125,11 @@ To check a build, switch to First person on the upper landing, enable tracing an
 ## GitHub Pages
 
 Run `python3 A01/build_pages.py /path/to/gh-pages-worktree` from the repository root after rebuilding the standalone files. This adds a design selector to the published copies and makes C the homepage. A and B retain their original layouts.
+
+## Design C performance
+
+Press **P** or open **Rooms & finishes → Performance**. Switch between House and Person twice to compare cold and repeated transitions. **Save trace** downloads JSON locally. The most recent 40 mode selections and 240 rendered frames are held in memory until Clear or reload. The startup record stays until reload. No upload or persistent tracking. The file includes the graphics adapter name when available.
+
+All times are milliseconds. Response is the browser navigation response end, measured from navigation start. Setup is click handling. First render includes CPU time submitting scene and shadow work and possible driver waits. New programs is the net change in Three.js program count. Next frame is the next animation callback after submission. GPU ready is the elapsed time from click until a nonblocking WebGL fence is observed complete, rounded up by polling on animation frames. It includes queueing, CPU work and polling delay. Neither figure measures actual display presentation. Frame intervals include idle gaps. The developer tools Performance timeline also receives house: measures for startup and mode submission.
+
+Run `node render-tools/trace.cjs` from A01 with the browser setup in RENDERING.md. Set TRACE to save a copy of the test trace. Use `--basic` to compare the fallback.

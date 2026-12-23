@@ -55,3 +55,6 @@ The Windows target is current Chrome or Edge with WebGL 2. The mobile targets ar
 
 ### Step 6
 All six steps complete. Matched baseline and final views in offline Brave on macOS arm64. Desktop orbit, plan, first person, person, house, solar, evening and quality checks passed. Verified basic mode and simulated touch at 390 × 844 and 844 × 390, including the corrected framing. Standalone A and B match baseline. Native Windows and mobile device checks and GPU frame-rate measurements remain unverified.
+
+### Step 7
+Press P for local metrics. Offline trace export and smoke checks passed on Apple M3 Max with Brave Metal. Two runs produced 16 new programs on first House to Person and zero on repeat. One first switch took 3081 ms, including 2956 ms in the scene render. Use node render-tools/trace.cjs to retest.

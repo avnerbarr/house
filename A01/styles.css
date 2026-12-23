@@ -89,3 +89,6 @@ canvas:focus{outline:none}
 canvas.editing{cursor:move}
 @media(max-width:840px){#layout{top:105px;left:auto;right:3vw;transform:none}#layout button{padding:0 7px}}
 @media(max-width:390px){#layout button{padding:0 5px;font-size:11px}}
+#performance{position:fixed;z-index:5;top:100px;right:3vw;width:min(330px,94vw);max-height:calc(100dvh - 112px);overflow:auto;padding:8px 14px}
+#performance pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;margin:2px 0}
+#performance button{height:30px}

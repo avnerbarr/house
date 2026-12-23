@@ -15,6 +15,13 @@ import {measureAndDebug} from './tools/measureAndDebug.js?v=dims2';
 import {overlay} from './ui/overlay.js?v=dims1';
 
 async function start(){
+  const startup={script:performance.now()};
+  let last=startup.script;
+  function phase(name){
+    const t=performance.now();
+    startup[name]=Math.round((t-last)*10)/10;
+    last=t;
+  }
   const [data,items]=await Promise.all(['structure','furniture'].map(async name=>{
     const response=await fetch('./data/'+name+'.json?v=guest1');
     if(!response.ok)throw Error(response.status+' '+name);
@@ -27,6 +34,7 @@ async function start(){
     document.title='Olive Court · Two Blocks '+option+'.01';
     document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; '+option+'.01</small>';
   }
+  phase('model');
   const enhanced=option==='C'&&!new URLSearchParams(location.search).has('basic');
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
@@ -38,23 +46,31 @@ async function start(){
   renderer.toneMappingExposure=1.05;
   const ground=new T.Mesh(new T.PlaneGeometry(150,150),new T.ShadowMaterial({opacity:.17}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
+  phase('webgl');
   const models={},M=materials(data.materials);
+  phase('materials');
   for(const level of data.meta.levels){
     const model=models[level]=structureBuilder(scene,data,level,M);
     model.furniture=furnitureBuilder(model.root,items.filter(i=>model.rooms.some(r=>r.id===i.roomId)),M);
   }
+  phase('structureAndFurniture');
   const arrange=siteBuilder(models,data.meta,M);
+  phase('site');
   const sky=lighting(renderer,scene,models,data.meta,M,enhanced);
+  phase('lighting');
   batchDetails(scene);
+  phase('batch');
   const cameras=cameraManager(canvas,scene,models,option==='C');
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
   tools.editor=planEditor(canvas,cameras,models,data,items,['B','C'].includes(option)?option:'A');
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
+  phase('controls');
   if(enhanced)
     sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight);
   function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
   window.addEventListener('resize',resize);resize();
-  renderLoop(renderer,scene,cameras,tools,sky,option==='C');
+  phase('probesAndResize');
+  renderLoop(renderer,scene,cameras,tools,sky,option==='C',startup);
 }
 start().catch(error=>{
   document.querySelector('#hint').textContent='Could not load model · '+error.message;

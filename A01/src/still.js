@@ -201,5 +201,5 @@ export function stillLighting(renderer){
     if(limit>1&&frame===limit)label(true);
     frame++;
   }
-  return {capture,refine};
+  return {capture,refine,get pending(){return frame>0&&frame<=limit}};
 }
