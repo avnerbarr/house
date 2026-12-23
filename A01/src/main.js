@@ -27,13 +27,14 @@ async function start(){
     document.title='Olive Court · Two Blocks '+option+'.01';
     document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; '+option+'.01</small>';
   }
+  const enhanced=option==='C'&&!new URLSearchParams(location.search).has('basic');
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.localClippingEnabled=true;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=option==='C'?T.PCFShadowMap:T.PCFSoftShadowMap;
   const scene=new T.Scene();
-  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMapping=enhanced?T.AgXToneMapping:T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.05;
   const ground=new T.Mesh(new T.PlaneGeometry(150,150),new T.ShadowMaterial({opacity:.17}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
@@ -43,13 +44,13 @@ async function start(){
     model.furniture=furnitureBuilder(model.root,items.filter(i=>model.rooms.some(r=>r.id===i.roomId)),M);
   }
   const arrange=siteBuilder(models,data.meta,M);
-  const sky=lighting(renderer,scene,models,data.meta,M);
+  const sky=lighting(renderer,scene,models,data.meta,M,enhanced);
   batchDetails(scene);
   const cameras=cameraManager(canvas,scene,models);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
   tools.editor=planEditor(canvas,cameras,models,data,items,['B','C'].includes(option)?option:'A');
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
-  if(option==='C'&&!new URLSearchParams(location.search).has('basic'))
+  if(enhanced)
     sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight);
   function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
   window.addEventListener('resize',resize);resize();

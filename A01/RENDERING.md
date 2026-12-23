@@ -7,7 +7,7 @@ Use main on origin. Start with git status -sb and git log -8 --oneline. Compare 
 - [x] 2. Refine materials and surface detail.
 - [x] 3. Bake HDR indirect lighting and light probes.
 - [x] 4. Add dynamic SSGI and local reflections.
-- [ ] 5. Tune shadows, exposure and photographic output.
+- [x] 5. Tune shadows, exposure and photographic output.
 - [ ] 6. Compare matched views and verify device fallbacks.
 
 For each step run python3 check.py, python3 check.py --court, python3 check.py --compact and node --test *.test.mjs from A01. Smoke-test the offline viewer on macOS first. Check git diff --check, commit the step and this log together, push and verify. Windows and mobile remain compatibility targets until tested on hardware.
@@ -23,3 +23,6 @@ Run node render-tools/bake.mjs from A01 after geometry or fixture changes. The o
 
 ### Step 4
 Mac offline test passed through Cinematic convergence. Room probes approximate fixed architecture at 48 × 24 per room. Interactive skips screen-space passes. Realistic and Cinematic sample during motion with depth-aware filtering and accumulate while idle. They do not reproject previous moving frames. Use the lighting quality button to switch.
+
+### Step 5
+Mac offline checks passed, including first-person living room, floor cutaways, evening and cinematic refinement. The procedural HDR sky is filtered once and rotated with the sun. Dusk attenuates it. Desktop uses 4096 shadow maps when supported. Cinematic averages four stationary subpixel views. Moving views use built-in multisampling.

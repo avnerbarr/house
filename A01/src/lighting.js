@@ -14,11 +14,13 @@ function center(points){
   return [x/(3*area),z/(3*area)];
 }
 
-export function lighting(renderer,scene,models,meta,M){
+export function lighting(renderer,scene,models,meta,M,enhanced){
   const pmrem=new T.PMREMGenerator(renderer);
-  const studio=new RoomEnvironment();
+  const sky=skybox();
+  const studio=enhanced?new T.Scene():new RoomEnvironment();
+  if(enhanced)studio.add(sky);
   scene.environment=pmrem.fromScene(studio,.035).texture;
-  studio.dispose();pmrem.dispose();
+  studio.dispose?.();pmrem.dispose();
   const bounce=new T.HemisphereLight(0xd4e7ff,0xbd9269,.45);
   const sun=new T.DirectionalLight(0xffe2bc);
   sun.position.set(-20,22,21);sun.target.position.set(8,0,4);
@@ -26,6 +28,12 @@ export function lighting(renderer,scene,models,meta,M){
   Object.assign(sun.shadow.camera,{left:-30,right:30,top:26,bottom:-26,near:.2,far:85});
   sun.shadow.mapSize.set(2048,2048);
   sun.shadow.normalBias=.015;sun.shadow.bias=-.0005;
+  if(enhanced){
+    sun.shadow.radius=1.65;
+    sun.shadow.normalBias=.023;
+    if(!matchMedia('(pointer:coarse)').matches&&renderer.capabilities.maxTextureSize>=4096)
+      sun.shadow.mapSize.set(4096,4096);
+  }
   scene.add(sun,sun.target,bounce);
   const trim=new T.CylinderGeometry(.089,.089,.015,32);
   const disk=new T.CylinderGeometry(.064,.064,.006,32);
@@ -158,7 +166,6 @@ export function lighting(renderer,scene,models,meta,M){
     glow(ground.root,6.29,1.42,7.68,.57,1.15);
     glow(ground.root,1.45,1.43,8.76,.52,1.12);
   }
-  const sky=skybox();
   // Bound the evening shader cost even when all three storeys are visible.
   // Prefer nearby rooms, retaining a small bias for already lit fixtures.
   const spot=lamps.filter(l=>l.point.isSpotLight);
@@ -176,6 +183,10 @@ export function lighting(renderer,scene,models,meta,M){
   }
   sky.selectLights=(camera,mode)=>{
 
+    if(enhanced){
+      const indoors=mode==='walk'||mode==='person';
+      renderer.toneMappingExposure=(indoors?1.52:1.21)+.24*sky.material.uniforms.dusk.value;
+    }
     sky.indirect?.(solarPosition?.hour,sky.material.uniforms.dusk.value,mode!=='plan');
     const distance=mode==='walk'?2:mode==='person'?5:Math.max(0,camera.position.y-1)/Math.max(.2,-camera.getWorldDirection(focus).y);
     camera.getWorldDirection(focus).multiplyScalar(distance).add(camera.position);
@@ -220,6 +231,12 @@ export function lighting(renderer,scene,models,meta,M){
       renderer.shadowMap.needsUpdate=true;
     }
     bounce.intensity=.18+.34*skylight;
+    if(enhanced){
+      // Align the filtered daylight panorama with the live sun without rebaking it.
+      scene.environmentRotation.y=Math.atan2(direction.x,direction.z)-Math.atan2(-.82,.5);
+      scene.environmentIntensity=.11+.29*skylight;
+      bounce.intensity=.14+.25*skylight;
+    }
     M.strip.emissiveIntensity=.52+3*t;
     bulb.emissiveIntensity=3.2*t;
     for(const {point,power} of lamps){

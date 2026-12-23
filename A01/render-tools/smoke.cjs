@@ -24,6 +24,13 @@ const path=require('node:path');
       await page.selectOption('#level',level);
       await photo(level);
     }
+    await page.selectOption('#level','ground');
+    await page.click('[data-mode=walk]');
+    await page.click('#settings');
+    await page.getByRole('button',{name:'Living space',exact:true}).click();
+    await photo('living');
+    await page.click('[data-mode=orbit]');
+    await page.selectOption('#level','upper');
     await page.click('#solar button');
     await page.locator('#solar input').fill('480');
     await page.click('#solar button');

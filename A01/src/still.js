@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 // Cache the finished, antialiased frame (including mirrors and glazing).
-// Only the small indirect-light buffer is sampled again as the view settles.
+// Cinematic averages four subpixel views before the remaining lighting samples.
 export function stillLighting(renderer){
   const toggle=document.createElement('button');
   toggle.id='trace';
@@ -17,11 +17,12 @@ export function stillLighting(renderer){
   const narrow=matchMedia('(max-width: 990px)');
   function place(){document.querySelector(narrow.matches?'aside':'nav').prepend(toggle)}
   place();narrow.addEventListener('change',place);
-  let frame=0,base,limit;
+  let frame=0,base,limit,current,view;
 
   toggle.onclick=()=>{
     mode=(mode+1)%3;
     label();
+    current?.dispose();current=null;
     if(!mode){
       base?.dispose();base=null;
       surface.dispose();indirect.dispose();
@@ -107,6 +108,36 @@ export function stillLighting(renderer){
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),trace);
   quad.frustumCulled=false;
   const camera=new T.Camera();
+  const blend=new T.ShaderMaterial({vertexShader,depthTest:false,
+    uniforms:{photo:uniforms.photo,current:{value:null},weight:{value:0}},
+    fragmentShader:`varying vec2 coord;
+      uniform sampler2D photo,current;
+      uniform float weight;
+      void main(){
+        vec3 a=texture2D(photo,coord).rgb,b=texture2D(current,coord).rgb;
+        gl_FragColor=vec4(sqrt(mix(a*a,b*b,weight)),1.);
+      }`});
+  const jitter=[[.375,.125],[-.125,-.375],[-.25,.25]];
+  function antialias(){
+    const {scene,cam,w,h}=view;
+    const projection=cam.projectionMatrix,original=projection.clone();
+    const [x,y]=jitter[frame-1];
+    try{
+      projection.elements[8]+=2*x/w;
+      projection.elements[9]+=2*y/h;
+      cam.projectionMatrixInverse.copy(projection).invert();
+      renderer.render(scene,cam);
+      renderer.copyFramebufferToTexture(current);
+    }finally{
+      projection.copy(original);
+      cam.projectionMatrixInverse.copy(original).invert();
+    }
+    blend.uniforms.current.value=current;
+    blend.uniforms.weight.value=1/(frame+1);
+    quad.material=blend;
+    renderer.render(quad,camera);
+    renderer.copyFramebufferToTexture(base);
+  }
   function capture(scene,cam,fast){
     frame=0;
     toggle.disabled=!cam.isPerspectiveCamera;
@@ -116,10 +147,15 @@ export function stillLighting(renderer){
     const {width:w,height:h}=renderer.domElement;
     if(!base||base.image.width!==w||base.image.height!==h){
       base?.dispose();
+      current?.dispose();current=null;
       base=new T.FramebufferTexture(w,h);
       uniforms.photo.value=base;
     }
     renderer.copyFramebufferToTexture(base);
+    if(mode===2&&!fast){
+      current??=new T.FramebufferTexture(w,h);
+      view={scene,cam,w,h};
+    }
     const budget=fast?80000:mode===1?180000:360000;
     const scale=Math.min(fast?.38:.65,Math.sqrt(budget/(w*h)));
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
@@ -146,6 +182,7 @@ export function stillLighting(renderer){
   }
   function refine(){
     if(!frame||frame>limit)return;
+    if(mode===2&&limit>1&&frame<=jitter.length)antialias();
     uniforms.sampleIndex.value=frame-1;
     quad.material=trace;
     renderer.setRenderTarget(indirect);
@@ -157,7 +194,7 @@ export function stillLighting(renderer){
       renderer.autoClear=clear;
       renderer.setRenderTarget(null);
     }
-    // Present four progressive previews, keeping intermediate samples offscreen.
+    // Present progressive previews, keeping intermediate samples offscreen.
     if(frame!==limit&&frame%3!==0){frame++;return}
     quad.material=composite;
     renderer.render(quad,camera);
