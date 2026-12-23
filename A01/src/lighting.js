@@ -176,6 +176,7 @@ export function lighting(renderer,scene,models,meta,M){
   }
   sky.selectLights=(camera,mode)=>{
 
+    sky.indirect?.(solarPosition?.hour,sky.material.uniforms.dusk.value,mode!=='plan');
     const distance=mode==='walk'?2:mode==='person'?5:Math.max(0,camera.position.y-1)/Math.max(.2,-camera.getWorldDirection(focus).y);
     camera.getWorldDirection(focus).multiplyScalar(distance).add(camera.position);
     prioritize(fills,3);

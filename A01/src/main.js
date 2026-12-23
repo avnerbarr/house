@@ -1,3 +1,4 @@
+import {indirect} from './indirect.js';
 import {planEditor} from './tools/planEditor.js';
 import {areaPanel} from './ui/areas.js';
 import {compact} from './compact.js';
@@ -48,6 +49,8 @@ async function start(){
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
   tools.editor=planEditor(canvas,cameras,models,data,items,['B','C'].includes(option)?option:'A');
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
+  if(option==='C'&&!new URLSearchParams(location.search).has('basic'))
+    sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight);
   function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
   window.addEventListener('resize',resize);resize();
   renderLoop(renderer,scene,cameras,tools,sky,option==='C');

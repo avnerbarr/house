@@ -5,7 +5,7 @@ Use main on origin. Start with git status -sb and git log -8 --oneline. Compare 
 - [x] Baseline with the open office and recreation basement. Three r170. All three geometry checks and Node suites passed. Inspected basement orbit and plan on macOS.
 - [x] 1. Pin r188, verify compatibility and retain a fallback.
 - [x] 2. Refine materials and surface detail.
-- [ ] 3. Bake HDR indirect lighting and light probes.
+- [x] 3. Bake HDR indirect lighting and light probes.
 - [ ] 4. Add dynamic SSGI and local reflections.
 - [ ] 5. Tune shadows, exposure and photographic output.
 - [ ] 6. Compare matched views and verify device fallbacks.
@@ -17,3 +17,6 @@ From A01 run npm ci --prefix render-tools and node build-court.cjs --compact. Se
 
 ### Step 2
 Mac offline checks passed on r188. C uses physical fabric and coated timber and marble. Plaster UVs follow wall dimensions. Other designs retain their previous materials.
+
+### Step 3
+Run node render-tools/bake.mjs from A01 after geometry or fixture changes. The offline bake approximates diffuse transport from visible window, skylight and evening sources with one local bounce. Projected 25 cm floor and ceiling maps plus a middle probe layer store RGB irradiance up to 4 in square-root encoding. Door openings are fixed for the bake. The time slider and evening change the blend. Direct sun stays live. Append ?basic to bypass the baked shader. Mac offline tests now include morning and evening. The Node suite checks bake freshness.

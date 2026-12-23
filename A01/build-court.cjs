@@ -1,9 +1,11 @@
 // Run from A01 with esbuild 0.25.12 and three 0.170.0 available.
 const fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
-const source=read('src/main.js').replace(/const \[data,items\][\s\S]*?\}\)\);/,
+const compact=process.argv.includes('--compact');
+const source=read('src/main.js')
+  .replace("import {indirect} from './indirect.js';",line=>compact?line:'const indirect=()=>{};').replace(/const \[data,items\][\s\S]*?\}\)\);/,
   ()=>'const data='+read('data/structure.json')+',items='+read('data/furniture.json')+';');
-const tools=process.argv.includes('--compact')?require('node:module').createRequire(__dirname+'/render-tools/package.json'):require;
+const tools=compact?require('node:module').createRequire(__dirname+'/render-tools/package.json'):require;
 const js=tools('esbuild').buildSync({
   stdin:{contents:source,resolveDir:__dirname+'/src'},bundle:true,minify:true,write:false,
   nodePaths:[require('node:path').resolve(tools.resolve('three'),'../../..')]

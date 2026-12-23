@@ -24,6 +24,14 @@ const path=require('node:path');
       await page.selectOption('#level',level);
       await photo(level);
     }
+    await page.click('#solar button');
+    await page.locator('#solar input').fill('480');
+    await page.click('#solar button');
+    await photo('morning');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.click('#lighting');
+    await photo('evening');
+    await page.click('#lighting');
     await page.click('[data-mode=plan]');
     await photo('plan');
     await page.click('[data-mode=orbit]');

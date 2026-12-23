@@ -12,7 +12,7 @@ export function telAvivSun(hour){
   const x=-cos(dec)*sin(angle);
   const y=sin(lat)*sin(dec)+cos(lat)*cos(dec)*cos(angle);
   const z=sin(lat)*cos(dec)*cos(angle)-cos(lat)*sin(dec);
-  return {x,y,z,altitude:Math.asin(y)/rad,azimuth:(Math.atan2(x,-z)/rad+360)%360};
+  return {hour,x,y,z,altitude:Math.asin(y)/rad,azimuth:(Math.atan2(x,-z)/rad+360)%360};
 }
 
 export function solarControls(setTime){
