@@ -44,6 +44,8 @@ async function start(){
   const enhanced=modern&&!new URLSearchParams(location.search).has('basic');
   const asset=name=>'./data/finishes/'+name;
   const bake=enhanced?(option==='D'?import('./irradianceD.js'):import('./irradiance.js')):null;
+  const details=enhanced&&option==='C';
+  const props=details?import('./builders/furnishings.js').then(m=>m.furnishings()):null;
   const photos=enhanced?loadFinishes(asset):null;
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
@@ -57,6 +59,7 @@ async function start(){
   ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
   phase('webgl');
   const models={},M=materials(data.materials,await photos);
+  M.props=await props;
   phase('materials');
   for(const level of data.meta.levels){
     const model=models[level]=structureBuilder(scene,data,level,M);

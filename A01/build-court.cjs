@@ -12,6 +12,7 @@ const source=read('src/main.js')
     }
     return 'const assets='+JSON.stringify(assets)+',asset=name=>assets[name];';
   })
+  .replace(/const props=.*;/,line=>compact&&!open?line:'const props=null;')
   .replace(/const bake=.*;/,compact?"const bake=import('./irradiance"+(open?'D':'')+".js');":"const bake=null;")
   .replace("import {indirect} from './indirect.js';",line=>compact?line:'const indirect=()=>{};').replace(/const \[data,items\][\s\S]*?\}\)\);/,
   ()=>'const data='+read('data/structure.json')+',items='+read('data/furniture.json')+';');

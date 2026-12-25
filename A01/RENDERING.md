@@ -75,3 +75,7 @@ Step 1 of 4. Offline, touch, basic and trace checks passed. On M3 Max the baseli
 ### Add Option D with open deck and porch cutbacks
 
 D uses its own daylight bake. All indoor room polygons match C. Offline desktop and touch checks passed on macOS.
+
+### Use shared dining chairs and potted plants in C
+
+CC0 meshes add 266 KiB. M3 Max median orbit interval stayed at 16.7 ms in both modes. One cold start measured 1071 ms. Offline desktop, touch and basic passed.

@@ -18,6 +18,11 @@ export function furnitureBuilder(root,items,M){
     g.rotation.y=rotationY;
     const mat=roomId==='kitchen'&&style.material==='oak'&&M.veneer?'veneer':style.material;
     if(position[1]===0&&builder!=='rug')contact(g,w,d,roomId==='living'&&['round','sofa'].includes(builder)?.016:.002);
+    if(M.props&&(builder==='plant'||(builder==='chair'&&roomId==='dining'))){
+      for(const {geometry,material} of M.props[builder])
+        mesh(g,geometry,material,0,0,0).scale.set(w,h,d);
+      continue;
+    }
     function part(m,x,y,z,a,b,c,r=.018){
       return mesh(g,new RoundedBoxGeometry(a,b,c,1,r),M[m],x,y,z);
     }
