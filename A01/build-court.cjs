@@ -3,6 +3,14 @@ const fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
 const compact=process.argv.includes('--compact');
 const source=read('src/main.js')
+  .replace("const asset=name=>'./data/finishes/'+name;",line=>{
+    if(!compact)return line;
+    const assets={};
+    for(const name of fs.readdirSync('data/finishes').sort()){
+      if(name.endsWith('.webp'))assets[name]='data:image/webp;base64,'+fs.readFileSync('data/finishes/'+name).toString('base64');
+    }
+    return 'const assets='+JSON.stringify(assets)+',asset=name=>assets[name];';
+  })
   .replace("import {indirect} from './indirect.js';",line=>compact?line:'const indirect=()=>{};').replace(/const \[data,items\][\s\S]*?\}\)\);/,
   ()=>'const data='+read('data/structure.json')+',items='+read('data/furniture.json')+';');
 const tools=compact?require('node:module').createRequire(__dirname+'/render-tools/package.json'):require;

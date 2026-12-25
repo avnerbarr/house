@@ -67,3 +67,7 @@ Realistic and Cinematic take two rays per refinement frame. A depth and normal g
 
 ### Step 10
 Checked the first-person entrance bench and door against the previous release. The bench uses a recessed timber backing and rounded edges, oriented grain and foot shading. Both tropical beds share a generated leaf texture. Mac Brave motion test on M3 Max had a median Realistic orbit interval of 16.7 ms, with zero new programs on House to Person. Trace, smoke, touch and basic checks passed. Safari has not been benchmarked for this change.
+
+### Use compressed photographic PBR maps for Design C finishes
+
+Step 1 of 4. Offline, touch, basic and trace checks passed. On M3 Max the baseline and new Realistic orbit both measured 16.7 ms median. Startup in these samples went from 994 to 735 ms. Basic and A/B retain the original procedural textures.

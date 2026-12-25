@@ -126,13 +126,37 @@ function edgeShade(){
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
   return new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false});
 }
-export function materials(presets){
-  const maps={}, result={};
+export async function loadFinishes(asset){
+  const loader=new T.TextureLoader();
+  const maps={};
+  await Promise.all(['wood','veneer','plaster','stone'].map(async kind=>{
+    const [map,roughnessMap,bumpMap]=await Promise.all(['diff','rough','disp'].map(async channel=>{
+      const t=await loader.loadAsync(asset(kind+'-'+channel+'.webp'));
+      t.wrapS=t.wrapT=T.RepeatWrapping;
+      t.repeat.setScalar({wood:1/2.4,veneer:1/1.83,plaster:1,stone:.5}[kind]);
+      t.anisotropy=4;
+      return t;
+    }));
+    map.colorSpace=T.SRGBColorSpace;
+    maps[kind]={map,roughnessMap,bumpMap,bumpScale:{wood:.003,veneer:.001,plaster:.001,stone:.008}[kind]};
+  }));
+  // Deck boards share image data with the interior floor, rotated across the joists.
+  maps.deck={...maps.wood};
+  for(const key of ['map','roughnessMap','bumpMap']){
+    maps.deck[key]=maps.wood[key].clone();
+    maps.deck[key].rotation=Math.PI/2;
+  }
+  return maps;
+}
+
+export function materials(presets,photos){
+  const maps=photos??{},result={};
   for(const [key,{texture,...opts}] of Object.entries(presets)){
     const kind=['wall','sand','sage'].includes(key)?'plaster':['stone','lawn'].includes(key)?key:texture;
     if(kind)Object.assign(opts,maps[kind]??=textureSet(kind));
     if(kind==='plaster')opts.roughness=.85;
     if(kind==='wood')opts.roughness=.55;
+    if(photos&&(kind==='wood'||kind==='deck'||kind==='stone'))opts.roughness=1;
     if(key==='tile')Object.assign(opts,{roughness:.35,color:0xe4ded4});
     if(key==='oak')opts.color=0xe1bd93;
     if(key==='metal')Object.assign(opts,{roughness:.32,metalness:.86,color:0x566063});
@@ -145,7 +169,7 @@ export function materials(presets){
     }else result[key]=new T.MeshStandardMaterial(opts);
   }
   if(result.marble){
-    result.veneer=new T.MeshStandardMaterial({color:0xc8986d,roughness:.46,...textureSet('veneer')});
+    result.veneer=new T.MeshStandardMaterial({color:0xc8986d,roughness:photos?.88:.46,...(maps.veneer??textureSet('veneer'))});
     result.joinery=result.veneer.clone();
     result.joinery.color.setHex(0xe1b489);
     result.battens=result.veneer.clone();

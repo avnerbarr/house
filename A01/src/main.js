@@ -7,7 +7,7 @@ import {batchDetails,renderLoop} from './rendering.js?v=suite2';
 import * as T from 'three';
 import {lighting} from './lighting.js?v=suite2';
 import {siteBuilder} from './builders/siteBuilder.js?v=suite2';
-import {materials} from './builders/materials.js';
+import {materials,loadFinishes} from './builders/materials.js';
 import {structureBuilder} from './builders/structureBuilder.js?v=suite2';
 import {furnitureBuilder} from './builders/furnitureBuilder.js?v=suite2';
 import {cameraManager} from './controls/cameraManager.js?v=dims1';
@@ -36,6 +36,8 @@ async function start(){
   }
   phase('model');
   const enhanced=option==='C'&&!new URLSearchParams(location.search).has('basic');
+  const asset=name=>'./data/finishes/'+name;
+  const photos=enhanced?loadFinishes(asset):null;
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.localClippingEnabled=true;
@@ -47,7 +49,7 @@ async function start(){
   const ground=new T.Mesh(new T.PlaneGeometry(150,150),new T.ShadowMaterial({opacity:.17}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
   phase('webgl');
-  const models={},M=materials(data.materials);
+  const models={},M=materials(data.materials,await photos);
   phase('materials');
   for(const level of data.meta.levels){
     const model=models[level]=structureBuilder(scene,data,level,M);
