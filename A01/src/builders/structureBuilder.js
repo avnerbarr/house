@@ -65,12 +65,16 @@ export function structureBuilder(parent,data,level,M){
       barrier([[left,top],[right,top]],'entry-guard');
       blocks.push([left,top,right,bottom]);
     }
-    const [,right,front,west]=rooms.find(r=>r.id==='loggia').vertices;
-    const corner=data.meta.roofs.upper.find(([x,z])=>x===right[0]&&z>right[1]);
-    barrier([corner,front,west],'terrace-rail');
     const balcony=rooms.find(r=>r.id==='balcony').vertices;
-    const terrace=rooms.find(r=>r.id==='loft').vertices;
-    barrier([...balcony.slice(4),terrace[0],terrace[1]],'rail');
+    if(data.meta.openTerraces){
+      barrier([...balcony.slice(4),balcony[0],balcony[1]],'rail');
+    }else{
+      const [,right,front,west]=rooms.find(r=>r.id==='loggia').vertices;
+      const corner=data.meta.roofs.upper.find(([x,z])=>x===right[0]&&z>right[1]);
+      barrier([corner,front,west],'terrace-rail');
+      const terrace=rooms.find(r=>r.id==='loft').vertices;
+      barrier([...balcony.slice(4),terrace[0],terrace[1]],'rail');
+    }
     const [[x,z],,[a,b]]=data.meta.void;
     blocks.push([x,z,a,b]);
   }

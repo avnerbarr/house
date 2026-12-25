@@ -1,8 +1,7 @@
 import * as T from 'three';
-import {atlas} from './irradiance.js';
 
 // Three projected lightmaps per storey. Interpolating in Y also lights moving objects.
-export function indirect(scene,models,materials,height){
+export function indirect(scene,models,materials,height,atlas){
   const {width,depth,hours,step,bytes}=atlas;
   const decode=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
   const raw=decode(bytes),indices=decode(atlas.indices),probes=decode(atlas.probes);

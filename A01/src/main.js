@@ -1,6 +1,7 @@
 import {indirect} from './indirect.js';
 import {planEditor} from './tools/planEditor.js';
 import {areaPanel} from './ui/areas.js';
+import {openTerraces} from './openTerraces.js';
 import {compact} from './compact.js';
 import {courtyard} from './courtyard.js';
 import {batchDetails,renderLoop} from './rendering.js?v=suite2';
@@ -28,21 +29,27 @@ async function start(){
     return response.json();
   }));
   const option=document.body.dataset.option??new URLSearchParams(location.search).get('option');
-  if(option==='B'||option==='C'){
+  const modern=option==='C'||option==='D';
+  if(option==='B'||modern){
     courtyard(data,items);
-    if(option==='C'){compact(data,items);areaPanel(data.rooms)}
+    if(modern){
+      compact(data,items);
+      if(option==='D')openTerraces(data,items);
+      areaPanel(data.rooms);
+    }
     document.title='Olive Court · Two Blocks '+option+'.01';
     document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; '+option+'.01</small>';
   }
   phase('model');
-  const enhanced=option==='C'&&!new URLSearchParams(location.search).has('basic');
+  const enhanced=modern&&!new URLSearchParams(location.search).has('basic');
   const asset=name=>'./data/finishes/'+name;
+  const bake=enhanced?(option==='D'?import('./irradianceD.js'):import('./irradiance.js')):null;
   const photos=enhanced?loadFinishes(asset):null;
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.localClippingEnabled=true;
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=option==='C'?T.PCFShadowMap:T.PCFSoftShadowMap;
+  renderer.shadowMap.type=modern?T.PCFShadowMap:T.PCFSoftShadowMap;
   const scene=new T.Scene();
   renderer.toneMapping=enhanced?T.AgXToneMapping:T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.05;
@@ -62,17 +69,17 @@ async function start(){
   phase('lighting');
   batchDetails(scene);
   phase('batch');
-  const cameras=cameraManager(canvas,scene,models,option==='C');
+  const cameras=cameraManager(canvas,scene,models,modern);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
-  tools.editor=planEditor(canvas,cameras,models,data,items,['B','C'].includes(option)?option:'A');
+  tools.editor=planEditor(canvas,cameras,models,data,items,['B','C','D'].includes(option)?option:'A');
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   phase('controls');
   if(enhanced)
-    sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight);
+    sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight,(await bake).atlas);
   function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
   window.addEventListener('resize',resize);resize();
   phase('probesAndResize');
-  renderLoop(renderer,scene,cameras,tools,sky,option==='C',startup);
+  renderLoop(renderer,scene,cameras,tools,sky,modern,startup);
 }
 start().catch(error=>{
   document.querySelector('#hint').textContent='Could not load model · '+error.message;

@@ -67,7 +67,7 @@ const path=require('node:path');
     await page.click('#trace');
     await page.waitForFunction(()=>document.querySelector('#trace').textContent.includes('✓'));
     await photo('still');
-    if(!file){
+    if(!file||file.endsWith('Olive-Court-D.html')){
       await page.click('#trace');
       assert.equal(await page.locator('#trace').textContent(),'Interactive');
       await page.click('[data-mode=person]');

@@ -3,6 +3,7 @@ import {strict as assert} from 'node:assert';
 import {atlas} from './src/irradiance.js';
 
 execFileSync(process.execPath,['render-tools/bake.mjs','--check'],{cwd:new URL('.',import.meta.url)});
+execFileSync(process.execPath,['render-tools/bake.mjs','--check','--open'],{cwd:new URL('.',import.meta.url)});
 const size=atlas.width*atlas.depth*9;
 const pixels=Buffer.from(atlas.bytes,'base64');
 assert.equal(pixels.length,size*12);

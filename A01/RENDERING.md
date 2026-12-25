@@ -71,3 +71,7 @@ Checked the first-person entrance bench and door against the previous release. T
 ### Use compressed photographic PBR maps for Design C finishes
 
 Step 1 of 4. Offline, touch, basic and trace checks passed. On M3 Max the baseline and new Realistic orbit both measured 16.7 ms median. Startup in these samples went from 994 to 735 ms. Basic and A/B retain the original procedural textures.
+
+### Add Option D with open deck and porch cutbacks
+
+D uses its own daylight bake. All indoor room polygons match C. Offline desktop and touch checks passed on macOS.

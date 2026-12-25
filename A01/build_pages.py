@@ -7,6 +7,7 @@ DESIGNS = [
     ("A", "Two Blocks", "Two-Blocks.html", "Two-Blocks.html"),
     ("B", "Olive Court", "Olive-Court.html", "Olive-Court.html"),
     ("C", "Olive Court Compact", "Olive-Court-C.html", "index.html"),
+    ("D", "Olive Court Open", "Olive-Court-D.html", "Olive-Court-D.html"),
 ]
 
 STYLE = """

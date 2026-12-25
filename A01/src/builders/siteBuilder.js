@@ -122,16 +122,18 @@ export function siteBuilder(models,meta,M){
     box(portico,M.strip,12.095,1.37,z,.012,2.43,.027);
   }
   box(portico,M.stone,11.96,2.49,8.18,.26,.43,1.62);
-  for(const x of [12.47,15.92]){
-    box(portico,M.stone,x,1.36,9.31,.34,2.72,.33);
-    box(portico,M.metal,x,.12,9.31,.38,.24,.37);
-    for(let i=-2;i<=2;i++)box(portico,M.walnut,x+i*.062,1.47,9.49,.043,2.46,.046);
-    ground.blocks.push([x-.19,9.12,x+.19,9.5]);
+  if(!meta.openTerraces){
+    for(const x of [12.47,15.92]){
+      box(portico,M.stone,x,1.36,9.31,.34,2.72,.33);
+      box(portico,M.metal,x,.12,9.31,.38,.24,.37);
+      for(let i=-2;i<=2;i++)box(portico,M.walnut,x+i*.062,1.47,9.49,.043,2.46,.046);
+      ground.blocks.push([x-.19,9.12,x+.19,9.5]);
+    }
+    box(portico,M.metal,14.04,2.69,9.49,4.56,.19,.31);
+    for(let i=0;i<26;i++)
+      box(portico,M.oak,11.94+i*.165,2.726,7.68,.115,.075,3.35);
+    for(const z of [6.44,9.01])box(portico,M.strip,14.04,2.681,z,3.8,.022,.035);
   }
-  box(portico,M.metal,14.04,2.69,9.49,4.56,.19,.31);
-  for(let i=0;i<26;i++)
-    box(portico,M.oak,11.94+i*.165,2.726,7.68,.115,.075,3.35);
-  for(const z of [6.44,9.01])box(portico,M.strip,14.04,2.681,z,3.8,.022,.035);
   const flowers=[0x9974ba,0xe4c7ff,0xf8edd7].map(color=>new T.MeshStandardMaterial({color}));
   for(const [a,b] of beds){
     for(let i=0;i<48;i++){
@@ -204,16 +206,20 @@ export function siteBuilder(models,meta,M){
     roofs.push(roof);
   }
   const accents=group(upper.root,'sunshades');
-  const [[leftEdge,backEdge],[rightEdge], [,lip]]=upper.rooms.find(r=>r.id==='loggia').vertices;
-  const center=(leftEdge+rightEdge)/2, span=rightEdge-leftEdge;
   const H=meta.defaultCeilingHeight;
-  // Slatted canopy spans the entrance. Its outer posts sit on the rail line.
-  for(const x of [leftEdge+.07,rightEdge-.07])
-    box(accents,M.metal,x,H/2,lip-.085,.115,H,.115);
-  box(accents,M.metal,center,H-.09,lip-.085,span,.18,.17);
-  for(let i=0;i<20;i++)
-    box(accents,M.walnut,leftEdge+(i+.5)*span/20,H-.078,(backEdge+lip-.17)/2,.082,.156,lip-backEdge-.17);
-  box(accents,M.walnut,center,-meta.slab-.016,(backEdge+lip)/2,span,.032,lip-backEdge);
+  const loggia=upper.rooms.find(r=>r.id==='loggia');
+  const rightEdge=loggia?.vertices[1][0]??meta.roofs.upper[3][0];
+  if(loggia){
+    const [[leftEdge,backEdge],,[,lip]]=loggia.vertices;
+    const center=(leftEdge+rightEdge)/2, span=rightEdge-leftEdge;
+    // Slatted canopy spans the entrance. Its outer posts sit on the rail line.
+    for(const x of [leftEdge+.07,rightEdge-.07])
+      box(accents,M.metal,x,H/2,lip-.085,.115,H,.115);
+    box(accents,M.metal,center,H-.09,lip-.085,span,.18,.17);
+    for(let i=0;i<20;i++)
+      box(accents,M.walnut,leftEdge+(i+.5)*span/20,H-.078,(backEdge+lip-.17)/2,.082,.156,lip-backEdge-.17);
+    box(accents,M.walnut,center,-meta.slab-.016,(backEdge+lip)/2,span,.032,lip-backEdge);
+  }
   // A projecting cap and a recessed dark band give the garden wing a separate roofline.
   const [,,[east,south]]=meta.roofs.upper;
   const wing=(rightEdge+east)/2;

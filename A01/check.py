@@ -8,18 +8,22 @@ from pathlib import Path
 
 data = json.loads(Path('data/structure.json').read_text())
 items = json.loads(Path('data/furniture.json').read_text())
-if '--court' in sys.argv or '--compact' in sys.argv:
+open_decks='--open' in sys.argv
+compact=open_decks or '--compact' in sys.argv
+if '--court' in sys.argv or compact:
     # Exercise the same layout transformation as the WebGL viewer.
     result = subprocess.run(
         ['node', '--input-type=module', '-e', """
             import fs from 'node:fs';
             import {courtyard} from './src/courtyard.js';
             import {compact} from './src/compact.js';
-            const [data,items,optionC]=JSON.parse(fs.readFileSync(0,'utf8'));
+            import {openTerraces} from './src/openTerraces.js';
+            const [data,items,optionC,optionD]=JSON.parse(fs.readFileSync(0,'utf8'));
             courtyard(data,items);
             if(optionC)compact(data,items);
+            if(optionD)openTerraces(data,items);
             console.log(JSON.stringify([data,items]));
-        """], input=json.dumps([data,items,'--compact' in sys.argv]), capture_output=True, text=True, check=True)
+        """], input=json.dumps([data,items,compact,open_decks]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
 rooms = {r['id']:r for r in data['rooms']}
 walls = {w['id']:w for w in data['walls']}
@@ -121,12 +125,20 @@ def inside(poly,x,z):
 
 slab=data['meta']['roofs']['ground']
 for room in rooms.values():
-    if room['level']=='ground' and (not room['outside'] or room['id']=='porch'):
+    if room['level']=='ground' and (not room['outside'] or (not open_decks and room['id']=='porch')):
         for x,z in room['vertices']:
             for dx,dz in [(.005,.005),(-.005,.005),(.005,-.005),(-.005,-.005)]:
                 if inside(room['vertices'],x+dx,z+dz):
                     assert inside(slab,x+dx,z+dz),room['id']
-assert inside(rooms['loggia']['vertices'],12.4,8)
+if open_decks:
+    assert not {'loggia','loft'}.intersection(rooms)
+    assert all(o['type']=='window' and o['sillHeight']>=.9 for o in data['openings'] if o['id'] in ('O32','terrace-slider'))
+    for point in [(2,2),(14,7),(12.5,8.5)]:
+        assert not inside(slab,*point)
+    for point in [(2,4),(13,5),(-1,7)]:
+        assert inside(slab,*point)
+else:
+    assert inside(rooms['loggia']['vertices'],12.4,8)
 if 'court' in data['meta']:
     assert inside(rooms['lounge']['vertices'],18,4)
     assert inside(rooms['guest']['vertices'],22,4)
@@ -148,7 +160,7 @@ for z in (walk,walk+pw,car,car+width):
 assert not any(o['wallId'] in boundary['sharedWall'] for o in data['openings'])
 basement_rooms={'open-basement','basement-stairs'}
 interior_walls=set()
-if '--compact' in sys.argv:
+if compact:
     basement_rooms.update(['mamad','laundry'])
     interior_walls={'mamad-south','mamad-entry','laundry-entry','laundry-back'}
 assert {w['id'] for w in walls.values() if w['level']=='basement' and w['type']!='exterior'}==interior_walls
@@ -163,7 +175,7 @@ for x,z in [(5,1),(23,6),(12,9),(2,9)]:
 # Suite, open entry and garden light well
 assert 'mother' not in rooms and 'W15' not in walls
 assert inside(rooms['master']['vertices'],18,4) and inside(rooms['master']['vertices'],20,4)
-assert inside(rooms['loft']['vertices'],2,1.8) and rooms['loft']['outside']
+if not open_decks: assert inside(rooms['loft']['vertices'],2,1.8) and rooms['loft']['outside']
 left,top,right,bottom=rooms['open-basement']['rooflight']
 for x in (left,right):
     for z in (top,bottom):
@@ -175,7 +187,7 @@ assert {i['builder'] for i in items if i['roomId']=='guest-wc'} >= {'toilet','ba
 assert inside(rooms['guest-wc']['vertices'],*rooms['guest-wc']['eye'])
 assert not inside(rooms['hall']['vertices'],*rooms['guest-wc']['eye'])
 
-if '--compact' in sys.argv:
+if compact:
     # Each panel footprint must sit on the upper roof clear of all openings.
     roof=data['meta']['roofs']['upper']
     holes=[r['rooflight'] for r in rooms.values() if r['level']=='upper' and 'rooflight' in r]

@@ -4,7 +4,7 @@ Extract the ZIP, open a terminal in the folder containing index.html and run
 
     python3 -m http.server 8000
 
-Open http://localhost:8000 in a WebGL 2 browser. The import map loads Three.js 0.188.0 for C and 0.170.0 for A and B with matching add-ons from jsDelivr. Internet access is needed for those modules. All model geometry, finishes and furniture come from local files. No package installation or build step is required.
+Open http://localhost:8000 in a WebGL 2 browser. The import map loads Three.js 0.188.0 for C and D and 0.170.0 for A and B with matching add-ons from jsDelivr. Internet access is needed for those modules. All model geometry, finishes and furniture come from local files. No package installation or build step is required.
 
 ## Suite and terrace revision
 
@@ -133,3 +133,9 @@ Press **P** or open **Rooms & finishes → Performance**. Switch between House a
 All times are milliseconds. Response is the browser navigation response end, measured from navigation start. Setup is click handling. First render includes CPU time submitting scene and shadow work and possible driver waits. New programs is the net change in Three.js program count. Next frame is the next animation callback after submission. GPU ready is the elapsed time from click until a nonblocking WebGL fence is observed complete, rounded up by polling on animation frames. It includes queueing, CPU work and polling delay. Neither figure measures actual display presentation. Frame intervals include idle gaps. The developer tools Performance timeline also receives house: measures for startup and mode submission.
 
 Run `node render-tools/trace.cjs` from A01 with the browser setup in RENDERING.md. Set TRACE to save a copy of the test trace. Use `--basic` to compare the fallback.
+
+## Option D
+
+Open Olive-Court-D.html or use ?option=D on the local server. D keeps C’s indoor rooms and side balcony. The upper terraces above the deck and porch and the entrance canopy are removed. The rooms still project over part of the outdoor areas. Fixed windows replace the two sliders facing the cutbacks.
+
+Run `python3 check.py --open` to check D. After geometry changes run `node render-tools/bake.mjs --open` and then `node build-court.cjs --open`.

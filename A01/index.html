@@ -4,7 +4,7 @@
 <link rel="icon" href="data:,"><title>Two Blocks · House study</title>
 <link rel="stylesheet" href="styles.css?v=dims1">
 <script id="libraries">
-const version=new URLSearchParams(location.search).get('option')==='C'?'0.188.0':'0.170.0';
+const version=['C','D'].includes(new URLSearchParams(location.search).get('option'))?'0.188.0':'0.170.0';
 const cdn='https://cdn.jsdelivr.net/npm/three@'+version+'/';
 const imports=document.createElement('script');
 imports.type='importmap';

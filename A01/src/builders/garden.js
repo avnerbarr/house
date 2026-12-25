@@ -127,8 +127,10 @@ export function summerGarden(ground,landscape,portico,canopy,meta,M){
       }
     });
   }
-  hang(portico,'porch-baskets',[[12.94,9.47],[15.45,9.47],[12.6,6.44]],2.6);
-  hang(canopy,'terrace-baskets',[[12.53,9.46],[15.54,9.46]],2.62);
+  if(!meta.openTerraces){
+    hang(portico,'porch-baskets',[[12.94,9.47],[15.45,9.47],[12.6,6.44]],2.6);
+    hang(canopy,'terrace-baskets',[[12.53,9.46],[15.54,9.46]],2.62);
+  }
   choice.onchange=()=>{
     const colors=palettes[choice.value].map(c=>new T.Color(c));
     patches.forEach(update=>update(colors));

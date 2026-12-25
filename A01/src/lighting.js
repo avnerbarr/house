@@ -126,11 +126,13 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     glow(exterior,x,.75,z,3.8,4);
     models.ground.blocks.push([x-.085,z-.085,x+.085,z+.085]);
   }
-  // Keep the brightest pool of light on the terrace, clear of the slider.
-  const porch=group(models.upper.root.getObjectByName('ceilings'),'terrace-light');
-  mesh(porch,trim,brass,14.145,2.66,7.78);
-  mesh(porch,globe,bulb,14.145,2.55,7.78).castShadow=false;
-  glow(models.upper.root,14.145,2.35,7.78,6.1,4.4);
+  if(!meta.openTerraces){
+    // Keep the brightest pool of light on the terrace, clear of the slider.
+    const porch=group(models.upper.root.getObjectByName('ceilings'),'terrace-light');
+    mesh(porch,trim,brass,14.145,2.66,7.78);
+    mesh(porch,globe,bulb,14.145,2.55,7.78).castShadow=false;
+    glow(models.upper.root,14.145,2.35,7.78,6.1,4.4);
+  }
   for(const model of Object.values(models)){
     for(const item of model.furniture.children){
       if(item.userData.builder==='lamp')glow(item,0,1.36,0,3.1,3.6);
@@ -140,11 +142,13 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
   const daylight=new T.PointLight(0xd9efff,7,5,2);
   daylight.position.set((l+r)/2,2.66,(t+b)/2);
   models.basement.root.add(daylight);
-  const portico=models.ground.root.getObjectByName('portico');
-  for(const x of [12.6,15.5]){
-    mesh(portico,trim,brass,x,2.67,8.2);
-    mesh(portico,disk,bulb,x,2.66,8.2);
-    glow(portico,x,2.43,8.2,7,4.6);
+  if(!meta.openTerraces){
+    const portico=models.ground.root.getObjectByName('portico');
+    for(const x of [12.6,15.5]){
+      mesh(portico,trim,brass,x,2.67,8.2);
+      mesh(portico,disk,bulb,x,2.66,8.2);
+      glow(portico,x,2.43,8.2,7,4.6);
+    }
   }
   // Cool light at glass and skylights, warmer bounce from interior finishes.
   // Keep only three nearby fills active regardless of the number of windows.
