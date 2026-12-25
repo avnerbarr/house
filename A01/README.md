@@ -139,3 +139,9 @@ Run `node render-tools/trace.cjs` from A01 with the browser setup in RENDERING.m
 Open Olive-Court-D.html or use ?option=D on the local server. D keeps C’s indoor rooms and side balcony. The upper terraces above the deck and porch and the entrance canopy are removed. The rooms still project over part of the outdoor areas. Fixed windows replace the two sliders facing the cutbacks.
 
 Run `python3 check.py --open` to check D. After geometry changes run `node render-tools/bake.mjs --open` and then `node build-court.cjs --open`.
+
+## Option E
+
+Open Olive-Court-E.html or use ?option=E. The front one-bedroom unit has a private door off the driveway and shares the existing pedestrian gate. Its 46.98 m² net area is included in the ground-floor total. The main house's primary suite replaces the upper guest suite and linen room. The walk-in closet opens off the en suite.
+
+Run `python3 check.py --unit` and `node build-court.cjs --unit`. E uses interactive rendering without a lighting bake.

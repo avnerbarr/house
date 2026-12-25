@@ -6,9 +6,12 @@ export function areas(rooms){
   const named=(...ids)=>sum(r=>ids.includes(r.id));
   const ground=indoor('ground'),upper=indoor('upper');
   const stairs=named('ground-stairs','upper-stairs');
+  const unit=named('unit-living','unit-bedroom','unit-bath');
   return [
     ['Above ground incl. stairs',ground+upper],
-    ['Ground floor',ground],['Upper floor',upper],
+    ['Ground floor',ground],
+    ...(unit?[['Of which driveway unit',unit]]:[]),
+    ['Upper floor',upper],
     ['Of which stairs',stairs],['Above ground excl. stairs',ground+upper-stairs],
     ['Basement incl. stairs',indoor('basement')],
     ['Open basement',named('open-basement')],['Proposed Mamad',named('mamad')],

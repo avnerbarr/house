@@ -17,14 +17,29 @@ const path=require('node:path');
     if(basic)url.search='basic';
     await page.goto(url.href);
     page.setDefaultTimeout(15000);
+    const unit=await page.locator('body[data-option=E]').count();
     async function photo(name){
       await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
-      if(!touch&&!basic&&await page.locator('#trace').isEnabled()&&
+      if(!unit&&!touch&&!basic&&await page.locator('#trace').isEnabled()&&
         (await page.locator('#trace').textContent()).startsWith('Realistic'))
         await page.waitForFunction(()=>document.querySelector('#trace').textContent.includes('✓'));
       assert.deepEqual(errors,[]);
       assert.equal(await page.locator('canvas').first().evaluate(c=>c.getContext('webgl2').isContextLost()),false);
       if(process.env.SHOTS)await page.screenshot({path:path.join(process.env.SHOTS,name+'.jpg'),quality:93});
+    }
+    if(unit){
+      await page.click('[data-mode=plan]');
+      for(const level of ['ground','upper']){
+        await page.selectOption('#level',level);
+        await photo(level);
+      }
+      await page.selectOption('#level','ground');
+      await page.click('[data-mode=walk]');
+      await page.click('#settings');
+      await page.getByRole('button',{name:'Unit · Living & kitchen',exact:true}).click();
+      await photo('unit');
+      console.log('Offline driveway unit plans and room view passed');
+      return;
     }
     await page.locator('#trace').waitFor({state:'attached'});
     if(touch||basic){

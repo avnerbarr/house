@@ -8,6 +8,7 @@ DESIGNS = [
     ("B", "Olive Court", "Olive-Court.html", "Olive-Court.html"),
     ("C", "Olive Court Compact", "Olive-Court-C.html", "index.html"),
     ("D", "Olive Court Open", "Olive-Court-D.html", "Olive-Court-D.html"),
+    ("E", "Olive Court Driveway Unit", "Olive-Court-E.html", "Olive-Court-E.html"),
 ]
 
 STYLE = """

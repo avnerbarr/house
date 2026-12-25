@@ -31,7 +31,7 @@ export function hingedDoor(frame,o,t,M,blocks){
       box(leaf,M.chrome,width-.19,1.06,side*.096,.23,.034,.045);
       continue;
     }
-    if(o.id==='O04'){
+    if(o.id==='O04'||o.id==='unit-entry'){
       for(let i=0;i<12;i++){
         const x=(i+.5)*width/12;
         if(M.joinery)timber(leaf,M.joinery,x,height/2,side*.023,width/12-.008,height-.04,.014,i);

@@ -1,6 +1,7 @@
 import {indirect} from './indirect.js';
 import {planEditor} from './tools/planEditor.js';
 import {areaPanel} from './ui/areas.js';
+import {drivewayUnit} from './drivewayUnit.js';
 import {openTerraces} from './openTerraces.js';
 import {compact} from './compact.js';
 import {courtyard} from './courtyard.js';
@@ -29,19 +30,21 @@ async function start(){
     return response.json();
   }));
   const option=document.body.dataset.option??new URLSearchParams(location.search).get('option');
-  const modern=option==='C'||option==='D';
+  const unit=option==='E';
+  const modern=option==='C'||option==='D'||unit;
   if(option==='B'||modern){
     courtyard(data,items);
     if(modern){
       compact(data,items);
-      if(option==='D')openTerraces(data,items);
+      if(option==='D'||unit)openTerraces(data,items);
+      if(unit)drivewayUnit(data,items);
       areaPanel(data.rooms);
     }
     document.title='Olive Court · Two Blocks '+option+'.01';
     document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; '+option+'.01</small>';
   }
   phase('model');
-  const enhanced=modern&&!new URLSearchParams(location.search).has('basic');
+  const enhanced=modern&&!unit&&!new URLSearchParams(location.search).has('basic');
   const asset=name=>'./data/finishes/'+name;
   const bake=enhanced?(option==='D'?import('./irradianceD.js'):import('./irradiance.js')):null;
   const details=enhanced&&option==='C';
@@ -74,7 +77,7 @@ async function start(){
   phase('batch');
   const cameras=cameraManager(canvas,scene,models,modern);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
-  tools.editor=planEditor(canvas,cameras,models,data,items,['B','C','D'].includes(option)?option:'A');
+  tools.editor=planEditor(canvas,cameras,models,data,items,['B','C','D','E'].includes(option)?option:'A');
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   phase('controls');
   if(enhanced)
@@ -82,7 +85,7 @@ async function start(){
   function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
   window.addEventListener('resize',resize);resize();
   phase('probesAndResize');
-  renderLoop(renderer,scene,cameras,tools,sky,modern,startup);
+  renderLoop(renderer,scene,cameras,tools,sky,modern&&!unit,startup);
 }
 start().catch(error=>{
   document.querySelector('#hint').textContent='Could not load model · '+error.message;
