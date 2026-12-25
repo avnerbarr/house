@@ -36,7 +36,8 @@ export function furnitureBuilder(root,items,M){
     function counter(height){
       const hasSink=builder==='island'||builder==='basin';
       const body=height-(hasSink?.18:.04);
-      part(mat,0,body/2,0,w-.015,body,d-.044);
+      const overhang=style.overhang??0;
+      part(mat,0,body/2,overhang/2,w-.015,body,d-.044-overhang);
       if(!hasSink)part(roomId==='kitchen'&&M.marble?'marble':'ceramic',0,height-.02,0,w,.04,d);
       else{
         for(const sign of [-1,1]){

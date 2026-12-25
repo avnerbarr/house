@@ -288,6 +288,14 @@ if compact:
         doors={o['id']:o for o in data['openings'] if o['type']=='door'}
         assert doors['unit-entry']['wallId']=='W09' and doors['unit-entry']['width']>=1
         assert doors['closet-door']['wallId']=='guest-store'
+        assert doors['O13']['wallId']=='W20'
+        assert [o['id'] for o in data['openings'] if o['wallId']=='W19']==['unit-bedroom-door']
+        assert 2.6 < walls['W19']['start'][1]+doors['unit-bedroom-door']['offset'] < 3
+        island=bounds(fittings['unit-island'])
+        assert island[1]-bounds(fittings['unit-kitchen'])[3]>=1
+        assert island[0]-bounds(fittings['unit-fridge'])[2]>=.95
+        assert footprint(walls['W19'])[0]-island[2]>=1
+        assert sum(i['builder']=='stool' and i['roomId']=='unit-living' for i in items)==2
         # Check a clear approach across the drive and through the open front door.
         entry=doors['unit-entry']
         x=walls['W09']['start'][0]+entry['offset']+entry['width']/2
