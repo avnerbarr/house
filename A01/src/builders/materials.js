@@ -189,6 +189,7 @@ export function materials(presets,photos,details){
   result.glass=new T.MeshStandardMaterial({color:0xd5eeef,roughness:.1,metalness:.08,envMapIntensity:1.55,
     transparent:true,opacity:.18,depthWrite:false});
   if(details){
+    result.hardware=result.metal;
     result.glass.metalness=0;
     result.glass.roughness=.055;
     // Use the existing environment reflection, keeping paired panes clear head-on.

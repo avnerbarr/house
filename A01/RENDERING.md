@@ -83,3 +83,7 @@ CC0 meshes add 266 KiB. M3 Max median orbit interval stayed at 16.7 ms in both m
 ### Improve C glazing with angle-dependent reflections
 
 Use existing environment specular and lower paired-pane opacity head-on. No extra render pass. M3 Max median 16.7 ms, Person 46 ms, no new programs on switch. Offline desktop, touch and basic passed.
+
+### Detail C door hardware and foyer bench joints
+
+C now has beveled pulls, hinges, lock plates and recessed bench supports. Mac M3 Max offline Brave measured 773 ms startup, 29.9 ms Person, 16.7 ms median orbit in both modes. Desktop, emulated touch and basic passed. All four C visual steps complete. D remains at ce03847.

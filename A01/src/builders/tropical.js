@@ -36,7 +36,9 @@ export function entranceCourt(ground,M,bedZ){
   underSeat.material=underSeat.material.clone();
   underSeat.material.opacity=.4;
   for(const z of [4.94,6.48]){
-    const foot=box(court,M.stone,12.15,.2,z,.42,.4,.18);
+    const height=M.hardware?.38:.4;
+    const foot=box(court,M.stone,12.15,height/2,z,.42,height,.18);
+    if(M.hardware)box(court,M.hardware,12.15,.389,z,.39,.018,.145);
     const uv=foot.geometry.attributes.uv;
     for(let i=0;i<uv.count;i++)uv.setXY(i,.05+uv.getX(i)*.42,.05+uv.getY(i)*.4);
     contact(court,.48,.24,.002).position.set(12.15,.002,z);

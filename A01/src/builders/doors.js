@@ -1,5 +1,6 @@
 import {animate} from '../motion.js';
 import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {box,group,mesh,timber} from './materials.js';
 
 export function hingedDoor(frame,o,t,M,blocks){
@@ -17,6 +18,12 @@ export function hingedDoor(frame,o,t,M,blocks){
   leaf.position.set(start?.04:s-.04,0,sign*(t/2+.004));
   const steel=o.id==='mamad-door';
   box(leaf,steel?M.metal:M.walnut,width/2,.01+height/2,0,width,height,steel?.06:.033);
+  if(M.hardware&&!steel){
+    for(const y of [.2,height/2,height-.18]){
+      mesh(leaf,new T.CylinderGeometry(.009,.009,.095,12),M.chrome,0,y,.018);
+      box(leaf,M.chrome,.016,y,.018,.03,.083,.003);
+    }
+  }
   for(const side of [-1,1]){
     if(steel){
       box(leaf,M.sage,width/2,height/2,side*.034,width-.087,height-.092,.008);
@@ -31,7 +38,11 @@ export function hingedDoor(frame,o,t,M,blocks){
         else box(leaf,M.oak,x,height/2,side*.023,width/12-.008,height-.04,.014);
       }
       for(const y of [.57,1.66])box(leaf,M.metal,width-.12,y,side*.064,.035,.035,.075);
-      box(leaf,M.metal,width-.12,1.115,side*.1,.034,1.14,.036);
+      if(M.hardware){
+        for(const y of [.57,1.66])
+          mesh(leaf,new T.CylinderGeometry(.031,.031,.007,20),M.hardware,width-.12,y,side*.034).rotation.x=Math.PI/2;
+        mesh(leaf,new RoundedBoxGeometry(.034,1.14,.036,1,.005),M.hardware,width-.12,1.115,side*.1);
+      }else box(leaf,M.metal,width-.12,1.115,side*.1,.034,1.14,.036);
       continue;
     }
     for(const [bottom,top] of [[.105,.85],[.98,height-.09]]){
@@ -43,7 +54,11 @@ export function hingedDoor(frame,o,t,M,blocks){
     const x=width-.066;
     mesh(leaf,new T.CylinderGeometry(.033,.033,.012,24),M.chrome,x,1.02,side*.025).rotation.x=Math.PI/2;
     box(leaf,M.chrome,x,1.02,side*.05,.019,.019,.048);
-    box(leaf,M.chrome,x-.055,1.02,side*.075,.131,.022,.022);
+    if(M.hardware){
+      mesh(leaf,new RoundedBoxGeometry(.131,.022,.022,1,.006),M.chrome,x-.055,1.02,side*.075);
+      mesh(leaf,new T.CylinderGeometry(.026,.026,.01,20),M.chrome,x,.925,side*.023).rotation.x=Math.PI/2;
+      box(leaf,M.hardware,x,.925,side*.029,.004,.017,.003);
+    }else box(leaf,M.chrome,x-.055,1.02,side*.075,.131,.022,.022);
   }
   const arc=Array.from({length:33},(_,i)=>{
     const angle=i*Math.PI/64;
