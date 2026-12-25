@@ -79,3 +79,7 @@ D uses its own daylight bake. All indoor room polygons match C. Offline desktop 
 ### Use shared dining chairs and potted plants in C
 
 CC0 meshes add 266 KiB. M3 Max median orbit interval stayed at 16.7 ms in both modes. One cold start measured 1071 ms. Offline desktop, touch and basic passed.
+
+### Improve C glazing with angle-dependent reflections
+
+Use existing environment specular and lower paired-pane opacity head-on. No extra render pass. M3 Max median 16.7 ms, Person 46 ms, no new programs on switch. Offline desktop, touch and basic passed.

@@ -58,7 +58,7 @@ async function start(){
   const ground=new T.Mesh(new T.PlaneGeometry(150,150),new T.ShadowMaterial({opacity:.17}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
   phase('webgl');
-  const models={},M=materials(data.materials,await photos);
+  const models={},M=materials(data.materials,await photos,details);
   M.props=await props;
   phase('materials');
   for(const level of data.meta.levels){

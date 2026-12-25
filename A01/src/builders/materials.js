@@ -149,7 +149,7 @@ export async function loadFinishes(asset){
   return maps;
 }
 
-export function materials(presets,photos){
+export function materials(presets,photos,details){
   const maps=photos??{},result={};
   for(const [key,{texture,...opts}] of Object.entries(presets)){
     const kind=['wall','sand','sage'].includes(key)?'plaster':['stone','lawn'].includes(key)?key:texture;
@@ -188,6 +188,18 @@ export function materials(presets,photos){
   // A transmissive pane forces a second opaque scene pass, even at rest.
   result.glass=new T.MeshStandardMaterial({color:0xd5eeef,roughness:.1,metalness:.08,envMapIntensity:1.55,
     transparent:true,opacity:.18,depthWrite:false});
+  if(details){
+    result.glass.metalness=0;
+    result.glass.roughness=.055;
+    // Use the existing environment reflection, keeping paired panes clear head-on.
+    result.glass.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+        float grazing = pow(1.0 - saturate(dot(normal,geometryViewDir)), 5.0);
+        diffuseColor.a = mix(0.085, 0.68, grazing);
+        outgoingLight = totalDiffuse * (0.65 - 0.58 * grazing) + totalSpecular / diffuseColor.a;
+        #include <opaque_fragment>`);
+    };
+  }
   return result;
 }
 export function group(parent,id){
