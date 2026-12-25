@@ -177,7 +177,7 @@ for x,z in [(5,1),(23,6),(12,9),(2,9)]:
 
 # Suite, open entry and garden light well
 assert 'mother' not in rooms and 'W15' not in walls
-front_room=rooms['unit-living' if unit else 'master']
+front_room=rooms['unit-bedroom' if unit else 'master']
 assert inside(front_room['vertices'],18,4) and inside(front_room['vertices'],20,4)
 if not open_decks: assert inside(rooms['loft']['vertices'],2,1.8) and rooms['loft']['outside']
 left,top,right,bottom=rooms['open-basement']['rooflight']
@@ -279,39 +279,53 @@ if compact:
         unit_rooms={'unit-bedroom','unit-living','unit-bath'}
         net=sum(map(area,unit_rooms))
         assert 46 < net < 50
-        print(f'Driveway unit net area {net:.2f} m²')
+        print(f'Front unit net area {net:.2f} m²')
         assert all(rooms[k]['level']=='ground' for k in unit_rooms)
         assert not any(o['wallId'] in {'W16','wardrobe-end'} for o in data['openings'])
         for o in data['openings']:
             if o['wallId']=='W17':
                 assert walls['W17']['start'][0]+o['offset']+o['width']<=walls['W16']['start'][0]
         doors={o['id']:o for o in data['openings'] if o['type']=='door'}
-        assert doors['unit-entry']['wallId']=='W09' and doors['unit-entry']['width']>=1
+        assert doors['unit-entry']['wallId']=='W10' and doors['unit-entry']['width']>=1
         assert doors['closet-door']['wallId']=='guest-store'
         assert doors['O13']['wallId']=='W20'
         assert [o['id'] for o in data['openings'] if o['wallId']=='W19']==['unit-bedroom-door']
-        assert 2.6 < walls['W19']['start'][1]+doors['unit-bedroom-door']['offset'] < 3
+        assert 3.05 < walls['W19']['start'][1]+doors['unit-bedroom-door']['offset'] < 3.4
         island=bounds(fittings['unit-island'])
         assert island[1]-bounds(fittings['unit-kitchen'])[3]>=1
-        assert island[0]-bounds(fittings['unit-fridge'])[2]>=.95
-        assert footprint(walls['W19'])[0]-island[2]>=1
+        fridge=bounds(fittings['unit-fridge'])
+        assert island[1]-fridge[3]>=.85
+        assert fridge[1]>=bounds(fittings['unit-pantry'])[3]
+        assert fridge[2]+.95 < bounds(fittings['unit-return'])[0]
+        assert island[0]-footprint(walls['W19'])[2]>=1
         assert sum(i['builder']=='stool' and i['roomId']=='unit-living' for i in items)==2
-        # Check a clear approach across the drive and through the open front door.
+        # Direct approach from the pedestrian gate and clear opening to the patio.
         entry=doors['unit-entry']
-        x=walls['W09']['start'][0]+entry['offset']+entry['width']/2
-        assert entry['swingDirection']=='start-'
-        assert inside(drive,x,7.7) and inside(front_room['vertices'],x,5)
-        path=[(x-.42,3.9,x+.42,8.2),(x,7.3,25.34,8.15),
-              (24.48,walk+.1,25.34,8.15),(25,walk+.1,30.19,walk+pw-.1)]
+        slider=next(o for o in data['openings'] if o['id']=='unit-slider')
+        assert slider['wallId']=='W10' and slider['type']=='sliding' and slider['stackAt']=='start'
+        assert slider['sillHeight']==0 and slider['width']/2>=1
+        facade=walls['W10']['start'][1]
+        z=facade+entry['offset']+entry['width']/2
+        assert entry['swingDirection']=='end+' and math.isclose(z,walk+pw/2)
+        exit_z=facade+slider['offset']+.75*slider['width']
+        patio=rooms['unit-patio']
+        assert inside(drive,25,z) and inside(patio['vertices'],25,exit_z)
+        assert patio['outside'] and 9<area('unit-patio')<10
+        assert all(not inside(patio['vertices'],x,v) for x,v,h in data['meta']['trees']+data['meta']['cypresses'])
+        assert {i['builder'] for i in items if i['roomId']=='unit-patio'} >= {'sofa','round'}
+        for v in (z,exit_z):
+            assert inside(rooms['unit-living']['vertices'],23,v)
+        path=[(23.08,z-.43,30.19,z+.43),(23.08,exit_z-.43,25.63,exit_z+.43),
+              (23.08,exit_z,24.04,z)]
         for i in items:
-            if i['roomId'] in {'drive','unit-living'}:
+            if i['roomId'] in {'drive','unit-living','unit-patio'}:
                 assert not any(overlaps(bounds(i),zone) for zone in path),i['id']
         assert {'bed','island','fridge','hob','sofa','shower','toilet','basin','washer'} <= {
             i['builder'] for i in items if i['roomId'] in unit_rooms}
         assert fittings['unit-dryer']['position'][1]==fittings['unit-washer']['dimensions'][1]
     else:
         assert 'walk-in' not in rooms and area('closet') > 9
-    assert inside(front_room['vertices'],19.25,1.28)
+    assert inside(rooms['unit-bath' if unit else 'master']['vertices'],19.25,1.28)
     assert walls['W17']['end']==[17.55,2.19]
     assert not any(o['id']=='dressing-suite' for o in data['openings'])
     assert {'closet-door','laundry-door'} <= {o['id'] for o in data['openings']}

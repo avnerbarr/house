@@ -142,6 +142,6 @@ Run `python3 check.py --open` to check D. After geometry changes run `node rende
 
 ## Option E
 
-Open Olive-Court-E.html or use ?option=E. The front one-bedroom unit has a private door off the driveway and shares the existing pedestrian gate. Its 46.98 m² net area is included in the ground-floor total. The main house's primary suite replaces the upper guest suite and linen room. The walk-in closet opens off the en suite.
+Open Olive-Court-E.html or use ?option=E. The front one-bedroom unit faces the shared pedestrian gate. Its living room and kitchen open through sliding doors onto a 9.47 m² patio with a slatted pergola. The bedroom leads to the bathroom and laundry. The unit’s 46.96 m² net indoor area is included in the ground-floor total. The main house's primary suite replaces the upper guest suite and linen room. The walk-in closet opens off the en suite.
 
 Run `python3 check.py --unit` and `node build-court.cjs --unit`. E uses interactive rendering without a lighting bake.

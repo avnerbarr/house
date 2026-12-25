@@ -12,6 +12,22 @@ export function siteBuilder(models,meta,M){
   const landscape=group(ground.root,'landscape');
   const [left,back,right,front]=meta.site;
   const enclosure=boundary(ground,meta,M);
+  const patio=ground.rooms.find(r=>r.id==='unit-patio');
+  let pergola;
+  if(patio){
+    const [[x,z],,[right,end]]=patio.vertices;
+    const span=right-x,depth=end-z;
+    pergola=group(ground.root,'unit-pergola');
+    for(const v of [z+.12,end-.12]){
+      const u=right-.14;
+      box(pergola,M.metal,u,1.22,v,.1,2.44,.1);
+      ground.blocks.push([u-.05,v-.05,u+.05,v+.05]);
+      box(pergola,M.metal,x+span/2,2.51,v,span,.14,.1);
+    }
+    const slats=group(pergola,'unit-shade');
+    for(let i=0;i<17;i++)
+      box(slats,M.oak,x+(i+.5)*span/17,2.64,z+depth/2,.1,.12,depth);
+  }
   const privacy=planting(ground,meta);
   const greens=[0x739651,0x66894d,0x456b43,0x8faa59].map(color=>new T.MeshStandardMaterial({color,flatShading:true}));
   const foliage=new T.IcosahedronGeometry(1,1);
@@ -286,6 +302,7 @@ export function siteBuilder(models,meta,M){
     if(grove)grove.visible=site&&mode!=='plan'&&!spread;
     if(entryGarden)entryGarden.scale.y=mode==='plan'?.12:1;
     portico.visible=assembled&&!spread;
+    if(pergola)pergola.visible=portico.visible;
     neighbors.visible=assembled&&!spread;
     ground.root.getObjectByName('basement-skylight').visible=site&&!spread;
     accents.visible=assembled&&!spread;

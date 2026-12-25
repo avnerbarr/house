@@ -10,13 +10,14 @@ export function areas(rooms){
   return [
     ['Above ground incl. stairs',ground+upper],
     ['Ground floor',ground],
-    ...(unit?[['Of which driveway unit',unit]]:[]),
+    ...(unit?[['Of which front unit',unit]]:[]),
     ['Upper floor',upper],
     ['Of which stairs',stairs],['Above ground excl. stairs',ground+upper-stairs],
     ['Basement incl. stairs',indoor('basement')],
     ['Open basement',named('open-basement')],['Proposed Mamad',named('mamad')],
     ['Laundry',named('laundry')],['Basement stairs',named('basement-stairs')],
-    ['Outdoor terraces & balcony',named('porch','deck','loggia','loft','balcony')],
+    ['Outdoor terraces & balcony',named('porch','deck','loggia','loft','balcony','unit-patio')],
+    ...(unit?[['Front unit patio',named('unit-patio')]]:[]),
     ['Entrance courtyard & deck',named('porch','deck')],
     ['Upper terraces',named('loggia','loft')],['Balcony',named('balcony')],
     ['Open courtyard (separate)',named('court')]

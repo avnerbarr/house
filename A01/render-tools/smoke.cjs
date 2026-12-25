@@ -38,7 +38,13 @@ const path=require('node:path');
       await page.click('#settings');
       await page.getByRole('button',{name:'Unit · Living & kitchen',exact:true}).click();
       await photo('unit');
-      console.log('Offline driveway unit plans and room view passed');
+      await page.click('#settings');
+      await page.getByRole('button',{name:'Unit · Garden patio',exact:true}).click();
+      await photo('patio');
+      await page.click('#settings');
+      await page.getByRole('button',{name:'Driveway',exact:true}).click();
+      await photo('front');
+      console.log('Offline front unit plans, kitchen and patio passed');
       return;
     }
     await page.locator('#trace').waitFor({state:'attached'});
