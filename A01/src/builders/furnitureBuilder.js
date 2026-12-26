@@ -78,6 +78,18 @@ export function furnitureBuilder(root,items,M){
         }
         break;
       }
+      case 'coatRack':{
+        const back=-d/2+.025;
+        for(let i=0;i<10;i++)part(mat,(i-4.5)*w/10,h/2,back,w/10-.008,h,.045,.005);
+        for(const y of [.12,.45])part('walnut',0,y,0,w,.045,d,.008);
+        for(const side of [-1,1])part('walnut',side*(w/2-.022),.24,0,.044,.46,d,.006);
+        for(const x of [-.36,-.12,.12,.36]){
+          part('metal',x,1.61,back+.09,.023,.025,.15,.006);
+          part('metal',x,1.64,back+.155,.025,.08,.026,.006);
+          cylinder('oak',x,1.69,back+.155,.024,.025);
+        }
+        break;
+      }
       case 'bed':
         part('walnut',0,.155,0,w,.31,d,.04);
         part('linen',0,h/2,-d/2+.05,w,h,.1,.045);

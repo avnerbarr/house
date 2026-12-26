@@ -35,7 +35,7 @@ export function stepped(data,items){
   room('drive').vertices.splice(5,3,[14.64,10.75],[14.64,8.5],[17.34,8.5]);
   const courtEdge=[[14.64,8.5],[14.64,5.1],[9.55,5.1]];
   meta.roofs.ground=[[3.89,0],[24.44,0],[24.44,8.7],[17.34,8.7],[17.34,8.5],
-    ...courtEdge,[9.55,7.86],[4.24,7.86],[4.24,7.5],
+    [14.64,8.5],[14.64,5.5],[9.55,5.5],[9.55,7.86],[4.24,7.86],[4.24,7.5],
     [-1.6667,7.5],[-1.6667,4.8168],[-.2833,4.8168],[-.2833,2.54],[3.89,2.54]];
   meta.roofs.upper=[[3.89,0],[24.44,0],[24.44,7.12],[17.64,7.12],[17.64,8.5],
     ...courtEdge,[9.55,7.5],[-.2833,7.5],[-.2833,2.54],[3.89,2.54]];
@@ -60,9 +60,9 @@ export function stepped(data,items){
   outside('kitchen-step',4.39,7.2,4.39,7.56);
   line('W05',4.24,7.71,9.55,7.71);
   door('O03').offset=1.05;
-  line('W06',9.4,5.1,9.4,7.56);
-  line('W07',9.25,4.95,14.94,4.95);
-  outside('entry-side',14.79,5.1,14.79,8.2);
+  line('W06',9.4,5.5,9.4,7.56);
+  line('W07',9.25,5.35,14.64,5.35);
+  outside('entry-side',14.79,4.8,14.79,8.2);
   outside('stair-end',14.64,8.35,17.34,8.35);
   walls.splice(walls.indexOf(wall('W13')),1);
   wall('W08').start[1]=4.8;
@@ -71,11 +71,11 @@ export function stepped(data,items){
   Object.assign(door('O04'),{wallId:'W07',offset:1.11,width:1.44,height:2.58,swingDirection:'start+',grand:true});
   Object.assign(door('O05'),{wallId:'W07',offset:2.61,width:.42,sillHeight:.08,height:2.5});
   Object.assign(door('O06'),{offset:3.18,width:2.06,stackAt:'end'});
-  set('porch',rect(9.55,5.1,14.64,9.7),[11.08,7.63],[11.08,2.1]);
+  set('porch',rect(9.55,5.5,14.64,9.7),[11.08,7.63],[11.08,2.1]);
   meta.flowerBeds[1][1]=9.45;
   meta.entryBedX=13.57;
   meta.entryBedZ=7.64;
-  meta.entryBenchShift=.69;
+  meta.entryBenchShift=1.03;
   meta.court=[11.83,.3,14.83,3.5];
   set('court',rect(...meta.court),[12.32,3.05],[13.52,1.42]);
   line('court-west',11.68,.3,11.68,3.6);
@@ -91,9 +91,11 @@ export function stepped(data,items){
   line('W16',17.49,3.2,17.49,4.8);
   set('guest-wc',rect(14.93,.3,17.34,3.1),[15.54,2.05],[16.71,.74]);
   move('guest-toilet',16.97,1.12);
-  set('hall',[[11.83,3.6],[14.93,3.6],[14.93,3.2],[17.34,3.2],[17.34,4.8],[11.83,4.8]],
+  set('hall',[[9.25,3.6],[14.93,3.6],[14.93,3.2],[17.34,3.2],[17.34,4.8],[14.64,4.8],[14.64,5.2],[9.25,5.2]],
     [13.42,4],[18.82,4]);
-  Object.assign(room('hall'),{name:'Entrance hall',clearWidth:1.2});
+  Object.assign(room('hall'),{name:'Entrance hall',clearWidth:1.6});
+  items.push({id:'entry-coats',roomId:'hall',builder:'coatRack',position:[9.82,0,5.01],
+    rotationY:Math.PI,dimensions:[.96,1.92,.36],style:{material:'oak'}});
   openings.push({...door('wc-door'),id:'unit-link',wallId:'W16',offset:.35,width:.9,swingDirection:'end-'});
 
   wall('W02').end[1]=2.8;
@@ -113,7 +115,7 @@ export function stepped(data,items){
   item('deck-table-34').rotationY=Math.PI/2;
   move('deck-plant-35',.35,1.44);
   // Restore the lounge along the shared wall and use the previous stair bay for dining.
-  set('living',[[4.2375,.3],[11.53,.3],[11.53,3.6],[11.83,3.6],[11.83,4.8],
+  set('living',[[4.2375,.3],[11.53,.3],[11.53,3.6],[9.25,3.6],[9.25,4.8],
     [6,4.8],[6,4.1],[4.2375,4.1]],[10.74,3.43],[7.51,1.68]);
   Object.assign(room('living'),{openToAbove:true,rooflight:room('upper-stairs').rooflight});
   delete room('upper-stairs').rooflight;
@@ -165,10 +167,11 @@ export function stepped(data,items){
   door('guest-front').offset-=1.1;
   line('W52',17.49,7.12,17.49,8.2);
   for(const id of ['entry-side','stair-end'])walls.push({...wall(id),id:'upper-'+id,level:'upper'});
+  wall('upper-entry-side').start=[14.79,5.1];
   wall('upper-stair-end').end=[17.64,8.35];
   for(const level of ['ground','upper']){
     const prefix=level==='upper'?'upper-':'';
-    openings.push({...door('O32'),id:level+'-stair-court',wallId:prefix+'entry-side',offset:.19,width:2.72,sillHeight:.24,height:2.32},
+    openings.push({...door('O32'),id:level+'-stair-court',wallId:prefix+'entry-side',offset:level==='ground'?.89:.19,width:level==='ground'?2.32:2.72,sillHeight:.24,height:2.32},
       {...door('O32'),id:level+'-stair-view',wallId:prefix+'stair-end',offset:.5,width:2,sillHeight:.24,height:2.32});
   }
   Object.assign(door('O33'),{offset:.12,width:1.13});

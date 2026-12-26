@@ -177,12 +177,12 @@ if stepped:
     assert math.isclose(right,footprint(walls['W08'])[0])
     assert not any(o['wallId']=='W08' for o in data['openings'])
     for roof in data['meta']['roofs'].values():
-        assert not any(inside(roof,x,z) for x in [9.56,10.5,11.82,14.63] for z in [5.11,6,7.49,8.1])
+        assert not any(inside(roof,x,z) for x in [9.56,10.5,11.82,14.63] for z in [5.51,6,7.49,8.1])
     for level in ('ground','upper'):
         assert level+'-gallery' not in rooms
         for side in ('court','view'):
             assert any(o['id']==level+'-stair-'+side and o['type']=='window' for o in data['openings'])
-    assert math.isclose(area('porch'),5.09*4.60)
+    assert math.isclose(area('porch'),5.09*4.20)
     assert math.isclose(area('dining'),3.25*2.76)
     assert math.isclose(rooms['porch']['vertices'][2][1]-footprint(walls['stair-end'])[3],1.2)
     for level in data['meta']['levels']:
@@ -201,7 +201,7 @@ if stepped:
     assert math.isclose(footprint(walls['entry-side'])[2],left)
     assert doors['O04']['wallId']=='W07'
     entry_x=walls['W07']['start'][0]+doors['O04']['offset']+doors['O04']['width']/2
-    for name,z in [('porch',6),('living',4)]:
+    for name,z in [('porch',6),('hall',4)]:
         assert inside(rooms[name]['vertices'],entry_x,z)
     assert doors['unit-link']['wallId']=='W16' and doors['unit-link']['type']=='door'
     if suite:
@@ -211,7 +211,10 @@ if stepped:
         assert math.isclose(area('unit-dressing'),3.35*3.6)
     else:
         assert doors['unit-entry']['wallId']=='W10'
-    assert math.isclose(footprint(walls['W07'])[1]-footprint(walls['ground-glass'])[3],1.2)
+    assert math.isclose(footprint(walls['W07'])[1]-footprint(walls['ground-glass'])[3],1.6)
+    rack=bounds(next(i for i in items if i['id']=='entry-coats'))
+    assert rack[2]<entry_x-doors['O04']['width']/2 and rack[3]<footprint(walls['W07'])[1]
+    assert inside(rooms['hall']['vertices'],entry_x,5.19)
     for name,x,z in [('kitchen',2,3.55),('living',6,1.4),('dining',7.16,6),
                      ('hall',17,4),('unit-foyer' if suite else 'unit-living',18,4),('guest-wc',16,2.95)]:
         assert inside(rooms[name]['vertices'],x,z) and inside(slab,x,z)
