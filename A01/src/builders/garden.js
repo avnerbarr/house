@@ -93,7 +93,7 @@ export function summerGarden(ground,landscape,portico,canopy,meta,M){
         sprig(x,.53+.25*rand(),10.16+.18*rand(),.058+.035*rand(),Math.floor(x*1.8+rand()*.6)%3);
       }
     }
-    for(const x of [13.38,14.45]){
+    for(const x of [13.38,meta.entryBedX??14.45]){
       const z=x===13.38?1.42:meta.entryBedZ;
       for(let i=0;i<54;i++){
         const a=i*turn/54;

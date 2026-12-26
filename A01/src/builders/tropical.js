@@ -18,37 +18,44 @@ export function tropical(ground,M){
   return garden;
 }
 
-export function entranceCourt(ground,M,bedZ,benchShift=0){
+export function entranceCourt(ground,M,{entryBedZ:bedZ,entryBedX:bedX=14.45,entryBenchShift:benchShift=0,stepped}){
   const court=group(ground.root,'entrance-court');
   court.position.z=benchShift;
   // The palm bed sits below the canopy. Keep 1.23 m along the hall slider.
   const bed=group(court,'entry-palms');
-  bed.position.set(14.45,0,bedZ-benchShift);
+  bed.position.set(bedX,0,bedZ-benchShift);
   bed.scale.set(.83,1,.76);
   box(bed,M.stone,0,.19,0,1.78,.38,1.56);
   box(bed,M.walnut,0,.385,0,1.66,.02,1.44);
   plantBed(bed,M,true);
-  ground.blocks.push([13.71,bedZ-.6,15.19,bedZ+.6]);
+  ground.blocks.push([bedX-.74,bedZ-.6,bedX+.74,bedZ+.6]);
 
   // A slatted seat and backrest face the palms from the solid foyer wall.
-  const underSeat=contact(court,.64,2.05,.001);
+  const seat=group(court,'entry-bench');
+  const underSeat=contact(seat,.64,2.05,.001);
   underSeat.position.x=12.13;
   underSeat.position.z=5.71;
   underSeat.material=underSeat.material.clone();
   underSeat.material.opacity=.4;
   for(const z of [4.94,6.48]){
     const height=M.hardware?.38:.4;
-    const foot=box(court,M.stone,12.15,height/2,z,.42,height,.18);
-    if(M.hardware)box(court,M.hardware,12.15,.389,z,.39,.018,.145);
+    const foot=box(seat,M.stone,12.15,height/2,z,.42,height,.18);
+    if(M.hardware)box(seat,M.hardware,12.15,.389,z,.39,.018,.145);
     const uv=foot.geometry.attributes.uv;
     for(let i=0;i<uv.count;i++)uv.setXY(i,.05+uv.getX(i)*.42,.05+uv.getY(i)*.4);
-    contact(court,.48,.24,.002).position.set(12.15,.002,z);
+    contact(seat,.48,.24,.002).position.set(12.15,.002,z);
   }
-  for(let i=0;i<6;i++)timber(court,M.joinery,11.93+i*.088,.43,5.71,.077,.065,1.97,i);
-  box(court,M.walnut,11.863,.84,5.71,.018,1.49,1.856);
-  for(let i=0;i<19;i++)timber(court,M.battens,11.9,.84,4.81+i*.1,.055,1.5,.065,i);
-  box(court,M.strip,11.92,1.54,5.71,.026,.022,1.88);
-  ground.blocks.push([11.83,4.72+benchShift,12.44,6.7+benchShift]);
+  for(let i=0;i<6;i++)timber(seat,M.joinery,11.93+i*.088,.43,5.71,.077,.065,1.97,i);
+  box(seat,M.walnut,11.863,.84,5.71,.018,1.49,1.856);
+  for(let i=0;i<19;i++)timber(seat,M.battens,11.9,.84,4.81+i*.1,.055,1.5,.065,i);
+  box(seat,M.strip,11.92,1.54,5.71,.026,.022,1.88);
+  if(stepped){
+    // Turn the seat against the short return, outside the entrance path.
+    seat.rotation.y=-Math.PI/2;
+    seat.scale.z=.75;
+    seat.position.set(12.64+5.71*.75,0,8.32-11.83-benchShift);
+    ground.blocks.push([11.89,8.32,13.39,8.93]);
+  }else ground.blocks.push([11.83,4.72+benchShift,12.44,6.7+benchShift]);
   return court;
 }
 

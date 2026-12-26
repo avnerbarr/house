@@ -31,7 +31,7 @@ for(const design of ['A','B','C','D','E','F','G','H']){
       }
     }
     const {report,groups}=areas(data);
-    assert.equal(report[0][1].toFixed(2),'246.91');
+    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),['257.79','144.24','113.55']);
     assert.equal(groups[1][1].reduce((n,[,v])=>n+v,0).toFixed(2),'51.60');
   }
   if(design==='G'){

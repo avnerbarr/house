@@ -167,9 +167,14 @@ if stepped:
     assert math.isclose(footprint(walls['W29'])[1]-footprint(walls['terrace-front'])[3],1.2)
     assert all(rooms[k]['level']=='ground' for k in ('unit-bedroom','unit-living','unit-bath'))
     assert not any(o['wallId'] in ('W16','wardrobe-end') for o in data['openings'])
+    for name,x,z in [('kitchen',2,3.55),('dining',8,7.4),('entry',12.5,7.9)]:
+        assert inside(rooms[name]['vertices'],x,z) and inside(slab,x,z)
+        assert not any(inside(r['vertices'],x,z) for r in rooms.values() if r['level']=='ground' and r['id']!=name)
+    assert data['meta']['entryBedX']-.74-footprint(walls['W06'])[2]>=1.1
     # H has no projecting light well. Check the entire basement against the stepped ground outline.
     footprint_h=[(3.949,0),(11.83,0),(11.83,2.6),(14.83,2.6),(14.83,0),(24.44,0),
-                 (24.44,8.7),(17.34,8.7),(17.34,5.5),(11.83,5.5),(11.83,7.5),(0,7.5),(0,3.8),(3.949,3.8)]
+                 (24.44,8.7),(17.34,8.7),(17.34,5.5),(13.45,5.5),(13.45,8.32),(11.53,8.32),
+                 (11.53,7.86),(4.24,7.86),(4.24,7.5),(0,7.5),(0,2.8),(3.949,2.8)]
     for r in rooms.values():
         if r['level']!='basement': continue
         xs,zs=map(sorted,zip(*r['vertices'],*footprint_h))

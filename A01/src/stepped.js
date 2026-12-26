@@ -1,5 +1,5 @@
 import {lot} from './plot.js';
-// H starts with F's party-wall stairs. The rear wing is 7.50 m across, the street wing 8.70 m.
+// H starts with F's party-wall stairs. The rear wing starts at 7.50 m, the street wing 8.70 m.
 export function stepped(data,items){
   const {meta,rooms,walls,openings}=data;
   const find=list=>id=>list.find(o=>o.id===id);
@@ -33,7 +33,8 @@ export function stepped(data,items){
   room('drive').vertices.splice(1,4,[29.98,4.18],[29.56,12.22],[23.55,11.98],[23.55,10.75]);
   for(const i of items)if(i.builder==='car')i.position[0]=27.32;
   meta.roofs.ground=[[3.89,0],[24.44,0],[24.44,8.7],[17.34,8.7],[17.34,7.12],[16.24,7.12],
-    [16.24,5.95],[11.83,5.95],[11.83,7.5],[-1.6667,7.5],[-1.6667,4.8168],[-.2833,4.8168],[-.2833,2.54],[3.89,2.54]];
+    [16.24,5.95],[13.45,5.95],[13.45,8.32],[11.53,8.32],[11.53,7.86],[4.24,7.86],[4.24,7.5],
+    [-1.6667,7.5],[-1.6667,4.8168],[-.2833,4.8168],[-.2833,2.54],[3.89,2.54]];
   meta.roofs.upper=[[3.89,0],[24.44,0],[24.44,7.12],[16.24,7.12],[16.24,5.95],[11.83,5.95],
     [11.83,7.5],[-.2833,7.5],[-.2833,2.54],[3.89,2.54]];
   meta.solarRows=[[1.56,3.91,8],[1.56,6.14,8],...meta.solarRows.slice(2)];
@@ -49,27 +50,51 @@ export function stepped(data,items){
   move('unit-rug',21.36,7.25);
   item('unit-rug').dimensions[2]=2.15;
 
-  line('W05',0,7.35,11.83,7.35);
-  wall('W06').end[1]=7.2;
+  // Three ground-only additions. Keep the step returns clear of the kitchen window.
+  function outside(id,x,z,u,v){
+    walls.push({...wall('W05'),id,start:[x,z],end:[u,v]});
+  }
+  outside('garden-side',0,7.35,4.24,7.35);
+  outside('kitchen-step',4.39,7.2,4.39,7.56);
+  line('W05',4.24,7.71,11.53,7.71);
+  door('O03').offset=1.05;
+  outside('entry-step',11.68,7.56,11.68,8.02);
+  outside('entry-side',11.53,8.17,13.45,8.17);
+  line('W06',13.3,5.5,13.3,8.02);
+  line('W07',13.15,5.35,17.64,5.35);
+  door('O06').offset=.44;
   door('O05').width=.29;
-  set('entry',rect(9.43,5.2,11.53,7.2),[10.82,6.23],[10.4,3.1]);
-  wall('W02').end[1]=3.8;
-  line('W03',0,3.95,4.2375,3.95);
-  line('W04',.15,4.1,.15,7.2);
-  door('O01').width=3.3;
+  set('entry',[[9.43,5.2],[13.15,5.2],[13.15,8.02],[11.83,8.02],[11.83,7.56],[9.43,7.56]],
+    [12.27,6.23],[10.4,3.1]);
+  set('porch',[[13.45,5.5],[17.34,5.5],[17.34,7.12],[16.16,7.12],[16.16,9.5],[11.83,9.5],
+    [11.83,8.32],[13.45,8.32]],[14.49,6.15],[11.7,6.18]);
+  meta.entryBedX=15.35;
+  wall('W02').end[1]=2.8;
+  line('W03',0,2.95,4.2375,2.95);
+  line('W04',.15,3.1,.15,7.2);
+  door('O01').width=2.3;
   door('O02').width=2.9;
-  set('deck',rect(0,.2,3.949,3.8),[3.3,3.3],[1,1.8]);
+  set('deck',rect(0,.2,3.949,2.8),[3.42,2.31],[1,1.4]);
+  move('deck-sofa-31',2.27,1.5);
+  move('deck-sofa-32',.61,1);
+  move('deck-sofa-33',.61,2);
+  move('deck-table-34',1.44,1.5);
+  move('deck-plant-35',2.98,.57);
   set('living',[[4.2375,.3],[8.54,.3],[8.54,3.9],[11.53,3.9],[11.53,2.9],[11.83,2.9],
     [11.83,5.2],[9.43,5.2],[9.43,4.7],[6.74,4.7],[6.74,4.1],[4.2375,4.1]],[8.2,4.32],[6,1.3]);
   move('living-sofa-2',6.62,2.79);
   move('living-round-5',6.49,1.78);
-  set('kitchen',rect(.3,4.1,6.74,7.2),[5.7,4.54],[2.55,6.8]);
+  set('kitchen',[[.3,3.1],[4.2375,3.1],[4.2375,4.1],[6.74,4.1],[6.74,7.56],
+    [4.54,7.56],[4.54,7.2],[.3,7.2]],[5.7,4.54],[2.55,6.8]);
   room('kitchen').lights=[[3.14,5.18],[1.6,6.3],[5.45,5.7]];
   for(const i of items.filter(i=>i.roomId==='kitchen'))i.position[2]-=2;
+  move('kitchen-cabinet-8',1.68,3.41);
+  item('kitchen-cabinet-8').rotationY=0;
+  move('kitchen-cabinet-186',4.91,7.18);
   move('kitchen-island-11',3.12,5.17);
   move('kitchen-stool-12',2.74,4.48);
   move('kitchen-stool-13',3.52,4.48);
-  set('dining',rect(6.74,4.7,9.43,7.2),[9.33,4.6],[8.12,6]);
+  set('dining',rect(6.74,4.7,9.43,7.56),[9.33,4.6],[8.12,6]);
   Object.assign(room('dining'),{name:'Dining for six',openToAbove:true});
   meta.diningCenter=[8.12,6.13];
   move('kitchen-table-187',8.12,6.13,1.92);

@@ -64,8 +64,8 @@ export function plotView(data){
   <g stroke-dasharray=".32 .18">${poly(envelope,'none','#267347',.13)}</g>
   ${line(origin,end,'#c85b25','stroke-dasharray=".35 .15"')}
   ${checks.map(({point,foot})=>line(point,foot,'#17483a','marker-start="url(#tip)" marker-end="url(#tip)"')).join('')}
-  ${label(22.39,2.3,'Unit')}${label(6.3,2.05,'Living')}${label(3.5,6,'Kitchen')}${label(13.4,1.6,'Court',.49)}
-  ${label(9.9,2,'Stairs',.46)}${label(14,7.8,'Entry')}${label(-6,2,'Garden')}
+  ${label(22.39,2.3,'Unit')}${label(6.3,2.05,'Living')}${label(3.5,5.5,'Kitchen')}${label(13.4,1.6,'Court',.49)}
+  ${label(9.9,2,'Stairs',.46)}${label(11.44,6.45,'Entry')}${label(-6,2,'Garden')}
   ${label(6,13.27,'Outer side  ·  '+dist(front,rear).toFixed(2)+' m',.7)}
   <g transform="translate(31.8 6) rotate(90)">${label(0,0,'HaNeviim  ·  '+dist(origin,front).toFixed(2)+' m',.68)}</g>
   <g transform="translate(-18.6 4.8) rotate(-90)">${label(0,0,'Rear ≈ '+dist(end,rear).toFixed(2)+' m')}</g>

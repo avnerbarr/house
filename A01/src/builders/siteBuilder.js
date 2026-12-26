@@ -159,7 +159,7 @@ export function siteBuilder(models,meta,M){
       mesh(landscape,foliage,flowers[i%3],x,h+.075,z).scale.set(.058,.13,.058);
     }
   }
-  const entryGarden=meta.tropical&&entranceCourt(ground,M,meta.entryBedZ,meta.entryBenchShift);
+  const entryGarden=meta.tropical&&entranceCourt(ground,M,meta);
   const tree=meta.court&&(meta.tropical?tropical:olive)(ground,M);
   const upperTree=tree?.clone();
   if(upperTree){
