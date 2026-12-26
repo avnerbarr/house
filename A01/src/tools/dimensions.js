@@ -62,8 +62,10 @@ export function planSpans(data,level){
   const walls=data.walls.filter(w=>w.level===level);
   if(data.meta.stepped){
     // Measure to the stair threshold and deck edge without building walls there.
-    const [left,top,right]=data.meta.stairs.opening;
-    walls.push({start:[left,top],end:[right,top],thickness:0});
+    const [left,top,right,bottom]=data.meta.stairs.opening;
+    walls.push({start:[left,top],end:[right,top],thickness:0},
+      {start:[left,top],end:[left,bottom],thickness:0});
+    if(level==='upper')walls.push({start:[right,top],end:[right,walls.find(w=>w.id==='W51').start[1]],thickness:0});
     if(level==='ground'){
       const [,,end,start]=data.rooms.find(r=>r.id==='porch').vertices;
       walls.push({start,end,thickness:0});

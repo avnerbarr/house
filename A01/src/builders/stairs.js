@@ -68,15 +68,15 @@ export function buildStairs(root,level,meta,M,blocks){
       [left,turn,left,rear],[left,rear,toe,rear]);
     return {left,right,middle,start,turn,end,rise,count,wallReturn};
   }
-  if(level!=='upper'){
+  if(level!=='upper'&&!meta.stepped){
     box(stairs,M.metal,middle,rise,end+.042,right-left,rise*2,.035);
     for(let i=0;i<31;i++){
       const x=left+(i+.5)*(right-left)/31;
       box(stairs,M.walnut,x,rise,end+.012,.047,rise*2,.028);
       if(i%6===3)box(stairs,M.strip,x+.035,rise,end+.018,.012,rise*2-.14,.014);
     }
-    flight(1);
   }
+  if(level!=='upper')flight(1);
   if(level!=='basement')flight(-1);
   if(level==='upper'){
     box(stairs,M.metal,middle,-.101,start-.017,right-left,.202,.033);
@@ -87,7 +87,7 @@ export function buildStairs(root,level,meta,M,blocks){
   if(level==='ground'){
     box(stairs,M.metal,middle,-.101,start-.017,right-left,.202,.033);
     // Continue the kitchen partition alongside the descending flight to its landing.
-    box(stairs,M.wall,left-.05,-rise/2,(start+end)/2,.1,rise,end-start);
+    if(!meta.stepped)box(stairs,M.wall,left-.05,-rise/2,(start+end)/2,.1,rise,end-start);
     slope(stairs,M.strip,left+.006,.85-rise/2,.012,.022,-1);
   }
   if(level==='basement')blocks.push([left,start,middle,start]);

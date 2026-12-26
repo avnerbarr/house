@@ -168,15 +168,24 @@ if stepped:
     assert 'entryVoid' not in data['meta'] and 'entry' not in rooms
     stairs=data['meta']['stairs']
     left,start,right,end=stairs['opening']
-    assert [left,start,right,end]==[13.54,4.8,15.94,8.2]
+    assert [left,start,right,end]==[14.94,4.8,17.34,8.2]
     assert math.isclose(end-start-stairs['run'],1.2)
     assert math.isclose((right-left)/2,1.2)
+    assert 'reading' not in rooms and math.isclose(area('bed2'),5.68*3.26)
+    assert math.isclose(right,footprint(walls['W08'])[0])
+    assert not any(o['wallId']=='W08' for o in data['openings'])
+    for roof in data['meta']['roofs'].values():
+        assert not any(inside(roof,x,z) for x in [9.56,10.5,11.82,13.23] for z in [5.11,6,7.49,8.1])
+    for level in ('ground','upper'):
+        assert math.isclose(area(level+'-gallery'),1.4*3.4)
+        for side in ('court','view'):
+            assert any(o['id']==level+'-stair-'+side and o['type']=='window' for o in data['openings'])
     assert math.isclose(area('porch'),3.69*4.60)
     assert math.isclose(area('dining'),3.25*2.76)
     assert math.isclose(rooms['porch']['vertices'][2][1]-footprint(walls['stair-end'])[3],1.2)
     for level in data['meta']['levels']:
-        assert inside(rooms[level+'-stairs']['vertices'],14.74,6)
-        assert not any(inside(r['vertices'],14.74,6) for r in rooms.values() if r['level']==level and not r['id'].endswith('-stairs'))
+        assert inside(rooms[level+'-stairs']['vertices'],16.14,6)
+        assert not any(inside(r['vertices'],16.14,6) for r in rooms.values() if r['level']==level and not r['id'].endswith('-stairs'))
         for i in items:
             if rooms[i['roomId']]['level']==level:
                 assert not overlaps(bounds(i),(left,start-1.2,right,end)),i['id']
@@ -198,7 +207,7 @@ if stepped:
         assert not any(inside(r['vertices'],x,z) for r in rooms.values() if r['level']=='ground' and r['id']!=name)
     # H has no projecting light well. Check the entire basement against the stepped ground outline.
     footprint_h=[(3.949,0),(11.83,0),(11.83,3.3),(14.83,3.3),(14.83,0),(24.44,0),
-                 (24.44,8.7),(17.34,8.7),(17.34,5.1),(16.24,5.1),(16.24,8.5),(13.24,8.5),
+                 (24.44,8.7),(17.34,8.7),(17.34,8.5),(13.24,8.5),
                  (13.24,5.1),(9.55,5.1),(9.55,7.86),(4.24,7.86),(4.24,7.5),(0,7.5),(0,2.8),(3.949,2.8)]
     for r in rooms.values():
         if r['level']!='basement': continue
@@ -209,7 +218,7 @@ if stepped:
                 if u>x and v>z and inside(r['vertices'],*point): assert inside(footprint_h,*point),r['id']
     for i in items:
         if rooms[i['roomId']]['level']=='upper':
-            assert not overlaps(bounds(i),(2.45,2.64,8.35,3.84)),i['id']
+            assert not overlaps(bounds(i),(2.45,2.64,9.35,3.84)),i['id']
         if rooms[i['roomId']]['level']=='basement':
             assert not overlaps(bounds(i),(9.43,3.6,17.64,4.8)),i['id']
     sys.exit(0)

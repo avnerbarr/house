@@ -125,7 +125,7 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
   }
   glow(models.ground.root,dx,1.68,dz,3.4,3.1);
   const exterior=group(models.ground.root.getObjectByName('landscape'),'garden-lights');
-  for(const [x,z] of [[-4.72,4.6],[-4.72,9.38],[14.6,7.51],[20.7,9.72],[29.95,6.74]]){
+  for(const [x,z] of [[-4.72,4.6],[-4.72,9.38],meta.stepped?[11.35,8.74]:[14.6,7.51],[20.7,9.72],[29.95,6.74]]){
     mesh(exterior,new T.CylinderGeometry(.072,.096,.72,16),M.metal,x,.32,z);
     mesh(exterior,new T.CylinderGeometry(.07,.07,.16,16),bulb,x,.76,z).castShadow=false;
     mesh(exterior,trim,M.metal,x,.845,z);
