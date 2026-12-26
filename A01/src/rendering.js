@@ -66,12 +66,41 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact,startup){
   });
   window.addEventListener('keydown',e=>{if(!compact||e.code!=='KeyP')dirty=true});
   const touch=compact&&matchMedia('(pointer:coarse)').matches;
+  const hd=document.querySelector('#hd'),png=document.querySelector('#png');
+  if(png)png.onclick=()=>{
+    const ratio=(3840+.01)/Math.max(innerWidth,innerHeight);
+    const previous=renderer.getPixelRatio();
+    const output=document.createElement('canvas');
+    try{
+      renderer.setPixelRatio(ratio);
+      renderer.render(scene,cameras.camera);
+      tools.update(ratio);
+      const source=renderer.domElement,dimensions=document.querySelector('#dimensions');
+      output.width=source.width;output.height=source.height;
+      const ctx=output.getContext('2d');
+      ctx.drawImage(source,0,0);
+      if(!dimensions.hidden)ctx.drawImage(dimensions,0,0,output.width,output.height);
+      const variant=document.querySelector('#suite').ariaPressed==='true'?'suite':'unit';
+      const filename='H-'+variant+'-'+document.querySelector('#level').value+'-'+cameras.mode+'.png';
+      output.toBlob(blob=>{
+        if(!blob){png.textContent='Export failed · Retry';return}
+        const link=document.createElement('a');
+        link.download=filename;link.href=URL.createObjectURL(blob);link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      });
+    }finally{
+      renderer.setPixelRatio(previous);
+      dirty=true;
+    }
+  };
   function quality(fast){
     moving=fast;
     renderer.userDataMoving=fast;
     const walking=cameras.mode==='person'||cameras.mode==='walk';
     const pixels=touch?(fast?380000:950000):fast?(walking?540000:800000):2400000;
-    const ratio=Math.min(devicePixelRatio,fast?1:1.75,Math.sqrt(pixels/(innerWidth*innerHeight)));
+    const ratio=hd?.checked&&!fast
+      ? Math.min(3,Math.sqrt(8294400/(innerWidth*innerHeight)),4096/Math.max(innerWidth,innerHeight))
+      : Math.min(devicePixelRatio,fast?1:1.75,Math.sqrt(pixels/(innerWidth*innerHeight)));
     if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
   }
   invalidate();
@@ -115,7 +144,7 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact,startup){
     sky.updateCompass?.(cameras.camera);
     still?.capture(scene,cameras.camera,fast);
     const effectEnd=performance.now();
-    tools.update();
+    tools.update(hd?.checked&&!fast?renderer.getPixelRatio():undefined);
     tools.editor.update();
     metrics?.end(now,sceneStart,sceneEnd,effectEnd,fast?'moving':'full',shadow);
     dirty=false;

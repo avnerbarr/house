@@ -28,8 +28,8 @@ export function measureAndDebug(scene,canvas,cameras,getModels,data){
     el.hidden=Math.abs(v.z)>1;
     el.style.left=(1+v.x)*50+'%';el.style.top=(1-v.y)*50+'%';
   }
-  function update(){
-    drawDimensions(cameras.camera,getModels()[0],debug||measuring);
+  function update(ratio){
+    drawDimensions(cameras.camera,getModels()[0],debug||measuring,ratio);
     const occupied=[];
     if(debug)for(const {el,p,type,width} of labels){
       const q=p.clone();

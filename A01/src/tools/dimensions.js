@@ -101,11 +101,11 @@ export function planDimensions(data){
     ctx.fillStyle='white';ctx.font='600 12px system-ui';ctx.fillText(value.toFixed(2)+' m',0,0);
     ctx.restore();
   }
-  return (camera,model,hide)=>{
+  return (camera,model,hide,dpr=Math.min(devicePixelRatio,2))=>{
     button.hidden=!camera.isOrthographicCamera;
     layer.hidden=button.hidden||mode===2||hide;
     if(layer.hidden)return;
-    const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio,2);
+    const w=innerWidth,h=innerHeight;
     if(layer.width!==Math.round(w*dpr)||layer.height!==Math.round(h*dpr)){
       layer.width=Math.round(w*dpr);layer.height=Math.round(h*dpr);
     }

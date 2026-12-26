@@ -111,6 +111,10 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
   });
   if($('#plot')){
     const url=new URL(location.href);
+    const quality=document.createElement('div');
+    quality.innerHTML='<label>High resolution<input type="checkbox" id="hd"></label><button id="png">Download 4K PNG ↓</button>';
+    panel.prepend(quality);
+    $('#hd').checked=url.searchParams.get('hd')==='1';
     const suite=url.searchParams.get('suite')==='1';
     const toggle=document.createElement('button');
     toggle.id='suite';toggle.className='panel';
@@ -120,6 +124,7 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
     toggle.onclick=()=>{
       if($('#reset-layout:enabled')&&!confirm('Switch layouts and discard furniture changes? Cancel to export first.'))return;
       if(suite)url.searchParams.delete('suite');else url.searchParams.set('suite','1');
+      if($('#hd').checked)url.searchParams.set('hd','1');else url.searchParams.delete('hd');
       url.searchParams.set('view',cameras.mode);
       url.searchParams.set('level',level.value);
       location.assign(url);

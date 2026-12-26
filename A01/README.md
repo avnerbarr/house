@@ -173,6 +173,8 @@ H’s 2.40 × 3.40 m stairwell connects all three levels beside the front apartm
 
 Use the **Master suite** switch beside Plot to replace the apartment with a private ground-floor suite. The switch reloads H at the selected level and view. Export furniture changes before switching. Each layout has its own furniture file format identifier. Link directly with `?suite=1&view=plan`.
 
+Under **Rooms & finishes**, High resolution raises the resting render budget to 8.3 megapixels. Add `&hd=1` to the suite link for this view. Download 4K PNG saves the current view with a 3840 px long edge, including visible plan measurements.
+
 H’s basement extends under the rear deck and both courtyards. Dashed outlines in the basement plan show the three glazed openings above. These are conceptual walk-on rooflights. Structural support, waterproofing, drainage, daylight performance and permission to build beneath outdoor areas need professional review.
 
 In G and H choose Plan → Wall arrows to see clear spans. Use Rooms & finishes → Floor areas for the itemized net measurements. Outdoor surfaces and upper openings are listed separately.
