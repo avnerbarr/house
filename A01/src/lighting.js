@@ -169,6 +169,8 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
       level.root.add(point);
       fills.push({point,power});
     }
+    for(const [l,t,r,b] of Object.values(meta.daylightPanels??{}))
+      portal(models.basement,(l+r)/2,2.65,(t+b)/2,7,5);
     const {ground,upper}=models;
     const [a,,b]=meta.void;
     portal(ground,(a[0]+b[0])/2,3.4,(a[1]+b[1])/2,11,6.5,0xffecd4);

@@ -208,10 +208,20 @@ if stepped:
                      ('hall',17,4),('unit-living',18,4),('guest-wc',16,2.95)]:
         assert inside(rooms[name]['vertices'],x,z) and inside(slab,x,z)
         assert not any(inside(r['vertices'],x,z) for r in rooms.values() if r['level']=='ground' and r['id']!=name)
-    # H has no projecting light well. Check the entire basement against the stepped ground outline.
-    footprint_h=[(3.949,0),(11.83,0),(11.83,3.3),(14.83,3.3),(14.83,0),(24.44,0),
-                 (24.44,8.7),(17.34,8.7),(17.34,8.5),(14.64,8.5),
-                 (14.64,5.1),(9.55,5.1),(9.55,7.86),(4.24,7.86),(4.24,7.5),(0,7.5),(0,2.8),(3.949,2.8)]
+    # The basement extends beneath the deck and both courts, not beyond their outer edges.
+    footprint_h=[(0,0),(24.44,0),(24.44,8.7),(17.34,8.7),(17.34,8.5),(14.64,8.5),(14.64,7.5),(0,7.5)]
+    assert math.isclose(area('open-basement'),146.3615)
+    assert not {'rear-return','court-left','court-right','court-link','W56','passage','porch-return'}.intersection(walls)
+    assert set(data['meta']['daylightPanels'])=={'deck','court','porch'}
+    for name,(l,t,r,b) in data['meta']['daylightPanels'].items():
+        for x in (l,r):
+            for z in (t,b):
+                assert inside(rooms[name]['vertices'],x,z) and inside(rooms['open-basement']['vertices'],x,z)
+                for roof in data['meta']['roofs'].values():
+                    assert not inside(roof,x,z) or inside(rooms['court']['vertices'],x,z)
+    for i in items:
+        if rooms[i['roomId']]['level']=='ground':
+            assert not any(overlaps(bounds(i),panel) for panel in data['meta']['daylightPanels'].values()),i['id']
     for r in rooms.values():
         if r['level']!='basement': continue
         xs,zs=map(sorted,zip(*r['vertices'],*footprint_h))

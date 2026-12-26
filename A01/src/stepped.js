@@ -204,27 +204,20 @@ export function stepped(data,items){
 
   move('bed2-bed-43',8.22,6.53);
 
-  // Keep the basement inside the ground contour, including the courtyard recess.
+  // Extend beneath the rear deck and both open courts, retaining the shelter and laundry fixtures.
   data.walls=walls.filter(w=>w.level!=='basement');
   function below(id,x,z,u,v,thickness=.3,type='exterior'){
     data.walls.push({id,level:'basement',start:[x,z],end:[u,v],thickness,type,height:meta.defaultCeilingHeight});
   }
-  below('W36',3.95,.15,11.83,.15);
-  below('rear-return',4.1,.3,4.1,3.55);
-  below('rear-step',0,3.7,4.25,3.7);
-  below('W37',.15,3.85,.15,7.2);
-  below('W41',0,7.35,9.55,7.35);
-  below('porch-return',9.4,5.1,9.4,7.2);
-  below('passage',9.25,4.95,14.94,4.95);
-  below('basement-left',14.79,5.1,14.79,8.2);
+  below('W36',0,.15,24.44,.15);
+  below('W37',.15,.3,.15,7.2);
+  below('W41',0,7.35,14.94,7.35);
+  below('basement-step',14.79,7.5,14.79,8.2);
   below('basement-end',14.64,8.35,17.34,8.35);
-  below('court-left',11.68,.3,11.68,3.6);
-  below('court-link',11.83,3.45,14.83,3.45);
-  below('court-right',14.98,.3,14.98,3.6);
-  below('front-north',14.83,.15,24.44,.15);
+  below('mamad-back',.3,3.7,4.15,3.7,.3,'interior');
   below('W54',24.29,.3,24.29,8.4);
   below('W55',17.34,8.55,24.44,8.55);
-  below('W56',17.49,4.8,17.49,8.4,.3,'interior');
+  below('basement-return',17.49,8.2,17.49,8.4);
   // Leave the stair threshold and its east-west approach clear on the basement level.
   below('mamad-entry',4.025,3.85,4.025,7.2,.25,'interior');
   Object.assign(door('mamad-door'),{offset:.36,swingDirection:'start+'});
@@ -237,20 +230,22 @@ export function stepped(data,items){
   move('wash-basin',17.04,.63,.84);move('laundry-shelf',17.21,1.91);
   const basement=room('open-basement');
   delete basement.rooflight;
-  basement.vertices=[[4.25,3.85],[4.25,.3],[11.53,.3],[11.53,3.6],[15.13,3.6],
-    [15.13,2.9],[17.6,2.9],[17.6,.3],[24.14,.3],[24.14,8.4],[17.64,8.4],
-    [17.64,4.8],[14.94,4.8],[9.25,4.8],[9.25,7.2],[4.15,7.2],[4.15,3.85]];
-  basement.eye=[12.5,4.14];
-  basement.lights=[[5.6,2],[5.6,5.6],[9,2],[8.8,5.6],[13,4],[16,4],[19,2],[19,6],[22,2],[22,6]];
+  basement.vertices=[[.3,.3],[15.13,.3],[15.13,2.9],[17.6,2.9],[17.6,.3],[24.14,.3],
+    [24.14,8.4],[17.64,8.4],[17.64,8.2],[17.34,8.2],[17.34,4.8],[14.94,4.8],
+    [14.94,7.2],[4.15,7.2],[4.15,3.55],[.3,3.55]];
+  meta.daylightPanels={deck:[.55,1.86,3.42,2.48],court:[12.08,2.45,14.58,3.25],porch:[11.98,5.85,14.25,6.77]};
+  basement.eye=[11.74,4.23];
+  basement.target=[6.5,1.8];
+  basement.lights=[[2,1],[5.6,2],[5.6,5.6],[9,2],[8.8,5.6],[13,4],[16,4],[19,2],[19,6],[22,2],[22,6]];
   move('media-console',9.71,.59);
   move('media-sofa',9.71,2.24);
   move('media-rug',9.71,1.54);item('media-rug').dimensions[2]=2.2;
   move('media-table',9.71,1.3,.62);item('media-table').dimensions[2]=.49;
   item('media-console').rotationY=0;
   item('media-sofa').rotationY=Math.PI;
-  move('treadmill',4.96,1.48);move('weights',6.83,.67);
+  move('treadmill',1.05,1.65);move('weights',3.53,.67);
   item('weights').rotationY=0;
-  move('gym-bench',6.31,1.91);move('exercise-mat',7.41,1.98);
+  move('gym-bench',2.72,2.19);move('exercise-mat',4.64,2.14);
   move('play-mat',5.53,6.11);item('play-mat').dimensions[2]=1.97;
   move('play-tent',5.04,6.37);move('blocks',6.23,5.97);
   move('hall-piano-396',19.5,.68);move('hall-art-399',19.5,.323);

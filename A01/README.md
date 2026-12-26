@@ -171,6 +171,8 @@ Open Olive-Court-H.html and select Plot for the survey reconstruction, sources a
 
 H’s 2.40 × 3.40 m stairwell connects all three levels beside the front apartment. Each flight has a nominal width of 1.20 m and eight 275 mm treads leading to a 1.20 m half landing. The 5.09 × 4.60 m entrance courtyard is open to the sky. The blue bedroom extends to the courtyard edge. The stairs share a solid wall with the apartment and have tall windows directly onto the entrance courtyard. The timber front door is left of the courtyard slider. A garden slider serves the living room and paired glazed doors serve the kitchen. The hall widens from 1.20 m to 1.60 m by the guest bathroom and apartment doors. Wall arrows measure the stair depth from the first tread and the entrance courtyard to the edge of the deck.
 
+H’s basement extends under the rear deck and both courtyards. Dashed outlines in the basement plan show the three glazed openings above. These are conceptual walk-on rooflights. Structural support, waterproofing, drainage, daylight performance and permission to build beneath outdoor areas need professional review.
+
 In G and H choose Plan → Wall arrows to see clear spans. Use Rooms & finishes → Floor areas for the itemized net measurements. Outdoor surfaces and upper openings are listed separately.
 
 Run `python3 check.py --stepped`, `node --test *.test.mjs` and `node build-court.cjs --stepped` from A01.

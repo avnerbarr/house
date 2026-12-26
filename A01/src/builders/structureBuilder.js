@@ -25,6 +25,8 @@ export function structureBuilder(parent,data,level,M){
     m.castShadow=false;
     return m;
   }
+  const panels=data.meta.daylightPanels??{};
+  const wells=Object.values(panels);
   const stair=buildStairs(root,level,data.meta,M,blocks);
   for(const r of rooms){
     if(r.id.endsWith('-stairs')){
@@ -40,12 +42,12 @@ export function structureBuilder(parent,data,level,M){
       continue;
     }
     const finish=r.floorMaterial;
-    const floor=surface(floors,r.id,r.vertices,M[finish],0);
+    const floor=surface(floors,r.id,r.vertices,M[finish],0,panels[r.id]);
     if(finish==='oak')finishes.push(floor);
     labels.push([r.id,...r.eye,.08,'room']);
     // The perforated slab supplies the lower ceiling around the double-height opening.
     if(!r.outside&&!r.openToAbove){
-      const c=surface(ceilings,r.id+'-ceiling',r.ceilingVertices??r.vertices,M.white,H,r.rooflight);
+      const c=surface(ceilings,r.id+'-ceiling',r.ceilingVertices??r.vertices,M.white,H,r.rooflight,...(r.id==='open-basement'?wells:[]));
       c.geometry.setIndex([...c.geometry.index.array].reverse());
       c.geometry.computeVertexNormals();
     }
@@ -102,7 +104,15 @@ export function structureBuilder(parent,data,level,M){
       box(skylight,M.metal,x,-.111,z,.04,.196,bottom-t);
     for(const v of [t,bottom])box(skylight,M.metal,mid,-.111,v,r-l+.04,.196,.04);
     }
-    surface(floors,'garden',data.meta.lot??[[a,b],[c,b],[c,d],[a,d]],M.lawn,-.055,data.meta.stairs.opening,well);
+    for(const [id,[l,t,r,b]] of Object.entries(panels)){
+      const frame=group(root,id+'-rooflight');
+      const x=(l+r)/2,z=(t+b)/2,depth=data.meta.slab;
+      box(frame,M.glass,x,-.015,z,r-l,.03,b-t).castShadow=false;
+      const spans=Math.ceil((r-l)/.98);
+      for(let i=0;i<=spans;i++)box(frame,M.metal,l+(r-l)*i/spans,-depth/2,z,.04,depth,b-t);
+      for(const edge of [t,b])box(frame,M.metal,x,-depth/2,edge,r-l+.04,depth,.04);
+    }
+    surface(floors,'garden',data.meta.lot??[[a,b],[c,b],[c,d],[a,d]],M.lawn,-.055,data.meta.stairs.opening,well,...wells);
     const pool=rooms.find(r=>r.id==='pool');
     const rim=pool.vertices.map(([x,z],i)=>[x+(i===0||i===5?-.28:.28),z+(i>=4?.28:-.28)]);
     surface(floors,'coping',rim,M.white,-.017);

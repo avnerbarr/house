@@ -131,6 +131,15 @@ export function planDimensions(data){
         used.push([x,y,scale,16]);
       }
     }
+    if(model.root.name==='basement'&&data.meta.daylightPanels&&mode===0){
+      ctx.save();ctx.setLineDash([4,3]);ctx.strokeStyle='#277382';ctx.fillStyle='#276d79';
+      ctx.font='600 10px system-ui';
+      for(const [l,t,r,b] of Object.values(data.meta.daylightPanels)){
+        ctx.strokeRect(X(l),Z(t),(r-l)*scale,(b-t)*scale);
+        if((r-l)*scale>85)ctx.fillText('Rooflight above',X((l+r)/2),Z((t+b)/2));
+      }
+      ctx.restore();
+    }
     if(mode===1){
       const labels=[];
       for(const {axis,from,to,lo,hi} of spans.get(model.root.name)){
