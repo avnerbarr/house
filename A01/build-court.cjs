@@ -1,8 +1,9 @@
 // Run from A01 with esbuild 0.25.12 and three 0.170.0 available.
 const fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
+const gallery=process.argv.includes('--gallery');
 const wide=process.argv.includes('--wide');
-const unit=wide||process.argv.includes('--unit');
+const unit=gallery||wide||process.argv.includes('--unit');
 const open=process.argv.includes('--open');
 const compact=open||process.argv.includes('--compact');
 const source=read('src/main.js')
@@ -23,8 +24,8 @@ const js=tools('esbuild').buildSync({
   stdin:{contents:source,resolveDir:__dirname+'/src'},bundle:true,minify:true,write:false,
   nodePaths:[require('node:path').resolve(tools.resolve('three'),'../../..')]
 }).outputFiles[0].text;
-const option=wide?'F':unit?'E':open?'D':compact?'C':process.argv.includes('--original')?'A':'B';
-const output={A:'Two-Blocks',B:'Olive-Court',C:'Olive-Court-C',D:'Olive-Court-D',E:'Olive-Court-E',F:'Olive-Court-F'};
+const option=gallery?'G':wide?'F':unit?'E':open?'D':compact?'C':process.argv.includes('--original')?'A':'B';
+const output={A:'Two-Blocks',B:'Olive-Court',C:'Olive-Court-C',D:'Olive-Court-D',E:'Olive-Court-E',F:'Olive-Court-F',G:'Olive-Court-G'};
 fs.writeFileSync('../'+output[option]+'.html',read('index.html')
   .replace('<body>',`<body data-option="${option}">`)
   .replace(/<link rel="stylesheet".*\n<script id="libraries">[\s\S]*?<\/script>/,()=>'<style>'+read('styles.css')+'</style>')

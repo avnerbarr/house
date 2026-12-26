@@ -167,6 +167,7 @@ export function siteBuilder(models,meta,M){
     upper.root.add(upperTree);
   }
   const roofs=[];
+  const skylights=[...upper.rooms,...ground.rooms.filter(r=>r.openToAbove)].filter(r=>r.rooflight);
   for(const [level,outline] of Object.entries(meta.roofs)){
     const roof=group(models[level].root,level+'-roof');
     const shape=new T.Shape(outline.map(([x,z])=>new T.Vector2(x,-z)));
@@ -194,7 +195,7 @@ export function siteBuilder(models,meta,M){
         new T.Vector2(x,-z),new T.Vector2(x,-b),new T.Vector2(a,-b),new T.Vector2(a,-z)
       ]));
     }
-    if(level==='upper')for(const room of upper.rooms.filter(r=>r.rooflight)){
+    if(level==='upper')for(const room of skylights){
       const [x,z,a,b]=room.rooflight;
       shape.holes.push(new T.Path([[x,z],[a,z],[a,b],[x,b]].map(([u,v])=>new T.Vector2(u,-v))));
     }
@@ -208,7 +209,7 @@ export function siteBuilder(models,meta,M){
     }
     const slab=new T.ExtrudeGeometry(shape,{depth:meta.slab-.006,bevelEnabled:false});
     mesh(roof,slab,M.wall,0,meta.defaultCeilingHeight+.003,0).rotation.x=-Math.PI/2;
-    if(level==='upper')for(const room of upper.rooms.filter(r=>r.rooflight)){
+    if(level==='upper')for(const room of skylights){
       const [x,z,a,b]=room.rooflight;
       const skylight=group(roof,room.id+'-skylight');
       box(skylight,M.glass,(x+a)/2,height+.04,(z+b)/2,a-x,.025,b-z);

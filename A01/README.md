@@ -158,3 +158,9 @@ Open Olive-Court-F.html or use ?option=F. Facing the house from the street, the 
 In F, the basement, ground floor and upper floor share a stairwell along the neighbor’s wall beside the courtyard. The former stair bays hold dining for eight and the upstairs office. Both the living room and entrance remain double height. The patio door enters the main foyer beside the stair landing. A 1.30 m clear passage leads into the courtyard hall, and upstairs the route follows the courtyard glazing past the reading nook.
 
 Run `python3 check.py --wide` and `node build-court.cjs --wide`.
+
+## Design G · Open gallery
+
+Open Olive-Court-G.html or use ?option=G. G combines C’s stairs and terraces with F’s 9 m street unit and upstairs primary suite. The bedroom corridor is 1.20 m clear, with a wider stair landing. The 9.72 m² office is open to dining below. Both that opening and the 7.56 m² entrance void are excluded from the upper floor. The main kitchen occupies 20.05 m², with the window bay returned to the living space.
+
+Run `python3 check.py --gallery` and `node build-court.cjs --gallery` from A01.

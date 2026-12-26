@@ -5,7 +5,7 @@ import argparse
 ROOT = Path(__file__).resolve().parents[1]
 DESIGNS = [
     "Two-Blocks.html", "Olive-Court.html", "Olive-Court-C.html",
-    "Olive-Court-D.html", "Olive-Court-E.html", "Olive-Court-F.html",
+    "Olive-Court-D.html", "Olive-Court-E.html", "Olive-Court-F.html", "Olive-Court-G.html",
 ]
 
 

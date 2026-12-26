@@ -76,6 +76,7 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
         glow(model.root,x,height-2.5,z,10,5.6);
         continue;
       }
+      if(double&&room.id==='dining')continue;
       if(double){
         const fixture=group(ceiling,'living-chandelier');
         fixture.position.set(x,height,z);
@@ -111,12 +112,14 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     glow(level.root,meta.stairs.reverse?(left+right)/2:left+1.29,2.27,meta.stairs.reverse?start+.36:rear-.36,1.84,2.74);
   const dining=group(models.ground.root.getObjectByName('ceilings'),'dining-pendants');
   const [dx,dz]=meta.diningCenter??(meta.court?[9.59,1.98]:[5.49,6.83]);
-  dining.position.set(dx,meta.defaultCeilingHeight,dz);
+  const rise=models.ground.rooms.find(r=>r.id==='dining')?.openToAbove?meta.defaultCeilingHeight+meta.slab:0;
+  dining.position.set(dx,meta.defaultCeilingHeight+rise,dz);
+  if(rise)mesh(dining,new T.BoxGeometry(.08,.05,1.65),M.metal,0,0,0);
   if(meta.court)glow(models.ground.root,12.4,.64,1.52,6.5,4.8);
   if(meta.tropical)glow(models.ground.root,13.65,.58,meta.entryBedZ+.36,4.1,3.4);
   for(const z of [-.49,0,.49]){
     mesh(dining,trim,brass,0,-.01,z);
-    pendant(dining,0,z,.91,.129);
+    pendant(dining,0,z,rise+.91,.129);
   }
   glow(models.ground.root,dx,1.68,dz,3.4,3.1);
   const exterior=group(models.ground.root.getObjectByName('landscape'),'garden-lights');
