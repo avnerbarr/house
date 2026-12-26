@@ -96,6 +96,13 @@ canvas.editing{cursor:move}
 #performance{position:fixed;z-index:5;top:100px;right:3vw;width:min(330px,94vw);max-height:calc(100dvh - 112px);overflow:auto;padding:8px 14px}
 #performance pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;margin:2px 0}
 #performance button{height:30px}
+
+#design{pointer-events:auto;width:113px;padding:0 8px;background-color:#fffffff5;
+border:1px solid #203f3226;box-shadow:0 2px 8px #1c342811;font-size:14px}
+#design:hover{background-color:#e6eee9}
+@media(max-width:900px){header svg,header small{display:none}header{font-size:19px}}
+@media(max-width:840px){header{top:6px;gap:8px}#design{height:32px;font-size:13px;width:104px}}
+@media(max-width:350px){header div{display:none}}
 </style>
 </head>
 <body data-option="D">
@@ -103,7 +110,30 @@ canvas.editing{cursor:move}
 <canvas id="dimensions" aria-hidden="true" hidden></canvas>
 <button class="panel" id="dims" aria-pressed="true" hidden>Dimensions</button>
 <div id="labels" hidden></div><output id="distance" hidden></output>
-<header><svg viewBox="0 0 42 40" width="42" height="40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 11 19 2l12 6-17 9zM2 11v17l12 7V17m0 18 9-5V13m0 17 6 3 11-6V12l-9-4m-8 7 6 3 11-6M29 18v15"/></svg><div>Two Blocks<small>HOUSE STUDY &nbsp; / &nbsp; A.01</small></div></header>
+<header><svg viewBox="0 0 42 40" width="42" height="40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 11 19 2l12 6-17 9zM2 11v17l12 7V17m0 18 9-5V13m0 17 6 3 11-6V12l-9-4m-8 7 6 3 11-6M29 18v15"/></svg><div>Two Blocks<small>HOUSE STUDY &nbsp; / &nbsp; A.01</small></div>
+<select id="design" aria-label="Switch house design" autocomplete="off">
+<option title="Two Blocks" value="A" data-file="Two-Blocks.html">Design A</option>
+<option title="Olive Court" value="B" data-file="Olive-Court.html">Design B</option>
+<option title="Olive Court Compact" value="C" data-file="Olive-Court-C.html">Design C</option>
+<option title="Olive Court Open" value="D" data-file="Olive-Court-D.html">Design D</option>
+<option title="Olive Court Front Unit" value="E" data-file="Olive-Court-E.html">Design E</option>
+</select>
+<script>
+const designPicker=document.getElementById('design');
+const standalone=document.body.dataset.option;
+const currentDesign=standalone||new URLSearchParams(location.search).get('option')||'A';
+designPicker.value=currentDesign;
+designPicker.onchange=()=>{
+  const target=standalone?designPicker.selectedOptions[0].dataset.file:'?option='+designPicker.value;
+  designPicker.value=currentDesign;
+  if(document.querySelector('#reset-layout:enabled')&&
+     !confirm('Switch designs? Unexported furniture changes will be lost. Cancel to export first.'))return;
+  const url=new URL(target,location.href);
+  if(new URLSearchParams(location.search).has('basic'))url.searchParams.set('basic','');
+  location.assign(url);
+};
+</script>
+</header>
 <nav class="panel">
 <button id="lighting" title="Toggle Daylight / Warm Evening">☀ Daylight</button>
 <select id="level" aria-label="Level"><option value="upper">Upper floor</option><option value="ground" selected>Ground floor</option><option value="basement">Basement</option></select>
@@ -121,7 +151,7 @@ canvas.editing{cursor:move}
 <div class="panel" id="layout" role="group" aria-label="Plan layout" hidden>
 <button id="move" aria-pressed="false">Move</button>
 <button id="undo" title="Undo last change (Ctrl or Cmd + Z)">Undo</button>
-<button id="reset-layout" title="Restore all original positions">Reset</button>
+<button id="reset-layout" disabled title="Restore all original positions">Reset</button>
 <button id="export-layout" title="Save all floors as JSON">Export</button>
 <button id="load-layout" title="Open a layout JSON file">Load</button>
 <input hidden type="file" id="layout-file" accept=".json,application/json">

@@ -17,6 +17,28 @@ const path=require('node:path');
     if(basic)url.search='basic';
     await page.goto(url.href);
     page.setDefaultTimeout(15000);
+    if(process.argv.includes('--designs')){
+      const picker=page.locator('#design');
+      const initial=await picker.inputValue();
+      const order='ABCDE'.replace(initial,'')+initial;
+      const reset=page.locator('#reset-layout');
+      await reset.evaluate(b=>b.disabled=false);
+      page.once('dialog',dialog=>dialog.dismiss());
+      await picker.selectOption(order[0]);
+      assert.equal(await picker.inputValue(),initial);
+      assert.equal(page.url(),url.href);
+      await reset.evaluate(b=>b.disabled=true);
+      for(const key of order){
+        await picker.click({trial:true});
+        assert.equal(await picker.inputValue(),await page.locator('body').getAttribute('data-option'));
+        await Promise.all([page.waitForNavigation(),picker.selectOption(key)]);
+        assert.equal(await page.locator('body').getAttribute('data-option'),key);
+        assert.equal(await picker.inputValue(),key);
+      }
+      assert.deepEqual(errors,[]);
+      console.log('Offline design switching passed');
+      return;
+    }
     const unit=await page.locator('body[data-option=E]').count();
     async function photo(name){
       await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));

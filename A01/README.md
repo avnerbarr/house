@@ -122,9 +122,13 @@ The offline bake includes 25 cm projected HDR maps, interpolated irradiance prob
 
 To check a build, switch to First person on the upper landing, enable tracing and wait for **Traced ✓**. Hold W to see **Paused**, release and check that tracing finishes again. Repeat with evening lighting and Person mode, then switch tracing off, resize and turn it on again.
 
+## Switching designs
+
+Keep the five standalone HTML files together. Use the design dropdown beside the house name to switch in the same tab. Export any furniture edits first because switching loads a new page.
+
 ## GitHub Pages
 
-Run `python3 A01/build_pages.py /path/to/gh-pages-worktree` from the repository root after rebuilding the standalone files. This adds a design selector to the published copies and makes C the homepage. A and B retain their original layouts.
+Run `python3 A01/build_pages.py /path/to/gh-pages-worktree` from the repository root after rebuilding the standalone files. This makes C the homepage and adjusts its link in the design dropdown. A and B retain their original layouts.
 
 ## Design C performance
 
