@@ -6,6 +6,7 @@ export function areas({rooms,meta}){
   const floor=id=>inside.filter(r=>r.level===id);
   const ground=floor('ground'),upper=floor('upper'),basement=floor('basement');
   const unit=ground.filter(r=>r.id.startsWith('unit-'));
+  const separate=unit.length&&!meta.frontSuite;
   const stairs=inside.filter(r=>r.id.endsWith('-stairs')&&r.level!=='basement');
   const outdoors=rooms.filter(r=>r.outside);
   const terraces=outdoors.filter(r=>['loft','loggia','balcony','porch','deck','unit-patio'].includes(r.id));
@@ -13,7 +14,7 @@ export function areas({rooms,meta}){
   const rows=rs=>rs.map(r=>[r.name,roomSize(r).area]);
   const above=sum(ground)+sum(upper);
   const report=[
-    ['Above ground',above],[unit.length?'Ground incl. unit':'Ground floor',sum(ground)],['Upper floor',sum(upper)],...(unit.length?[['Main house · both floors',above-sum(unit)],['Front unit',sum(unit)]]:[]),
+    ['Above ground',above],[separate?'Ground incl. unit':'Ground floor',sum(ground)],['Upper floor',sum(upper)],...(separate?[['Main house · both floors',above-sum(unit)],['Front unit',sum(unit)]]:[]),
     ['Stairs included',sum(stairs)],['Without stairs',above-sum(stairs)],
     ['Basement',sum(basement)],['All indoor levels',above+sum(basement)]
   ];
@@ -23,8 +24,8 @@ export function areas({rooms,meta}){
     voids.push(['Entrance',(r-l)*(d-t)]);
   }
   return {report,groups:[
-    ['Ground · main house',rows(ground.filter(r=>!unit.includes(r)))],
-    ['Ground · front unit',rows(unit)],['Upper floor',rows(upper)],['Basement',rows(basement)],
+    [meta.frontSuite?'Ground · other rooms':'Ground · main house',rows(ground.filter(r=>!unit.includes(r)))],
+    [meta.frontSuite?'Ground · master suite':'Ground · front unit',rows(unit)],['Upper floor',rows(upper)],['Basement',rows(basement)],
     ['Upper openings · excluded',voids],
     ['Patios & balconies · excluded',rows(terraces)],
     ['Other exterior · excluded',rows(outdoors.filter(r=>!terraces.includes(r)))]

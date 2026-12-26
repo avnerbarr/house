@@ -8,7 +8,8 @@ from pathlib import Path
 
 data = json.loads(Path('data/structure.json').read_text())
 items = json.loads(Path('data/furniture.json').read_text())
-stepped='--stepped' in sys.argv
+suite='--suite' in sys.argv
+stepped=suite or '--stepped' in sys.argv
 wide=stepped or '--wide' in sys.argv
 gallery='--gallery' in sys.argv
 wide_unit=wide or gallery
@@ -24,17 +25,18 @@ if '--court' in sys.argv or compact:
             import {compact} from './src/compact.js';
             import {openTerraces} from './src/openTerraces.js';
             import {drivewayUnit} from './src/drivewayUnit.js';
-            import {stepped} from './src/stepped.js';
+            import {stepped,frontSuite} from './src/stepped.js';
             import {wideUnit} from './src/wideUnit.js';
-            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH]=JSON.parse(fs.readFileSync(0,'utf8'));
+            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH,suite]=JSON.parse(fs.readFileSync(0,'utf8'));
             courtyard(data,items);
             if(optionC)compact(data,items);
             if(optionD)openTerraces(data,items);
             if(optionE)drivewayUnit(data,items);
             if(optionF||optionG)wideUnit(data,items,optionG);
             if(optionH)stepped(data,items);
+            if(suite)frontSuite(data,items);
             console.log(JSON.stringify([data,items]));
-        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped]), capture_output=True, text=True, check=True)
+        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
 rooms = {r['id']:r for r in data['rooms']}
 walls = {w['id']:w for w in data['walls']}
@@ -202,10 +204,16 @@ if stepped:
     for name,z in [('porch',6),('living',4)]:
         assert inside(rooms[name]['vertices'],entry_x,z)
     assert doors['unit-link']['wallId']=='W16' and doors['unit-link']['type']=='door'
-    assert doors['unit-entry']['wallId']=='W10'
+    if suite:
+        assert 'unit-entry' not in doors and 'unit-bedroom-door' not in doors
+        assert doors['suite-light']['type']=='window' and doors['unit-slider']['type']=='sliding'
+        assert not any(i['builder'] in ('hob','fridge','washer') for i in items if i['roomId'].startswith('unit-'))
+        assert math.isclose(area('unit-dressing'),3.35*3.6)
+    else:
+        assert doors['unit-entry']['wallId']=='W10'
     assert math.isclose(footprint(walls['W07'])[1]-footprint(walls['ground-glass'])[3],1.2)
     for name,x,z in [('kitchen',2,3.55),('living',6,1.4),('dining',7.16,6),
-                     ('hall',17,4),('unit-living',18,4),('guest-wc',16,2.95)]:
+                     ('hall',17,4),('unit-foyer' if suite else 'unit-living',18,4),('guest-wc',16,2.95)]:
         assert inside(rooms[name]['vertices'],x,z) and inside(slab,x,z)
         assert not any(inside(r['vertices'],x,z) for r in rooms.values() if r['level']=='ground' and r['id']!=name)
     # The basement extends beneath the deck and both courts, not beyond their outer edges.

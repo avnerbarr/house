@@ -109,5 +109,28 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
     if(e.code==='KeyE'&&!e.repeat)$('#ids').click();
     if(e.code==='Escape'){drawer(false);if(tools.active)$('#measure').click()}
   });
+  if($('#plot')){
+    const url=new URL(location.href);
+    const suite=url.searchParams.get('suite')==='1';
+    const toggle=document.createElement('button');
+    toggle.id='suite';toggle.className='panel';
+    toggle.textContent='Master suite';
+    toggle.setAttribute('aria-pressed',suite);
+    toggle.title=suite?'Restore the second unit':'Replace the second unit with a master suite';
+    toggle.onclick=()=>{
+      if($('#reset-layout:enabled')&&!confirm('Switch layouts and discard furniture changes? Cancel to export first.'))return;
+      if(suite)url.searchParams.delete('suite');else url.searchParams.set('suite','1');
+      url.searchParams.set('view',cameras.mode);
+      url.searchParams.set('level',level.value);
+      location.assign(url);
+    };
+    $('#plot').after(toggle);
+    const floor=url.searchParams.get('level');
+    if(Object.hasOwn(models,floor))level.value=floor;
+    const view=url.searchParams.get('view');
+    if([...modes].some(b=>b.dataset.mode===view)){
+      roomList();show(view);return;
+    }
+  }
   changeLevel();
 }

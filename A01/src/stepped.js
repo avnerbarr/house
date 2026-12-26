@@ -253,3 +253,43 @@ export function stepped(data,items){
   move('hall-rug-398',19.5,1.12);item('hall-rug-398').dimensions[2]=1.6;
   move('ping-pong',18.57,4.32);move('billiards',21.9,4.35);
 }
+
+// H only. Keep the outside shell, plumbing wall, hall door and terrace slider.
+export function frontSuite({meta,rooms,walls,openings},items){
+  meta.frontSuite=true;
+  const room=id=>rooms.find(r=>r.id===id);
+  const item=id=>items.find(i=>i.id===id);
+  const rect=(l,t,r,b)=>[[l,t],[r,t],[r,b],[l,b]];
+  const living=room('unit-living');
+  Object.assign(living,{name:'Private sitting room',vertices:rect(21.09,4.8,24.14,8.4),
+    eye:[23.49,5.31],target:[21.57,6.76],lights:[[22.69,6.47]]});
+  rooms.push({...living,id:'unit-dressing',name:'Walk-in wardrobe',vertices:rect(17.64,4.8,20.99,8.4),
+    eye:[19.29,5.1],target:[19.29,8.32],lights:[[19.32,6.6]]},
+    {...living,id:'unit-foyer',name:'Suite entry',vertices:[[17.64,2.8],[20.54,2.8],[20.54,3.5],[20.64,3.5],[20.64,4.8],[17.64,4.8]],
+    eye:[18.76,3.65],target:[22,3.65],lights:[[19.1,3.8]]});
+  Object.assign(room('unit-bedroom'),{name:'Master bedroom',vertices:rect(20.64,.3,24.14,4.8)});
+  room('unit-bath').name='En suite';
+  room('unit-patio').name='Private terrace';
+  walls.find(w=>w.id==='W20').end=[20.59,3.5];
+  Object.assign(walls.find(w=>w.id==='W19'),{start:[21.04,4.8],end:[21.04,8.4]});
+  openings.splice(openings.findIndex(o=>o.id==='unit-bedroom-door'),1);
+  Object.assign(openings.find(o=>o.id==='unit-entry'),{id:'suite-light',type:'window',sillHeight:.83,height:1.52,swingDirection:null});
+  for(let i=items.length-1;i>=0;i--){
+    const f=items[i];
+    if(f.roomId==='unit-living'&&!['unit-rug','unit-sofa','unit-coffee'].includes(f.id)
+       ||['unit-washer','unit-dryer','unit-wardrobe'].includes(f.id))items.splice(i,1);
+  }
+  const bed=item('unit-bed');
+  bed.dimensions=[1.94,1.12,2.2];
+  bed.position=[22.39,0,1.44];
+  for(const side of [-1,1]){
+    item('unit-night-'+side).position=[22.39+side*1.27,0,.59];
+    items.push({...item('closet-rail'),id:'dressing-'+side,roomId:'unit-dressing',
+      position:[19.315+side*1.35,0,6.57],rotationY:-side*Math.PI/2,dimensions:[3.23,2.5,.6]});
+  }
+  items.push({...item('closet-rail'),id:'suite-linen',roomId:'unit-bath',position:[17.96,0,2.25],
+    dimensions:[.76,2.34,.58],rotationY:Math.PI/2});
+  Object.assign(item('unit-sofa'),{position:[21.56,0,6.7],rotationY:Math.PI/2,dimensions:[2.26,.85,.84]});
+  Object.assign(item('unit-rug'),{position:[22.32,0,6.7],dimensions:[2.32,.012,2.84]});
+  item('unit-coffee').position=[22.72,0,6.7];
+}
