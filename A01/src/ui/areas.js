@@ -17,10 +17,10 @@ export function areas({rooms,meta}){
     ['Stairs included',sum(stairs)],['Without stairs',above-sum(stairs)],
     ['Basement',sum(basement)],['All indoor levels',above+sum(basement)]
   ];
-  const voids=[['Living'+(!meta.stepped&&ground.some(r=>r.id==='dining'&&r.openToAbove)?' & dining':''),(a-x)*(b-z)]];
+  const voids=[[(meta.stepped?'Kitchen':'Living')+(ground.some(r=>r.id==='dining'&&r.openToAbove)?' & dining':''),(a-x)*(b-z)]];
   if(meta.entryVoid){
     const [l,t,r,d]=meta.entryVoid;
-    voids.push([meta.stepped?'Entrance & dining':'Entrance',(r-l)*(d-t)]);
+    voids.push(['Entrance',(r-l)*(d-t)]);
   }
   return {report,groups:[
     ['Ground · main house',rows(ground.filter(r=>!unit.includes(r)))],

@@ -79,7 +79,9 @@ const path=require('node:path');
           await page.waitForTimeout(1850);
           await page.keyboard.up('s');
         }
-        for(const [from,turn,back] of [['basement','a','d'],['upper','d','a']]){
+        const turns=await page.locator('body[data-option=H]').count()
+          ?[['basement','d','a'],['upper','a','d']]:[['basement','a','d'],['upper','d','a']];
+        for(const [from,turn,back] of turns){
           await page.selectOption('#level',from);
           await page.click('#settings');
           await page.getByRole('button',{name:'Stairwell',exact:true}).click();

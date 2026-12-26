@@ -105,7 +105,7 @@ export function planDimensions(data){
     const used=[];
     if(model.root.name==='upper'&&data.meta.entryVoid&&scale>25){
       const [[l,t],,[r,b]]=data.meta.void;
-      const names=[[!data.meta.stepped&&data.rooms.some(r=>r.id==='dining'&&r.openToAbove)?'living & dining':'living room',[l,t,r,b]],[data.meta.stepped?'entrance & dining':'entrance',data.meta.entryVoid]];
+      const names=[[data.meta.stepped?'kitchen & dining':data.rooms.some(r=>r.id==='dining'&&r.openToAbove)?'living & dining':'living room',[l,t,r,b]],['entrance',data.meta.entryVoid]];
       for(const [name,[left,top,right,bottom]] of names){
         const x=X((left+right)/2),y=Z((top+bottom)/2);
         ctx.fillStyle='#36564d';

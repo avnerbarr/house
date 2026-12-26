@@ -121,11 +121,11 @@ for item in items:
         assert item['dimensions'][1] <= height, item['id']
 
 # Keep the upstairs opening over the seating area and clear of the landing.
-assert rooms['living']['openToAbove']
+assert rooms['kitchen' if stepped else 'living']['openToAbove']
 (x,z),corner,(a,b) = data['meta']['void']
 assert corner == [x,b] and x < a and z < b
 assert [a,b] in rooms['landing']['vertices'] and [x,b] in rooms['landing']['vertices']
-table = next(i for i in items if i['roomId']=='living' and i['builder']=='round')
+table = next(i for i in items if (i['id']=='kitchen-island-11' if stepped else i['roomId']=='living' and i['builder']=='round'))
 tx,_,tz = table['position']
 assert x < tx < a and z < tz < b
 
@@ -162,17 +162,30 @@ else:
 
 if stepped:
     assert 'bed3' not in rooms and rooms['dining']['openToAbove']
-    assert data['meta']['entryVoid']==[6.84,5.2,11.53,7.2]
-    assert not any(inside(r['vertices'],x,6) for x in (8,10) for r in rooms.values() if r['level']=='upper')
+    assert data['meta']['entryVoid']==[9.43,5.2,11.53,7.2]
+    assert data['meta']['stairs']['opening']==[6.84,3.9,9.43,7.2]
+    for level in data['meta']['levels']:
+        assert inside(rooms[level+'-stairs']['vertices'],8,6)
+        assert not any(inside(r['vertices'],8,6) for r in rooms.values() if r['level']==level and not r['id'].endswith('-stairs'))
+    assert not any(inside(r['vertices'],10,6) for r in rooms.values() if r['level']=='upper')
     assert math.isclose(footprint(walls['W29'])[1]-footprint(walls['terrace-front'])[3],1.2)
     assert all(rooms[k]['level']=='ground' for k in ('unit-bedroom','unit-living','unit-bath'))
-    assert not any(o['wallId'] in ('W16','wardrobe-end') for o in data['openings'])
-    for name,x,z in [('kitchen',2,3.55),('dining',8,7.4),('entry',12.5,7.9)]:
+    doors={o['id']:o for o in data['openings']}
+    assert doors['O01']['type']=='window' and doors['O02']['type']=='sliding'
+    assert doors['O04']['wallId']=='entry-side'
+    entry_x=walls['entry-side']['start'][0]+doors['O04']['offset']+doors['O04']['width']/2
+    for name,z in [('porch',9),('entry',6),('hall',4),('court',3)]:
+        assert inside(rooms[name]['vertices'],entry_x,z)
+    assert doors['unit-link']['wallId']=='W16' and doors['unit-link']['type']=='door'
+    assert doors['unit-entry']['wallId']=='W10'
+    assert math.isclose(footprint(walls['W07'])[1]-footprint(walls['ground-glass'])[3],1.6)
+    for name,x,z in [('living',2,3.55),('kitchen',6,1.4),('dining',10,1.4),('entry',12.5,7.9),
+                     ('hall',17,4),('unit-living',18,4),('guest-wc',16,2.95)]:
         assert inside(rooms[name]['vertices'],x,z) and inside(slab,x,z)
         assert not any(inside(r['vertices'],x,z) for r in rooms.values() if r['level']=='ground' and r['id']!=name)
     assert data['meta']['entryBedX']-.74-footprint(walls['W06'])[2]>=1.1
     # H has no projecting light well. Check the entire basement against the stepped ground outline.
-    footprint_h=[(3.949,0),(11.83,0),(11.83,2.6),(14.83,2.6),(14.83,0),(24.44,0),
+    footprint_h=[(3.949,0),(11.83,0),(11.83,3.3),(14.83,3.3),(14.83,0),(24.44,0),
                  (24.44,8.7),(17.34,8.7),(17.34,5.5),(13.45,5.5),(13.45,8.32),(11.53,8.32),
                  (11.53,7.86),(4.24,7.86),(4.24,7.5),(0,7.5),(0,2.8),(3.949,2.8)]
     for r in rooms.values():
@@ -186,7 +199,7 @@ if stepped:
         if rooms[i['roomId']]['level']=='upper':
             assert not overlaps(bounds(i),(2.45,2.64,6.84,3.84)),i['id']
         if rooms[i['roomId']]['level']=='basement':
-            assert not overlaps(bounds(i),(8.64,3.9,17.64,5.1)),i['id']
+            assert not overlaps(bounds(i),(9.43,3.9,17.64,5.1)),i['id']
     sys.exit(0)
 
 # Sliding gate pockets and two separate clear approaches.

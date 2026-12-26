@@ -63,22 +63,23 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     for(const room of model.rooms.filter(r=>!r.outside)){
       if(room.id.endsWith('-stairs')&&room.level!=='upper')continue;
       const double=room.openToAbove;
-      const [x,z]=double&&room.id==='living'?meta.void[0].map((v,i)=>(v+meta.void[2][i])/2):center(room.vertices);
+      const [x,z]=double&&room.id!=='entry'?meta.void[0].map((v,i)=>(v+meta.void[2][i])/2):center(room.vertices);
       const height=meta.defaultCeilingHeight+(double?meta.defaultCeilingHeight+meta.slab:0);
       if(double&&room.id==='entry'){
         const fixture=group(ceiling,'entry-pendants');
-        fixture.position.set(x,height,z);
+        const [l,t,r,b]=meta.entryVoid??[x,z,x,z];
+        fixture.position.set((l+r)/2,height,(t+b)/2);
         mesh(fixture,new T.CylinderGeometry(.39,.39,.05,40),brass,0,-.025,0);
         for(let i=0;i<5;i++){
           const angle=i*2.4;
           pendant(fixture,.29*Math.cos(angle),.29*Math.sin(angle),1.32+.36*i,.135);
         }
-        glow(model.root,x,height-2.5,z,10,5.6);
+        glow(model.root,fixture.position.x,height-2.5,fixture.position.z,10,5.6);
         continue;
       }
       if(double&&room.id==='dining')continue;
       if(double){
-        const fixture=group(ceiling,'living-chandelier');
+        const fixture=group(ceiling,room.id+'-chandelier');
         fixture.position.set(x,height,z);
         mesh(fixture,new T.CylinderGeometry(.64,.64,.055,64),brass,0,-.028,0);
         for(let i=0;i<13;i++){

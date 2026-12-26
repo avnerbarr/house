@@ -63,7 +63,7 @@ export function structureBuilder(parent,data,level,M){
     if(data.meta.entryVoid){
       const [left,top,right,bottom]=data.meta.entryVoid;
       const guard=[[left,top],[right,top]];
-      if(data.meta.stairs.reverse&&!data.meta.stepped)guard.unshift([left,bottom]);
+      if(data.meta.stairs.reverse)guard.unshift([left,bottom]);
       barrier(guard,'entry-guard');
       blocks.push([left,top,right,bottom]);
     }
