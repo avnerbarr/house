@@ -223,7 +223,18 @@ if compact:
     assert all(i['roomId'] in rooms for i in items)
     assert {i['builder'] for i in items if i['roomId']=='shower'} >= {'shower','toilet','basin'}
     left,top,right,rear = data['meta']['entryVoid']
-    assert left == data['meta']['stairs']['opening'][2] and rear == data['meta']['stairs']['opening'][3]
+    if wide:
+        stair=data['meta']['stairs']
+        assert stair['reverse'] and stair['opening']==[8.64,.36,11.53,3.9]
+        assert stair['opening'][3]<top and stair['opening'][0]>data['meta']['void'][2][0]
+        for level in data['meta']['levels']:
+            r=rooms[level+'-stairs']
+            assert r['vertices']==[[8.64,.3],[11.53,.3],[11.53,3.9],[8.64,3.9]]
+            for i in items:
+                if rooms[i['roomId']]['level']==level:
+                    assert not overlaps(bounds(i),tuple(stair['opening'])),i['id']
+    else:
+        assert left == data['meta']['stairs']['opening'][2] and rear == data['meta']['stairs']['opening'][3]
     assert [left,top] in rooms['landing']['vertices']
     assert not any(inside(r['vertices'],(left+right)/2,(top+rear)/2)
                    for r in rooms.values() if r['level']=='upper')
@@ -235,8 +246,8 @@ if compact:
     assert math.isclose(area('court'),7.5)
     assert math.isclose(data['meta']['entryBedZ']-.6-slider[3],1.23)
     assert math.isclose(area('kitchen'),25.6635)
-    assert math.isclose(area('kitchen')+area('living'),51.971625)
-    assert math.isclose(area('dining'),13.002)
+    assert math.isclose(area('kitchen')+area('living'),53.689625 if wide else 51.971625)
+    assert math.isclose(area('dining'),9.684 if wide else 13.002)
     assert not inside(rooms['living']['vertices'],5.9,7.7)
     assert inside(rooms['kitchen']['vertices'],5.9,7.7)
     fittings = {i['id']:i for i in items}
@@ -260,21 +271,35 @@ if compact:
     assert inside(rooms['mamad']['vertices'],1,1)
     assert not inside(rooms['open-basement']['vertices'],1,1)
     assert math.isclose(area('open-basement')+area('basement-stairs')+area('mamad')+area('laundry'),193.923)
-    assert inside(rooms['basement-stairs']['vertices'],10,8.6)
-    assert inside(rooms['open-basement']['vertices'],8.8,6.5)
     office = rooms['bed3']['vertices']
-    assert math.isclose(footprint(walls['W23'])[1]-office[2][1],2)
     assert math.isclose(data['meta']['void'][2][0]-data['meta']['void'][0][0],4.34)
-    assert not inside(rooms['dining']['ceilingVertices'],8.3,2.5)
-    assert inside(rooms['dining']['ceilingVertices'],8.8,2.5)
+    if wide:
+        assert inside(rooms['open-basement']['vertices'],10,8.6)
+        assert inside(rooms['basement-stairs']['vertices'],10,1.6)
+        assert 'rooflight' in rooms['upper-stairs'] and 'rooflight' not in rooms['bed3']
+        for name in ('bed3','dining'):
+            assert inside(rooms[name]['vertices'],8,7)
+            assert all(inside(rooms[name]['vertices'],x,z) for i in items if i['roomId']==name
+                       for x in bounds(i)[::2] for z in bounds(i)[1::2])
+        assert math.dist(fittings['kitchen-table-187']['position'][::2],data['meta']['diningCenter'])<.001
+    else:
+        assert inside(rooms['basement-stairs']['vertices'],10,8.6)
+        assert inside(rooms['open-basement']['vertices'],8.8,6.5)
+        assert math.isclose(footprint(walls['W23'])[1]-office[2][1],2)
+        assert not inside(rooms['dining']['ceilingVertices'],8.3,2.5)
+        assert inside(rooms['dining']['ceilingVertices'],8.8,2.5)
     assert 'dressing' not in rooms and math.isclose(area('guest-bath'),8.976)
     assert {i['builder'] for i in items if i['roomId']=='guest-bath'}=={'shower','toilet','basin'}
-    assert area('bed1') > 15.5 and math.isclose(area('bed3'),9.72)
+    assert area('bed1') > 15.5 and math.isclose(area('bed3'),9.324 if wide else 9.72)
     edge,front = data['meta']['void'][2]
     assert not {'W32','W33'}.intersection(walls)
     assert not any(o['id']=='O21' for o in data['openings'])
-    assert office[3] == rooms['landing']['vertices'][2] == [edge,front]
-    assert office[2] == [footprint(walls['W49'])[0],front]
+    assert rooms['landing']['vertices'][2] == [edge,front]
+    if wide:
+        assert office[1]==[left,top] and office[2]==[left,rear]
+    else:
+        assert office[3]==[edge,front]
+        assert office[2] == [footprint(walls['W49'])[0],front]
     assert walls['W49']['end'] == [11.68,front]
     assert data['meta']['atriumRail'] == data['meta']['void'][1:] + [[edge,.3]]
     if unit:

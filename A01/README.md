@@ -155,4 +155,6 @@ Run `python3 check.py --unit` and `node build-court.cjs --unit`. E uses interact
 
 Open Olive-Court-F.html or use ?option=F. Facing the house from the street, the open kitchen and living space are on the left, and the bedroom and en suite are on the right along the shared wall. Inside the perimeter the frontage is 9.00 m and the depth is 6.50 m. The 4.00 × 3.50 m bedroom has a front window. The nominal 5 m living frontage includes the 10 cm partition. Net indoor area is 57.45 m². The pergola is beside the entrance, with a path past the parked cars to the main courtyard.
 
+In F, the basement, ground floor and upper floor share a stairwell along the neighbor’s wall beside the courtyard. The former stair bays hold dining for eight and the upstairs office. Both the living room and entrance remain double height.
+
 Run `python3 check.py --wide` and `node build-court.cjs --wide`.

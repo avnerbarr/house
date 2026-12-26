@@ -77,3 +77,15 @@ chair.visible=false;
 doorBlock[3]=2.1;
 assert.ok(!snapshot()(1.1,2.5)&&!snapshot()(2.5,1.2));
 assert.ok(closed(1.1,2.5)&&closed(2.5,1.2));
+
+// F approaches from +Z. Both floors must agree on height across the half landing.
+const reversed={...stair,left:8.64,right:11.53,middle:10.085,start:.36,turn:2.76,end:3.9,reverse:true};
+for(const sign of [-1,1]){
+  const from=reversed.middle+sign*.65,to=reversed.middle-sign*.65;
+  assert.equal(stairHeight(reversed,from,4),0);
+  assert.ok(Math.abs(stairHeight(reversed,from,2.7,true)-sign*reversed.rise/2)<1e-8);
+  assert.equal(stairLevel(reversed,to,3,from),0);
+  assert.equal(stairLevel(reversed,to,.9,from),sign);
+  assert.equal(stairHeight(reversed,from,.9),sign*reversed.rise);
+  assert.equal(stairHeight(reversed,to,.9),-sign*reversed.rise);
+}

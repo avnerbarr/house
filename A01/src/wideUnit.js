@@ -9,6 +9,7 @@ export function wideUnit(data,items){
     return i;
   }
   const pi=Math.PI;
+  courtyardStairs(data,items,move);
   // The street is +X. Facing the house, +Z is left and the shared wall is at Z=0.
   wall('W10').end[1]=9.3;
   Object.assign(wall('W09'),{start:[17.34,9.45],end:[24.44,9.45]});
@@ -74,4 +75,48 @@ export function wideUnit(data,items){
       [23.5473,10.75],[16.16,10.75],[16.16,7.12],[17.34,7.12],[17.34,9.6],
       [24.44,9.6],[24.44,7.91],[28.94,7.91],[28.94,5.79],[24.44,5.79]]});
   for(const i of items)if(i.builder==='car')i.position[2]+=.17;
+}
+
+// The shared wall runs along Z=0. All floors approach the well from the hall (+Z).
+function courtyardStairs({meta,rooms,walls},items,move){
+  const room=id=>rooms.find(r=>r.id===id);
+  const wall=id=>walls.find(w=>w.id===id);
+  const rect=(l,t,r,b)=>[[l,t],[r,t],[r,b],[l,b]];
+  const left=8.64,right=11.53,foot=3.9;
+  meta.stairs={opening:[left,.36,right,foot],run:2.4,count:8,reverse:true};
+  for(const level of meta.levels){
+    const x=level==='upper'?9.36:10.81;
+    Object.assign(room(level+'-stairs'),{vertices:rect(left,.3,right,foot),eye:[x,4.71],target:[x,.94]});
+  }
+  Object.assign(wall('W13'),{start:[8.59,.3],end:[8.59,foot]});
+  Object.assign(wall('court-west'),{start:[11.68,.3],end:[11.68,2.9],thickness:.3});
+  room('living').vertices=[[4.2375,.3],[8.54,.3],[8.54,foot],[right,foot],[right,2.9],
+    [11.83,2.9],[11.83,4.15],[right,4.15],[right,5.6],[4.65,5.6],[4.65,5.03],[4.2375,5.03]];
+  const dining=room('dining');
+  Object.assign(dining,{vertices:rect(6.74,5.6,9.43,9.2),eye:[9.53,5.18],target:[8.24,7.4]});
+  delete dining.ceilingVertices;
+  meta.diningCenter=[8.24,7.4];
+  const [x,,z]=items.find(i=>i.id==='kitchen-table-187').position;
+  for(const i of items.filter(i=>i.roomId==='dining')){
+    i.position[0]+=meta.diningCenter[0]-x;
+    i.position[2]+=meta.diningCenter[1]-z;
+  }
+  const office=room('bed3');
+  room('upper-stairs').rooflight=office.rooflight;
+  room('upper-stairs').lights=[[10,2.86]];
+  office.lights=[[8.1,7.22]];
+  delete office.rooflight;
+  Object.assign(office,{vertices:rect(6.84,5.54,9.43,9.14),eye:[8.8,5.95],target:[7.33,7.25]});
+  room('landing').vertices=[[2.45,3.54],[4.19,3.54],[8.53,3.54],[8.53,.3],[left,.3],
+    [left,foot],[right,foot],[right,3.54],[11.83,3.54],[11.83,5.54],[9.43,5.54],[6.84,5.54],[6.84,4.54],[2.45,4.54]];
+  room('open-basement').vertices=[[.3,3.9],[4.15,3.9],[4.15,.3],[left,.3],[left,foot],[right,foot],
+    [right,.3],[24.14,.3],[24.14,6.82],[15.94,6.82],[12.85,6.82],[12.85,9.2],
+    [5.7,9.2],[5.7,10.7],[3.3,10.7],[3.3,9.2],[.3,9.2]];
+  move('living-art-67',8.517,1.43,-Math.PI/2);
+  move('studio-workstation-406',7.34,7.25,Math.PI/2);
+  move('studio-chair-407',8.28,7.25,-Math.PI/2);
+  move('studio-rug-408',8,7.25,Math.PI/2);
+  move('weights',8.45,8.78,Math.PI);
+  move('gym-bench',8.45,7.11,Math.PI);
+  move('exercise-mat',10.08,7.45);
 }

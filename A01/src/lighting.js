@@ -57,6 +57,7 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     point.position.set(x,y,z);parent.add(point);
     lamps.push({point,power});
   }
+  const [left,start,right,rear]=meta.stairs.opening;
   for(const model of Object.values(models)){
     const ceiling=model.root.getObjectByName('ceilings');
     for(const room of model.rooms.filter(r=>!r.outside)){
@@ -90,6 +91,7 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
         [2,6,10,14,18,22].flatMap(a=>(a>16?[1.6,5.1]:[1.6,4.5,7.7]).map(b=>[a,b])).filter(([u,v])=>!model.rooms.some(r=>(r.id==='mamad'&&u===2&&v===1.6)||(r.id==='laundry'&&u===14&&v===7.7))):
         room.id==='kitchen'?[[2.5,7.15]]:room.id==='bed3'?[[10,2.86]]:[[x,z]]);
       for(const [a,b] of positions){
+        if(room.id==='open-basement'&&meta.stairs.reverse&&a>left&&a<right&&b>start&&b<rear)continue;
         const lamp=group(ceiling,room.id+'-downlight');
         lamp.position.set(a,height,b);
         mesh(lamp,trim,M.white,0,-.008,0).castShadow=false;
@@ -105,11 +107,10 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     }
   }
 
-  const [left,,,rear]=meta.stairs.opening;
   for(const level of [models.basement,models.ground])
-    glow(level.root,left+1.29,2.27,rear-.36,1.84,2.74);
+    glow(level.root,meta.stairs.reverse?(left+right)/2:left+1.29,2.27,meta.stairs.reverse?start+.36:rear-.36,1.84,2.74);
   const dining=group(models.ground.root.getObjectByName('ceilings'),'dining-pendants');
-  const [dx,dz]=meta.court?[9.59,1.98]:[5.49,6.83];
+  const [dx,dz]=meta.diningCenter??(meta.court?[9.59,1.98]:[5.49,6.83]);
   dining.position.set(dx,meta.defaultCeilingHeight,dz);
   if(meta.court)glow(models.ground.root,12.4,.64,1.52,6.5,4.8);
   if(meta.tropical)glow(models.ground.root,13.65,.58,meta.entryBedZ+.36,4.1,3.4);

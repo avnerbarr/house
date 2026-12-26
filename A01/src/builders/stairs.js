@@ -8,6 +8,7 @@ export function buildStairs(root,level,meta,M,blocks){
   const wallReturn=level==='basement'?meta.stairs.wallReturn:null;
   const tread=run/count,step=rise/(count+1);
   const stairs=group(root,'steps');
+  const firstBlock=blocks.length;
   M.strip??=new T.MeshStandardMaterial({color:0xffe2b3,emissive:0xffab45,emissiveIntensity:.52});
   function slope(parent,mat,x,y,w,h,sign){
     const m=box(parent,mat,x,y,start+run/2,w,h,run);
@@ -90,5 +91,13 @@ export function buildStairs(root,level,meta,M,blocks){
   }
   if(level==='basement')blocks.push([left,start,middle,start]);
   blocks.push([middle-.042,start,middle+.042,turn],[left,start,left,end],[right,start,right,end],[left,end,right,end]);
-  return {left,right,middle,start,turn,end,rise,count};
+  const reverse=meta.stairs.reverse;
+  if(reverse){
+    // Reflect the complete assembly and its collision rectangles about the same axis.
+    stairs.scale.z=-1;
+    stairs.position.z=start+end;
+    for(const b of blocks.slice(firstBlock))
+      [b[1],b[3]]=[start+end-b[3],start+end-b[1]];
+  }
+  return {left,right,middle,start,turn,end,rise,count,reverse};
 }

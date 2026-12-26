@@ -180,7 +180,12 @@ export function siteBuilder(models,meta,M){
       const hole=[[l,t],[r,t]];
       if(meta.entryVoid){
         const [left,top,right,bottom]=meta.entryVoid;
-        hole.push([left,top],[right,top],[right,bottom]);
+        if(left===r&&bottom===f)hole.push([left,top],[right,top],[right,bottom]);
+        else{
+          hole.push([r,f]);
+          shape.holes.push(new T.Path([[left,top],[right,top],[right,bottom],[left,bottom]]
+            .map(([u,v])=>new T.Vector2(u,-v))));
+        }
       }else hole.push([r,f]);
       hole.push([l,f]);
       shape.holes.push(new T.Path(hole.map(([u,v])=>new T.Vector2(u,-v))));

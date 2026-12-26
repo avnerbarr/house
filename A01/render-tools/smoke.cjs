@@ -51,7 +51,7 @@ const path=require('node:path');
     }
     if(unit){
       await page.click('[data-mode=plan]');
-      for(const level of ['ground','upper']){
+      for(const level of ['ground','upper','basement']){
         await page.selectOption('#level',level);
         await photo(level);
       }
@@ -66,7 +66,30 @@ const path=require('node:path');
       await page.click('#settings');
       await page.getByRole('button',{name:'Driveway',exact:true}).click();
       await photo('front');
-      console.log('Offline front unit plans, kitchen and patio passed');
+      if(await page.locator('body[data-option=F]').count()){
+        async function crossLanding(turn,level){
+          await page.keyboard.down('w');
+          await page.waitForTimeout(2350);
+          await page.keyboard.up('w');
+          await page.keyboard.down(turn);
+          await page.waitForFunction(expected=>document.querySelector('#level').value===expected,level);
+          await page.waitForTimeout(300);
+          await page.keyboard.up(turn);
+          await page.keyboard.down('s');
+          await page.waitForTimeout(1850);
+          await page.keyboard.up('s');
+        }
+        for(const [from,turn,back] of [['basement','a','d'],['upper','d','a']]){
+          await page.selectOption('#level',from);
+          await page.click('#settings');
+          await page.getByRole('button',{name:'Stairwell',exact:true}).click();
+          await photo(from+'-steps');
+          await crossLanding(turn,'ground');
+          await photo(from+'-arrival');
+          await crossLanding(back,from);
+        }
+      }
+      console.log('Offline front unit plans, kitchen, patio and stair checks passed');
       return;
     }
     await page.locator('#trace').waitFor({state:'attached'});
