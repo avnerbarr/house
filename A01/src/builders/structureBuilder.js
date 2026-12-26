@@ -60,10 +60,9 @@ export function structureBuilder(parent,data,level,M){
       blocks.push([Math.min(a,x),Math.min(b,z),Math.max(a,x),Math.max(b,z)]);
     }
   }
-  if(data.meta.stepped&&level!=='basement'){
-    const [l,t,r,b]=data.meta.stairs.opening;
-    barrier([[l,t],[l,b]],'gallery-guard');
-    if(level==='upper')barrier([[r,t],[r,data.walls.find(w=>w.id==='W51').start[1]]],'lounge-guard');
+  if(data.meta.stepped&&level==='upper'){
+    const [,t,r]=data.meta.stairs.opening;
+    barrier([[r,t],[r,data.walls.find(w=>w.id==='W51').start[1]]],'lounge-guard');
   }
   if(stair.alongX&&level!=='basement'){
     const [left,top,right]=data.meta.stairs.opening;

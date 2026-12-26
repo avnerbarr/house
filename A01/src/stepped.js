@@ -16,7 +16,7 @@ export function stepped(data,items){
     i.position=[x,i.position[1],z];
     if(width)i.dimensions[0]=width;
   }
-  const remove=['reading-seat','court-table','court-books','court-rug','studio-plant-76','unit-return','entry-rug-404','hall-bookcase-400','hall-cabinet-402','hall-art-403','prep-station','window-drawers','tall-pantry','seat-1-3','seat--1-3'];
+  const remove=['lounge-plant-83','reading-seat','court-table','court-books','court-rug','studio-plant-76','unit-return','entry-rug-404','hall-bookcase-400','hall-cabinet-402','hall-art-403','prep-station','window-drawers','tall-pantry','seat-1-3','seat--1-3'];
   for(let i=items.length-1;i>=0;i--)
     if(items[i].roomId==='bed3'||remove.includes(items[i].id))items.splice(i,1);
   for(const id of ['bed3','entry'])rooms.splice(rooms.indexOf(room(id)),1);
@@ -32,14 +32,14 @@ export function stepped(data,items){
   for(const p of [...meta.trees,...meta.cypresses])if(p[0]<-12)p[0]=-15.1;
   room('drive').vertices.splice(1,4,[29.98,4.18],[29.56,12.22],[23.55,11.98],[23.55,10.75]);
   for(const i of items)if(i.builder==='car')i.position[0]=27.32;
-  room('drive').vertices.splice(5,3,[13.24,10.75],[13.24,8.5],[17.34,8.5]);
-  const courtEdge=[[13.24,8.5],[13.24,5.1],[9.55,5.1]];
+  room('drive').vertices.splice(5,3,[14.64,10.75],[14.64,8.5],[17.34,8.5]);
+  const courtEdge=[[14.64,8.5],[14.64,5.1],[9.55,5.1]];
   meta.roofs.ground=[[3.89,0],[24.44,0],[24.44,8.7],[17.34,8.7],[17.34,8.5],
     ...courtEdge,[9.55,7.86],[4.24,7.86],[4.24,7.5],
     [-1.6667,7.5],[-1.6667,4.8168],[-.2833,4.8168],[-.2833,2.54],[3.89,2.54]];
   meta.roofs.upper=[[3.89,0],[24.44,0],[24.44,7.12],[17.64,7.12],[17.64,8.5],
     ...courtEdge,[9.55,7.5],[-.2833,7.5],[-.2833,2.54],[3.89,2.54]];
-  meta.solarRows=[[1.56,3.91,8],[1.56,6.14,6],[14.24,6.14,2],...meta.solarRows.slice(2)];
+  meta.solarRows=[[1.56,3.91,8],[1.56,6.14,6],[15.36,6.51,1],[15.36,4.43,1],...meta.solarRows.slice(2)];
   line('W09',17.34,8.55,24.44,8.55);
   wall('W10').end[1]=wall('W08').end[1]=8.4;
   Object.assign(door('O07'),{wallId:'W09',offset:2,width:1.52});
@@ -61,20 +61,20 @@ export function stepped(data,items){
   line('W05',4.24,7.71,9.55,7.71);
   door('O03').offset=1.05;
   line('W06',9.4,5.1,9.4,7.56);
-  line('W07',9.25,4.95,13.54,4.95);
-  outside('entry-side',13.39,5.1,13.39,8.2);
-  outside('stair-end',13.24,8.35,17.34,8.35);
+  line('W07',9.25,4.95,14.94,4.95);
+  outside('entry-side',14.79,5.1,14.79,8.2);
+  outside('stair-end',14.64,8.35,17.34,8.35);
   walls.splice(walls.indexOf(wall('W13')),1);
   wall('W08').start[1]=4.8;
   wall('W08').type='interior';
   // The outward swing leaves the hall clear opposite the inner court.
-  Object.assign(door('O04'),{wallId:'W07',offset:2.6,swingDirection:'end+'});
-  Object.assign(door('O05'),{wallId:'W07',offset:2.23,width:.26});
-  Object.assign(door('O06'),{offset:.42,width:1.69});
-  set('porch',rect(9.55,5.1,13.24,9.7),[12.38,7.14],[12.38,2.1]);
+  Object.assign(door('O04'),{wallId:'W07',offset:1.11,width:1.44,height:2.58,swingDirection:'start+',grand:true});
+  Object.assign(door('O05'),{wallId:'W07',offset:2.61,width:.42,sillHeight:.08,height:2.5});
+  Object.assign(door('O06'),{offset:3.18,width:2.06,stackAt:'end'});
+  set('porch',rect(9.55,5.1,14.64,9.7),[11.08,7.63],[11.08,2.1]);
   meta.flowerBeds[1][1]=9.45;
-  meta.entryBedX=10.43;
-  meta.entryBedZ=8.58;
+  meta.entryBedX=13.57;
+  meta.entryBedZ=7.64;
   meta.entryBenchShift=.69;
   meta.court=[11.83,.3,14.83,3.5];
   set('court',rect(...meta.court),[12.32,3.05],[13.52,1.42]);
@@ -99,15 +99,19 @@ export function stepped(data,items){
   wall('W02').end[1]=2.8;
   line('W03',0,2.95,4.2375,2.95);
   line('W04',.15,3.1,.15,7.2);
-  Object.assign(door('O01'),{type:'window',width:2.3,sillHeight:1.02,height:1.33});
-  delete door('O01').stackAt;
-  door('O02').width=2.9;
+  Object.assign(door('O01'),{type:'sliding',width:2.3,sillHeight:0,height:2.4,stackAt:'start'});
+  const french=door('O02');
+  delete french.stackAt;
+  Object.assign(french,{type:'door',offset:.98,width:.75,swingDirection:'start+',french:true});
+  openings.push({...french,id:'kitchen-french-right',offset:1.73,swingDirection:'end+'});
   set('deck',rect(0,.2,3.949,2.8),[3.42,2.31],[1,1.4]);
-  move('deck-sofa-31',2.27,1.5);
-  move('deck-sofa-32',.61,1);
-  move('deck-sofa-33',.61,2);
-  move('deck-table-34',1.44,1.5);
-  move('deck-plant-35',2.98,.57);
+  move('deck-sofa-31',1.99,.65);
+  move('deck-sofa-32',.51,.65);
+  move('deck-sofa-33',3.46,.65);
+  for(const id of ['deck-sofa-31','deck-sofa-32','deck-sofa-33'])item(id).rotationY=0;
+  move('deck-table-34',2,1.42);
+  item('deck-table-34').rotationY=Math.PI/2;
+  move('deck-plant-35',.35,1.44);
   // Restore the lounge along the shared wall and use the previous stair bay for dining.
   set('living',[[4.2375,.3],[11.53,.3],[11.53,3.6],[11.83,3.6],[11.83,4.8],
     [6,4.8],[6,4.1],[4.2375,4.1]],[10.74,3.43],[7.51,1.68]);
@@ -127,7 +131,11 @@ export function stepped(data,items){
     [4.54,7.56],[4.54,7.2],[.3,7.2]],[5.65,4.55],[2.55,6.8]);
   room('kitchen').lights=[[3.14,5.18],[1.6,6.3],[5.45,5.7]];
   for(const i of items.filter(i=>i.roomId==='kitchen'))i.position[2]-=2;
-  move('kitchen-cabinet-8',1.68,3.41);
+  move('kitchen-cabinet-8',1.82,3.41);
+  for(const [id,z,width] of [['left',3.56,.9],['right',6.43,1.52]]){
+    items.push({...item('kitchen-cabinet-8'),id:'window-cabinet-'+id,position:[.605,0,z],
+      rotationY:Math.PI/2,dimensions:[width,.91,.6]});
+  }
   item('kitchen-cabinet-8').rotationY=0;
   move('kitchen-cabinet-186',4.91,7.18);
   move('kitchen-island-11',3.12,5.17);
@@ -149,8 +157,8 @@ export function stepped(data,items){
   meta.void=[[4.19,.3],[4.19,2.64],[11.53,2.64]];
   meta.atriumRail=[[4.19,2.62],[11.53,2.62]];
   line('W23',9.4,5.1,9.4,7.2);
-  line('W53',9.25,4.95,13.54,4.95);
-  Object.assign(door('O32'),{offset:.42,width:3.45});
+  line('W53',9.25,4.95,14.94,4.95);
+  Object.assign(door('O32'),{offset:.42,width:4.85});
   line('W28',6.84,7.35,9.55,7.35);
   line('W51',17.34,6.97,24.44,6.97);
   Object.assign(door('lounge-light'),{offset:.26,width:2.38});
@@ -161,9 +169,7 @@ export function stepped(data,items){
   for(const level of ['ground','upper']){
     const prefix=level==='upper'?'upper-':'';
     openings.push({...door('O32'),id:level+'-stair-court',wallId:prefix+'entry-side',offset:.19,width:2.72,sillHeight:.24,height:2.32},
-      {...door('O32'),id:level+'-stair-view',wallId:prefix+'stair-end',offset:1.9,width:2,sillHeight:.24,height:2.32});
-    rooms.push({id:level+'-gallery',name:'Stair gallery',level,outside:false,floorMaterial:'oak',
-      vertices:rect(13.54,4.8,14.94,8.2),eye:[14.1,5.35],target:[16.4,7.2],lights:[[14.24,6.5]]});
+      {...door('O32'),id:level+'-stair-view',wallId:prefix+'stair-end',offset:.5,width:2,sillHeight:.24,height:2.32});
   }
   Object.assign(door('O33'),{offset:.12,width:1.13});
   line('W26',-.2833,7.35,6.84,7.35);
@@ -185,8 +191,6 @@ export function stepped(data,items){
     [17.34,6.82],[17.34,4.8],[11.83,4.8]],[16.85,3.95],[18.41,5.42]);
   move('lounge-sofa-79',18.66,6.19,2.22);
   move('lounge-rug-78',18.81,5.39,2.84);item('lounge-rug-78').dimensions[2]=2.30;
-  move('lounge-plant-83',14.19,7.61);
-  item('lounge-plant-83').roomId='upper-gallery';
   room('lounge').lights=[[14.24,4.2],[18.32,4.73]];
   room('landing').clearWidth=1.2;
   set('balcony',rect(-1.6667,4.8168,-.2833,7.5),[-.95,6.64],[-1,5.2]);
@@ -211,9 +215,9 @@ export function stepped(data,items){
   below('W37',.15,3.85,.15,7.2);
   below('W41',0,7.35,9.55,7.35);
   below('porch-return',9.4,5.1,9.4,7.2);
-  below('passage',9.25,4.95,13.54,4.95);
-  below('basement-left',13.39,5.1,13.39,8.2);
-  below('basement-end',13.24,8.35,17.34,8.35);
+  below('passage',9.25,4.95,14.94,4.95);
+  below('basement-left',14.79,5.1,14.79,8.2);
+  below('basement-end',14.64,8.35,17.34,8.35);
   below('court-left',11.68,.3,11.68,3.6);
   below('court-link',11.83,3.45,14.83,3.45);
   below('court-right',14.98,.3,14.98,3.6);
@@ -235,7 +239,7 @@ export function stepped(data,items){
   delete basement.rooflight;
   basement.vertices=[[4.25,3.85],[4.25,.3],[11.53,.3],[11.53,3.6],[15.13,3.6],
     [15.13,2.9],[17.6,2.9],[17.6,.3],[24.14,.3],[24.14,8.4],[17.64,8.4],
-    [17.64,4.8],[14.94,4.8],[14.94,8.2],[13.54,8.2],[13.54,4.8],[9.25,4.8],[9.25,7.2],[4.15,7.2],[4.15,3.85]];
+    [17.64,4.8],[14.94,4.8],[9.25,4.8],[9.25,7.2],[4.15,7.2],[4.15,3.85]];
   basement.eye=[12.5,4.14];
   basement.lights=[[5.6,2],[5.6,5.6],[9,2],[8.8,5.6],[13,4],[16,4],[19,2],[19,6],[22,2],[22,6]];
   move('media-console',9.71,.59);

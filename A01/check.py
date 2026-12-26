@@ -175,12 +175,12 @@ if stepped:
     assert math.isclose(right,footprint(walls['W08'])[0])
     assert not any(o['wallId']=='W08' for o in data['openings'])
     for roof in data['meta']['roofs'].values():
-        assert not any(inside(roof,x,z) for x in [9.56,10.5,11.82,13.23] for z in [5.11,6,7.49,8.1])
+        assert not any(inside(roof,x,z) for x in [9.56,10.5,11.82,14.63] for z in [5.11,6,7.49,8.1])
     for level in ('ground','upper'):
-        assert math.isclose(area(level+'-gallery'),1.4*3.4)
+        assert level+'-gallery' not in rooms
         for side in ('court','view'):
             assert any(o['id']==level+'-stair-'+side and o['type']=='window' for o in data['openings'])
-    assert math.isclose(area('porch'),3.69*4.60)
+    assert math.isclose(area('porch'),5.09*4.60)
     assert math.isclose(area('dining'),3.25*2.76)
     assert math.isclose(rooms['porch']['vertices'][2][1]-footprint(walls['stair-end'])[3],1.2)
     for level in data['meta']['levels']:
@@ -192,11 +192,14 @@ if stepped:
     assert math.isclose(footprint(walls['W29'])[1]-footprint(walls['terrace-front'])[3],1.2)
     assert all(rooms[k]['level']=='ground' for k in ('unit-bedroom','unit-living','unit-bath'))
     doors={o['id']:o for o in data['openings']}
-    assert doors['O01']['type']=='window' and doors['O02']['type']=='sliding'
-    assert footprint(walls['entry-side'])[0]-data['meta']['entryBedX']-.74>=1.2
+    assert doors['O01']['type']=='sliding' and doors['O01']['sillHeight']==0
+    assert all(doors[k]['french'] and doors[k]['type']=='door' for k in ('O02','kitchen-french-right'))
+    assert doors['O04']['offset']+doors['O04']['width']<doors['O06']['offset']
+    assert rooms['porch']['vertices'][2][1]-data['meta']['entryBedZ']-.6>=1.2
+    assert math.isclose(footprint(walls['entry-side'])[2],left)
     assert doors['O04']['wallId']=='W07'
     entry_x=walls['W07']['start'][0]+doors['O04']['offset']+doors['O04']['width']/2
-    for name,z in [('porch',6),('hall',4),('court',3)]:
+    for name,z in [('porch',6),('living',4)]:
         assert inside(rooms[name]['vertices'],entry_x,z)
     assert doors['unit-link']['wallId']=='W16' and doors['unit-link']['type']=='door'
     assert doors['unit-entry']['wallId']=='W10'
@@ -207,8 +210,8 @@ if stepped:
         assert not any(inside(r['vertices'],x,z) for r in rooms.values() if r['level']=='ground' and r['id']!=name)
     # H has no projecting light well. Check the entire basement against the stepped ground outline.
     footprint_h=[(3.949,0),(11.83,0),(11.83,3.3),(14.83,3.3),(14.83,0),(24.44,0),
-                 (24.44,8.7),(17.34,8.7),(17.34,8.5),(13.24,8.5),
-                 (13.24,5.1),(9.55,5.1),(9.55,7.86),(4.24,7.86),(4.24,7.5),(0,7.5),(0,2.8),(3.949,2.8)]
+                 (24.44,8.7),(17.34,8.7),(17.34,8.5),(14.64,8.5),
+                 (14.64,5.1),(9.55,5.1),(9.55,7.86),(4.24,7.86),(4.24,7.5),(0,7.5),(0,2.8),(3.949,2.8)]
     for r in rooms.values():
         if r['level']!='basement': continue
         xs,zs=map(sorted,zip(*r['vertices'],*footprint_h))

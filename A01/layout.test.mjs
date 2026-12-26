@@ -28,7 +28,7 @@ for(const design of ['A','B','C','D','E','F','G','H']){
       assert.ok(depths.includes('4.80-8.20'));
       if(level==='ground')assert.ok(depths.includes('5.10-9.70')&&depths.includes('3.60-4.80'));
     }
-    assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59','3.14','15.68']);
+    assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59','3.20','15.68']);
     for(const r of data.rooms)for(const [x,z] of r.vertices){
       for(let i=0;i<lot.length;i++){
         const [a,b]=lot[i],[u,v]=lot[(i+1)%lot.length];
@@ -36,7 +36,7 @@ for(const design of ['A','B','C','D','E','F','G','H']){
       }
     }
     const {report,groups}=areas(data);
-    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),['257.31','141.89','115.42']);
+    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),['247.79','137.13','110.66']);
     assert.equal(groups[1][1].reduce((n,[,v])=>n+v,0).toFixed(2),'51.60');
   }
   if(design==='G'){

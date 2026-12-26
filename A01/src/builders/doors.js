@@ -8,16 +8,23 @@ export function hingedDoor(frame,o,t,M,blocks){
   const start=swingDirection.startsWith('start'), sign=swingDirection.endsWith('+')?1:-1;
   const trim=group(frame,o.id+'-casing');
   for(const x of [.011,s-.011]){
+    if(o.french&&start!==(x<s/2))continue;
     box(trim,M.white,x,h/2,0,.022,h,t+.008);
     for(const side of [-1,1])box(trim,M.white,x,h/2,side*(t/2+.011),.054,h,.018);
   }
   box(trim,M.white,s/2,h-.012,0,s-.044,.024,t+.012);
   for(const side of [-1,1])box(trim,M.white,s/2,h+.015,side*(t/2+.011),s+.032,.045,.019);
   box(frame,M.oak,s/2,-.015,0,s,.03,t);
-  const leaf=group(frame,o.id+'-hinge'), width=s-.081, height=h-.043;
+  const leaf=group(frame,o.id+'-hinge'), width=s-(o.french?.043:.081), height=h-.043;
   leaf.position.set(start?.04:s-.04,0,sign*(t/2+.004));
   const steel=o.id==='mamad-door';
-  box(leaf,steel?M.metal:M.walnut,width/2,.01+height/2,0,width,height,steel?.06:.033);
+  if(o.french){
+    box(leaf,M.glass,width/2,height/2,0,width-.12,height-.16,.014).castShadow=false;
+    for(const x of [.035,width-.035])box(leaf,M.metal,x,height/2,0,.07,height,.045);
+    for(const y of [.055,height-.055])box(leaf,M.metal,width/2,y,0,width,.11,.046);
+    for(const y of [.34,.66])box(leaf,M.metal,width/2,height*y,0,width,.025,.033);
+    box(leaf,M.metal,width/2,height/2,0,.023,height,.034);
+  }else box(leaf,steel?M.metal:M.walnut,width/2,.01+height/2,0,width,height,steel?.06:.033);
   if(M.hardware&&!steel){
     for(const y of [.2,height/2,height-.18]){
       mesh(leaf,new T.CylinderGeometry(.009,.009,.095,12),M.chrome,0,y,.018);
@@ -25,6 +32,18 @@ export function hingedDoor(frame,o,t,M,blocks){
     }
   }
   for(const side of [-1,1]){
+    if(o.french){
+      box(leaf,M.chrome,width-.04,1.04,side*.052,.023,.028,.078);
+      box(leaf,M.metal,width-.095,1.04,side*.088,.14,.024,.022);
+      continue;
+    }
+    if(o.grand){
+      for(let i=0;i<16;i++)timber(leaf,M.joinery,(i+.5)*width/16,height/2,side*.026,width/16-.009,height-.04,.019,i);
+      for(const x of [.025,width-.025])box(leaf,M.metal,x,height/2,side*.04,.032,height,.014);
+      for(const y of [.42,1.97])box(leaf,M.metal,width-.19,y,side*.076,.044,.044,.1);
+      mesh(leaf,new RoundedBoxGeometry(.048,1.76,.044,2,.01),M.hardware??M.metal,width-.19,1.195,side*.125);
+      continue;
+    }
     if(steel){
       box(leaf,M.sage,width/2,height/2,side*.034,width-.087,height-.092,.008);
       box(leaf,M.metal,width-.13,1.03,side*.054,.095,.29,.04);
