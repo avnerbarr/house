@@ -1,42 +1,56 @@
 import {roomSize} from '../tools/dimensions.js';
 
-export function areas(rooms){
-  const sum=filter=>rooms.filter(filter).reduce((n,r)=>n+roomSize(r).area,0);
-  const indoor=level=>sum(r=>!r.outside&&r.level===level);
-  const named=(...ids)=>sum(r=>ids.includes(r.id));
-  const ground=indoor('ground'),upper=indoor('upper');
-  const stairs=named('ground-stairs','upper-stairs');
-  const unit=named('unit-living','unit-bedroom','unit-bath');
-  return [
-    ['Above ground incl. stairs',ground+upper],
-    ['Ground floor',ground],
-    ...(unit?[['Of which front unit',unit]]:[]),
-    ['Upper floor',upper],
-    ['Of which stairs',stairs],['Above ground excl. stairs',ground+upper-stairs],
-    ['Basement incl. stairs',indoor('basement')],
-    ['Open basement',named('open-basement')],['Proposed Mamad',named('mamad')],
-    ['Laundry',named('laundry')],['Basement stairs',named('basement-stairs')],
-    ['Outdoor terraces & balcony',named('porch','deck','loggia','loft','balcony','unit-patio')],
-    ...(unit?[['Front unit patio',named('unit-patio')]]:[]),
-    ['Entrance courtyard & deck',named('porch','deck')],
-    ['Upper terraces',named('loggia','loft')],['Balcony',named('balcony')],
-    ['Open courtyard (separate)',named('court')]
+export function areas({rooms,meta}){
+  const sum=rs=>rs.reduce((n,r)=>n+roomSize(r).area,0);
+  const inside=rooms.filter(r=>!r.outside);
+  const floor=id=>inside.filter(r=>r.level===id);
+  const ground=floor('ground'),upper=floor('upper'),basement=floor('basement');
+  const unit=ground.filter(r=>r.id.startsWith('unit-'));
+  const stairs=inside.filter(r=>r.id.endsWith('-stairs')&&r.level!=='basement');
+  const outdoors=rooms.filter(r=>r.outside);
+  const terraces=outdoors.filter(r=>['loft','loggia','balcony','porch','deck','unit-patio'].includes(r.id));
+  const [[x,z],,[a,b]]=meta.void;
+  const rows=rs=>rs.map(r=>[r.name,roomSize(r).area]);
+  const above=sum(ground)+sum(upper);
+  const report=[
+    ['Above ground',above],['Ground incl. unit',sum(ground)],['Upper floor',sum(upper)],['Main house · both floors',above-sum(unit)],...(unit.length?[['Front unit',sum(unit)]]:[]),
+    ['Stairs included',sum(stairs)],['Without stairs',above-sum(stairs)],
+    ['Basement',sum(basement)],['All indoor levels',above+sum(basement)]
   ];
+  const voids=[['Living'+(ground.some(r=>r.id==='dining'&&r.openToAbove)?' & dining':''),(a-x)*(b-z)]];
+  if(meta.entryVoid){
+    const [l,t,r,d]=meta.entryVoid;
+    voids.push([meta.stairs.reverse&&ground.some(r=>r.id==='dining'&&r.openToAbove)?'Entrance & dining':'Entrance',(r-l)*(d-t)]);
+  }
+  return {report,groups:[
+    ['Ground · main house',rows(ground.filter(r=>!unit.includes(r)))],
+    ['Ground · front unit',rows(unit)],['Upper floor',rows(upper)],['Basement',rows(basement)],
+    ['Upper openings · excluded',voids],
+    ['Patios & balconies · excluded',rows(terraces)],
+    ['Other exterior · excluded',rows(outdoors.filter(r=>!terraces.includes(r)))]
+  ].filter(([,list])=>list.length)};
 }
-export function areaPanel(rooms){
+
+export function areaPanel(data){
   const panel=document.createElement('details');
   panel.className='areas';
-  const summary=document.createElement('summary');
-  summary.textContent='Floor areas · m²';
-  panel.append(summary);
-  for(const [name,value] of areas(rooms)){
-    const row=document.createElement('div'),number=document.createElement('strong');
-    number.textContent=value.toFixed(2);
-    row.append(name,number);
-    panel.append(row);
+  function add(parent,tag,text){
+    const node=document.createElement(tag);
+    node.textContent=text;parent.append(node);return node;
   }
-  const note=document.createElement('p');
-  note.textContent='Approximate interior floor polygons exclude walls. Outdoor figures exclude the pool, pool deck, outdoor kitchen and driveway. The Mamad is a concept only, subject to Home Front Command approval.';
-  panel.append(note);
+  function row(parent,[name,value]){
+    add(add(parent,'div',name),'strong',value.toFixed(2));
+  }
+  add(panel,'summary','Floor areas · m²');
+  const {report,groups}=areas(data);
+  add(panel,'p','Net interior measured to inside wall faces. Ground and upper totals include stair footprints on each level. The basement is separate.');
+  for(const pair of report)row(panel,pair);
+  add(panel,'p','Double-height rooms count once downstairs. Openings upstairs, outdoor spaces (even covered ones) and wall thickness add nothing to indoor totals.');
+  for(const [name,list] of groups){
+    const group=add(panel,'details','');
+    add(add(group,'summary',name),'strong',list.reduce((s,[,v])=>s+v,0).toFixed(2));
+    for(const pair of list)row(group,pair);
+  }
+  add(panel,'p','Model estimates only. Permit and Arnona calculations use separate rules. The proposed Mamad requires approval.');
   document.querySelector('aside').prepend(panel);
 }

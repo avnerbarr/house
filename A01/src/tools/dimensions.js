@@ -28,13 +28,49 @@ export function outsideFaces(walls){
   return [Math.min(...x),Math.min(...z),Math.max(...x),Math.max(...z)];
 }
 
+// Sweep strips between wall ends. Only consecutive facing walls bound a clear span.
+export function wallSpans(walls){
+  const spans=[];
+  for(const axis of [0,1]){
+    const k=1-axis;
+    const faces=walls.filter(w=>w.start[axis]===w.end[axis]).sort((a,b)=>a.start[axis]-b.start[axis]);
+    const cross=walls.filter(w=>w.start[k]===w.end[k]);
+    const cuts=[...new Set([...faces.flatMap(w=>[w.start[k],w.end[k]]),
+      ...cross.flatMap(w=>[w.start[k]-w.thickness/2,w.start[k]+w.thickness/2])])].sort((a,b)=>a-b);
+    const pairs=new Map();
+    for(let i=1;i<cuts.length;i++){
+      const lo=cuts[i-1],hi=cuts[i];
+      const active=faces.filter(w=>w.start[k]<=lo&&w.end[k]>=hi);
+      for(let j=1;j<active.length;j++){
+        const a=active[j-1],b=active[j];
+        const from=a.start[axis]+a.thickness/2,to=b.start[axis]-b.thickness/2;
+        if(to-from<.45||cross.some(w=>Math.abs(w.start[k]-(lo+hi)/2)<w.thickness/2&&
+          w.start[axis]<to&&w.end[axis]>from))continue;
+        const key=from+':'+to,last=pairs.get(key);
+        if(last?.hi===lo)last.hi=hi;
+        else{
+          const span={axis,from,to,lo,hi};
+          pairs.set(key,span);spans.push(span);
+        }
+      }
+    }
+  }
+  return spans.filter(s=>s.hi-s.lo>.42);
+}
+
 export function planDimensions(data){
   const layer=document.querySelector('#dimensions'),button=document.querySelector('#dims');
   const ctx=layer.getContext('2d');
   const sizes=new Map(data.rooms.map(r=>[r.id,roomSize(r)]));
   const bounds=new Map(data.meta.levels.map(id=>[id,outsideFaces(data.walls.filter(w=>w.level===id))]));
-  let enabled=true;
-  button.onclick=()=>button.setAttribute('aria-pressed',enabled=!enabled);
+  const spans=new Map(data.meta.levels.map(id=>[id,wallSpans(data.walls.filter(w=>w.level===id))]));
+  let mode=0;
+  button.textContent='Wall arrows ↔';
+  button.onclick=()=>{
+    mode=(mode+1)%3;
+    button.textContent=['Wall arrows ↔','Hide dimensions','Room dimensions'][mode];
+    button.setAttribute('aria-pressed',mode!==2);
+  };
   function dimension(x,y,length,value,vertical=false){
     ctx.save();ctx.translate(x,y);
     if(vertical)ctx.rotate(-Math.PI/2);
@@ -42,7 +78,8 @@ export function planDimensions(data){
     ctx.moveTo(-length/2,0);ctx.lineTo(length/2,0);
     for(const u of [-length/2,length/2]){
       ctx.moveTo(u,-8);ctx.lineTo(u,19);
-      ctx.moveTo(u-4,4);ctx.lineTo(u+4,-4);
+      const v=u-Math.sign(u)*7;
+      ctx.moveTo(v,-4);ctx.lineTo(u,0);ctx.lineTo(v,4);
     }
     ctx.stroke();
     ctx.fillStyle='#203f39';ctx.fillRect(-35,-10,70,20);
@@ -51,7 +88,7 @@ export function planDimensions(data){
   }
   return (camera,model,hide)=>{
     button.hidden=!camera.isOrthographicCamera;
-    layer.hidden=button.hidden||!enabled||hide;
+    layer.hidden=button.hidden||mode===2||hide;
     if(layer.hidden)return;
     const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio,2);
     if(layer.width!==Math.round(w*dpr)||layer.height!==Math.round(h*dpr)){
@@ -77,6 +114,40 @@ export function planDimensions(data){
         ctx.fillText(name,x,y+7);
         used.push([x,y,scale,16]);
       }
+    }
+    if(mode===1){
+      const labels=[];
+      for(const {axis,from,to,lo,hi} of spans.get(model.root.name)){
+        const len=(to-from)*scale;
+        if(len<49)continue;
+        const mid=(from+to)/2;
+        for(const f of [.35,.65,.18,.82]){
+          const v=lo+(hi-lo)*f,x=X(axis?v:mid),y=Z(axis?mid:v);
+          const dx=axis?9:26,dy=axis?26:9;
+          if(used.some(([u,v,p,q])=>Math.abs(x-u)<dx+p+2&&Math.abs(y-v)<dy+q+2))continue;
+          used.push([x,y,dx,dy]);
+          ctx.save();ctx.translate(x,y);
+          if(axis)ctx.rotate(-Math.PI/2);
+          ctx.beginPath();
+          for(const s of [-1,1]){
+            const e=s*len/2;
+            ctx.moveTo(0,0);ctx.lineTo(e,0);ctx.lineTo(e-s*6,-3);
+            ctx.moveTo(e,0);ctx.lineTo(e-s*6,3);
+          }
+          ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke();
+          ctx.strokeStyle='#143d36';ctx.lineWidth=1.4;ctx.stroke();
+          labels.push([x,y,axis,to-from]);
+          ctx.restore();break;
+        }
+      }
+      for(const [x,y,axis,value] of labels){
+          ctx.save();ctx.translate(x,y);
+          if(axis)ctx.rotate(-Math.PI/2);
+          ctx.fillStyle='#153f38';ctx.fillRect(-20,-8,40,16);
+          ctx.fillStyle='white';ctx.font='600 10px system-ui';ctx.fillText(value.toFixed(2)+' m',0,0);
+          ctx.restore();
+      }
+      return;
     }
     for(const room of model.rooms){
       if(model.root.getObjectByName(room.id)?.visible===false)continue;

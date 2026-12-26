@@ -40,7 +40,7 @@ async function start(){
       if(['D','E','F'].includes(option))openTerraces(data,items);
       if(unit)drivewayUnit(data,items);
       if(option==='F'||option==='G')wideUnit(data,items,option==='G');
-      areaPanel(data.rooms);
+      areaPanel(data);
     }
     document.title='Olive Court · Two Blocks '+option+'.01';
     document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; '+option+'.01</small>';
