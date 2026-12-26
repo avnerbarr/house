@@ -1,5 +1,5 @@
 import {lot} from './plot.js';
-// H turns the stair flights into the former entrance bay. The rear wing starts at 7.50 m, the street wing 8.70 m.
+// H places the stair beside the front unit and recesses the entrance beside dining.
 export function stepped(data,items){
   const {meta,rooms,walls,openings}=data;
   const find=list=>id=>list.find(o=>o.id===id);
@@ -32,15 +32,17 @@ export function stepped(data,items){
   for(const p of [...meta.trees,...meta.cypresses])if(p[0]<-12)p[0]=-15.1;
   room('drive').vertices.splice(1,4,[29.98,4.18],[29.56,12.22],[23.55,11.98],[23.55,10.75]);
   for(const i of items)if(i.builder==='car')i.position[0]=27.32;
+  room('drive').vertices.splice(5,3,[13.24,10.75],[13.24,8.5],[16.24,8.5],[16.24,5.1],[17.34,5.1]);
+  const stairEdge=[[16.24,8.5],[13.24,8.5],[13.24,5.1],[11.83,5.1],[11.83,7.5]];
   meta.roofs.ground=[[3.89,0],[24.44,0],[24.44,8.7],[17.34,8.7],[17.34,7.12],[16.24,7.12],
-    [16.24,5.95],[13.45,5.95],[13.45,8.32],[11.53,8.32],[11.53,7.86],[4.24,7.86],[4.24,7.5],
+    ...stairEdge,[9.55,7.5],[9.55,7.86],[4.24,7.86],[4.24,7.5],
     [-1.6667,7.5],[-1.6667,4.8168],[-.2833,4.8168],[-.2833,2.54],[3.89,2.54]];
-  meta.roofs.upper=[[3.89,0],[24.44,0],[24.44,7.12],[16.24,7.12],[16.24,5.95],[13.45,5.95],
-    [13.45,7.5],[-.2833,7.5],[-.2833,2.54],[3.89,2.54]];
+  meta.roofs.upper=[[3.89,0],[24.44,0],[24.44,7.12],[16.24,7.12],
+    ...stairEdge,[-.2833,7.5],[-.2833,2.54],[3.89,2.54]];
   meta.solarRows=[[1.56,3.91,8],[1.56,6.14,8],...meta.solarRows.slice(2)];
   line('W09',17.34,8.55,24.44,8.55);
   wall('W10').end[1]=wall('W08').end[1]=8.4;
-  Object.assign(door('O07'),{offset:.78,width:1.82});
+  Object.assign(door('O07'),{offset:1.18,width:1.82});
   for(const p of room('drive').vertices)if(p[1]===9.6)p[1]=8.7;
   for(const p of room('unit-living').vertices)if(p[1]===9.3)p[1]=8.4;
   room('unit-living').lights[1][1]=6.8;
@@ -56,22 +58,25 @@ export function stepped(data,items){
   }
   outside('garden-side',0,7.35,4.24,7.35);
   outside('kitchen-step',4.39,7.2,4.39,7.56);
-  line('W05',4.24,7.71,11.53,7.71);
+  line('W05',4.24,7.71,9.55,7.71);
   door('O03').offset=1.05;
-  outside('entry-step',11.68,7.56,11.68,8.02);
-  outside('entry-side',11.53,8.17,13.45,8.17);
-  // Main door swings onto the porch so the 1.20 m hall stays clear.
-  line('W06',13.3,5.1,13.3,8.02);
-  line('W07',13.15,4.95,17.64,4.95);
+  line('W06',9.4,5.1,9.4,7.56);
+  line('W07',9.25,4.95,13.54,4.95);
+  outside('entry-side',13.39,5.1,13.39,8.2);
+  outside('stair-end',13.24,8.35,16.24,8.35);
+  outside('unit-return',15.94,4.95,17.64,4.95);
+  Object.assign(wall('W13'),{type:'exterior',thickness:.3});
+  line('W13',16.09,5.1,16.09,8.2);
   wall('W08').start[1]=5.1;
-  door('O07').offset=1.18;
-  Object.assign(door('O04'),{wallId:'W07',offset:.56,swingDirection:'end+'});
-  Object.assign(door('O05'),{wallId:'W07',offset:1.71,width:.26});
-  Object.assign(door('O06'),{offset:2.1,width:1.94});
-  set('porch',[[13.45,5.1],[17.34,5.1],[17.34,7.12],[16.16,7.12],[16.16,9.5],[11.53,9.5],
-    [11.53,8.32],[13.45,8.32]],[14.24,6.54],[14.24,2.1]);
-  meta.entryBedX=15.4;
-  meta.entryBenchShift=1.17;
+  // The outward swing leaves the hall clear opposite the inner court.
+  Object.assign(door('O04'),{wallId:'W07',offset:2.6,swingDirection:'end+'});
+  Object.assign(door('O05'),{wallId:'W07',offset:2.23,width:.26});
+  Object.assign(door('O06'),{offset:.42,width:1.69});
+  set('porch',rect(9.55,5.1,13.24,9.7),[12.38,7.14],[12.38,2.1]);
+  meta.flowerBeds[1][1]=9.45;
+  meta.entryBedX=10.43;
+  meta.entryBedZ=8.58;
+  meta.entryBenchShift=.69;
   meta.court=[11.83,.3,14.83,3.5];
   set('court',rect(...meta.court),[12.32,3.05],[13.52,1.42]);
   line('court-west',11.68,.3,11.68,3.6);
@@ -129,31 +134,27 @@ export function stepped(data,items){
   move('kitchen-island-11',3.12,5.17);
   move('kitchen-stool-12',2.9,4.48);
   move('kitchen-stool-13',3.58,4.48);
-  set('dining',rect(6,4.8,8.35,7.56),[8.77,4.43],[7.16,6.13]);
+  set('dining',rect(6,4.8,9.25,7.56),[8.77,4.43],[7.16,6.13]);
   room('dining').name='Dining for six';
   meta.diningCenter=[7.16,6.13];
   move('kitchen-table-187',7.16,6.13,1.92);
   for(const s of [-1,1])for(let j=0;j<3;j++)move('seat-'+s+'-'+j,7.16+s*.83,5.49+j*.64);
 
-  // The two 1.20 m flights run along X. Their half landing and approach are both 1.20 m.
-  meta.stairs={opening:[9.55,4.8,13.15,7.2],run:2.4,count:8,alongX:true};
+  // Eight 275 mm treads per flight and a 1.20 m turn within the side setback.
+  meta.stairs={opening:[13.54,4.8,15.94,8.2],run:2.2,count:8};
   for(const level of meta.levels){
-    const z=level==='upper'?5.4:6.6;
-    set(level+'-stairs',rect(...meta.stairs.opening),[8.95,z],[12.65,z]);
+    const x=level==='upper'?14.14:15.34;
+    set(level+'-stairs',rect(...meta.stairs.opening),[x,4.2],[x,7.6]);
   }
-  line('W13',9.55,7.38,11.83,7.38);
-  wall('W13').thickness=.36;
-  outside('stair-return',11.83,7.61,13.15,7.61);
-  Object.assign(wall('stair-return'),{type:'interior',thickness:.82});
-  rooms.push({id:'stair-approach',name:'Stair landing',level:'ground',outside:false,
-    vertices:rect(8.35,4.8,9.55,7.56),floorMaterial:'oak',eye:[8.95,5.4],target:[12,5.4],clearWidth:1.2});
   delete meta.entryVoid;
   meta.void=[[4.19,.3],[4.19,2.64],[11.53,2.64]];
   meta.atriumRail=[[4.19,2.62],[11.53,2.62]];
-  line('W23',13.3,4.8,13.3,7.2);
-  line('W53',13.45,5.8,16.54,5.8);
-  Object.assign(door('O32'),{offset:.16,width:2.54});
-  line('W28',6.84,7.35,13.45,7.35);
+  line('W23',11.68,5.1,11.68,7.2);
+  line('W53',11.53,4.95,13.54,4.95);
+  Object.assign(door('O32'),{offset:.21,width:1.35});
+  line('W28',6.84,7.35,11.83,7.35);
+  line('W52',16.09,4.8,16.09,8.2);
+  for(const id of ['entry-side','stair-end'])walls.push({...wall(id),id:'upper-'+id,level:'upper'});
   Object.assign(door('O33'),{offset:.12,width:1.13});
   line('W26',-.2833,7.35,6.84,7.35);
   walls.splice(walls.indexOf(wall('W27')),1);
@@ -169,14 +170,18 @@ export function stepped(data,items){
   line('W30',3.52,3.94,3.52,7.2);
   line('W31',8.3,3.94,8.3,7.2);
   set('landing',[[2.45,2.64],[4.19,2.64],[11.53,2.64],[11.53,3.6],[11.83,3.6],[11.83,4.8],
-    [9.55,4.8],[9.55,7.2],[8.35,7.2],[8.35,3.84],[2.45,3.84]],[8.92,3.43],[7,1.2]);
-  const lounge=room('lounge');
-  lounge.vertices=[[11.83,3.6],[14.93,3.6],[14.93,2.8],[20.3,2.8],[20.3,6.82],
-    [16.54,6.82],[16.54,5.65],[13.45,5.65],[13.45,4.8],[11.83,4.8]];
-  move('reading-seat',14.29,5.2,1.54);
-  move('court-rug',14.89,5.21);item('court-rug').dimensions=[2.7,.012,.83];
-  move('court-table',15.37,5.19);
-  move('studio-plant-76',16.14,4.53);
+    [11.53,4.8],[11.53,3.84],[2.45,3.84]],[8.92,3.43],[7,1.2]);
+  rooms.push({id:'reading',level:'upper',name:'Reading nook',outside:false,floorMaterial:'oak',
+    vertices:rect(8.35,3.84,11.53,7.2),eye:[10.82,4.32],target:[9.52,6.45],lights:[[9.94,5.5]]});
+  for(const id of ['reading-seat','court-table','court-books','court-rug','studio-plant-76'])item(id).roomId='reading';
+  move('reading-seat',9.91,6.62,1.54);
+  move('court-rug',9.94,5.94);item('court-rug').dimensions=[2.7,.012,1.86];
+  move('court-table',9.94,5.62);
+  move('court-books',11.31,5.71);
+  move('studio-plant-76',8.76,6.76);
+  set('lounge',[[11.83,3.6],[14.93,3.6],[14.93,2.8],[20.3,2.8],[20.3,6.82],
+    [16.24,6.82],[16.24,4.8],[11.83,4.8]],[16.85,3.95],[18.41,5.42]);
+  room('lounge').lights=[[14.24,4.2],[18.32,4.73]];
   room('landing').clearWidth=1.2;
   set('balcony',rect(-1.6667,4.8168,-.2833,7.5),[-.95,6.64],[-1,5.2]);
   move('balcony-plant-55',-1.18,7.06);
@@ -198,9 +203,13 @@ export function stepped(data,items){
   below('rear-return',4.1,.3,4.1,3.55);
   below('rear-step',0,3.7,4.25,3.7);
   below('W37',.15,3.85,.15,7.2);
-  below('W41',0,7.35,13.45,7.35);
-  below('porch-return',13.3,5.1,13.3,7.2);
-  below('passage',13.15,4.95,17.64,4.95);
+  below('W41',0,7.35,9.55,7.35);
+  below('porch-return',9.4,5.1,9.4,7.2);
+  below('passage',9.25,4.95,13.54,4.95);
+  below('basement-left',13.39,5.1,13.39,8.2);
+  below('basement-end',13.24,8.35,16.24,8.35);
+  below('basement-right',16.09,5.1,16.09,8.2);
+  below('basement-link',15.94,4.95,17.64,4.95);
   below('court-left',11.68,.3,11.68,3.6);
   below('court-link',11.83,3.45,14.83,3.45);
   below('court-right',14.98,.3,14.98,3.6);
@@ -222,7 +231,7 @@ export function stepped(data,items){
   delete basement.rooflight;
   basement.vertices=[[4.25,3.85],[4.25,.3],[11.53,.3],[11.53,3.6],[15.13,3.6],
     [15.13,2.9],[17.6,2.9],[17.6,.3],[24.14,.3],[24.14,8.4],[17.64,8.4],
-    [17.64,4.8],[9.55,4.8],[9.55,7.2],[4.15,7.2],[4.15,3.85]];
+    [17.64,4.8],[15.94,4.8],[13.54,4.8],[9.25,4.8],[9.25,7.2],[4.15,7.2],[4.15,3.85]];
   basement.eye=[12.5,4.14];
   basement.lights=[[5.6,2],[5.6,5.6],[9,2],[8.8,5.6],[13,4],[16,4],[19,2],[19,6],[22,2],[22,6]];
   move('media-console',9.71,.59);

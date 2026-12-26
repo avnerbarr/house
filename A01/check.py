@@ -144,7 +144,7 @@ for room in rooms.values():
 if open_decks:
     assert not {'loggia','loft'}.intersection(rooms)
     assert all(o['type']=='window' and o['sillHeight']>=.9 for o in data['openings'] if o['id'] in ('O32','terrace-slider'))
-    for point in [(2,2),(14,7),(12.5,8.5)]:
+    for point in [(2,2),(12.5 if stepped else 14,7),(12.5,8.5)]:
         assert not inside(slab,*point)
     for point in [(2,4.2 if stepped else 4),(13,5),(-1,7)]:
         assert inside(slab,*point)
@@ -160,23 +160,31 @@ if 'court' in data['meta']:
 else:
     assert inside(rooms['lounge']['vertices'],22,4)
 
+def area(room_id):
+    p = rooms[room_id]['vertices']
+    return abs(sum(x*b-z*a for (x,z),(a,b) in zip(p,p[1:]+p[:1])))/2
+
 if stepped:
     assert 'entryVoid' not in data['meta'] and 'entry' not in rooms
     stairs=data['meta']['stairs']
-    assert stairs['alongX'] and stairs['opening']==[9.55,4.8,13.15,7.2]
-    assert math.isclose(13.15-9.55-stairs['run'],1.2)
-    assert math.isclose(9.55-footprint(walls['W31'])[2],1.2)
+    left,start,right,end=stairs['opening']
+    assert [left,start,right,end]==[13.54,4.8,15.94,8.2]
+    assert math.isclose(end-start-stairs['run'],1.2)
+    assert math.isclose((right-left)/2,1.2)
+    assert math.isclose(area('porch'),3.69*4.60)
+    assert math.isclose(area('dining'),3.25*2.76)
+    assert math.isclose(rooms['porch']['vertices'][2][1]-footprint(walls['stair-end'])[3],1.2)
     for level in data['meta']['levels']:
-        assert inside(rooms[level+'-stairs']['vertices'],12.5,6)
-        assert not any(inside(r['vertices'],12.5,6) for r in rooms.values() if r['level']==level and not r['id'].endswith('-stairs'))
+        assert inside(rooms[level+'-stairs']['vertices'],14.74,6)
+        assert not any(inside(r['vertices'],14.74,6) for r in rooms.values() if r['level']==level and not r['id'].endswith('-stairs'))
         for i in items:
             if rooms[i['roomId']]['level']==level:
-                assert not overlaps(bounds(i),(8.35,4.8,13.15,7.2)),i['id']
+                assert not overlaps(bounds(i),(left,start-1.2,right,end)),i['id']
     assert math.isclose(footprint(walls['W29'])[1]-footprint(walls['terrace-front'])[3],1.2)
     assert all(rooms[k]['level']=='ground' for k in ('unit-bedroom','unit-living','unit-bath'))
     doors={o['id']:o for o in data['openings']}
     assert doors['O01']['type']=='window' and doors['O02']['type']=='sliding'
-    assert data['meta']['entryBedX']-.74-footprint(walls['W06'])[2]>=1.2
+    assert footprint(walls['entry-side'])[0]-data['meta']['entryBedX']-.74>=1.2
     assert doors['O04']['wallId']=='W07'
     entry_x=walls['W07']['start'][0]+doors['O04']['offset']+doors['O04']['width']/2
     for name,z in [('porch',6),('hall',4),('court',3)]:
@@ -190,8 +198,8 @@ if stepped:
         assert not any(inside(r['vertices'],x,z) for r in rooms.values() if r['level']=='ground' and r['id']!=name)
     # H has no projecting light well. Check the entire basement against the stepped ground outline.
     footprint_h=[(3.949,0),(11.83,0),(11.83,3.3),(14.83,3.3),(14.83,0),(24.44,0),
-                 (24.44,8.7),(17.34,8.7),(17.34,5.1),(13.45,5.1),(13.45,8.32),(11.53,8.32),
-                 (11.53,7.86),(4.24,7.86),(4.24,7.5),(0,7.5),(0,2.8),(3.949,2.8)]
+                 (24.44,8.7),(17.34,8.7),(17.34,5.1),(16.24,5.1),(16.24,8.5),(13.24,8.5),
+                 (13.24,5.1),(9.55,5.1),(9.55,7.86),(4.24,7.86),(4.24,7.5),(0,7.5),(0,2.8),(3.949,2.8)]
     for r in rooms.values():
         if r['level']!='basement': continue
         xs,zs=map(sorted,zip(*r['vertices'],*footprint_h))
@@ -263,10 +271,6 @@ if compact:
         assert h>6 and not inside(data['meta']['roofs']['ground'],x,z)
         for name in ('pool','drive','bbq','sun','porch'):
             assert not inside(rooms[name]['vertices'],x,z)
-    def area(room_id):
-        p = rooms[room_id]['vertices']
-        return abs(sum(x*b-z*a for (x,z),(a,b) in zip(p,p[1:]+p[:1])))/2
-
     assert not any(i['roomId']=='entry' and i['builder']=='cabinet' for i in items)
     assert walls['well-0']['level']=='basement'
     assert 'mainbath' not in rooms and rooms['entry']['openToAbove']

@@ -49,13 +49,9 @@ export function entranceCourt(ground,M,{entryBedZ:bedZ,entryBedX:bedX=14.45,entr
   box(seat,M.walnut,11.863,.84,5.71,.018,1.49,1.856);
   for(let i=0;i<19;i++)timber(seat,M.battens,11.9,.84,4.81+i*.1,.055,1.5,.065,i);
   box(seat,M.strip,11.92,1.54,5.71,.026,.022,1.88);
-  if(stepped){
-    // Face the drive from the old doorway, clear of the approach beside the palms.
-    seat.rotation.y=-Math.PI/2;
-    seat.scale.z=.75;
-    seat.position.set(12.47+5.71*.75,0,8.32-11.83-benchShift);
-    ground.blocks.push([11.72,8.32,13.22,8.93]);
-  }else ground.blocks.push([11.83,4.72+benchShift,12.44,6.7+benchShift]);
+  if(stepped)seat.position.x=9.55-11.83;
+  const left=11.83+seat.position.x;
+  ground.blocks.push([left,4.72+benchShift,left+.61,6.7+benchShift]);
   return court;
 }
 

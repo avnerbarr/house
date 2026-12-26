@@ -169,7 +169,7 @@ Run `python3 check.py --gallery` and `node build-court.cjs --gallery` from A01.
 
 Open Olive-Court-H.html and select Plot for the survey reconstruction, sources and perpendicular distances to the nearest wall or slab corner. The inferred division starts at 2G and runs parallel to 1G–7G. Confirm its location, attached construction and apartment rights with a surveyor and the municipality. The model checks geometric offsets only. The 3D surroundings are illustrative.
 
-H’s stair connects all three levels in the former entrance bay. Each flight, the half landing, the stair approach and the bedroom corridor measure 1.20 m across. The main door opens outward from the hall opposite the courtyard. The hall widens from 1.20 m to 1.60 m by the guest bathroom and apartment doors. The double-height living room faces the fixed north window. The kitchen opens to the garden and dining occupies the old stair bay. The stepped envelope retains the 8.70 m street wing and rear widths of 7.50, 7.86 and 8.32 m.
+H’s 2.40 × 3.40 m stairwell connects all three levels beside the front apartment. Each flight has a nominal width of 1.20 m and eight 275 mm treads leading to a 1.20 m half landing. The entrance courtyard measures 3.69 × 4.60 m, including the part below the reading nook. The main door swings outward opposite the tropical court. The hall widens from 1.20 m to 1.60 m by the guest bathroom and apartment doors. Wall arrows measure the stair depth from the first tread and the entrance courtyard to the edge of the deck.
 
 In G and H choose Plan → Wall arrows to see clear spans. Use Rooms & finishes → Floor areas for the itemized net measurements. Outdoor surfaces and upper openings are listed separately.
 

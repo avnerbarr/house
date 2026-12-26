@@ -23,7 +23,12 @@ for(const design of ['A','B','C','D','E','F','G','H']){
   if(['F','G','H'].includes(design))wideUnit(data,items,design==='G');
   if(design==='H')stepped(data,items);
   if(design==='H'){
-    assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59','3.20','15.68']);
+    for(const level of data.meta.levels){
+      const depths=planSpans(data,level).filter(s=>s.axis===1).map(s=>[s.from.toFixed(2),s.to.toFixed(2)].join('-'));
+      assert.ok(depths.includes('4.80-8.20'));
+      if(level==='ground')assert.ok(depths.includes('5.10-9.70')&&depths.includes('3.60-4.80'));
+    }
+    assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59','3.14','15.68']);
     for(const r of data.rooms)for(const [x,z] of r.vertices){
       for(let i=0;i<lot.length;i++){
         const [a,b]=lot[i],[u,v]=lot[(i+1)%lot.length];
@@ -31,7 +36,7 @@ for(const design of ['A','B','C','D','E','F','G','H']){
       }
     }
     const {report,groups}=areas(data);
-    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),['254.40','138.44','115.96']);
+    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),['255.34','137.13','118.22']);
     assert.equal(groups[1][1].reduce((n,[,v])=>n+v,0).toFixed(2),'51.60');
   }
   if(design==='G'){
@@ -58,6 +63,6 @@ for(const design of ['A','B','C','D','E','F','G','H']){
 }
 
 import {areas} from './src/ui/areas.js';
-import {wallSpans} from './src/tools/dimensions.js';
+import {wallSpans,planSpans} from './src/tools/dimensions.js';
 const span=wallSpans([0,3].map(x=>({start:[x,0],end:[x,4],thickness:.2})));
 assert.deepEqual(span,[{axis:0,from:.1,to:2.9,lo:0,hi:4}]);

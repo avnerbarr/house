@@ -58,12 +58,26 @@ export function wallSpans(walls){
   return spans.filter(s=>s.hi-s.lo>.42);
 }
 
+export function planSpans(data,level){
+  const walls=data.walls.filter(w=>w.level===level);
+  if(data.meta.stepped){
+    // Measure to the stair threshold and deck edge without building walls there.
+    const [left,top,right]=data.meta.stairs.opening;
+    walls.push({start:[left,top],end:[right,top],thickness:0});
+    if(level==='ground'){
+      const [,,end,start]=data.rooms.find(r=>r.id==='porch').vertices;
+      walls.push({start,end,thickness:0});
+    }
+  }
+  return wallSpans(walls);
+}
+
 export function planDimensions(data){
   const layer=document.querySelector('#dimensions'),button=document.querySelector('#dims');
   const ctx=layer.getContext('2d');
   const sizes=new Map(data.rooms.map(r=>[r.id,roomSize(r)]));
   const bounds=new Map(data.meta.levels.map(id=>[id,outsideFaces(data.walls.filter(w=>w.level===id))]));
-  const spans=new Map(data.meta.levels.map(id=>[id,wallSpans(data.walls.filter(w=>w.level===id))]));
+  const spans=new Map(data.meta.levels.map(id=>[id,planSpans(data,id)]));
   let mode=0;
   button.textContent='Wall arrows ↔';
   button.onclick=()=>{
@@ -122,7 +136,7 @@ export function planDimensions(data){
         const len=(to-from)*scale;
         if(len<49)continue;
         const mid=(from+to)/2;
-        for(const f of [.35,.65,.18,.82]){
+        for(const f of data.meta.stepped?[.35,.65,.18,.82,.1,.9]:[.35,.65,.18,.82]){
           const v=lo+(hi-lo)*f,x=X(axis?v:mid),y=Z(axis?mid:v);
           const dx=axis?9:26,dy=axis?26:9;
           if(used.some(([u,v,p,q])=>Math.abs(x-u)<dx+p+2&&Math.abs(y-v)<dy+q+2))continue;

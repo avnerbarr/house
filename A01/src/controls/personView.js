@@ -137,6 +137,9 @@ export function personView(scene,canvas,transition,levels){
     }
     for(const part of m.boundaryParts??[])watch(part,new T.Box3().setFromObject(part));
     const area=new T.Box3().setFromObject(g.getObjectByName('floors'));
+    // The upper stair landing can project beyond every floor mesh.
+    if(g.name==='upper')for(const [x,z] of m.rooms.find(r=>r.id==='upper-stairs').vertices)
+      area.expandByPoint(new T.Vector3(x,0,z));
     bounds=[area.min.x+.23,area.min.z+.23,area.max.x-.23,area.max.z-.23];
     obstacles=[];
 

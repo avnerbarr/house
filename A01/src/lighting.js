@@ -118,7 +118,7 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
   dining.position.set(dx,meta.defaultCeilingHeight+rise,dz);
   if(rise)mesh(dining,new T.BoxGeometry(.08,.05,1.65),M.metal,0,0,0);
   if(meta.court)glow(models.ground.root,12.4,.64,1.52,6.5,4.8);
-  if(meta.tropical)glow(models.ground.root,13.65,.58,meta.entryBedZ+.36,4.1,3.4);
+  if(meta.tropical)glow(models.ground.root,meta.stepped?meta.entryBedX:13.65,.58,meta.entryBedZ+.36,4.1,3.4);
   for(const z of [-.49,0,.49]){
     mesh(dining,trim,brass,0,-.01,z);
     pendant(dining,0,z,rise+.91,.129);
