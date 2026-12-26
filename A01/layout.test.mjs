@@ -21,7 +21,20 @@ for(const design of ['A','B','C','D','E','F','G','H']){
   }
   if(['E','F','G','H'].includes(design))drivewayUnit(data,items);
   if(['F','G','H'].includes(design))wideUnit(data,items,design==='G');
-  if(design==='H')stepped(data,items);
+  if(design==='H'){
+    const reduced=structuredClone(data),contents=structuredClone(items);
+    stepped(reduced,contents,true);
+    stepped(data,items);
+    const full=areas(data),small=areas(reduced);
+    assert.deepEqual(full.comparison,small.comparison);
+    for(const [result,index] of [[full,0],[small,2]]){
+      assert.ok(Math.abs(result.report.at(-2)[1]-result.comparison[index][1])<1e-6);
+      assert.ok(Math.abs(result.report.at(-1)[1]-result.comparison[index+1][1])<1e-6);
+    }
+    assert.deepEqual(full.comparison.map(([,n])=>n.toFixed(2)),['172.17','422.12','25.53','275.48','146.64']);
+    const above=d=>d.rooms.filter(r=>r.level!=='basement');
+    assert.deepEqual(above(data),above(reduced));
+  }
   if(design==='H'){
     for(const level of data.meta.levels){
       const depths=planSpans(data,level).filter(s=>s.axis===1).map(s=>[s.from.toFixed(2),s.to.toFixed(2)].join('-'));

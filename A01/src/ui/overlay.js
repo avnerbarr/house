@@ -42,6 +42,7 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
     wide=false;
     site=house||mode==='person'||mode==='walk'||
       (model===models.ground&&(site||mode==='person'||['pool','sun','drive','bbq'].includes(room?.id)));
+    if($('#basement-switch'))$('#basement-switch').hidden=level.value!=='basement'||!['plan','orbit'].includes(mode);
     tools.editor.show(mode);
     cameras.hidePerson();
     arrange(mode,model,site,spread);
@@ -121,15 +122,25 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
     toggle.textContent='Master suite';
     toggle.setAttribute('aria-pressed',suite);
     toggle.title=suite?'Restore the second unit':'Replace the second unit with a master suite';
-    toggle.onclick=()=>{
+    function switchLayout(key,value,basement=false){
       if($('#reset-layout:enabled')&&!confirm('Switch layouts and discard furniture changes? Cancel to export first.'))return;
-      if(suite)url.searchParams.delete('suite');else url.searchParams.set('suite','1');
+      if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
       if($('#hd').checked)url.searchParams.set('hd','1');else url.searchParams.delete('hd');
-      url.searchParams.set('view',cameras.mode);
-      url.searchParams.set('level',level.value);
+      url.searchParams.set('view',basement?'plan':cameras.mode);
+      url.searchParams.set('level',basement?'basement':level.value);
       location.assign(url);
-    };
+    }
+    toggle.onclick=()=>switchLayout('suite',suite?'':'1');
     $('#plot').after(toggle);
+    const small=url.searchParams.get('basement')==='mamad';
+    const button=document.createElement('button');
+    button.textContent=small?'Show full basement':'Show Mamad only';
+    button.className='panel';button.id='basement-switch';
+    const settings=document.createElement('button');
+    settings.textContent=button.textContent;
+    button.onclick=settings.onclick=()=>switchLayout('basement',small?'':'mamad',true);
+    document.body.append(button);
+    quality.prepend(settings);
     const floor=url.searchParams.get('level');
     if(Object.hasOwn(models,floor))level.value=floor;
     const view=url.searchParams.get('view');

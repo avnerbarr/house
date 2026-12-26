@@ -9,7 +9,8 @@ from pathlib import Path
 data = json.loads(Path('data/structure.json').read_text())
 items = json.loads(Path('data/furniture.json').read_text())
 suite='--suite' in sys.argv
-stepped=suite or '--stepped' in sys.argv
+small='--mamad' in sys.argv
+stepped=small or suite or '--stepped' in sys.argv
 wide=stepped or '--wide' in sys.argv
 gallery='--gallery' in sys.argv
 wide_unit=wide or gallery
@@ -27,16 +28,16 @@ if '--court' in sys.argv or compact:
             import {drivewayUnit} from './src/drivewayUnit.js';
             import {stepped,frontSuite} from './src/stepped.js';
             import {wideUnit} from './src/wideUnit.js';
-            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH,suite]=JSON.parse(fs.readFileSync(0,'utf8'));
+            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH,suite,small]=JSON.parse(fs.readFileSync(0,'utf8'));
             courtyard(data,items);
             if(optionC)compact(data,items);
             if(optionD)openTerraces(data,items);
             if(optionE)drivewayUnit(data,items);
             if(optionF||optionG)wideUnit(data,items,optionG);
-            if(optionH)stepped(data,items);
+            if(optionH)stepped(data,items,small);
             if(suite)frontSuite(data,items);
             console.log(JSON.stringify([data,items]));
-        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite]), capture_output=True, text=True, check=True)
+        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite,small]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
 rooms = {r['id']:r for r in data['rooms']}
 walls = {w['id']:w for w in data['walls']}
@@ -186,8 +187,8 @@ if stepped:
     assert math.isclose(area('dining'),3.25*2.76)
     assert math.isclose(rooms['porch']['vertices'][2][1]-footprint(walls['stair-end'])[3],1.2)
     for level in data['meta']['levels']:
-        assert inside(rooms[level+'-stairs']['vertices'],16.14,6)
-        assert not any(inside(r['vertices'],16.14,6) for r in rooms.values() if r['level']==level and not r['id'].endswith('-stairs'))
+        assert inside(rooms[level+'-stairs']['vertices'],15.54,6)
+        assert not any(inside(r['vertices'],15.54,6) for r in rooms.values() if r['level']==level and not r['id'].endswith('-stairs'))
         for i in items:
             if rooms[i['roomId']]['level']==level:
                 assert not overlaps(bounds(i),(left,start-1.2,right,end)),i['id']
@@ -221,10 +222,20 @@ if stepped:
         assert not any(inside(r['vertices'],x,z) for r in rooms.values() if r['level']=='ground' and r['id']!=name)
     # The basement extends beneath the deck and both courts, not beyond their outer edges.
     footprint_h=[(0,0),(24.44,0),(24.44,8.7),(17.34,8.7),(17.34,8.5),(14.64,8.5),(14.64,7.5),(0,7.5)]
-    assert math.isclose(area('open-basement'),146.3615)
+    assert math.isclose(area('open-basement'),6.75 if small else 147.464)
+    assert math.isclose(area('basement-stairs'),6.72) and math.isclose(area('mamad'),12.06)
+    toe=stairs['wallReturn']['toe']
+    assert math.isclose(toe-(left+right)/2,stairs['run'])
+    assert math.isclose(footprint(walls['mamad-entry'])[0]-toe,1.95)
+    assert math.isclose(walls['mamad-entry']['start'][1]+doors['mamad-door']['offset']+.5,7.6)
+    assert inside(rooms['basement-stairs']['vertices'],18,7.6)
+    assert inside(rooms['open-basement']['vertices'],19,7.6)
+    assert ('limit-landing' in walls)==small and ('laundry' in rooms)!=small
+    if small: assert all(rooms[i['roomId']]['level']!='basement' for i in items)
     assert not {'rear-return','court-left','court-right','court-link','W56','passage','porch-return'}.intersection(walls)
-    assert set(data['meta']['daylightPanels'])=={'deck','court','porch'}
-    for name,(l,t,r,b) in data['meta']['daylightPanels'].items():
+    panels=data['meta'].get('daylightPanels',{})
+    assert set(panels)==(set() if small else {'deck','court','porch'})
+    for name,(l,t,r,b) in panels.items():
         for x in (l,r):
             for z in (t,b):
                 assert inside(rooms[name]['vertices'],x,z) and inside(rooms['open-basement']['vertices'],x,z)
@@ -232,7 +243,7 @@ if stepped:
                     assert not inside(roof,x,z) or inside(rooms['court']['vertices'],x,z)
     for i in items:
         if rooms[i['roomId']]['level']=='ground':
-            assert not any(overlaps(bounds(i),panel) for panel in data['meta']['daylightPanels'].values()),i['id']
+            assert not any(overlaps(bounds(i),panel) for panel in panels.values()),i['id']
     for r in rooms.values():
         if r['level']!='basement': continue
         xs,zs=map(sorted,zip(*r['vertices'],*footprint_h))

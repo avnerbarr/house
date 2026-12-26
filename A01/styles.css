@@ -121,3 +121,5 @@ border:1px solid #203f3226;box-shadow:0 2px 8px #1c342811;font-size:14px}
 @media(max-width:1120px){header:has(#suite) div,header:has(#suite) svg{display:none}}
 @media(max-width:920px){#suite{padding:0 7px;height:32px;font-size:12px}}
 @media(max-width:490px){body:has(#suite) #lighting{position:static;min-width:0}body:has(#suite) #settings{font-size:0;gap:0;padding:0 6px}}
+#basement-switch{position:fixed;left:3vw;bottom:30px;padding:0 14px}
+@media(max-width:1060px){#basement-switch{bottom:119px}}

@@ -1,6 +1,6 @@
 import {lot} from './plot.js';
 // H places the stair beside the front unit and recesses the entrance beside dining.
-export function stepped(data,items){
+export function stepped(data,items,small=false){
   const {meta,rooms,walls,openings}=data;
   const find=list=>id=>list.find(o=>o.id===id);
   const room=find(rooms),wall=find(walls),door=find(openings),item=find(items);
@@ -21,11 +21,11 @@ export function stepped(data,items){
     if(items[i].roomId==='bed3'||remove.includes(items[i].id))items.splice(i,1);
   for(const id of ['bed3','entry'])rooms.splice(rooms.indexOf(room(id)),1);
   meta.stepped=true;
-  const [origin,front,rear,end]=lot;
+  const [origin,front,rearLot]=lot;
   meta.lot=lot;
-  meta.site=[rear[0],0,origin[0],front[1]];
+  meta.site=[rearLot[0],0,origin[0],front[1]];
   meta.boundary.vehicle=[7.42,4.62];
-  const sideAt=x=>rear[1]+(x-rear[0])*(front[1]-rear[1])/(front[0]-rear[0]);
+  const sideAt=x=>rearLot[1]+(x-rearLot[0])*(front[1]-rearLot[1])/(front[0]-rearLot[0]);
   for(const list of [meta.trees,meta.cypresses])for(const p of list)p[1]=Math.min(p[1],sideAt(p[0])-.76);
   set('pool',[[-13.6,1.52],[-10.1,1.52],[-10.1,7.05],[-8.83,7.05],[-8.83,8.74],[-13.6,8.74]],
     [-11.77,8.18],[-11.77,2]);
@@ -212,34 +212,57 @@ export function stepped(data,items){
   function below(id,x,z,u,v,thickness=.3,type='exterior'){
     data.walls.push({id,level:'basement',start:[x,z],end:[u,v],thickness,type,height:meta.defaultCeilingHeight});
   }
+  // The last eight treads run along the outside wall. The same door faces
+  // the foot of the stairs in both basement footprints.
+  const stairs=room('basement-stairs'),basement=room('open-basement');
+  const {opening:[left,start,right,rear],run}=meta.stairs;
+  const middle=(left+right)/2,turn=start+run,toe=middle+run;
+  meta.stairs.wallReturn={toe,rear};
+  set(stairs.id,[[left,start],[middle,start],[middle,turn],[toe,turn],[toe,rear],[left,rear]],
+    [19.45,7.6],[middle,7.6]);
+  below('basement-end',14.64,8.35,20.29,8.35);
+  below('end-return',20.415,8.2,20.415,8.4,.25);
+  below('W54',24.29,small?5.05:.3,24.29,8.4);
+  below('W55',20.29,8.55,24.44,8.55);
+  below('mamad-back',20.29,4.925,small?24.44:24.14,4.925,.25,small?'exterior':'interior');
+  below('mamad-entry',20.415,5.05,20.415,8.2,.25,'interior');
+  Object.assign(door('mamad-door'),{offset:2.05,swingDirection:'end+'});
+  set('mamad',rect(20.54,5.05,24.14,8.4),[21.23,7.58],[23.47,5.7]);
+
+  const approach=[[20.29,8.2],[toe,rear],[toe,turn],[middle,turn],[middle,start]];
+  const reduced=[[right,start],[right,6.4],[20.29,6.4],...approach];
+  const full=[[.3,.3],[15.13,.3],[15.13,2.9],[17.6,2.9],[17.6,.3],[24.14,.3],
+    [24.14,4.8],[20.29,4.8],...approach,[left,start],[left,7.2],[.3,7.2]];
+  delete basement.rooflight;
+  basement.vertices=small?reduced:full;
+  meta.smallBasement=small;
+  meta.basementOptions={full,reduced,laundry:rect(15.13,.3,17.5,2.8)};
+  if(small){
+    below('limit-west',14.79,4.8,14.79,8.2);
+    below('limit-north',14.64,4.65,17.64,4.65);
+    below('limit-step',17.49,4.8,17.49,6.1);
+    below('limit-landing',17.34,6.25,20.29,6.25);
+    Object.assign(basement,{name:'Stair landing',eye:[19.39,7.57],target:[21.8,7.57],lights:[[19.31,7.28]]});
+    rooms.splice(rooms.indexOf(room('laundry')),1);
+    openings.splice(openings.indexOf(door('laundry-door')),1);
+    for(let i=items.length-1;i>=0;i--)
+      if(['laundry','open-basement'].includes(items[i].roomId))items.splice(i,1);
+    return;
+  }
   below('W36',0,.15,24.44,.15);
   below('W37',.15,.3,.15,7.2);
   below('W41',0,7.35,14.94,7.35);
   below('basement-step',14.79,7.5,14.79,8.2);
-  below('basement-end',14.64,8.35,17.34,8.35);
-  below('mamad-back',.3,3.7,4.15,3.7,.3,'interior');
-  below('W54',24.29,.3,24.29,8.4);
-  below('W55',17.34,8.55,24.44,8.55);
-  below('basement-return',17.49,8.2,17.49,8.4);
-  // Leave the stair threshold and its east-west approach clear on the basement level.
-  below('mamad-entry',4.025,3.85,4.025,7.2,.25,'interior');
-  Object.assign(door('mamad-door'),{offset:.36,swingDirection:'start+'});
-  set('mamad',rect(.3,3.85,3.9,7.2),[3.13,5.16],[1.31,6.66]);
   below('laundry-entry',15.13,2.85,17.6,2.85,.1,'interior');
   below('laundry-back',17.55,.3,17.55,2.8,.1,'interior');
   Object.assign(door('laundry-door'),{offset:.26,swingDirection:'end-'});
-  set('laundry',rect(15.13,.3,17.5,2.8),[15.76,2.26],[16.33,.56]);
+  set('laundry',meta.basementOptions.laundry,[15.76,2.26],[16.33,.56]);
   move('laundry-0',15.52,.67);move('laundry-1',16.22,.67);
   move('wash-basin',17.04,.63,.84);move('laundry-shelf',17.21,1.91);
-  const basement=room('open-basement');
-  delete basement.rooflight;
-  basement.vertices=[[.3,.3],[15.13,.3],[15.13,2.9],[17.6,2.9],[17.6,.3],[24.14,.3],
-    [24.14,8.4],[17.64,8.4],[17.64,8.2],[17.34,8.2],[17.34,4.8],[14.94,4.8],
-    [14.94,7.2],[4.15,7.2],[4.15,3.55],[.3,3.55]];
   meta.daylightPanels={deck:[.55,1.86,3.42,2.48],court:[12.08,2.45,14.58,3.25],porch:[11.98,5.85,14.25,6.77]};
   basement.eye=[11.74,4.23];
   basement.target=[6.5,1.8];
-  basement.lights=[[2,1],[5.6,2],[5.6,5.6],[9,2],[8.8,5.6],[13,4],[16,4],[19,2],[19,6],[22,2],[22,6]];
+  basement.lights=[[2,1],[5.6,2],[5.6,5.6],[9,2],[8.8,5.6],[13,4],[16,4],[19,2],[19,6],[22,2]];
   move('media-console',9.71,.59);
   move('media-sofa',9.71,2.24);
   move('media-rug',9.71,1.54);item('media-rug').dimensions[2]=2.2;
@@ -249,12 +272,13 @@ export function stepped(data,items){
   move('treadmill',1.05,1.65);move('weights',3.53,.67);
   item('weights').rotationY=0;
   move('gym-bench',2.72,2.19);move('exercise-mat',4.64,2.14);
-  move('play-mat',5.53,6.11);item('play-mat').dimensions[2]=1.97;
-  move('play-tent',5.04,6.37);move('blocks',6.23,5.97);
-  move('hall-piano-396',19.5,.68);move('hall-art-399',19.5,.323);
-  move('hall-stool-397',19.5,1.53);move('hall-lamp-401',18.23,.62);
-  move('hall-rug-398',19.5,1.12);item('hall-rug-398').dimensions[2]=1.6;
-  move('ping-pong',18.57,4.32);move('billiards',21.9,4.35);
+  move('play-mat',10.13,5.98);item('play-mat').dimensions[2]=1.97;
+  move('play-tent',9.64,6.24);move('blocks',10.83,5.84);
+  move('hall-piano-396',6.7,.68);move('hall-art-399',6.7,.323);
+  move('hall-stool-397',6.7,1.53);move('hall-lamp-401',5.43,.62);
+  move('hall-rug-398',6.7,1.12);item('hall-rug-398').dimensions[2]=1.6;
+  move('ping-pong',21,2.5);item('ping-pong').rotationY=Math.PI/2;
+  move('billiards',4.51,5.06);item('billiards').rotationY=0;
 }
 
 // H only. Keep the outside shell, plumbing wall, hall door and terrace slider.

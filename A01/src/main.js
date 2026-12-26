@@ -43,7 +43,7 @@ async function start(){
       if(unit)drivewayUnit(data,items);
       if(['F','G','H'].includes(option))wideUnit(data,items,option==='G');
       if(option==='H'){
-        stepped(data,items);
+        stepped(data,items,new URLSearchParams(location.search).get('basement')==='mamad');
         if(new URLSearchParams(location.search).get('suite')==='1')frontSuite(data,items);
         plotView(data);
       }
@@ -86,7 +86,8 @@ async function start(){
   phase('batch');
   const cameras=cameraManager(canvas,scene,models,modern);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
-  tools.editor=planEditor(canvas,cameras,models,data,items,data.meta.frontSuite?'H-suite':['B','C','D','E','F','G','H'].includes(option)?option:'A');
+  const layout=data.meta.frontSuite?'H-suite':['B','C','D','E','F','G','H'].includes(option)?option:'A';
+  tools.editor=planEditor(canvas,cameras,models,data,items,layout+(data.meta.smallBasement?'-mamad':''));
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   phase('controls');
   if(enhanced)

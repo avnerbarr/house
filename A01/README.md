@@ -175,7 +175,9 @@ Use the **Master suite** switch beside Plot to replace the apartment with a priv
 
 Under **Rooms & finishes**, High resolution raises the resting render budget to 8.3 megapixels. Add `&hd=1` to the suite link for this view. Download 4K PNG saves the current view with a 3840 px long edge, including visible plan measurements.
 
-H’s basement extends under the rear deck and both courtyards. Dashed outlines in the basement plan show the three glazed openings above. These are conceptual walk-on rooflights. Structural support, waterproofing, drainage, daylight performance and permission to build beneath outdoor areas need professional review.
+Use **Show Mamad only** on the basement plan or in Rooms & finishes. The smaller option builds a stepped perimeter around the stair, landing and proposed Mamad and omits the recreation space, laundry and rooflights. **Show full basement** restores them. Floor areas compares both footprints with the active front layout. Add `?basement=mamad&level=basement&view=plan` to link to the smaller plan. Export furniture edits before switching.
+
+H’s full basement extends under the rear deck and both courtyards. Dashed outlines in the basement plan show the three glazed openings above. These are conceptual walk-on rooflights. Structural support, waterproofing, drainage, daylight performance and permission to build beneath outdoor areas need professional review.
 
 In G and H choose Plan → Wall arrows to see clear spans. Use Rooms & finishes → Floor areas for the itemized net measurements. Outdoor surfaces and upper openings are listed separately.
 

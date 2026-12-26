@@ -23,7 +23,16 @@ export function areas({rooms,meta}){
     const [l,t,r,d]=meta.entryVoid;
     voids.push(['Entrance',(r-l)*(d-t)]);
   }
-  return {report,groups:[
+  let comparison;
+  if(meta.basementOptions){
+    const {full,reduced,laundry}=meta.basementOptions;
+    const shared=sum(basement.filter(r=>r.id==='mamad'||r.id==='basement-stairs'));
+    const fullArea=shared+roomSize({vertices:full}).area+roomSize({vertices:laundry}).area;
+    const smallArea=shared+roomSize({vertices:reduced}).area;
+    comparison=[['Full basement',fullArea],['House with full basement',above+fullArea],
+      ['Mamad + stairs + landing',smallArea],['House with Mamad only',above+smallArea],['Area saved',fullArea-smallArea]];
+  }
+  return {report,comparison,groups:[
     [meta.frontSuite?'Ground · other rooms':'Ground · main house',rows(ground.filter(r=>!unit.includes(r)))],
     [meta.frontSuite?'Ground · master suite':'Ground · front unit',rows(unit)],['Upper floor',rows(upper)],['Basement',rows(basement)],
     ['Upper openings · excluded',voids],
@@ -43,8 +52,13 @@ export function areaPanel(data){
     add(add(parent,'div',name),'strong',value.toFixed(2));
   }
   add(panel,'summary','Floor areas · m²');
-  const {report,groups}=areas(data);
+  const {report,comparison,groups}=areas(data);
   add(panel,'p','Net interior measured to inside wall faces. Ground and upper totals include stair footprints on each level. The basement is separate.');
+  if(comparison){
+    add(panel,'h3','Basement options');
+    for(const pair of comparison)row(panel,pair);
+    add(panel,'h3',data.meta.smallBasement?'Selected · Mamad only':'Selected · Full basement');
+  }
   for(const pair of report)row(panel,pair);
   add(panel,'p','Double-height rooms count once downstairs. Openings upstairs, outdoor spaces (even covered ones) and wall thickness add nothing to indoor totals.');
   for(const [name,list] of groups){

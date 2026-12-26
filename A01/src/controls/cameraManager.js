@@ -130,6 +130,8 @@ export function cameraManager(canvas,scene,models,responsive){
       if(!room&&(!site||spread)&&['drive','pool','sun','bbq'].includes(r.id))continue;
       for(const p of r.vertices)bounds.expandByPoint(new T.Vector2(...p));
     }
+    // Include perimeter walls and outside dimension arrows on the short basement plan.
+    if(pan.enabled&&!room&&model.stair.smallBasement)bounds.expandByScalar(.55);
     const center=bounds.getCenter(new T.Vector2()),size=bounds.getSize(new T.Vector2());
     const controls=pan.enabled?pan:orbit;
     camera=controls.object;

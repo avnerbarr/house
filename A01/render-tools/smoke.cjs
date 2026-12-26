@@ -15,6 +15,7 @@ const path=require('node:path');
     const file=process.argv.slice(2).find(a=>!a.startsWith('--'));
     const url=pathToFileURL(file||path.resolve(__dirname,'../../Olive-Court-C.html'));
     if(basic)url.search='basic';
+    if(process.argv.includes('--mamad'))url.searchParams.set('basement','mamad');
     await page.goto(url.href);
     page.setDefaultTimeout(15000);
     if(process.argv.includes('--designs')){
@@ -86,6 +87,17 @@ const path=require('node:path');
           await page.click('#settings');
           await page.getByRole('button',{name:'Stairwell',exact:true}).click();
           await photo(from+'-steps');
+          if(from==='basement'&&await page.locator('body[data-option=H]').count()){
+            // Climb along the outside wall, turn toward the hall, then retrace.
+            for(const [key,level] of [['w','ground'],['d',null],['a',null],['s','basement']]){
+              await page.keyboard.down(key);
+              if(level)await page.waitForFunction(name=>document.querySelector('#level').value===name,level);
+              await page.waitForTimeout(level==='ground'?700:2400);
+              await page.keyboard.up(key);
+              if(key==='d')await photo('basement-arrival');
+            }
+            continue;
+          }
           await crossLanding(turn,'ground');
           await photo(from+'-arrival');
           await crossLanding(back,from);

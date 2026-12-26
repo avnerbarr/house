@@ -28,6 +28,7 @@ export function structureBuilder(parent,data,level,M){
   const panels=data.meta.daylightPanels??{};
   const wells=Object.values(panels);
   const stair=buildStairs(root,level,data.meta,M,blocks);
+  stair.smallBasement=level==='basement'&&data.meta.smallBasement;
   for(const r of rooms){
     if(r.id.endsWith('-stairs')){
       const turn=stair.reverse?stair.start+stair.end-stair.turn:stair.turn;
@@ -38,7 +39,17 @@ export function structureBuilder(parent,data,level,M){
         c.geometry.setIndex([...c.geometry.index.array].reverse());
         c.geometry.computeVertexNormals();
       }
-      if(level==='basement')surface(floors,r.id,r.vertices,M.oak,0);
+      if(level==='basement'){
+        surface(floors,r.id,r.vertices,M.oak,0);
+        if(data.meta.stepped){
+          // Close the ceiling over the lower treads beneath the front wing.
+          const {toe,rear}=stair.wallReturn;
+          const edge=stair.right+.3;
+          const c=surface(ceilings,'stair-soffit',[[edge,turn],[toe,turn],[toe,rear],[edge,rear]],M.white,H);
+          c.geometry.setIndex([...c.geometry.index.array].reverse());
+          c.geometry.computeVertexNormals();
+        }
+      }
       continue;
     }
     const finish=r.floorMaterial;
