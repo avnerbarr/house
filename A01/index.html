@@ -4,7 +4,7 @@
 <link rel="icon" href="data:,"><title>Two Blocks · House study</title>
 <link rel="stylesheet" href="styles.css?v=dims1">
 <script id="libraries">
-const version=['C','D','E'].includes(new URLSearchParams(location.search).get('option'))?'0.188.0':'0.170.0';
+const version=['C','D','E','F'].includes(new URLSearchParams(location.search).get('option'))?'0.188.0':'0.170.0';
 const cdn='https://cdn.jsdelivr.net/npm/three@'+version+'/';
 const imports=document.createElement('script');
 imports.type='importmap';
@@ -24,6 +24,7 @@ document.head.append(imports);
 <option title="Olive Court Compact" value="C" data-file="Olive-Court-C.html">Design C</option>
 <option title="Olive Court Open" value="D" data-file="Olive-Court-D.html">Design D</option>
 <option title="Olive Court Front Unit" value="E" data-file="Olive-Court-E.html">Design E</option>
+<option title="Olive Court Wide Unit" value="F" data-file="Olive-Court-F.html">Design F</option>
 </select>
 <script>
 const designPicker=document.getElementById('design');

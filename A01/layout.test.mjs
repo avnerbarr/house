@@ -1,22 +1,24 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {openTerraces} from './src/openTerraces.js';
+import {wideUnit} from './src/wideUnit.js';
 import {drivewayUnit} from './src/drivewayUnit.js';
 import {compact} from './src/compact.js';
 import {courtyard} from './src/courtyard.js';
 import {placement,readLayout} from './src/tools/layout.js';
 
-for(const design of ['A','B','C','D','E']){
+for(const design of ['A','B','C','D','E','F']){
   const [data,items]=['structure','furniture'].map(k=>
     JSON.parse(fs.readFileSync(new URL('./data/'+k+'.json',import.meta.url))));
   if(design!=='A')courtyard(data,items);
-  if(['C','D','E'].includes(design))compact(data,items);
-  if(design==='D'||design==='E'){
+  if(['C','D','E','F'].includes(design))compact(data,items);
+  if(['D','E','F'].includes(design)){
     const indoor=structuredClone(data.rooms.filter(r=>!r.outside));
     openTerraces(data,items);
     assert.deepEqual(data.rooms.filter(r=>!r.outside),indoor);
   }
-  if(design==='E')drivewayUnit(data,items);
+  if(design==='E'||design==='F')drivewayUnit(data,items);
+  if(design==='F')wideUnit(data,items);
   const valid=placement(data);
   const records=new Map(items.filter(i=>i.position[1]===0).map(i=>[i.id,{item:i}]));
   const moves=Array.from(records,([id,{item:{position:[x,,z]}}])=>({id,x,z}));

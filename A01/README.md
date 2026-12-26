@@ -124,7 +124,7 @@ To check a build, switch to First person on the upper landing, enable tracing an
 
 ## Switching designs
 
-Keep the five standalone HTML files together. Use the design dropdown beside the house name to switch in the same tab. Export any furniture edits first because switching loads a new page.
+Keep the six standalone HTML files together. Use the design dropdown beside the house name to switch in the same tab. Export any furniture edits first because switching loads a new page.
 
 ## GitHub Pages
 
@@ -149,3 +149,10 @@ Run `python3 check.py --open` to check D. After geometry changes run `node rende
 Open Olive-Court-E.html or use ?option=E. The front one-bedroom unit faces the shared pedestrian gate. Its living room and kitchen open through sliding doors onto a 9.47 m² patio with a slatted pergola. The bedroom leads to the bathroom and laundry. The unit’s 46.96 m² net indoor area is included in the ground-floor total. The main house's primary suite replaces the upper guest suite and linen room. The walk-in closet opens off the en suite.
 
 Run `python3 check.py --unit` and `node build-court.cjs --unit`. E uses interactive rendering without a lighting bake.
+
+
+## Option F
+
+Open Olive-Court-F.html or use ?option=F. The front unit measures 9.00 × 6.50 m inside the perimeter. Its 4.00 × 3.50 m bedroom uses a high internal window for borrowed light. The nominal 5 m kitchen side includes the 10 cm partition. The bathroom and laundry measure 2.40 × 2.90 m. Net indoor area is 57.45 m². Verify bedroom ventilation, daylight, setbacks and structural feasibility before building.
+
+Run `python3 check.py --wide` and `node build-court.cjs --wide`.

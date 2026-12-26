@@ -29,7 +29,9 @@ export function planting(ground,meta){
   hedge(-12.67,front-.72,21);
   hedge(16.55,front-.73,10);
   hedge(right-.77,.64,6,true);
-  hedge(24.97,.76,6);
+  const facade=ground.rooms.find(r=>r.id==='drive').vertices[0][0];
+  const count=Math.round((28.32-facade)/.67);
+  hedge(28.32-(count-1)*.67,.76,count);
   // Winding stems on both faces, with paired individual leaves and cascading tips.
   for(let base=left+.86;base<right-.62;base+=1.2+rand()*2.3){
     for(const side of [-1,1]){

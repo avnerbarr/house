@@ -20,7 +20,7 @@ const path=require('node:path');
     if(process.argv.includes('--designs')){
       const picker=page.locator('#design');
       const initial=await picker.inputValue();
-      const order='ABCDE'.replace(initial,'')+initial;
+      const order='ABCDEF'.replace(initial,'')+initial;
       const reset=page.locator('#reset-layout');
       await reset.evaluate(b=>b.disabled=false);
       page.once('dialog',dialog=>dialog.dismiss());
@@ -39,7 +39,7 @@ const path=require('node:path');
       console.log('Offline design switching passed');
       return;
     }
-    const unit=await page.locator('body[data-option=E]').count();
+    const unit=await page.locator('body[data-option=E],body[data-option=F]').count();
     async function photo(name){
       await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
       if(!unit&&!touch&&!basic&&await page.locator('#trace').isEnabled()&&
