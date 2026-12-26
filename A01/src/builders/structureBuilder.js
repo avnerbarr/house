@@ -28,7 +28,9 @@ export function structureBuilder(parent,data,level,M){
   const stair=buildStairs(root,level,data.meta,M,blocks);
   for(const r of rooms){
     if(r.id.endsWith('-stairs')){
-      labels.push([r.id,stair.middle,stair.reverse?stair.start+stair.end-stair.turn:stair.turn,.2,'room']);
+      const turn=stair.reverse?stair.start+stair.end-stair.turn:stair.turn;
+      const point=stair.alongX?[turn,stair.middle]:[stair.middle,turn];
+      labels.push([r.id,...point,.2,'room']);
       if(level==='upper'){
         const c=surface(ceilings,r.id+'-ceiling',r.vertices,M.white,H,r.rooflight);
         c.geometry.setIndex([...c.geometry.index.array].reverse());
@@ -57,6 +59,10 @@ export function structureBuilder(parent,data,level,M){
       box(g,M.metal,(a+x)/2,1.01,(b+z)/2,w,.04,d);
       blocks.push([Math.min(a,x),Math.min(b,z),Math.max(a,x),Math.max(b,z)]);
     }
+  }
+  if(stair.alongX&&level!=='basement'){
+    const [left,top,right]=data.meta.stairs.opening;
+    barrier([[left,top+.02],[right,top+.02]],'stair-guard');
   }
   if(level==='upper'){
     barrier(data.meta.atriumRail??data.meta.void.slice(1),'atrium');

@@ -110,7 +110,8 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
   }
 
   for(const level of [models.basement,models.ground])
-    glow(level.root,meta.stairs.reverse?(left+right)/2:left+1.29,2.27,meta.stairs.reverse?start+.36:rear-.36,1.84,2.74);
+    glow(level.root,meta.stairs.alongX?right-.6:meta.stairs.reverse?(left+right)/2:left+1.29,
+      2.27,meta.stairs.alongX?(start+rear)/2:meta.stairs.reverse?start+.36:rear-.36,1.84,2.74);
   const dining=group(models.ground.root.getObjectByName('ceilings'),'dining-pendants');
   const [dx,dz]=meta.diningCenter??(meta.court?[9.59,1.98]:[5.49,6.83]);
   const rise=models.ground.rooms.find(r=>r.id==='dining')?.openToAbove?meta.defaultCeilingHeight+meta.slab:0;

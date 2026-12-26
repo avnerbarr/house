@@ -164,7 +164,7 @@ export function cameraManager(canvas,scene,models,responsive){
     fwd.y=0;fwd.normalize();
     const step=new T.Vector3(-fwd.z,0,fwd.x).multiplyScalar(keys.has('KeyD')-keys.has('KeyA'))
       .addScaledVector(fwd,(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'))).normalize().multiplyScalar(2.35*Math.min(dt,.05));
-    const previousX=eye.position.x;
+    const {x:previousX,z:previousZ}=eye.position;
     if(step.lengthSq()||keys.has('Escape'))path=[];
     if(path.length){
       const {x,z}=path[0];
@@ -179,7 +179,7 @@ export function cameraManager(canvas,scene,models,responsive){
         eye.position.copy(p);
     }
     const {x,z}=eye.position;
-    const change=stairLevel(building.stair,x,z,previousX);
+    const change=stairLevel(building.stair,x,z,previousX,previousZ);
     if(change)resident.bind(transition(change));
     eye.position.y=building.root.position.y+eyeHeight+stairHeight(building.stair,x,z,true);
   }

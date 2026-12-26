@@ -2,7 +2,8 @@ import * as T from 'three';
 import {group,box} from './materials.js';
 
 export function buildStairs(root,level,meta,M,blocks){
-  const {opening:[left,start,right,end],run,count}=meta.stairs;
+  const {opening,run,count,alongX}=meta.stairs;
+  const [left,start,right,end]=alongX?[opening[1],opening[0],opening[3],opening[2]]:opening;
   const rise=(meta.defaultCeilingHeight+meta.slab)/2;
   const middle=(left+right)/2,turn=start+run,width=(right-left)/2;
   const wallReturn=level==='basement'?meta.stairs.wallReturn:null;
@@ -92,12 +93,17 @@ export function buildStairs(root,level,meta,M,blocks){
   if(level==='basement')blocks.push([left,start,middle,start]);
   blocks.push([middle-.042,start,middle+.042,turn],[left,start,left,end],[right,start,right,end],[left,end,right,end]);
   const reverse=meta.stairs.reverse;
-  if(reverse){
+  if(alongX){
+    // Map local (across, run) to world (run, across), including collision bounds.
+    stairs.rotation.y=Math.PI/2;
+    stairs.scale.x=-1;
+    for(const b of blocks.slice(firstBlock))[b[0],b[1],b[2],b[3]]=[b[1],b[0],b[3],b[2]];
+  }else if(reverse){
     // Reflect the complete assembly and its collision rectangles about the same axis.
     stairs.scale.z=-1;
     stairs.position.z=start+end;
     for(const b of blocks.slice(firstBlock))
       [b[1],b[3]]=[start+end-b[3],start+end-b[1]];
   }
-  return {left,right,middle,start,turn,end,rise,count,reverse};
+  return {left,right,middle,start,turn,end,rise,count,reverse,alongX};
 }

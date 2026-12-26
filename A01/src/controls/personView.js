@@ -230,7 +230,7 @@ export function personView(scene,canvas,transition,levels){
     if(distance>0){
       const angle=Math.atan2(dx,dz)-root.rotation.y;
       root.rotation.y+=Math.atan2(Math.sin(angle),Math.cos(angle))*Math.min(1,dt*15);
-      const change=stairLevel(model.stair,pos.x,pos.z,oldX);
+      const change=stairLevel(model.stair,pos.x,pos.z,oldX,oldZ);
       if(change){
         restore();
         bind(transition(change));

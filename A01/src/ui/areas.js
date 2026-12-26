@@ -17,7 +17,7 @@ export function areas({rooms,meta}){
     ['Stairs included',sum(stairs)],['Without stairs',above-sum(stairs)],
     ['Basement',sum(basement)],['All indoor levels',above+sum(basement)]
   ];
-  const voids=[[(meta.stepped?'Kitchen':'Living')+(ground.some(r=>r.id==='dining'&&r.openToAbove)?' & dining':''),(a-x)*(b-z)]];
+  const voids=[['Living'+(ground.some(r=>r.id==='dining'&&r.openToAbove)?' & dining':''),(a-x)*(b-z)]];
   if(meta.entryVoid){
     const [l,t,r,d]=meta.entryVoid;
     voids.push(['Entrance',(r-l)*(d-t)]);

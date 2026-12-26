@@ -1,12 +1,14 @@
 // Crossing the centre of a half landing changes the active collision map.
 // Both halves have the same world height at that point.
-export function stairLevel(s,x,z,previousX){
+export function stairLevel(s,x,z,previousX,previousZ){
+  if(s.alongX)[x,z,previousX]=[z,x,previousZ];
   if(s.reverse)z=s.start+s.end-z;
   if(z<s.turn||z>s.end||x<s.left||x>s.right)return 0;
   return Number(previousX>=s.middle)-Number(x>=s.middle);
 }
 
 export function stairHeight(s,x,z,smooth=false){
+  if(s.alongX)[x,z]=[z,x];
   if(s.reverse)z=s.start+s.end-z;
   if(s.wallReturn){
     const {toe,rear}=s.wallReturn;

@@ -31,7 +31,7 @@ for(const design of ['A','B','C','D','E','F','G','H']){
       }
     }
     const {report,groups}=areas(data);
-    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),['250.24','140.72','109.52']);
+    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),['254.40','138.44','115.96']);
     assert.equal(groups[1][1].reduce((n,[,v])=>n+v,0).toFixed(2),'51.60');
   }
   if(design==='G'){
@@ -47,7 +47,7 @@ for(const design of ['A','B','C','D','E','F','G','H']){
   const parse=file=>readLayout(file,design,records,valid);
   assert.equal(parse(JSON.parse(JSON.stringify(doc))).size,records.size);
   assert.equal(parse({...doc,moves:[]}).size,0);
-  const island={id:'kitchen-island-11',x:design==="H"?6.85:3.25,z:design==="H"?2.32:6.9};
+  const island={id:'kitchen-island-11',x:3.25,z:design==="H"?5.17:6.9};
   assert.deepEqual(parse({...doc,moves:[island]}).get(island.id),[island.x,island.z]);
   assert.throws(()=>parse({...doc,design:design==='A'?'B':'A'}));
   assert.throws(()=>parse({...doc,version:2}));

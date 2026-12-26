@@ -18,6 +18,12 @@ for(const b of path){
 }
 
 import {stairHeight,stairLevel} from './src/controls/stairTravel.js';
+const across={left:4.8,right:7.2,middle:6,start:9.55,turn:11.95,end:13.15,rise:1.5,count:8,alongX:true};
+assert.equal(stairLevel(across,12.5,5.9,12.5,6.1),1);
+assert.equal(stairLevel(across,12.5,6.1,12.5,5.9),-1);
+assert.equal(stairLevel(across,11,5.9,11,6.1),0);
+assert.equal(stairHeight(across,12.5,6.6),1.5);
+
 const stair={left:6.84,right:9.43,middle:8.135,start:5.6,turn:8,end:9.14,rise:1.51,count:8};
 for(const sign of [1,-1]){
   const from=stair.middle+sign*.64,to=stair.middle-sign*.64;
