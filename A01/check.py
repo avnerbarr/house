@@ -8,7 +8,8 @@ from pathlib import Path
 
 data = json.loads(Path('data/structure.json').read_text())
 items = json.loads(Path('data/furniture.json').read_text())
-wide='--wide' in sys.argv
+stepped='--stepped' in sys.argv
+wide=stepped or '--wide' in sys.argv
 gallery='--gallery' in sys.argv
 wide_unit=wide or gallery
 unit=wide_unit or '--unit' in sys.argv
@@ -23,15 +24,17 @@ if '--court' in sys.argv or compact:
             import {compact} from './src/compact.js';
             import {openTerraces} from './src/openTerraces.js';
             import {drivewayUnit} from './src/drivewayUnit.js';
+            import {stepped} from './src/stepped.js';
             import {wideUnit} from './src/wideUnit.js';
-            const [data,items,optionC,optionD,optionE,optionF,optionG]=JSON.parse(fs.readFileSync(0,'utf8'));
+            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH]=JSON.parse(fs.readFileSync(0,'utf8'));
             courtyard(data,items);
             if(optionC)compact(data,items);
             if(optionD)openTerraces(data,items);
             if(optionE)drivewayUnit(data,items);
             if(optionF||optionG)wideUnit(data,items,optionG);
+            if(optionH)stepped(data,items);
             console.log(JSON.stringify([data,items]));
-        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery]), capture_output=True, text=True, check=True)
+        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
 rooms = {r['id']:r for r in data['rooms']}
 walls = {w['id']:w for w in data['walls']}
@@ -143,19 +146,43 @@ if open_decks:
     assert all(o['type']=='window' and o['sillHeight']>=.9 for o in data['openings'] if o['id'] in ('O32','terrace-slider'))
     for point in [(2,2),(14,7),(12.5,8.5)]:
         assert not inside(slab,*point)
-    for point in [(2,4),(13,5),(-1,7)]:
+    for point in [(2,4.2 if stepped else 4),(13,5),(-1,7)]:
         assert inside(slab,*point)
 else:
     assert inside(rooms['loggia']['vertices'],12.4,8)
 if 'court' in data['meta']:
     assert inside(rooms['lounge']['vertices'],18,4)
     assert inside(rooms['master' if unit else 'guest']['vertices'],22,4)
-    assert sum(i['roomId']=='dining' and i['builder']=='chair' for i in items)==8
+    assert sum(i['roomId']=='dining' and i['builder']=='chair' for i in items)==(6 if stepped else 8)
     for room in rooms.values():
         if room['level']=='upper':
             assert not inside(room['vertices'],13.3,1.5),room['id']
 else:
     assert inside(rooms['lounge']['vertices'],22,4)
+
+if stepped:
+    assert 'bed3' not in rooms and rooms['dining']['openToAbove']
+    assert data['meta']['entryVoid']==[6.84,5.2,11.53,7.2]
+    assert not any(inside(r['vertices'],x,6) for x in (8,10) for r in rooms.values() if r['level']=='upper')
+    assert math.isclose(footprint(walls['W29'])[1]-footprint(walls['terrace-front'])[3],1.2)
+    assert all(rooms[k]['level']=='ground' for k in ('unit-bedroom','unit-living','unit-bath'))
+    assert not any(o['wallId'] in ('W16','wardrobe-end') for o in data['openings'])
+    # H has no projecting light well. Check the entire basement against the stepped ground outline.
+    footprint_h=[(3.949,0),(11.83,0),(11.83,2.6),(14.83,2.6),(14.83,0),(24.44,0),
+                 (24.44,8.7),(17.34,8.7),(17.34,5.5),(11.83,5.5),(11.83,7.5),(0,7.5),(0,3.8),(3.949,3.8)]
+    for r in rooms.values():
+        if r['level']!='basement': continue
+        xs,zs=map(sorted,zip(*r['vertices'],*footprint_h))
+        for x,u in zip(xs,xs[1:]):
+            for z,v in zip(zs,zs[1:]):
+                point=((x+u)/2,(z+v)/2)
+                if u>x and v>z and inside(r['vertices'],*point): assert inside(footprint_h,*point),r['id']
+    for i in items:
+        if rooms[i['roomId']]['level']=='upper':
+            assert not overlaps(bounds(i),(2.45,2.64,6.84,3.84)),i['id']
+        if rooms[i['roomId']]['level']=='basement':
+            assert not overlaps(bounds(i),(8.64,3.9,17.64,5.1)),i['id']
+    sys.exit(0)
 
 # Sliding gate pockets and two separate clear approaches.
 boundary=data['meta']['boundary']

@@ -1,25 +1,41 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {openTerraces} from './src/openTerraces.js';
+import {setbacks,lot} from './src/plot.js';
+import {stepped} from './src/stepped.js';
 import {wideUnit} from './src/wideUnit.js';
 import {drivewayUnit} from './src/drivewayUnit.js';
 import {compact} from './src/compact.js';
 import {courtyard} from './src/courtyard.js';
 import {placement,readLayout} from './src/tools/layout.js';
 
-for(const design of ['A','B','C','D','E','F','G']){
+for(const design of ['A','B','C','D','E','F','G','H']){
   const [data,items]=['structure','furniture'].map(k=>
     JSON.parse(fs.readFileSync(new URL('./data/'+k+'.json',import.meta.url))));
   if(design!=='A')courtyard(data,items);
-  if(['C','D','E','F','G'].includes(design))compact(data,items);
-  if(['D','E','F'].includes(design)){
+  if(['C','D','E','F','G','H'].includes(design))compact(data,items);
+  if(['D','E','F','H'].includes(design)){
     const indoor=structuredClone(data.rooms.filter(r=>!r.outside));
     openTerraces(data,items);
     assert.deepEqual(data.rooms.filter(r=>!r.outside),indoor);
   }
-  if(['E','F','G'].includes(design))drivewayUnit(data,items);
-  if(design==='F'||design==='G')wideUnit(data,items,design==='G');
-  if(design==="G"){
+  if(['E','F','G','H'].includes(design))drivewayUnit(data,items);
+  if(['F','G','H'].includes(design))wideUnit(data,items,design==='G');
+  if(design==='H')stepped(data,items);
+  if(design==='H'){
+    assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59','3.20','15.68']);
+    for(const r of data.rooms)for(const [x,z] of r.vertices){
+      for(let i=0;i<lot.length;i++){
+        const [a,b]=lot[i],[u,v]=lot[(i+1)%lot.length];
+        assert.ok((u-a)*(z-b)-(v-b)*(x-a)>=-.0001,r.id);
+      }
+    }
+    const {report,groups}=areas(data);
+    assert.equal(report[0][1].toFixed(2),'246.91');
+    assert.equal(groups[1][1].reduce((n,[,v])=>n+v,0).toFixed(2),'51.60');
+  }
+  if(design==='G'){
+    assert.ok(setbacks(data)[1].actual<3);
     const {report,groups}=areas(data);
     assert.equal(report[0][1].toFixed(2),"269.56");
     assert.equal(groups.find(([name])=>name.startsWith("Upper openings"))[1][1][1].toFixed(2),"7.56");
@@ -31,8 +47,8 @@ for(const design of ['A','B','C','D','E','F','G']){
   const parse=file=>readLayout(file,design,records,valid);
   assert.equal(parse(JSON.parse(JSON.stringify(doc))).size,records.size);
   assert.equal(parse({...doc,moves:[]}).size,0);
-  const island={id:'kitchen-island-11',x:3.25,z:6.9};
-  assert.deepEqual(parse({...doc,moves:[island]}).get(island.id),[3.25,6.9]);
+  const island={id:'kitchen-island-11',x:3.25,z:design==="H"?5.2:6.9};
+  assert.deepEqual(parse({...doc,moves:[island]}).get(island.id),[3.25,island.z]);
   assert.throws(()=>parse({...doc,design:design==='A'?'B':'A'}));
   assert.throws(()=>parse({...doc,version:2}));
   assert.throws(()=>parse({...doc,moves:[island,island]}));

@@ -1,6 +1,8 @@
+import {plotView} from './plot.js';
 import {indirect} from './indirect.js';
 import {planEditor} from './tools/planEditor.js';
 import {areaPanel} from './ui/areas.js';
+import {stepped} from './stepped.js';
 import {wideUnit} from './wideUnit.js';
 import {drivewayUnit} from './drivewayUnit.js';
 import {openTerraces} from './openTerraces.js';
@@ -31,15 +33,16 @@ async function start(){
     return response.json();
   }));
   const option=document.body.dataset.option??new URLSearchParams(location.search).get('option');
-  const unit=['E','F','G'].includes(option);
+  const unit=['E','F','G','H'].includes(option);
   const modern=option==='C'||option==='D'||unit;
   if(option==='B'||modern){
     courtyard(data,items);
     if(modern){
       compact(data,items);
-      if(['D','E','F'].includes(option))openTerraces(data,items);
+      if(['D','E','F','H'].includes(option))openTerraces(data,items);
       if(unit)drivewayUnit(data,items);
-      if(option==='F'||option==='G')wideUnit(data,items,option==='G');
+      if(['F','G','H'].includes(option))wideUnit(data,items,option==='G');
+      if(option==='H'){stepped(data,items);plotView(data)}
       areaPanel(data);
     }
     document.title='Olive Court · Two Blocks '+option+'.01';
@@ -79,7 +82,7 @@ async function start(){
   phase('batch');
   const cameras=cameraManager(canvas,scene,models,modern);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
-  tools.editor=planEditor(canvas,cameras,models,data,items,['B','C','D','E','F','G'].includes(option)?option:'A');
+  tools.editor=planEditor(canvas,cameras,models,data,items,['B','C','D','E','F','G','H'].includes(option)?option:'A');
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   phase('controls');
   if(enhanced)

@@ -14,7 +14,7 @@ export function siteBuilder(models,meta,M){
   const enclosure=boundary(ground,meta,M);
   const patio=ground.rooms.find(r=>r.id==='unit-patio');
   let pergola;
-  if(patio){
+  if(patio&&!meta.stepped){
     const [[x,z],,[right,end]]=patio.vertices;
     const span=right-x,depth=end-z;
     pergola=group(ground.root,'unit-pergola');
@@ -245,6 +245,7 @@ export function siteBuilder(models,meta,M){
   // A projecting cap and a recessed dark band give the garden wing a separate roofline.
   const [,,[east,south]]=meta.roofs.upper;
   const wing=(rightEdge+east)/2;
+  if(!meta.stepped){
   // Keep the floating roof edge clear of the lounge skylight and party line.
   for(const [x,z,width,depth] of [[wing+.22,south+.31,east-rightEdge+1.08,.95],
     [east+.29,(south-.165)/2,.94,south-.165]]){
@@ -259,12 +260,15 @@ export function siteBuilder(models,meta,M){
   }
   box(accents,M.metal,east-1.42,-.175,south+.24,2.85,.09,.49);
   box(accents,M.metal,east+.21,-.175,south-1.29,.42,.09,2.59);
+  }
   const grove=meta.cypresses&&summerGarden(ground,landscape,portico,accents,meta,M);
+  if(!meta.stepped){
   const stairWall=upper.root.getObjectByName('W28').position;
   for(let i=0;i<17;i++)
     box(accents,M.walnut,stairWall.x+.08+i*.177,H/2,stairWall.z+.28,.082,H,.21);
   for(const y of [.038,H-.038])
     box(accents,M.metal,stairWall.x+1.5,y,stairWall.z+.167,3,.076,.034);
+  }
   // Complete each end storey when its neighbouring floor is hidden.
   const previews=[];
   for(const [level,side,y] of [[upper,'up',-height],[basement,'down',height]]){
@@ -307,10 +311,10 @@ export function siteBuilder(models,meta,M){
     }
     if(grove)grove.visible=site&&mode!=='plan'&&!spread;
     if(entryGarden)entryGarden.scale.y=mode==='plan'?.12:1;
-    portico.visible=assembled&&!spread;
+    portico.visible=assembled&&!spread&&!meta.stepped;
     if(pergola)pergola.visible=portico.visible;
     neighbors.visible=assembled&&!spread;
-    ground.root.getObjectByName('basement-skylight').visible=site&&!spread;
+    if(!meta.stepped)ground.root.getObjectByName('basement-skylight').visible=site&&!spread;
     accents.visible=assembled&&!spread;
     privacy.visible=landscape.visible=site&&!spread;
     for(const id of ['garden','coping','pool','sun','drive','bbq'])

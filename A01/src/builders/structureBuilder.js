@@ -63,12 +63,13 @@ export function structureBuilder(parent,data,level,M){
     if(data.meta.entryVoid){
       const [left,top,right,bottom]=data.meta.entryVoid;
       const guard=[[left,top],[right,top]];
-      if(data.meta.stairs.reverse)guard.unshift([left,bottom]);
+      if(data.meta.stairs.reverse&&!data.meta.stepped)guard.unshift([left,bottom]);
       barrier(guard,'entry-guard');
       blocks.push([left,top,right,bottom]);
     }
     const balcony=rooms.find(r=>r.id==='balcony').vertices;
-    if(data.meta.openTerraces){
+    if(data.meta.stepped)barrier([balcony[2],balcony[3],balcony[0],balcony[1]],'rail');
+    else if(data.meta.openTerraces){
       barrier([...balcony.slice(4),balcony[0],balcony[1]],'rail');
     }else{
       const [,right,front,west]=rooms.find(r=>r.id==='loggia').vertices;
@@ -83,13 +84,15 @@ export function structureBuilder(parent,data,level,M){
   if(level==='ground'){
     const [a,b,c,d]=data.meta.site;
     const well=data.rooms.find(r=>r.id==='open-basement').rooflight;
+    if(well){
     const [l,t,r,bottom]=well, mid=(l+r)/2, z=(t+bottom)/2;
     const skylight=group(root,'basement-skylight');
     box(skylight,M.glass,mid,-.032,z,r-l,.025,bottom-t).castShadow=false;
     for(const x of [l,r,mid-.36,mid+.36])
       box(skylight,M.metal,x,-.111,z,.04,.196,bottom-t);
     for(const v of [t,bottom])box(skylight,M.metal,mid,-.111,v,r-l+.04,.196,.04);
-    surface(floors,'garden',[[a,b],[c,b],[c,d],[a,d]],M.lawn,-.055,data.meta.stairs.opening,well);
+    }
+    surface(floors,'garden',data.meta.lot??[[a,b],[c,b],[c,d],[a,d]],M.lawn,-.055,data.meta.stairs.opening,well);
     const pool=rooms.find(r=>r.id==='pool');
     const rim=pool.vertices.map(([x,z],i)=>[x+(i===0||i===5?-.28:.28),z+(i>=4?.28:-.28)]);
     surface(floors,'coping',rim,M.white,-.017);

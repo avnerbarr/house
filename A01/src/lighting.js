@@ -142,10 +142,13 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
       if(item.userData.builder==='lamp')glow(item,0,1.36,0,3.1,3.6);
     }
   }
-  const [l,t,r,b]=models.basement.rooms.find(room=>room.rooflight).rooflight;
+  const well=models.basement.rooms.find(room=>room.rooflight)?.rooflight;
   const daylight=new T.PointLight(0xd9efff,7,5,2);
+  if(well){
+  const [l,t,r,b]=well;
   daylight.position.set((l+r)/2,2.66,(t+b)/2);
   models.basement.root.add(daylight);
+  }
   if(!meta.openTerraces){
     const portico=models.ground.root.getObjectByName('portico');
     for(const x of [12.6,15.5]){

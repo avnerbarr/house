@@ -103,3 +103,15 @@ border:1px solid #203f3226;box-shadow:0 2px 8px #1c342811;font-size:14px}
 .areas details strong{float:right;font-variant-numeric:tabular-nums}
 .areas p{margin:9px 0;font-size:12px}
 .areas div{gap:6px}
+#plot{pointer-events:auto;padding:0 12px;font-size:14px;letter-spacing:0}
+#parcel{width:min(1040px,96vw);max-height:94dvh;padding:22px;border:0;border-radius:18px;color:#1b4239;background:#fafaf5;line-height:1.45}
+#parcel::backdrop{background:#142e29aa}
+#parcel button{float:right;padding:0 14px}
+#parcel h2{font:26px Georgia;margin:8px 0 12px}
+#parcel .drawing{overflow:auto;background:#f2f1ea;border-radius:12px}
+#parcel svg{display:block;width:100%;min-width:670px;max-height:53vh}
+#parcel table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#parcel th,#parcel td{text-align:right;border-bottom:1px solid #17372a26;padding:6px}
+#parcel th:first-child,#parcel td:first-child{text-align:left}
+#parcel a{color:#166357}
+@media(max-width:840px){#plot{height:32px;padding:0 7px}header:has(#plot) div{display:none}#parcel{padding:12px;font-size:12px}#parcel svg{max-height:none}}

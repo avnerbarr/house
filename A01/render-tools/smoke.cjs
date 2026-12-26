@@ -20,7 +20,7 @@ const path=require('node:path');
     if(process.argv.includes('--designs')){
       const picker=page.locator('#design');
       const initial=await picker.inputValue();
-      const order='ABCDEFG'.replace(initial,'')+initial;
+      const order='ABCDEFGH'.replace(initial,'')+initial;
       const reset=page.locator('#reset-layout');
       await reset.evaluate(b=>b.disabled=false);
       page.once('dialog',dialog=>dialog.dismiss());
@@ -39,7 +39,7 @@ const path=require('node:path');
       console.log('Offline design switching passed');
       return;
     }
-    const unit=await page.locator('body[data-option=E],body[data-option=F],body[data-option=G]').count();
+    const unit=await page.locator('body[data-option=E],body[data-option=F],body[data-option=G],body[data-option=H]').count();
     async function photo(name){
       await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
       if(!unit&&!touch&&!basic&&await page.locator('#trace').isEnabled()&&
@@ -66,7 +66,7 @@ const path=require('node:path');
       await page.click('#settings');
       await page.getByRole('button',{name:'Driveway',exact:true}).click();
       await photo('front');
-      if(await page.locator('body[data-option=F]').count()){
+      if(await page.locator('body[data-option=F],body[data-option=H]').count()){
         async function crossLanding(turn,level){
           await page.keyboard.down('w');
           await page.waitForTimeout(2350);

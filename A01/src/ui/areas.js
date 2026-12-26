@@ -13,14 +13,14 @@ export function areas({rooms,meta}){
   const rows=rs=>rs.map(r=>[r.name,roomSize(r).area]);
   const above=sum(ground)+sum(upper);
   const report=[
-    ['Above ground',above],['Ground incl. unit',sum(ground)],['Upper floor',sum(upper)],['Main house · both floors',above-sum(unit)],...(unit.length?[['Front unit',sum(unit)]]:[]),
+    ['Above ground',above],[unit.length?'Ground incl. unit':'Ground floor',sum(ground)],['Upper floor',sum(upper)],...(unit.length?[['Main house · both floors',above-sum(unit)],['Front unit',sum(unit)]]:[]),
     ['Stairs included',sum(stairs)],['Without stairs',above-sum(stairs)],
     ['Basement',sum(basement)],['All indoor levels',above+sum(basement)]
   ];
-  const voids=[['Living'+(ground.some(r=>r.id==='dining'&&r.openToAbove)?' & dining':''),(a-x)*(b-z)]];
+  const voids=[['Living'+(!meta.stepped&&ground.some(r=>r.id==='dining'&&r.openToAbove)?' & dining':''),(a-x)*(b-z)]];
   if(meta.entryVoid){
     const [l,t,r,d]=meta.entryVoid;
-    voids.push([meta.stairs.reverse&&ground.some(r=>r.id==='dining'&&r.openToAbove)?'Entrance & dining':'Entrance',(r-l)*(d-t)]);
+    voids.push([meta.stepped?'Entrance & dining':'Entrance',(r-l)*(d-t)]);
   }
   return {report,groups:[
     ['Ground · main house',rows(ground.filter(r=>!unit.includes(r)))],

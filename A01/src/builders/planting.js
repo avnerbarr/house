@@ -24,10 +24,11 @@ export function planting(ground,meta){
     }
     ground.blocks.push([x-.38,z-.38,x+.38+(vertical?0:(n-1)*.67),z+.38+(vertical?(n-1)*.67:0)]);
   }
-  hedge(left+.73,.8,17,true);
+  const sideAt=x=>meta.lot?meta.lot[2][1]+(x-left)*(front-meta.lot[2][1])/(meta.lot[1][0]-left):front;
+  hedge(left+(meta.lot?1.45:.73),.8,meta.lot?13:17,true);
   hedge(-12.9,.69,18);
-  hedge(-12.67,front-.72,21);
-  hedge(16.55,front-.73,10);
+  if(!meta.lot)hedge(-12.67,front-.72,21);
+  hedge(16.55,sideAt(16.55)-.73,10);
   hedge(right-.77,.64,6,true);
   const facade=ground.rooms.find(r=>r.id==='drive').vertices[0][0];
   const count=Math.round((28.32-facade)/.67);
@@ -35,7 +36,7 @@ export function planting(ground,meta){
   // Winding stems on both faces, with paired individual leaves and cascading tips.
   for(let base=left+.86;base<right-.62;base+=1.2+rand()*2.3){
     for(const side of [-1,1]){
-      const z=front-.1+side*.146;
+      const z=sideAt(base)-.1+side*.146;
       const top=1.55+rand()*.92;
       for(let k=0;k<7;k++){
         let prev=base+.18*rand(),last=0;
