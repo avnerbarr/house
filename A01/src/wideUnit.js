@@ -13,16 +13,34 @@ export function wideUnit(data,items){
   // The street is +X. Facing the house, +Z is left and the shared wall is at Z=0.
   wall('W10').end[1]=9.3;
   Object.assign(wall('W09'),{start:[17.34,9.45],end:[24.44,9.45]});
-  Object.assign(wall('W08'),{start:[17.49,4.45],end:[17.49,9.3]});
+  Object.assign(wall('W08'),{start:[17.49,5.5],end:[17.49,9.3]});
   data.meta.roofs.ground.splice(2,1,[24.44,9.6],[17.34,9.6],[17.34,7.12]);
 
-  // Extend the main hall and courtyard to meet the shallower apartment.
-  wall('W07').end[0]=17.64;
-  Object.assign(wall('W16'),{start:[17.49,2.24],end:[17.49,4.15],thickness:.3});
+  // Carry a 1.30 m passage past the stair foot into the courtyard hall.
+  Object.assign(wall('W07'),{start:[11.53,5.35],end:[17.64,5.35]});
+  Object.assign(wall('W16'),{start:[17.49,2.24],end:[17.49,5.2],thickness:.3});
   wall('W17').end[0]=17.64;
   Object.assign(wall('wardrobe-end'),{start:[17.545,.3],end:[17.545,2.14],thickness:.19});
-  for(const id of ['hall','porch'])
-    for(const v of room(id).vertices)if(v[0]===16.24)v[0]=17.34;
+  Object.assign(room('hall'),{vertices:[[11.83,2.9],[14.93,2.9],[14.93,2.24],[17.34,2.24],
+    [17.34,5.2],[11.83,5.2]],clearWidth:1.3,eye:[12.54,4.53],target:[16.23,3.53]});
+  // Enter from the patio beside the stair landing. Keep the open leaf away from the stairs.
+  wall('W06').start[1]=5.5;
+  Object.assign(opening('O04'),{offset:.17,width:1.06,height:2.3,swingDirection:'end+'});
+  Object.assign(opening('O05'),{offset:1.3,width:.3,height:2.15,sillHeight:.15});
+  move('entry-rug-404',10.38,7.95);
+  Object.assign(room('entry'),{eye:[10.82,6.23],target:[10.51,2.71],targetHeight:1.35});
+  data.meta.entryBedZ=7.33;
+  data.meta.entryBenchShift=2.45;
+  Object.assign(room('porch'),{vertices:[[11.83,5.5],[17.34,5.5],[17.34,7.12],[16.16,7.12],
+    [16.16,9.5],[11.83,9.5]],eye:[13.26,6.23],target:[10.75,6.19]});
+
+  // Put the reading nook on the patio side and keep the inner gallery clear.
+  move('reading-seat',14.57,5.2,pi);
+  move('court-rug',14.65,4.96);
+  move('court-table',14.57,4.48);
+  move('court-books',16.3,5.18,-pi/2);
+  move('studio-plant-76',16.04,4.45).dimensions=[.44,1.3,.44];
+  Object.assign(room('lounge'),{eye:[12.55,4.08],target:[15.55,4.51]});
 
   // Four metres of bedroom frontage, then a 10 cm partition and 4.90 m of living space.
   Object.assign(wall('W19'),{start:[20.54,4.35],end:[24.14,4.35]});
@@ -39,7 +57,7 @@ export function wideUnit(data,items){
   Object.assign(opening('suite-window'),{wallId:'W10',offset:.77,width:2.24,height:1.52,sillHeight:.83});
   Object.assign(opening('unit-entry'),{offset:4.22,swingDirection:'start+'});
   Object.assign(opening('unit-slider'),{offset:5.64,width:2.04,stackAt:'end'});
-  Object.assign(opening('O07'),{offset:2.15,width:1.87,sillHeight:.9,height:1.4});
+  Object.assign(opening('O07'),{offset:1.1,width:1.87,sillHeight:.9,height:1.4});
   opening('closet-window').offset=.76;
   opening('closet-light').offset=5.47;
   move('unit-bed',22.45,1.36,0);
@@ -91,7 +109,7 @@ function courtyardStairs({meta,rooms,walls},items,move){
   Object.assign(wall('W13'),{start:[8.59,.3],end:[8.59,foot]});
   Object.assign(wall('court-west'),{start:[11.68,.3],end:[11.68,2.9],thickness:.3});
   room('living').vertices=[[4.2375,.3],[8.54,.3],[8.54,foot],[right,foot],[right,2.9],
-    [11.83,2.9],[11.83,4.15],[right,4.15],[right,5.6],[4.65,5.6],[4.65,5.03],[4.2375,5.03]];
+    [11.83,2.9],[11.83,5.2],[right,5.2],[right,5.6],[4.65,5.6],[4.65,5.03],[4.2375,5.03]];
   const dining=room('dining');
   Object.assign(dining,{vertices:rect(6.74,5.6,9.43,9.2),eye:[9.53,5.18],target:[8.24,7.4]});
   delete dining.ceilingVertices;

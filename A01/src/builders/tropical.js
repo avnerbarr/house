@@ -18,11 +18,12 @@ export function tropical(ground,M){
   return garden;
 }
 
-export function entranceCourt(ground,M,bedZ){
+export function entranceCourt(ground,M,bedZ,benchShift=0){
   const court=group(ground.root,'entrance-court');
+  court.position.z=benchShift;
   // The palm bed sits below the canopy. Keep 1.23 m along the hall slider.
   const bed=group(court,'entry-palms');
-  bed.position.set(14.45,0,bedZ);
+  bed.position.set(14.45,0,bedZ-benchShift);
   bed.scale.set(.83,1,.76);
   box(bed,M.stone,0,.19,0,1.78,.38,1.56);
   box(bed,M.walnut,0,.385,0,1.66,.02,1.44);
@@ -47,7 +48,7 @@ export function entranceCourt(ground,M,bedZ){
   box(court,M.walnut,11.863,.84,5.71,.018,1.49,1.856);
   for(let i=0;i<19;i++)timber(court,M.battens,11.9,.84,4.81+i*.1,.055,1.5,.065,i);
   box(court,M.strip,11.92,1.54,5.71,.026,.022,1.88);
-  ground.blocks.push([11.83,4.72,12.44,6.7]);
+  ground.blocks.push([11.83,4.72+benchShift,12.44,6.7+benchShift]);
   return court;
 }
 

@@ -42,7 +42,7 @@ export function siteBuilder(models,meta,M){
       crown.rotation.y=a;
     }
   }
-  for(let i=0;i<6;i++)box(landscape,M.stone,13.49+i*.64,-.033,8.27,.55,.06,1.04);
+  if(!meta.entryBenchShift)for(let i=0;i<6;i++)box(landscape,M.stone,13.49+i*.64,-.033,8.27,.55,.06,1.04);
   for(let i=0;i<7;i++)box(landscape,M.stone,-.43-i*.76,-.033,3.52,.66,.06,1);
   const beds=meta.flowerBeds??[[.42,2.91],[6.7,10.91]];
   for(const [a,b] of beds){
@@ -159,7 +159,7 @@ export function siteBuilder(models,meta,M){
       mesh(landscape,foliage,flowers[i%3],x,h+.075,z).scale.set(.058,.13,.058);
     }
   }
-  const entryGarden=meta.tropical&&entranceCourt(ground,M,meta.entryBedZ);
+  const entryGarden=meta.tropical&&entranceCourt(ground,M,meta.entryBedZ,meta.entryBenchShift);
   const tree=meta.court&&(meta.tropical?tropical:olive)(ground,M);
   const upperTree=tree?.clone();
   if(upperTree){

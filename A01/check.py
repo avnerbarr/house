@@ -240,13 +240,26 @@ if compact:
                    for r in rooms.values() if r['level']=='upper')
     slider = footprint(walls['W07'])
     glass = footprint(walls['ground-glass'])
-    assert math.isclose(slider[1]-glass[3], rooms['hall']['clearWidth'])
-    assert math.isclose(rooms['hall']['clearWidth'],1.25)
-    assert math.isclose(area('hall')+area('porch'),21.007086+(1.1*(1.91+2.67) if wide else 0))
+    if wide:
+        assert math.isclose(slider[1]-stair['opening'][3],rooms['hall']['clearWidth'])
+        assert math.isclose(rooms['hall']['clearWidth'],1.3)
+        assert math.isclose(area('hall'),14.2636) and math.isclose(area('porch'),19.2316)
+        entry_door=next(o for o in data['openings'] if o['id']=='O04')
+        assert entry_door['wallId']=='W06' and entry_door['swingDirection']=='end+'
+        near=walls['W06']['start'][1]+entry_door['offset']
+        far=near+entry_door['width']
+        assert near>=slider[3] and far<4.72+data['meta']['entryBenchShift']
+        assert inside(rooms['porch']['vertices'],12.6,(near+far)/2)
+        assert inside(rooms['entry']['vertices'],10.75,(near+far)/2)
+        assert inside(rooms['hall']['vertices'],12.5,4.55)
+    else:
+        assert math.isclose(slider[1]-glass[3], rooms['hall']['clearWidth'])
+        assert math.isclose(rooms['hall']['clearWidth'],1.25)
+        assert math.isclose(area('hall')+area('porch'),21.007086)
     assert math.isclose(area('court'),7.5)
     assert math.isclose(data['meta']['entryBedZ']-.6-slider[3],1.23)
     assert math.isclose(area('kitchen'),25.6635)
-    assert math.isclose(area('kitchen')+area('living'),53.689625 if wide else 51.971625)
+    assert math.isclose(area('kitchen')+area('living'),54.004625 if wide else 51.971625)
     assert math.isclose(area('dining'),9.684 if wide else 13.002)
     assert not inside(rooms['living']['vertices'],5.9,7.7)
     assert inside(rooms['kitchen']['vertices'],5.9,7.7)
@@ -394,10 +407,13 @@ if compact:
     assert not overlaps(*zones)
     assert rooms['closet']['name']=='Walk-in closet'
     assert not any(o['id']=='service-door' for o in data['openings'])
-    # The route along the terrace side of the family room must stay clear.
-    route = (11.83,4.45,16.54,5.65)
+    # In F the route turns from the landing to the inner courtyard glazing.
+    routes=[(11.83,4.45,16.54,5.65)]
+    if wide:
+        routes=[(11.83,2.9,13.13,5.2),(13.13,2.9,16.54,4.2)]
     for item in items:
         if rooms[item['roomId']]['level']=='upper' and item['builder']!='rug':
-            assert not overlaps(bounds(item),route),item['id']
+            assert not any(overlaps(bounds(item),route) for route in routes),item['id']
+    reserved=sum((r-l)*(b-t) for l,t,r,b in routes)
     print('Circulation including the entry and reserved lounge route, excluding stairs:',
-          round(sum(area(k) for k in ('entry','landing','hall')) + 4.71*1.2,1), 'm²')
+          round(sum(area(k) for k in ('entry','landing','hall')) + reserved,1), 'm²')
