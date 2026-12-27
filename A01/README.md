@@ -186,3 +186,7 @@ Run `python3 check.py --stepped`, `node --test *.test.mjs` and `node build-court
 ### Design I · Patio stair
 
 Run `node build-court.cjs --patio` and `python3 check.py --patio`. Combine `--patio` with `--suite` and/or `--mamad` in the checker. The viewer uses the same layout switches as H. In First person, choose Living space under Rooms & finishes to look across the seating toward the stairs and patio.
+
+### Designs J and K · Rear extension
+
+Build J with `node build-court.cjs --large-court` and K with `node build-court.cjs --large-living`. Use the same flags with `python3 check.py`. Both extend the living room facade to the kitchen line and relocate the deck into the garden. The court measures 6.95 × 3.20 m in J and 4.50 × 3.00 m in K.

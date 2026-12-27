@@ -10,7 +10,8 @@ data = json.loads(Path('data/structure.json').read_text())
 items = json.loads(Path('data/furniture.json').read_text())
 suite='--suite' in sys.argv
 small='--mamad' in sys.argv
-patio='--patio' in sys.argv
+rear='J' if '--large-court' in sys.argv else 'K' if '--large-living' in sys.argv else None
+patio=bool(rear) or '--patio' in sys.argv
 stepped=patio or small or suite or '--stepped' in sys.argv
 wide=stepped or '--wide' in sys.argv
 gallery='--gallery' in sys.argv
@@ -27,10 +28,11 @@ if '--court' in sys.argv or compact:
             import {compact} from './src/compact.js';
             import {openTerraces} from './src/openTerraces.js';
             import {drivewayUnit} from './src/drivewayUnit.js';
+            import {rearCourt} from './src/rearCourt.js';
             import {patioStair} from './src/patioStair.js';
             import {stepped,frontSuite} from './src/stepped.js';
             import {wideUnit} from './src/wideUnit.js';
-            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH,suite,small,patio]=JSON.parse(fs.readFileSync(0,'utf8'));
+            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH,suite,small,patio,rear]=JSON.parse(fs.readFileSync(0,'utf8'));
             courtyard(data,items);
             if(optionC)compact(data,items);
             if(optionD)openTerraces(data,items);
@@ -39,8 +41,9 @@ if '--court' in sys.argv or compact:
             if(optionH)stepped(data,items,small);
             if(suite)frontSuite(data,items);
             if(patio)patioStair(data,items);
+            if(rear)rearCourt(data,items,rear);
             console.log(JSON.stringify([data,items]));
-        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite,small,patio]), capture_output=True, text=True, check=True)
+        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite,small,patio,rear]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
 rooms = {r['id']:r for r in data['rooms']}
 walls = {w['id']:w for w in data['walls']}
@@ -130,7 +133,7 @@ for item in items:
 assert rooms['living']['openToAbove']
 (x,z),corner,(a,b) = data['meta']['void']
 assert corner == [x,b] and x < a and z < b
-assert [a,b] in rooms['landing']['vertices'] and [x,b] in rooms['landing']['vertices']
+assert [a,b] in rooms['landing']['vertices'] and ([x,b] in rooms['landing']['vertices'] or (rear and [2.45,b] in rooms['landing']['vertices']))
 table = next(i for i in items if i['roomId']=='living' and i['builder']=='round')
 tx,_,tz = table['position']
 assert x < tx < a and z < tz < b
@@ -150,7 +153,7 @@ for room in rooms.values():
 if open_decks:
     assert not {'loggia','loft'}.intersection(rooms)
     assert all(o['type']=='window' and o['sillHeight']>=.9 for o in data['openings'] if o['id'] in ('O32','terrace-slider'))
-    for point in [(2,2),(12.5 if stepped else 14,7),(12.5,8.5)]:
+    for point in [(2,-1 if rear else 2),(12.5 if stepped else 14,7),(12.5,8.5)]:
         assert not inside(slab,*point)
     for point in [(2,4.2 if stepped else 4),(13,5),(-1,7)]:
         assert inside(slab,*point)
@@ -172,10 +175,17 @@ def area(room_id):
 
 if patio:
     opening=data['meta']['stairs']['opening']
-    assert opening==[9.33,.3,11.53,3.6] and data['meta']['stairs']['reverse']
+    assert data['meta']['stairs']['reverse']
+    if rear:
+        assert math.isclose(area('court'),6.95*3.2 if rear=='J' else 4.5*3)
+        assert all(inside(p,2,2) for p in data['meta']['roofs'].values())
+        assert inside(rooms['living']['vertices'],2,2)
+        assert math.isclose(opening[2]+.3,data['meta']['court'][0])
+    else:
+        assert opening==[9.33,.3,11.53,3.6]
     for level in data['meta']['levels']:
         assert math.isclose(area(level+'-stairs'),7.26)
-        assert any(r['level']==level and inside(r['vertices'],10.43,4.2) for r in rooms.values())
+        assert any(r['level']==level and inside(r['vertices'],opening[0]+1.1,4.2) for r in rooms.values())
         for i in items:
             if rooms[i['roomId']]['level']==level:
                 assert not overlaps(bounds(i),opening),i['id']

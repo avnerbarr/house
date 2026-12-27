@@ -2,6 +2,7 @@ import {plotView} from './plot.js';
 import {indirect} from './indirect.js';
 import {planEditor} from './tools/planEditor.js';
 import {areaPanel} from './ui/areas.js';
+import {rearCourt} from './rearCourt.js';
 import {patioStair} from './patioStair.js';
 import {stepped,frontSuite} from './stepped.js';
 import {wideUnit} from './wideUnit.js';
@@ -34,19 +35,20 @@ async function start(){
     return response.json();
   }));
   const option=document.body.dataset.option??new URLSearchParams(location.search).get('option');
-  const unit=['E','F','G','H','I'].includes(option);
+  const unit=['E','F','G','H','I','J','K'].includes(option);
   const modern=option==='C'||option==='D'||unit;
   if(option==='B'||modern){
     courtyard(data,items);
     if(modern){
       compact(data,items);
-      if(['D','E','F','H','I'].includes(option))openTerraces(data,items);
+      if(['D','E','F','H','I','J','K'].includes(option))openTerraces(data,items);
       if(unit)drivewayUnit(data,items);
-      if(['F','G','H','I'].includes(option))wideUnit(data,items,option==='G');
-      if(option==='H'||option==='I'){
+      if(['F','G','H','I','J','K'].includes(option))wideUnit(data,items,option==='G');
+      if(['H','I','J','K'].includes(option)){
         stepped(data,items,new URLSearchParams(location.search).get('basement')==='mamad');
         if(new URLSearchParams(location.search).get('suite')==='1')frontSuite(data,items);
-        if(option==='I')patioStair(data,items);
+        if(option!=='H')patioStair(data,items);
+        if(option==='J'||option==='K')rearCourt(data,items,option);
         plotView(data);
       }
       areaPanel(data);
@@ -88,7 +90,7 @@ async function start(){
   phase('batch');
   const cameras=cameraManager(canvas,scene,models,modern);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
-  const layout=data.meta.frontSuite?option+'-suite':['B','C','D','E','F','G','H','I'].includes(option)?option:'A';
+  const layout=data.meta.frontSuite?option+'-suite':['B','C','D','E','F','G','H','I','J','K'].includes(option)?option:'A';
   tools.editor=planEditor(canvas,cameras,models,data,items,layout+(data.meta.smallBasement?'-mamad':''));
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   phase('controls');

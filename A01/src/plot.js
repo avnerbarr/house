@@ -64,8 +64,8 @@ export function plotView(data){
   <g stroke-dasharray=".32 .18">${poly(envelope,'none','#267347',.13)}</g>
   ${line(origin,end,'#c85b25','stroke-dasharray=".35 .15"')}
   ${checks.map(({point,foot})=>line(point,foot,'#17483a','marker-start="url(#tip)" marker-end="url(#tip)"')).join('')}
-  ${label(22.39,2.3,data.meta.frontSuite?'Suite':'Unit')}${label(7.7,1.6,'Living')}${label(3.2,5.5,'Kitchen')}${label(13.4,1.6,'Court',.49)}
-  ${label(7.16,6,'Dining',.46)}${data.meta.stairs.patio?label(10.43,1.6,'Stairs',.45):label(16.14,6.5,'Stairs',.46)}${label(12.1,6.8,'Entry',.47)}${label(-6,2,'Garden')}
+  ${label(22.39,2.3,data.meta.frontSuite?'Suite':'Unit')}${label((data.meta.void[0][0]+data.meta.void[2][0])/2,1.6,'Living')}${label(3.2,5.5,'Kitchen')}${label((data.meta.court[0]+data.meta.court[2])/2,1.6,'Court',.49)}
+  ${label(7.16,6,'Dining',.46)}${data.meta.stairs.patio?label(data.meta.stairs.opening[0]+1.1,1.6,'Stairs',.45):label(16.14,6.5,'Stairs',.46)}${label(12.1,6.8,'Entry',.47)}${label(-7,3.2,'Garden')}
   ${label(6,13.27,'Outer side  ·  '+dist(front,rear).toFixed(2)+' m',.7)}
   <g transform="translate(31.8 6) rotate(90)">${label(0,0,'HaNeviim  ·  '+dist(origin,front).toFixed(2)+' m',.68)}</g>
   <g transform="translate(-18.6 4.8) rotate(-90)">${label(0,0,'Rear ≈ '+dist(end,rear).toFixed(2)+' m')}</g>
