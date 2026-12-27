@@ -50,8 +50,8 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
     if(['P','Q','R'].includes(design)){
       const area=id=>roomSize(data.rooms.find(r=>r.id===id)).area.toFixed(2);
       assert.equal(area('landing'),design==='P'?'5.39':'2.83');
-      assert.equal(area('bed1'),'16.53');
-      assert.equal(area('bed2'),design==='P'?'15.89':design==='R'?'9.84':'13.04');
+      assert.equal(area('bed1'),design==='R'?'13.72':'16.53');
+      assert.equal(area('bed2'),design==='P'?'15.89':design==='R'?'12.53':'13.04');
       for(const [id,wall] of [['O19','study-return'],['O20',design==='P'?'W29':'bed-return']]){
         const door=data.openings.find(o=>o.id===id);
         assert.deepEqual([door.wallId,door.width,door.swingDirection],[wall,.86,'start+']);
@@ -66,7 +66,7 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
     }
     if(design==='R'){
       const [above,ground,upper]=areas(data).report;
-      assert.deepEqual([above,ground,upper].map(([,v])=>v.toFixed(2)),['224.04','130.53','93.52']);
+      assert.deepEqual([above,ground,upper].map(([,v])=>v.toFixed(2)),['223.93','130.53','93.40']);
       assert.equal(data.openings.find(o=>o.id==='shower-door').wallId,'bed-return');
     }
     const full=areas(data),small=areas(reduced);

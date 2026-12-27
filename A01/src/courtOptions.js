@@ -213,7 +213,18 @@ export function courtOptions(data,items,design){
     place('second-basin',9.48,5.29);
     Object.assign(item('second-basin'),{dimensions:[.62,.89,.46],rotationY:-Math.PI/2});
     place('second-wc',9.49,5.96);
-    room('bed2').vertices=rect(3.57,4.9,7.85,7.2);
+    // Move the shared partition and keep the balcony exit on the clear side of the bed.
+    line('W30',2.35,4.9,2.35,7.2);
+    wall('W29').start[0]=2.3;
+    room('bed1').vertices[3][0]=room('bed1').vertices[4][0]=2.3;
+    room('bed1').eye=[2.46,3.62];
+    door('O17').width=1.49;
+    door('O16').stackAt='end';
+    place('bed1-bed-39',1.30,6.61);
+    place('bed1-cabinet-42',3.24,4.54);
+    item('bed1-cabinet-42').rotationY=Math.PI;
+    room('bed2').vertices=rect(2.4,4.9,7.85,7.2);
+    place('bed2-cabinet-46',2.67,6.1);
     room('bed2').target=[7.24,6.1];
     place('bed2-bed-43',7.28,6.13);
     item('bed2-bed-43').rotationY=Math.PI;
