@@ -9,7 +9,7 @@ export function areas({rooms,meta}){
   const separate=unit.length&&!meta.frontSuite;
   const stairs=inside.filter(r=>r.id.endsWith('-stairs')&&r.level!=='basement');
   const outdoors=rooms.filter(r=>r.outside);
-  const terraces=outdoors.filter(r=>['loft','loggia','balcony','porch','deck','unit-patio'].includes(r.id));
+  const terraces=outdoors.filter(r=>['loft','loggia','balcony','hall-terrace','porch','deck','unit-patio'].includes(r.id));
   const [[x,z],,[a,b]]=meta.void;
   const rows=rs=>rs.map(r=>[r.name,roomSize(r).area]);
   const above=sum(ground)+sum(upper);

@@ -5,7 +5,7 @@ export function rearCourt(data,items,design){
   const find=list=>id=>list.find(v=>v.id===id);
   const room=find(rooms),wall=find(walls),door=find(openings),item=find(items);
   items.splice(items.indexOf(item('kitchen-cabinet-8')),1);
-  const large=['J','M','O'].includes(design),shift=large?3.95:1.5;
+  const large=['J','M','O','Q'].includes(design),shift=large?3.95:1.5;
   const left=9.33-shift,right=11.53-shift,west=11.83-shift;
   const edge=large?3.5:3.3;
   const slide=p=>{p[0]-=shift};

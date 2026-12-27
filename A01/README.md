@@ -193,11 +193,12 @@ Build J with `node build-court.cjs --large-court` and K with `node build-court.c
 
 In J and K, **Rooms & finishes → Open patio glass** controls both levels. The leaves start stacked to the sides. The landing and stair guards stay in place.
 
-### Designs L through O · Patio and stair options
+### Designs L through Q · Patio and stair options
 
 | Stair position | 4.50 × 3.00 m court | 6.95 × 3.20 m court |
 | --- | --- | --- |
 | Between courtyard and bathroom | L | M |
 | Behind courtyard along shared wall | N | O |
+| As in L and M with a 3.00 × 1.60 m upper hall terrace above the entrance | P | Q |
 
 Build with `node build-court.cjs --L` and validate with `python3 check.py --L`, substituting the desired letter. Add `--mamad` and/or `--suite` to the checker to exercise either switch. In N and O the entry moves toward the driveway, and the upper corridor wraps around the courtyard.

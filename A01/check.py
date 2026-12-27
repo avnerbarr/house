@@ -11,7 +11,7 @@ items = json.loads(Path('data/furniture.json').read_text())
 suite='--suite' in sys.argv
 small='--mamad' in sys.argv
 rear='J' if '--large-court' in sys.argv else 'K' if '--large-living' in sys.argv else None
-alternate=next((k for k in 'LMNO' if '--'+k in sys.argv),None)
+alternate=next((k for k in 'LMNOPQ' if '--'+k in sys.argv),None)
 rear=alternate or rear
 long_wall=alternate in ('N','O')
 patio=bool(rear) or '--patio' in sys.argv
@@ -46,7 +46,7 @@ if '--court' in sys.argv or compact:
             if(suite)frontSuite(data,items);
             if(patio)patioStair(data,items);
             if(rear)rearCourt(data,items,rear);
-            if(['L','M','N','O'].includes(rear))courtOptions(data,items,rear);
+            if(['L','M','N','O','P','Q'].includes(rear))courtOptions(data,items,rear);
             console.log(JSON.stringify([data,items]));
         """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite,small,patio,rear]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
@@ -199,7 +199,7 @@ if patio:
         for level in ('ground','upper'):
             assert any(o['id']==level+'-stair-light' for o in data['openings'])
     if rear:
-        assert math.isclose(area('court'),6.95*3.2 if rear in ('J','M','O') else 4.5*3)
+        assert math.isclose(area('court'),6.95*3.2 if rear in ('J','M','O','Q') else 4.5*3)
         assert all(inside(p,2,2) for p in data['meta']['roofs'].values())
         assert inside(rooms['living']['vertices'],2,2)
         if long_wall:
@@ -217,7 +217,13 @@ if patio:
             if rooms[i['roomId']]['level']==level:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
-    assert all(not inside(p,16,8 if long_wall else 6) for p in data['meta']['roofs'].values())
+    if rear in ('P','Q'):
+        assert inside(slab,16,6) and not inside(slab,16,6.71)
+        assert inside(rooms['hall-terrace']['vertices'],16,6)
+        assert not inside(data['meta']['roofs']['upper'],16,6)
+        assert not inside(slab,13,6)
+    else:
+        assert all(not inside(p,16,8 if long_wall else 6) for p in data['meta']['roofs'].values())
     assert inside(rooms['porch']['vertices'],16,8 if long_wall else 6)
     sys.exit(0)
 if stepped:

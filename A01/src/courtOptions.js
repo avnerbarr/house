@@ -6,7 +6,19 @@ export function courtOptions(data,items,design){
   const line=(id,x,z,u,v)=>Object.assign(wall(id),{start:[x,z],end:[u,v]});
   const rect=(x,z,u,v)=>[[x,z],[u,z],[u,v],[x,v]];
   function place(id,x,z){const p=item(id).position;p[0]=x;p[2]=z}
-  const along=design==='N'||design==='O',large=design==='M'||design==='O';
+  const along=design==='N'||design==='O',large=['M','O','Q'].includes(design);
+  if(design==='P'||design==='Q'){
+    // Extend only the slab above the entrance, leaving the inner patio open.
+    const id='hall-terrace',vertices=rect(14.34,5.1,17.34,6.7);
+    rooms.push({...room('balcony'),id,name:'Hall terrace',vertices,eye:[15.58,5.85],target:[14,9]});
+    meta.roofs.ground.splice(4,1,vertices[2],vertices[3],[14.34,5.5]);
+    Object.assign(door('landing-light'),{type:'sliding',stackAt:'end',sillHeight:0,height:2.35});
+    items.push({...item('balcony-plant-55'),id:'terrace-plant',roomId:id,position:[14.71,0,5.5]});
+    for(const [x,angle] of [[14.81,Math.PI/2],[16.87,-Math.PI/2]]){
+      items.push({id:'terrace-chair-'+x,roomId:id,builder:'chair',position:[x,0,6.16],
+        rotationY:angle,dimensions:[.55,.8,.55],style:{material:'clay'}});
+    }
+  }
   const dx=along?0:-2.3,dz=along?2.3:0;
   const [west,top,east,edge]=meta.court=meta.court.map((n,i)=>n+(i%2?dz:dx));
   const face=west-.1,front=edge+.1,turn=face-1.2;
