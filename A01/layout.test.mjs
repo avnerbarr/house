@@ -12,26 +12,26 @@ import {compact} from './src/compact.js';
 import {courtyard} from './src/courtyard.js';
 import {placement,readLayout} from './src/tools/layout.js';
 
-for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q']){
+for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R']){
   const [data,items]=['structure','furniture'].map(k=>
     JSON.parse(fs.readFileSync(new URL('./data/'+k+'.json',import.meta.url))));
   if(design!=='A')courtyard(data,items);
-  if(['C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q'].includes(design))compact(data,items);
-  if(['D','E','F','H','I','J','K','L','M','N','O','P','Q'].includes(design)){
+  if(['C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(design))compact(data,items);
+  if(['D','E','F','H','I','J','K','L','M','N','O','P','Q','R'].includes(design)){
     const indoor=structuredClone(data.rooms.filter(r=>!r.outside));
     openTerraces(data,items);
     assert.deepEqual(data.rooms.filter(r=>!r.outside),indoor);
   }
-  if(['E','F','G','H','I','J','K','L','M','N','O','P','Q'].includes(design))drivewayUnit(data,items);
-  if(['F','G','H','I','J','K','L','M','N','O','P','Q'].includes(design))wideUnit(data,items,design==='G');
-  if(['H','I','J','K','L','M','N','O','P','Q'].includes(design)){
+  if(['E','F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(design))drivewayUnit(data,items);
+  if(['F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(design))wideUnit(data,items,design==='G');
+  if(['H','I','J','K','L','M','N','O','P','Q','R'].includes(design)){
     const reduced=structuredClone(data),contents=structuredClone(items);
     stepped(reduced,contents,true);
     stepped(data,items);
     if(design!=='H'){patioStair(data,items);patioStair(reduced,contents)}
-    if(['J','K','L','M','N','O','P','Q'].includes(design)){
+    if(['J','K','L','M','N','O','P','Q','R'].includes(design)){
       rearCourt(data,items,design);rearCourt(reduced,contents,design);
-      if(['L','M','N','O','P','Q'].includes(design)){
+      if(['L','M','N','O','P','Q','R'].includes(design)){
         courtOptions(data,items,design);courtOptions(reduced,contents,design);
       }
       const room=id=>data.rooms.find(r=>r.id===id);
@@ -44,14 +44,14 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       const [west,,east]=data.meta.court;
       for(const o of glass.filter(o=>o.id.endsWith('court-glass')))
         assert.ok(Math.abs(o.width+.12-(east-west))<1e-6);
-      assert.equal(roomSize(room('living')).area.toFixed(2),{J:'17.57',K:'27.66',L:'28.26',M:'17.90',N:'36.76',O:'26.73',P:'28.26',Q:'17.90'}[design]);
-      assert.equal(roomSize(room('court')).area.toFixed(2),['J','M','O','Q'].includes(design)?'22.24':'13.50');
+      assert.equal(roomSize(room('living')).area.toFixed(2),{J:'17.57',K:'27.66',L:'28.26',M:'17.90',N:'36.76',O:'26.73',P:'28.26',Q:'17.90',R:'17.90'}[design]);
+      assert.equal(roomSize(room('court')).area.toFixed(2),['J','M','O','Q','R'].includes(design)?'22.24':'13.50');
     }
-    if(design==='P'||design==='Q'){
+    if(['P','Q','R'].includes(design)){
       const area=id=>roomSize(data.rooms.find(r=>r.id===id)).area.toFixed(2);
       assert.equal(area('landing'),design==='P'?'5.39':'2.83');
       assert.equal(area('bed1'),'16.53');
-      assert.equal(area('bed2'),design==='P'?'15.89':'13.04');
+      assert.equal(area('bed2'),design==='P'?'15.89':design==='R'?'9.84':'13.04');
       for(const [id,wall] of [['O19','study-return'],['O20',design==='P'?'W29':'bed-return']]){
         const door=data.openings.find(o=>o.id===id);
         assert.deepEqual([door.wallId,door.width,door.swingDirection],[wall,.86,'start+']);
@@ -64,6 +64,11 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.equal(slider.sillHeight,0);
       assert.deepEqual(areas(data).report,areas({...data,rooms:data.rooms.filter(r=>r!==terrace)}).report);
     }
+    if(design==='R'){
+      const [above,ground,upper]=areas(data).report;
+      assert.deepEqual([above,ground,upper].map(([,v])=>v.toFixed(2)),['224.04','130.53','93.52']);
+      assert.equal(data.openings.find(o=>o.id==='shower-door').wallId,'bed-return');
+    }
     const full=areas(data),small=areas(reduced);
     assert.deepEqual(full.comparison,small.comparison);
     for(const [result,index] of [[full,0],[small,2]]){
@@ -74,7 +79,7 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
     const above=d=>d.rooms.filter(r=>r.level!=='basement');
     assert.deepEqual(above(data),above(reduced));
   }
-  if(['H','I','J','K','L','M','N','O','P','Q'].includes(design)){
+  if(['H','I','J','K','L','M','N','O','P','Q','R'].includes(design)){
     for(const level of data.meta.levels){
       const depths=planSpans(data,level).filter(s=>s.axis===1).map(s=>[s.from.toFixed(2),s.to.toFixed(2)].join('-'));
       if(data.meta.stairs.alongX){

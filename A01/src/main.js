@@ -36,21 +36,21 @@ async function start(){
     return response.json();
   }));
   const option=document.body.dataset.option??new URLSearchParams(location.search).get('option');
-  const unit=['E','F','G','H','I','J','K','L','M','N','O','P','Q'].includes(option);
+  const unit=['E','F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(option);
   const modern=option==='C'||option==='D'||unit;
   if(option==='B'||modern){
     courtyard(data,items);
     if(modern){
       compact(data,items);
-      if(['D','E','F','H','I','J','K','L','M','N','O','P','Q'].includes(option))openTerraces(data,items);
+      if(['D','E','F','H','I','J','K','L','M','N','O','P','Q','R'].includes(option))openTerraces(data,items);
       if(unit)drivewayUnit(data,items);
-      if(['F','G','H','I','J','K','L','M','N','O','P','Q'].includes(option))wideUnit(data,items,option==='G');
-      if(['H','I','J','K','L','M','N','O','P','Q'].includes(option)){
+      if(['F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(option))wideUnit(data,items,option==='G');
+      if(['H','I','J','K','L','M','N','O','P','Q','R'].includes(option)){
         stepped(data,items,new URLSearchParams(location.search).get('basement')==='mamad');
         if(new URLSearchParams(location.search).get('suite')==='1')frontSuite(data,items);
         if(option!=='H')patioStair(data,items);
-        if(['J','K','L','M','N','O','P','Q'].includes(option))rearCourt(data,items,option);
-        if(['L','M','N','O','P','Q'].includes(option))courtOptions(data,items,option);
+        if(['J','K','L','M','N','O','P','Q','R'].includes(option))rearCourt(data,items,option);
+        if(['L','M','N','O','P','Q','R'].includes(option))courtOptions(data,items,option);
         plotView(data);
       }
       areaPanel(data);
@@ -92,7 +92,7 @@ async function start(){
   phase('batch');
   const cameras=cameraManager(canvas,scene,models,modern);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
-  const layout=data.meta.frontSuite?option+'-suite':['B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q'].includes(option)?option:'A';
+  const layout=data.meta.frontSuite?option+'-suite':['B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(option)?option:'A';
   tools.editor=planEditor(canvas,cameras,models,data,items,layout+(data.meta.smallBasement?'-mamad':''));
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   phase('controls');

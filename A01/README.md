@@ -202,3 +202,7 @@ In J and K, **Rooms & finishes → Open patio glass** controls both levels. The 
 | As in L and M with a 3.00 × 1.60 m upper hall terrace above the entrance | P | Q |
 
 Build with `node build-court.cjs --L` and validate with `python3 check.py --L`, substituting the desired letter. Add `--mamad` and/or `--suite` to the checker to exercise either switch. In N and O the entry moves toward the driveway, and the upper corridor wraps around the courtyard.
+
+### Design R · Recessed primary wing
+
+R pulls Q's upper street wall back 2.62 m. The shared shower moves beside the blue bedroom. The lounge projects over the entrance and the terrace moves toward the garden. Build with `node build-court.cjs --R` and check with `python3 check.py --R`.

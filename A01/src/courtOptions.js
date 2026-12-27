@@ -6,8 +6,8 @@ export function courtOptions(data,items,design){
   const line=(id,x,z,u,v)=>Object.assign(wall(id),{start:[x,z],end:[u,v]});
   const rect=(x,z,u,v)=>[[x,z],[u,z],[u,v],[x,v]];
   function place(id,x,z){const p=item(id).position;p[0]=x;p[2]=z}
-  const along=design==='N'||design==='O',large=['M','O','Q'].includes(design);
-  if(design==='P'||design==='Q'){
+  const along=design==='N'||design==='O',large=['M','O','Q','R'].includes(design);
+  if(['P','Q','R'].includes(design)){
     // Extend only the slab above the entrance, leaving the inner patio open.
     const id='hall-terrace',vertices=rect(14.34,5.1,17.34,6.7);
     rooms.push({...room('balcony'),id,name:'Hall terrace',vertices,eye:[15.58,5.85],target:[14,9]});
@@ -153,7 +153,7 @@ export function courtOptions(data,items,design){
   basement.eye=along?[10.83,1.97]:[14,4.27];
   basement.target=[b-.65,4.4];
   landing.lights=along?[[3.4,3.16],[turn+.56,3.06],[turn+.53,6.12],[10.57,1.43]]:[[3.4,3.16],[face-.65,3.24]];
-  if(design==='P'||design==='Q'){
+  if(['P','Q','R'].includes(design)){
     // Stop the hall at Bedroom 1. Q can absorb the return beside Bedroom 2 as well.
     const stop=large?4.28:4.85,depth=large?4.8:3.84;
     wall('terrace-front').end[0]=stop;
@@ -168,6 +168,60 @@ export function courtOptions(data,items,design){
     landing.vertices.splice(-3,3,...(large?[]:[[6.63,4.8],[6.63,depth]]),[stop,depth]);
     meta.atriumRail[0][0]=stop;
     landing.lights=large?[[4.88,3.54]]:[[5.53,3.16],[7.28,3.24]];
+  }
+  if(design==='R'){
+    // Move Q's suite and sitting area into the width freed by the shared shower.
+    const shift=2.62;
+    const back=p=>{p[0]-=shift};
+    const wing=['master','closet','guest-bath','lounge','hall-terrace'];
+    for(const id of wing){
+      const r=room(id);
+      for(const p of r.vertices)if(p[0]>17||id==='hall-terrace')back(p);
+      back(r.target);
+      if(id!=='lounge')back(r.eye);
+      for(const p of r.lights??[])if(p[0]>17)back(p);
+    }
+    lounge.eye=[15.76,3.89];
+    lounge.lights[1]=[16.4,4.73];
+    items.splice(items.indexOf(item('lounge-lamp-411')),1);
+    for(const i of items)if(wing.includes(i.roomId))back(i.position);
+    for(const id of ['W50','W51','W52','guest-side','guest-store']){
+      back(wall(id).start);back(wall(id).end);
+    }
+    for(const id of ['W21','W53','upper-core'])back(wall(id).end);
+    door('guest-bath-door').offset-=shift;
+    room('guest-bath').rooflight=[18.68,.95,20.51,1.86];
+    meta.roofs.upper.splice(1,6,[21.82,0],[21.82,7.12],[14.72,7.12],[14.72,5.1],[10.15,5.1],[10.15,7.5]);
+    // Terrace corners are shared with the supporting slab in Q.
+    meta.roofs.ground.splice(4,5,[17.34,7.12],[14.72,7.12],[14.72,6.7],[11.72,6.7],[11.72,5.5],[10.15,5.5],[10.15,7.86]);
+    meta.solarRows.splice(2,3,[15.36,4.43,1],[17.37,3.28,4],[17.37,5.47,4]);
+
+    // Put the shared shower directly off the hall, next to the children's rooms.
+    line('linen-side',7.9,4.9,7.9,7.2);
+    line('bed-jamb',9.8,4.9,9.8,5.1);
+    wall('bed-return').end[0]=wall('W53').start[0]=9.85;
+    line('W23',10,5.1,10,7.2);
+    wall('W28').end[0]=10.15;
+    Object.assign(door('O32'),{offset:.12,width:1.62});
+    door('landing-light').offset=2.54;
+    door('O33').width=.74;
+    Object.assign(door('shower-door'),{wallId:'bed-return',offset:3.79,swingDirection:'start+'});
+    Object.assign(room('shower'),{vertices:[[7.95,4.9],[9.75,4.9],[9.75,5.1],[9.85,5.1],[9.85,7.2],[7.95,7.2]],
+      eye:[8.56,5.68],target:[9.42,6.43],rooflight:[8.23,5.48,9.38,6.52]});
+    place('second-shower',8.9,6.73);
+    Object.assign(item('second-shower'),{dimensions:[.9,2.1,1.84],rotationY:Math.PI/2});
+    place('second-basin',9.48,5.29);
+    Object.assign(item('second-basin'),{dimensions:[.62,.89,.46],rotationY:-Math.PI/2});
+    place('second-wc',9.49,5.96);
+    room('bed2').vertices=rect(3.57,4.9,7.85,7.2);
+    room('bed2').target=[7.24,6.1];
+    place('bed2-bed-43',7.28,6.13);
+    item('bed2-bed-43').rotationY=Math.PI;
+    place('bed2-desk-182',5.88,6.88);
+    item('bed2-desk-182').rotationY=Math.PI;
+    place('bed2-chair-183',5.88,6.17);
+    item('bed2-chair-183').rotationY=0;
+    place('bed2-rug-184',5.88,6.12);
   }
   hall.lights=along?[[10.7,6.48],[14.3,6.46],[16.23,4.01]]:[[10.7,4.27],[14,4.28],[16.23,4.01]];
   if(meta.smallBasement){
