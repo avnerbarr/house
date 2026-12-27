@@ -192,3 +192,12 @@ Run `node build-court.cjs --patio` and `python3 check.py --patio`. Combine `--pa
 Build J with `node build-court.cjs --large-court` and K with `node build-court.cjs --large-living`. Use the same flags with `python3 check.py`. Both extend the living room facade to the kitchen line and relocate the deck into the garden. The court measures 6.95 × 3.20 m in J and 4.50 × 3.00 m in K.
 
 In J and K, **Rooms & finishes → Open patio glass** controls both levels. The leaves start stacked to the sides. The landing and stair guards stay in place.
+
+### Designs L through O · Patio and stair options
+
+| Stair position | 4.50 × 3.00 m court | 6.95 × 3.20 m court |
+| --- | --- | --- |
+| Between courtyard and bathroom | L | M |
+| Behind courtyard along shared wall | N | O |
+
+Build with `node build-court.cjs --L` and validate with `python3 check.py --L`, substituting the desired letter. Add `--mamad` and/or `--suite` to the checker to exercise either switch. In N and O the entry moves toward the driveway, and the upper corridor wraps around the courtyard.

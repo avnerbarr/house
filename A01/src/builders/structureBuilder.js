@@ -78,7 +78,7 @@ export function structureBuilder(parent,data,level,M){
     const [l,t,,b]=data.meta.stairs.opening;
     barrier([[l,t],[l,b]],'living-guard');
   }
-  if(data.meta.stepped&&!data.meta.stairs.patio&&level==='upper'){
+  if(data.meta.stepped&&!data.meta.stairs.patio&&!data.meta.stairs.courtSide&&level==='upper'){
     const [,t,r]=data.meta.stairs.opening;
     barrier([[r,t],[r,data.walls.find(w=>w.id==='W51').start[1]]],'lounge-guard');
   }
@@ -240,11 +240,12 @@ export function structureBuilder(parent,data,level,M){
         }
         const [west,,east,edge]=data.meta.court;
         const access=o.type==='sliding',bounds=[];
-        if(access)blocks.push(bounds);
+        if(access||vertical&&level==='ground')blocks.push(bounds);
         else if(!vertical)barrier([[x+l,z+.04],[x+r,z+.04]],'landing-glass');
-        if(vertical&&level==='ground'){
+        if(vertical&&data.meta.stairs.courtSide&&level==='upper')
+          barrier([[west-.02,z+l],[west-.02,z+r]],'court-side-guard');
+        if(vertical&&!access&&level==='ground'){
           barrier([[west-.02,z+l],[west-.02,z+r]],'patio-guard');
-          blocks.push(bounds);
         }
         patioPanels.push(open=>{
           for(const [i,leaf] of leaves.entries()){
@@ -257,7 +258,7 @@ export function structureBuilder(parent,data,level,M){
             if(open)bounds.push(west,z+l-.02,west+span,z+l+n*.046);
             else bounds.push(west-t,z+l,west,z+r);
           }
-          if(access)bounds.splice(0,4,...(open?[east-.06-n*.046,edge-span,east,edge]:[x+l,z-t/2,x+r,z+t/2]));
+          if(access&&!vertical)bounds.splice(0,4,...(open?[east-.06-n*.046,edge-span,east,edge]:[x+l,z-t/2,x+r,z+t/2]));
         });
       }else{
         const slide=o.type==='sliding',n=Math.max(1,Math.round(s/1.05));

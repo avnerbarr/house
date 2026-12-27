@@ -11,6 +11,9 @@ items = json.loads(Path('data/furniture.json').read_text())
 suite='--suite' in sys.argv
 small='--mamad' in sys.argv
 rear='J' if '--large-court' in sys.argv else 'K' if '--large-living' in sys.argv else None
+alternate=next((k for k in 'LMNO' if '--'+k in sys.argv),None)
+rear=alternate or rear
+long_wall=alternate in ('N','O')
 patio=bool(rear) or '--patio' in sys.argv
 stepped=patio or small or suite or '--stepped' in sys.argv
 wide=stepped or '--wide' in sys.argv
@@ -28,6 +31,7 @@ if '--court' in sys.argv or compact:
             import {compact} from './src/compact.js';
             import {openTerraces} from './src/openTerraces.js';
             import {drivewayUnit} from './src/drivewayUnit.js';
+            import {courtOptions} from './src/courtOptions.js';
             import {rearCourt} from './src/rearCourt.js';
             import {patioStair} from './src/patioStair.js';
             import {stepped,frontSuite} from './src/stepped.js';
@@ -42,6 +46,7 @@ if '--court' in sys.argv or compact:
             if(suite)frontSuite(data,items);
             if(patio)patioStair(data,items);
             if(rear)rearCourt(data,items,rear);
+            if(['L','M','N','O'].includes(rear))courtOptions(data,items,rear);
             console.log(JSON.stringify([data,items]));
         """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite,small,patio,rear]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
@@ -153,7 +158,7 @@ for room in rooms.values():
 if open_decks:
     assert not {'loggia','loft'}.intersection(rooms)
     assert all(o['type']=='window' and o['sillHeight']>=.9 for o in data['openings'] if o['id'] in ('O32','terrace-slider'))
-    for point in [(2,-1 if rear else 2),(12.5 if stepped else 14,7),(12.5,8.5)]:
+    for point in [(2,-1 if rear else 2),(12.5 if stepped else 14,7.75 if long_wall else 7),(12.5,8.5)]:
         assert not inside(slab,*point)
     for point in [(2,4.2 if stepped else 4),(13,5),(-1,7)]:
         assert inside(slab,*point)
@@ -165,7 +170,8 @@ if 'court' in data['meta']:
     assert sum(i['roomId']=='dining' and i['builder']=='chair' for i in items)==(6 if stepped else 8)
     for room in rooms.values():
         if room['level']=='upper':
-            assert not inside(room['vertices'],13.3,1.5),room['id']
+            cx,cz,cu,cv=data['meta']['court']
+            assert not inside(room['vertices'],(cx+cu)/2,(cz+cv)/2),room['id']
 else:
     assert inside(rooms['lounge']['vertices'],22,4)
 
@@ -175,23 +181,44 @@ def area(room_id):
 
 if patio:
     opening=data['meta']['stairs']['opening']
-    assert data['meta']['stairs']['reverse']
+    assert data['meta']['stairs']['reverse']!=long_wall
+    if alternate:
+        for r in rooms.values():
+            if r['outside']: continue
+            v=r['vertices']
+            assert all(math.isclose(x,u) or math.isclose(z,w) for (x,z),(u,w) in zip(v,v[1:]+v[:1])),r['id']
+        # Sample every distinct rectangular cell, including narrow landing returns.
+        for level in data['meta']['levels']:
+            spaces=[r for r in rooms.values() if r['level']==level and (not r['outside'] or r['id']=='court')]
+            xs,zs=map(lambda a:sorted(set(a)),zip(*(p for r in spaces for p in r['vertices'])))
+            for x,u in zip(xs,xs[1:]):
+                for z,v in zip(zs,zs[1:]):
+                    if u-x<.001 or v-z<.001: continue
+                    cover=[r['id'] for r in spaces if inside(r['vertices'],(x+u)/2,(z+v)/2)]
+                    assert len(cover)<=1,(level,x,z,cover)
+        for level in ('ground','upper'):
+            assert any(o['id']==level+'-stair-light' for o in data['openings'])
     if rear:
-        assert math.isclose(area('court'),6.95*3.2 if rear=='J' else 4.5*3)
+        assert math.isclose(area('court'),6.95*3.2 if rear in ('J','M','O') else 4.5*3)
         assert all(inside(p,2,2) for p in data['meta']['roofs'].values())
         assert inside(rooms['living']['vertices'],2,2)
-        assert math.isclose(opening[2]+.3,data['meta']['court'][0])
+        if long_wall:
+            assert math.isclose(opening[3]+.1,data['meta']['court'][1])
+        elif alternate:
+            assert math.isclose(opening[0]-.1,data['meta']['court'][2])
+        else:
+            assert math.isclose(opening[2]+.3,data['meta']['court'][0])
     else:
         assert opening==[9.33,.3,11.53,3.6]
     for level in data['meta']['levels']:
         assert math.isclose(area(level+'-stairs'),7.26)
-        assert any(r['level']==level and inside(r['vertices'],opening[0]+1.1,4.2) for r in rooms.values())
+        assert any(r['level']==level and inside(r['vertices'],*( (10.86,1.4) if long_wall else (opening[0]+1.1,4.2))) for r in rooms.values())
         for i in items:
             if rooms[i['roomId']]['level']==level:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
-    assert all(not inside(p,16,6) for p in data['meta']['roofs'].values())
-    assert inside(rooms['porch']['vertices'],16,6)
+    assert all(not inside(p,16,8 if long_wall else 6) for p in data['meta']['roofs'].values())
+    assert inside(rooms['porch']['vertices'],16,8 if long_wall else 6)
     sys.exit(0)
 if stepped:
     assert 'entryVoid' not in data['meta'] and 'entry' not in rooms

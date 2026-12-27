@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {openTerraces} from './src/openTerraces.js';
 import {setbacks,lot} from './src/plot.js';
+import {courtOptions} from './src/courtOptions.js';
 import {rearCourt} from './src/rearCourt.js';
 import {patioStair} from './src/patioStair.js';
 import {stepped} from './src/stepped.js';
@@ -11,37 +12,40 @@ import {compact} from './src/compact.js';
 import {courtyard} from './src/courtyard.js';
 import {placement,readLayout} from './src/tools/layout.js';
 
-for(const design of ['A','B','C','D','E','F','G','H','I','J','K']){
+for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O']){
   const [data,items]=['structure','furniture'].map(k=>
     JSON.parse(fs.readFileSync(new URL('./data/'+k+'.json',import.meta.url))));
   if(design!=='A')courtyard(data,items);
-  if(['C','D','E','F','G','H','I','J','K'].includes(design))compact(data,items);
-  if(['D','E','F','H','I','J','K'].includes(design)){
+  if(['C','D','E','F','G','H','I','J','K','L','M','N','O'].includes(design))compact(data,items);
+  if(['D','E','F','H','I','J','K','L','M','N','O'].includes(design)){
     const indoor=structuredClone(data.rooms.filter(r=>!r.outside));
     openTerraces(data,items);
     assert.deepEqual(data.rooms.filter(r=>!r.outside),indoor);
   }
-  if(['E','F','G','H','I','J','K'].includes(design))drivewayUnit(data,items);
-  if(['F','G','H','I','J','K'].includes(design))wideUnit(data,items,design==='G');
-  if(['H','I','J','K'].includes(design)){
+  if(['E','F','G','H','I','J','K','L','M','N','O'].includes(design))drivewayUnit(data,items);
+  if(['F','G','H','I','J','K','L','M','N','O'].includes(design))wideUnit(data,items,design==='G');
+  if(['H','I','J','K','L','M','N','O'].includes(design)){
     const reduced=structuredClone(data),contents=structuredClone(items);
     stepped(reduced,contents,true);
     stepped(data,items);
     if(design!=='H'){patioStair(data,items);patioStair(reduced,contents)}
-    if(design==='J'||design==='K'){
+    if(['J','K','L','M','N','O'].includes(design)){
       rearCourt(data,items,design);rearCourt(reduced,contents,design);
+      if(['L','M','N','O'].includes(design)){
+        courtOptions(data,items,design);courtOptions(reduced,contents,design);
+      }
       const room=id=>data.rooms.find(r=>r.id===id);
       assert.ok(!items.some(i=>i.id==='kitchen-cabinet-8'));
       assert.ok(items.some(i=>i.id==='window-cabinet-left'));
       assert.equal(room('court').floorMaterial,'deck');
       const glass=data.openings.filter(o=>o.foldAway);
       assert.equal(glass.length,4);
-      assert.equal(glass.filter(o=>o.type==='sliding').length,1);
+      assert.equal(glass.filter(o=>o.type==='sliding').length,data.meta.stairs.courtSide?2:1);
       const [west,,east]=data.meta.court;
       for(const o of glass.filter(o=>o.id.endsWith('court-glass')))
         assert.ok(Math.abs(o.width+.12-(east-west))<1e-6);
-      assert.equal(roomSize(room('living')).area.toFixed(2),design==='J'?'17.57':'27.66');
-      assert.equal(roomSize(room('court')).area.toFixed(2),design==='J'?'22.24':'13.50');
+      assert.equal(roomSize(room('living')).area.toFixed(2),{J:'17.57',K:'27.66',L:'28.26',M:'17.90',N:'36.76',O:'26.73'}[design]);
+      assert.equal(roomSize(room('court')).area.toFixed(2),['J','M','O'].includes(design)?'22.24':'13.50');
     }
     const full=areas(data),small=areas(reduced);
     assert.deepEqual(full.comparison,small.comparison);
@@ -53,11 +57,15 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K']){
     const above=d=>d.rooms.filter(r=>r.level!=='basement');
     assert.deepEqual(above(data),above(reduced));
   }
-  if(['H','I','J','K'].includes(design)){
+  if(['H','I','J','K','L','M','N','O'].includes(design)){
     for(const level of data.meta.levels){
       const depths=planSpans(data,level).filter(s=>s.axis===1).map(s=>[s.from.toFixed(2),s.to.toFixed(2)].join('-'));
+      if(data.meta.stairs.alongX){
+        assert.ok(depths.includes('0.30-2.50'),depths.join(','));
+        continue;
+      }
       assert.ok(depths.includes(design!=='H'?'0.30-3.60':'4.80-8.20'));
-      if(level==='ground')assert.ok(depths.includes('5.50-9.70')&&depths.includes(design==='K'?'3.40-5.20':'3.60-5.20'));
+      if(level==='ground')assert.ok(depths.includes('5.50-9.70')&&depths.includes(['K','L'].includes(design)?'3.40-5.20':'3.60-5.20'));
     }
     assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59','3.20','15.68']);
     for(const r of data.rooms)for(const [x,z] of r.vertices){

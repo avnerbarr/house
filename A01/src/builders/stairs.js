@@ -68,7 +68,7 @@ export function buildStairs(root,level,meta,M,blocks){
       [left,turn,left,rear],[left,rear,toe,rear]);
     return {left,right,middle,start,turn,end,rise,count,wallReturn};
   }
-  if(meta.stairs.patio&&level!=='basement'){
+  if((meta.stairs.patio||meta.stairs.courtSide)&&level!=='basement'){
     const h=rise*2;
     for(let i=0;i<36;i++)box(stairs,M.walnut,left+(i+.5)*(right-left)/36,h/2,end-.018,.058,h,.036);
   }

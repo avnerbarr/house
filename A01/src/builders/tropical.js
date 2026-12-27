@@ -6,16 +6,18 @@ import {box,group,mesh,timber} from './materials.js';
 // doors and the standing space on the dining side clear.
 export function tropical(ground,M){
   const garden=group(ground.root,'tropical-court');
-  garden.position.set(13.38,0,1.42);
-  ground.blocks.push([12.49,.64,14.27,2.2]);
+  const court=ground.rooms.find(r=>r.id==='court');
+  const deck=court.floorMaterial==='deck';
+  const x=deck?court.vertices[2][0]-1.45:13.38,z=deck?court.vertices[0][1]+1.12:1.42;
+  garden.position.set(x,0,z);
+  ground.blocks.push([x-.89,z-.78,x+.89,z+.78]);
   box(garden,M.stone,0,.19,0,1.78,.38,1.56);
   box(garden,M.walnut,0,.385,0,1.66,.02,1.44);
 
   // Timber battens on the solid back wall behind the foliage.
   for(let i=0;i<25;i++)box(garden,M.walnut,-1.13+i*.09,1.32,-1.08,.052,2.48,.075);
 
-  const court=ground.rooms.find(r=>r.id==='court');
-  const reach=court.floorMaterial==='deck'?13.38-court.vertices[0][0]:0;
+  const reach=deck?x-court.vertices[0][0]:0;
   if(reach){
     // Thin supports stand off the two solid faces, clear of the glass stacks.
     for(const y of [1.36,2.56,3.76,4.96]){
