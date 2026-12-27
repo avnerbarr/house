@@ -1,7 +1,8 @@
 // Run from A01 with esbuild 0.25.12 and three 0.170.0 available.
 const fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
-const stepped=process.argv.includes('--stepped');
+const patio=process.argv.includes('--patio');
+const stepped=patio||process.argv.includes('--stepped');
 const gallery=process.argv.includes('--gallery');
 const wide=process.argv.includes('--wide');
 const unit=stepped||gallery||wide||process.argv.includes('--unit');
@@ -25,8 +26,8 @@ const js=tools('esbuild').buildSync({
   stdin:{contents:source,resolveDir:__dirname+'/src'},bundle:true,minify:true,write:false,
   nodePaths:[require('node:path').resolve(tools.resolve('three'),'../../..')]
 }).outputFiles[0].text;
-const option=stepped?'H':gallery?'G':wide?'F':unit?'E':open?'D':compact?'C':process.argv.includes('--original')?'A':'B';
-const output={A:'Two-Blocks',B:'Olive-Court',C:'Olive-Court-C',D:'Olive-Court-D',E:'Olive-Court-E',F:'Olive-Court-F',G:'Olive-Court-G',H:'Olive-Court-H'};
+const option=patio?'I':stepped?'H':gallery?'G':wide?'F':unit?'E':open?'D':compact?'C':process.argv.includes('--original')?'A':'B';
+const output={A:'Two-Blocks',B:'Olive-Court',C:'Olive-Court-C',D:'Olive-Court-D',E:'Olive-Court-E',F:'Olive-Court-F',G:'Olive-Court-G',H:'Olive-Court-H',I:'Olive-Court-I'};
 fs.writeFileSync('../'+output[option]+'.html',read('index.html')
   .replace('<body>',`<body data-option="${option}">`)
   .replace(/<link rel="stylesheet".*\n<script id="libraries">[\s\S]*?<\/script>/,()=>'<style>'+read('styles.css')+'</style>')

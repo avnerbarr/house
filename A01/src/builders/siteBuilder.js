@@ -189,9 +189,11 @@ export function siteBuilder(models,meta,M){
         }
       }else hole.push([r,f]);
       hole.push([l,f]);
-      shape.holes.push(new T.Path(hole.map(([u,v])=>new T.Vector2(u,-v))));
       const [[x,z],,[a,b]]=meta.void;
-      shape.holes.push(new T.Path([
+      const joined=meta.stairs.patio;
+      if(joined)hole.push([l,b],[x,b],[x,z]);
+      shape.holes.push(new T.Path(hole.map(([u,v])=>new T.Vector2(u,-v))));
+      if(!joined)shape.holes.push(new T.Path([
         new T.Vector2(x,-z),new T.Vector2(x,-b),new T.Vector2(a,-b),new T.Vector2(a,-z)
       ]));
     }

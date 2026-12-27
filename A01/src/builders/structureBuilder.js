@@ -41,7 +41,7 @@ export function structureBuilder(parent,data,level,M){
       }
       if(level==='basement'){
         surface(floors,r.id,r.vertices,M.oak,0);
-        if(data.meta.stepped){
+        if(stair.wallReturn&&data.meta.stepped){
           // Close the ceiling over the lower treads beneath the front wing.
           const {toe,rear}=stair.wallReturn;
           const edge=stair.right+.3;
@@ -73,7 +73,11 @@ export function structureBuilder(parent,data,level,M){
       blocks.push([Math.min(a,x),Math.min(b,z),Math.max(a,x),Math.max(b,z)]);
     }
   }
-  if(data.meta.stepped&&level==='upper'){
+  if(data.meta.stairs.patio&&level==='ground'){
+    const [l,t,,b]=data.meta.stairs.opening;
+    barrier([[l,t],[l,b]],'living-guard');
+  }
+  if(data.meta.stepped&&!data.meta.stairs.patio&&level==='upper'){
     const [,t,r]=data.meta.stairs.opening;
     barrier([[r,t],[r,data.walls.find(w=>w.id==='W51').start[1]]],'lounge-guard');
   }

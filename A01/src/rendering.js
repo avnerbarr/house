@@ -81,7 +81,7 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact,startup){
       ctx.drawImage(source,0,0);
       if(!dimensions.hidden)ctx.drawImage(dimensions,0,0,output.width,output.height);
       const variant=document.querySelector('#suite').ariaPressed==='true'?'suite':'unit';
-      const filename='H-'+variant+(new URLSearchParams(location.search).get('basement')==='mamad'?'-mamad':'')+'-'+document.querySelector('#level').value+'-'+cameras.mode+'.png';
+      const filename=document.body.dataset.option+'-'+variant+(new URLSearchParams(location.search).get('basement')==='mamad'?'-mamad':'')+'-'+document.querySelector('#level').value+'-'+cameras.mode+'.png';
       output.toBlob(blob=>{
         if(!blob){png.textContent='Export failed · Retry';return}
         const link=document.createElement('a');

@@ -182,3 +182,7 @@ H’s full basement extends under the rear deck and both courtyards. Dashed outl
 In G and H choose Plan → Wall arrows to see clear spans. Use Rooms & finishes → Floor areas for the itemized net measurements. Outdoor surfaces and upper openings are listed separately.
 
 Run `python3 check.py --stepped`, `node --test *.test.mjs` and `node build-court.cjs --stepped` from A01.
+
+### Design I · Patio stair
+
+Run `node build-court.cjs --patio` and `python3 check.py --patio`. Combine `--patio` with `--suite` and/or `--mamad` in the checker. The viewer uses the same layout switches as H. In First person, choose Living space under Rooms & finishes to look across the seating toward the stairs and patio.

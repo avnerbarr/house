@@ -50,7 +50,7 @@ export function plotView(data){
   const line=([x,y],[u,v],color,style='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width=".085" ${style}/>`;
   const ground=data.rooms.filter(r=>r.level==='ground');
   const tone={court:'#8db683',pool:'#8bbfc9',drive:'#dedbd1',porch:'#debd96',deck:'#debd96','unit-patio':'#debd96'};
-  dialog.innerHTML=`<button class="panel" autofocus>Close ×</button><small>DESIGN H　 /　 BLOCK 6547 · PARCEL 49</small>
+  dialog.innerHTML=`<button class="panel" autofocus>Close ×</button><small>DESIGN ${document.body.dataset.option}　 /　 BLOCK 6547 · PARCEL 49</small>
   <h2>30 HaNeviim · Ramat HaSharon</h2>
   <p><b>Concept · shared wall unconfirmed.</b> The orange division is estimated. Green dashes show the assumed building limits. The balcony controls the side and rear distances.</p>
   <div class="drawing"><svg viewBox="-20 -13 55 28" role="img" aria-label="Parcel, ground plan, dashed green setback envelope and estimated division in orange">
@@ -65,7 +65,7 @@ export function plotView(data){
   ${line(origin,end,'#c85b25','stroke-dasharray=".35 .15"')}
   ${checks.map(({point,foot})=>line(point,foot,'#17483a','marker-start="url(#tip)" marker-end="url(#tip)"')).join('')}
   ${label(22.39,2.3,data.meta.frontSuite?'Suite':'Unit')}${label(7.7,1.6,'Living')}${label(3.2,5.5,'Kitchen')}${label(13.4,1.6,'Court',.49)}
-  ${label(7.16,6,'Dining',.46)}${label(16.14,6.5,'Stairs',.46)}${label(12.1,6.8,'Entry',.47)}${label(-6,2,'Garden')}
+  ${label(7.16,6,'Dining',.46)}${data.meta.stairs.patio?label(10.43,1.6,'Stairs',.45):label(16.14,6.5,'Stairs',.46)}${label(12.1,6.8,'Entry',.47)}${label(-6,2,'Garden')}
   ${label(6,13.27,'Outer side  ·  '+dist(front,rear).toFixed(2)+' m',.7)}
   <g transform="translate(31.8 6) rotate(90)">${label(0,0,'HaNeviim  ·  '+dist(origin,front).toFixed(2)+' m',.68)}</g>
   <g transform="translate(-18.6 4.8) rotate(-90)">${label(0,0,'Rear ≈ '+dist(end,rear).toFixed(2)+' m')}</g>

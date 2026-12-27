@@ -10,7 +10,8 @@ data = json.loads(Path('data/structure.json').read_text())
 items = json.loads(Path('data/furniture.json').read_text())
 suite='--suite' in sys.argv
 small='--mamad' in sys.argv
-stepped=small or suite or '--stepped' in sys.argv
+patio='--patio' in sys.argv
+stepped=patio or small or suite or '--stepped' in sys.argv
 wide=stepped or '--wide' in sys.argv
 gallery='--gallery' in sys.argv
 wide_unit=wide or gallery
@@ -26,9 +27,10 @@ if '--court' in sys.argv or compact:
             import {compact} from './src/compact.js';
             import {openTerraces} from './src/openTerraces.js';
             import {drivewayUnit} from './src/drivewayUnit.js';
+            import {patioStair} from './src/patioStair.js';
             import {stepped,frontSuite} from './src/stepped.js';
             import {wideUnit} from './src/wideUnit.js';
-            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH,suite,small]=JSON.parse(fs.readFileSync(0,'utf8'));
+            const [data,items,optionC,optionD,optionE,optionF,optionG,optionH,suite,small,patio]=JSON.parse(fs.readFileSync(0,'utf8'));
             courtyard(data,items);
             if(optionC)compact(data,items);
             if(optionD)openTerraces(data,items);
@@ -36,8 +38,9 @@ if '--court' in sys.argv or compact:
             if(optionF||optionG)wideUnit(data,items,optionG);
             if(optionH)stepped(data,items,small);
             if(suite)frontSuite(data,items);
+            if(patio)patioStair(data,items);
             console.log(JSON.stringify([data,items]));
-        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite,small]), capture_output=True, text=True, check=True)
+        """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite,small,patio]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
 rooms = {r['id']:r for r in data['rooms']}
 walls = {w['id']:w for w in data['walls']}
@@ -167,6 +170,19 @@ def area(room_id):
     p = rooms[room_id]['vertices']
     return abs(sum(x*b-z*a for (x,z),(a,b) in zip(p,p[1:]+p[:1])))/2
 
+if patio:
+    opening=data['meta']['stairs']['opening']
+    assert opening==[9.33,.3,11.53,3.6] and data['meta']['stairs']['reverse']
+    for level in data['meta']['levels']:
+        assert math.isclose(area(level+'-stairs'),7.26)
+        assert any(r['level']==level and inside(r['vertices'],10.43,4.2) for r in rooms.values())
+        for i in items:
+            if rooms[i['roomId']]['level']==level:
+                assert not overlaps(bounds(i),opening),i['id']
+    assert math.isclose(area('mamad'),12.06)
+    assert all(not inside(p,16,6) for p in data['meta']['roofs'].values())
+    assert inside(rooms['porch']['vertices'],16,6)
+    sys.exit(0)
 if stepped:
     assert 'entryVoid' not in data['meta'] and 'entry' not in rooms
     stairs=data['meta']['stairs']

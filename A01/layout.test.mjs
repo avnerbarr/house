@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {openTerraces} from './src/openTerraces.js';
 import {setbacks,lot} from './src/plot.js';
+import {patioStair} from './src/patioStair.js';
 import {stepped} from './src/stepped.js';
 import {wideUnit} from './src/wideUnit.js';
 import {drivewayUnit} from './src/drivewayUnit.js';
@@ -9,36 +10,37 @@ import {compact} from './src/compact.js';
 import {courtyard} from './src/courtyard.js';
 import {placement,readLayout} from './src/tools/layout.js';
 
-for(const design of ['A','B','C','D','E','F','G','H']){
+for(const design of ['A','B','C','D','E','F','G','H','I']){
   const [data,items]=['structure','furniture'].map(k=>
     JSON.parse(fs.readFileSync(new URL('./data/'+k+'.json',import.meta.url))));
   if(design!=='A')courtyard(data,items);
-  if(['C','D','E','F','G','H'].includes(design))compact(data,items);
-  if(['D','E','F','H'].includes(design)){
+  if(['C','D','E','F','G','H','I'].includes(design))compact(data,items);
+  if(['D','E','F','H','I'].includes(design)){
     const indoor=structuredClone(data.rooms.filter(r=>!r.outside));
     openTerraces(data,items);
     assert.deepEqual(data.rooms.filter(r=>!r.outside),indoor);
   }
-  if(['E','F','G','H'].includes(design))drivewayUnit(data,items);
-  if(['F','G','H'].includes(design))wideUnit(data,items,design==='G');
-  if(design==='H'){
+  if(['E','F','G','H','I'].includes(design))drivewayUnit(data,items);
+  if(['F','G','H','I'].includes(design))wideUnit(data,items,design==='G');
+  if(design==='H'||design==='I'){
     const reduced=structuredClone(data),contents=structuredClone(items);
     stepped(reduced,contents,true);
     stepped(data,items);
+    if(design==='I'){patioStair(data,items);patioStair(reduced,contents)}
     const full=areas(data),small=areas(reduced);
     assert.deepEqual(full.comparison,small.comparison);
     for(const [result,index] of [[full,0],[small,2]]){
       assert.ok(Math.abs(result.report.at(-2)[1]-result.comparison[index][1])<1e-6);
       assert.ok(Math.abs(result.report.at(-1)[1]-result.comparison[index+1][1])<1e-6);
     }
-    assert.deepEqual(full.comparison.map(([,n])=>n.toFixed(2)),['172.17','422.12','25.53','275.48','146.64']);
+    assert.deepEqual(full.comparison.map(([,n])=>n.toFixed(2)),design==='I'?['171.22','410.45','27.24','266.47','143.98']:['172.17','422.12','25.53','275.48','146.64']);
     const above=d=>d.rooms.filter(r=>r.level!=='basement');
     assert.deepEqual(above(data),above(reduced));
   }
-  if(design==='H'){
+  if(design==='H'||design==='I'){
     for(const level of data.meta.levels){
       const depths=planSpans(data,level).filter(s=>s.axis===1).map(s=>[s.from.toFixed(2),s.to.toFixed(2)].join('-'));
-      assert.ok(depths.includes('4.80-8.20'));
+      assert.ok(depths.includes(design==='I'?'0.30-3.60':'4.80-8.20'));
       if(level==='ground')assert.ok(depths.includes('5.50-9.70')&&depths.includes('3.60-5.20'));
     }
     assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59','3.20','15.68']);
@@ -49,7 +51,7 @@ for(const design of ['A','B','C','D','E','F','G','H']){
       }
     }
     const {report,groups}=areas(data);
-    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),['249.95','139.29','110.66']);
+    assert.deepEqual(report.slice(0,3).map(([,n])=>n.toFixed(2)),design==='I'?['239.23','132.21','107.02']:['249.95','139.29','110.66']);
     assert.equal(groups[1][1].reduce((n,[,v])=>n+v,0).toFixed(2),'51.60');
   }
   if(design==='G'){
@@ -65,7 +67,7 @@ for(const design of ['A','B','C','D','E','F','G','H']){
   const parse=file=>readLayout(file,design,records,valid);
   assert.equal(parse(JSON.parse(JSON.stringify(doc))).size,records.size);
   assert.equal(parse({...doc,moves:[]}).size,0);
-  const island={id:'kitchen-island-11',x:3.25,z:design==="H"?5.17:6.9};
+  const island={id:'kitchen-island-11',x:3.25,z:data.meta.stepped?5.17:6.9};
   assert.deepEqual(parse({...doc,moves:[island]}).get(island.id),[island.x,island.z]);
   assert.throws(()=>parse({...doc,design:design==='A'?'B':'A'}));
   assert.throws(()=>parse({...doc,version:2}));
