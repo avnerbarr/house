@@ -48,6 +48,14 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.equal(roomSize(room('court')).area.toFixed(2),['J','M','O','Q'].includes(design)?'22.24':'13.50');
     }
     if(design==='P'||design==='Q'){
+      const area=id=>roomSize(data.rooms.find(r=>r.id===id)).area.toFixed(2);
+      assert.equal(area('landing'),design==='P'?'5.39':'2.83');
+      assert.equal(area('bed1'),'16.53');
+      assert.equal(area('bed2'),design==='P'?'15.89':'13.04');
+      for(const [id,wall] of [['O19','study-return'],['O20',design==='P'?'W29':'bed-return']]){
+        const door=data.openings.find(o=>o.id===id);
+        assert.deepEqual([door.wallId,door.width,door.swingDirection],[wall,.86,'start+']);
+      }
       const terrace=data.rooms.find(r=>r.id==='hall-terrace');
       assert.ok(terrace.outside && terrace.level==='upper');
       assert.equal(roomSize(terrace).area.toFixed(2),'4.80');

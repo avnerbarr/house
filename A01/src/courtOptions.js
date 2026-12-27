@@ -153,6 +153,22 @@ export function courtOptions(data,items,design){
   basement.eye=along?[10.83,1.97]:[14,4.27];
   basement.target=[b-.65,4.4];
   landing.lights=along?[[3.4,3.16],[turn+.56,3.06],[turn+.53,6.12],[10.57,1.43]]:[[3.4,3.16],[face-.65,3.24]];
+  if(design==='P'||design==='Q'){
+    // Stop the hall at Bedroom 1. Q can absorb the return beside Bedroom 2 as well.
+    const stop=large?4.28:4.85,depth=large?4.8:3.84;
+    wall('terrace-front').end[0]=stop;
+    line('study-return',stop-.05,2.64,stop-.05,depth);
+    line('W29',3.47,depth+.05,large?stop:6.63,depth+.05);
+    wall('W30').start[1]=large?4.9:3.94;
+    room('bed1').vertices.splice(1,3,[stop-.1,2.64],[stop-.1,depth],[3.47,depth]);
+    if(large)wall('bed-return').start[0]=stop;
+    Object.assign(door('O19'),{wallId:'study-return',offset:.16,width:.86,swingDirection:'start+'});
+    Object.assign(door('O20'),{offset:large?.15:1.58,width:.86,swingDirection:'start+'});
+    landing.vertices[0]=[stop,2.54];
+    landing.vertices.splice(-3,3,...(large?[]:[[6.63,4.8],[6.63,depth]]),[stop,depth]);
+    meta.atriumRail[0][0]=stop;
+    landing.lights=large?[[4.88,3.54]]:[[5.53,3.16],[7.28,3.24]];
+  }
   hall.lights=along?[[10.7,6.48],[14.3,6.46],[16.23,4.01]]:[[10.7,4.27],[14,4.28],[16.23,4.01]];
   if(meta.smallBasement){
     wall('limit-north').start[0]=a;

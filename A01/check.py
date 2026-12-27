@@ -138,7 +138,11 @@ for item in items:
 assert rooms['living']['openToAbove']
 (x,z),corner,(a,b) = data['meta']['void']
 assert corner == [x,b] and x < a and z < b
-assert [a,b] in rooms['landing']['vertices'] and ([x,b] in rooms['landing']['vertices'] or (rear and [2.45,b] in rooms['landing']['vertices']))
+landing_start = walls['terrace-front']['end'][0] if rear else x
+assert [a,b] in rooms['landing']['vertices'] and [landing_start,b] in rooms['landing']['vertices']
+if rear in ('P','Q'):
+    assert math.isclose(landing_start,data['meta']['atriumRail'][0][0])
+    assert a-landing_start >= 1.2-1e-6
 table = next(i for i in items if i['roomId']=='living' and i['builder']=='round')
 tx,_,tz = table['position']
 assert x < tx < a and z < tz < b
