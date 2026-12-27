@@ -4,6 +4,7 @@ export function rearCourt(data,items,design){
   const {meta,rooms,walls,openings}=data;
   const find=list=>id=>list.find(v=>v.id===id);
   const room=find(rooms),wall=find(walls),door=find(openings),item=find(items);
+  items.splice(items.indexOf(item('kitchen-cabinet-8')),1);
   const large=design==='J',shift=large?3.95:1.5;
   const left=9.33-shift,right=11.53-shift,west=11.83-shift;
   const edge=large?3.5:3.3;
@@ -15,8 +16,8 @@ export function rearCourt(data,items,design){
   for(const level of meta.levels)moveRoom(room(level+'-stairs'));
   for(const id of ['court-west','W49'])moveWall(id);
   meta.court=[west,.3,14.83,edge];
-  Object.assign(room('court'),{vertices:[[west,.3],[14.83,.3],[14.83,edge],[west,edge]],
-    eye:[14.23,edge-.46],target:[west+.74,1.38],targetHeight:1.27});
+  Object.assign(room('court'),{floorMaterial:'deck',vertices:[[west,.3],[14.83,.3],[14.83,edge],[west,edge]],
+    eye:[13.86,edge-.41],target:[west+.74,1.38],targetHeight:1.27});
   const seat=(source,id,x,z,rotationY)=>items.push({...item(source),roomId:'court',id,position:[x,0,z],rotationY});
   if(large){
     seat('deck-sofa-31','inner-court-settee',9.6,.89,0);
@@ -24,17 +25,16 @@ export function rearCourt(data,items,design){
     seat('deck-table-34','inner-court-coffee',9.93,1.98,Math.PI/2);
     seat('deck-plant-35','inner-court-fern',11.35,.69,0);
   }else{
-    seat('deck-sofa-32','inner-court-chair',11.07,1.05,.55);
-    seat('living-round-5','inner-court-coffee',11.64,1.99,0);
+    seat('deck-sofa-32','inner-court-chair',11.12,1.25,.55);
+    seat('living-round-5','inner-court-coffee',11.83,2.08,0);
   }
   for(const level of ['ground','upper']){
     const glass=wall(level+'-glass');
     glass.start=[west,edge+.05];glass.end[1]=edge+.05;
     wall(level+'-return').end[1]=edge;
-    // A fixed pane continues the operable opening toward the new stairs.
     const panel=door(level+'-court-glass');
-    panel.offset=shift+.07;
-    openings.push({...panel,id:level+'-court-pane',offset:.06,width:shift-.07,type:'window',stackAt:null});
+    Object.assign(panel,{offset:.06,width:14.83-west-.12,foldAway:true,stackAt:'end'});
+    Object.assign(door(level+'-court-view'),{width:edge-.46,foldAway:true,stackAt:'start'});
   }
   const hall=room('hall'),boundary=Math.min(right,9.25);
   if(large){

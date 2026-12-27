@@ -14,6 +14,15 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
       model.root.getObjectByName(i.id).scale.y=height.value/i.dimensions[1];
     }
   };
+  const panels=Object.values(models).flatMap(m=>m.patioPanels);
+  if(panels.length){
+    const label=document.createElement('label'),input=document.createElement('input');
+    input.type='checkbox';input.id='open-patio';input.checked=true;
+    input.onchange=()=>panels.forEach(set=>set(input.checked));
+    input.onchange();
+    label.append('Open patio glass',input);
+    $('#floors').parentElement.after(label);
+  }
   const gateControls=models.ground.gates.map(gate=>{
     const label=document.createElement('label'),input=document.createElement('input');
     input.type='checkbox';

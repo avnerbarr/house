@@ -31,6 +31,15 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K']){
     if(design==='J'||design==='K'){
       rearCourt(data,items,design);rearCourt(reduced,contents,design);
       const room=id=>data.rooms.find(r=>r.id===id);
+      assert.ok(!items.some(i=>i.id==='kitchen-cabinet-8'));
+      assert.ok(items.some(i=>i.id==='window-cabinet-left'));
+      assert.equal(room('court').floorMaterial,'deck');
+      const glass=data.openings.filter(o=>o.foldAway);
+      assert.equal(glass.length,4);
+      assert.equal(glass.filter(o=>o.type==='sliding').length,1);
+      const [west,,east]=data.meta.court;
+      for(const o of glass.filter(o=>o.id.endsWith('court-glass')))
+        assert.ok(Math.abs(o.width+.12-(east-west))<1e-6);
       assert.equal(roomSize(room('living')).area.toFixed(2),design==='J'?'17.57':'27.66');
       assert.equal(roomSize(room('court')).area.toFixed(2),design==='J'?'22.24':'13.50');
     }

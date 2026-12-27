@@ -190,3 +190,5 @@ Run `node build-court.cjs --patio` and `python3 check.py --patio`. Combine `--pa
 ### Designs J and K · Rear extension
 
 Build J with `node build-court.cjs --large-court` and K with `node build-court.cjs --large-living`. Use the same flags with `python3 check.py`. Both extend the living room facade to the kitchen line and relocate the deck into the garden. The court measures 6.95 × 3.20 m in J and 4.50 × 3.00 m in K.
+
+In J and K, **Rooms & finishes → Open patio glass** controls both levels. The leaves start stacked to the sides. The landing and stair guards stay in place.

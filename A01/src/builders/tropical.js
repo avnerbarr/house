@@ -14,7 +14,16 @@ export function tropical(ground,M){
   // Timber battens on the solid back wall behind the foliage.
   for(let i=0;i<25;i++)box(garden,M.walnut,-1.13+i*.09,1.32,-1.08,.052,2.48,.075);
 
-  plantBed(garden,M,false);
+  const court=ground.rooms.find(r=>r.id==='court');
+  const reach=court.floorMaterial==='deck'?13.38-court.vertices[0][0]:0;
+  if(reach){
+    // Thin supports stand off the two solid faces, clear of the glass stacks.
+    for(const y of [1.36,2.56,3.76,4.96]){
+      box(garden,M.walnut,(1.3-reach+.37)/2,y,-1.052,reach+.93,.032,.032);
+      box(garden,M.walnut,1.39,y,-.24,.032,.032,1.64);
+    }
+  }
+  plantBed(garden,M,false,reach);
   return garden;
 }
 
@@ -55,7 +64,7 @@ export function entranceCourt(ground,M,{entryBedZ:bedZ,entryBedX:bedX=14.45,entr
   return court;
 }
 
-function plantBed(garden,M,entry){
+function plantBed(garden,M,entry,reach=0){
   const V=T.Vector3,up=new V(0,1,0);
   const radial=a=>new V(Math.cos(a),0,Math.sin(a));
   const offset=(p,d,t,h)=>p.clone().addScaledVector(d,t).addScaledVector(up,h);
@@ -124,6 +133,34 @@ function plantBed(garden,M,entry){
     const a=i*Math.PI/8,x=.71*Math.cos(a),z=.61*Math.sin(a);
     fan(x,z,.47,.32,11,[0x76ad37,0x408747,0x99c54e],a);
     if(i%3===1)fan(x,z,.69,.22,9,[0xff5521,0xc92129,0xff9922],a);
+  }
+  if(reach){
+    // Build the vines and their paired leaves into the existing foliage mesh.
+    const colors=[0x3b7d45,0x78a943,0x256047,0x519345,0x91b953];
+    function vine(path,count,along,normal,seed){
+      blade(path,along,.016,0x527239,count);
+      for(let i=0;i<count;i++){
+        const base=path((i+.5)/count),phase=i*2.4+seed;
+        const length=.13+.12*(.5+.5*Math.sin(phase));
+        const side=i%2?1:-1;
+        const dir=along.clone().multiplyScalar(side).addScaledVector(normal,.45);
+        const across=up.clone().addScaledVector(along,side*.53);
+        blade(t=>offset(base,dir,t*length,length*t*(.3-1.25*t+.37*Math.cos(phase))),
+          across,length*.43,colors[(i+seed)%colors.length],5);
+      }
+    }
+    const east=new V(1,0,0),south=new V(0,0,1),west=new V(-1,0,0);
+    for(let i=0;i<12;i++){
+      const end=1.18-(reach+.72)*i/11,top=4.4+.73*Math.cos(1.8*i);
+      const path=t=>new V(.4-i*.092+(end-.4+i*.092)*Math.min(1,t*1.55)+.12*Math.sin(15*t+i),
+        .4+top*t,-.51-.41*Math.min(1,t*4)+.04*Math.cos(9*t+i));
+      vine(path,46,east,south,i);
+      const tip=path(1);
+      vine(t=>new V(tip.x+.12*Math.sin(7*t),tip.y-t*(.66+i%4*.38),tip.z+.084*t),18,east,south,i+1);
+    }
+    for(let i=0;i<6;i++)vine(t=>new V(.64+.62*Math.min(1,3*t),.4+(3.4+i%3*.68)*t,
+      -.76+.26*i+.1*Math.cos(16*t+i)),42,south,west,i);
+    for(let i=0;i<7;i++)fan(-.7+i*.23,-.58,1.7+.45*Math.sin(i*4),.46,9,colors,i);
   }
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute(points,3));

@@ -9,6 +9,7 @@ export function structureBuilder(parent,data,level,M){
   const walls={exterior:group(root,'exterior'),interior:group(root,'interior')};
   const rooms=data.rooms.filter(r=>r.level===level);
   const labels=[],blocks=[],sections=[],frames=[],doors=[],finishes=[];
+  const patioPanels=[];
   const paint=M.wall.clone();
   const wet=rooms.filter(r=>r.floorMaterial==='marble');
   const linings=[];
@@ -221,6 +222,43 @@ export function structureBuilder(parent,data,level,M){
       labels.push([o.id,vertical?x:x+l+s/2,vertical?z+l+s/2:z,y+h/2,'opening']);
       if(o.type==='door'){
         doors.push(hingedDoor(frame,o,t,M,blocks));
+      }else if(o.foldAway){
+        // Sliding glass leaves park perpendicular to the track, on the patio side.
+        const n=Math.ceil(s/.72),span=s/n,leaves=[];
+        const panes=group(frame,o.id+'-glazing');
+        frames.push({panes,y,h,symbol:group(frame,o.id+'-plan')});
+        box(panes,M.metal,s/2,h-.018,0,s,.036,.06);
+        box(panes,M.metal,s/2,.006,0,s,.012,.06);
+        for(let i=0;i<n;i++){
+          const leaf=group(panes,o.id+'-'+i+'-glazing');
+          leaves.push(leaf);
+          box(leaf,M.glass,0,h/2,0,span-.01,h-.08,.012);
+          for(const side of [-1,1]){
+            box(leaf,M.metal,0,h/2+side*(h/2-.042),0,span,.04,.038);
+            box(leaf,M.metal,side*(span-.01)/2,h/2,0,.01,h-.08,.03);
+          }
+        }
+        const [west,,east,edge]=data.meta.court;
+        const access=o.type==='sliding',bounds=[];
+        if(access)blocks.push(bounds);
+        else if(!vertical)barrier([[x+l,z+.04],[x+r,z+.04]],'landing-glass');
+        if(vertical&&level==='ground'){
+          barrier([[west-.02,z+l],[west-.02,z+r]],'patio-guard');
+          blocks.push(bounds);
+        }
+        patioPanels.push(open=>{
+          for(const [i,leaf] of leaves.entries()){
+            const stack=o.stackAt==='start'?i*.046:s-i*.046;
+            leaf.rotation.y=open?Math.PI/2:0;
+            leaf.position.set(open?stack:(i+.5)*span,0,open?-(t+span)/2:0);
+          }
+          if(vertical&&level==='ground'){
+            bounds.length=0;
+            if(open)bounds.push(west,z+l-.02,west+span,z+l+n*.046);
+            else bounds.push(west-t,z+l,west,z+r);
+          }
+          if(access)bounds.splice(0,4,...(open?[east-.06-n*.046,edge-span,east,edge]:[x+l,z-t/2,x+r,z+t/2]));
+        });
       }else{
         const slide=o.type==='sliding',n=Math.max(1,Math.round(s/1.05));
         if(slide){
@@ -272,7 +310,7 @@ export function structureBuilder(parent,data,level,M){
     }
     for(const update of doors)update(!full);
   }
-  return {root,rooms,blocks,labels,stair,view,interior,site:data.meta.site,finish(wall,floor){
+  return {root,rooms,blocks,labels,patioPanels,stair,view,interior,site:data.meta.site,finish(wall,floor){
     paint.color.copy(M[wall].color);
     for(const m of finishes)m.material=M[floor];
   }};
