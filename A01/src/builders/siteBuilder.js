@@ -6,7 +6,53 @@ import {boundary} from './boundary.js?v=garden1';
 import * as T from 'three';
 import {group,box,mesh} from './materials.js';
 
-export function siteBuilder(models,meta,M){
+// Local u runs along the facade, depth points outwards. All pieces share the sunshade batch.
+function dressExterior(accents,M,H,height){
+  function face(street,plane,base){
+    const panelHeight=H-.18;
+    const part=(mat,u,y,d,w,h,t)=>street
+      ?box(accents,mat,plane+d,base+y,u,t,h,w)
+      :box(accents,mat,u,base+y,plane+d,w,h,t);
+    function battens(left,right){
+      const span=right-left,n=Math.ceil(span/.115);
+      part(M.metal,(left+right)/2,panelHeight/2,.012,span,panelHeight,.024);
+      for(let i=0;i<n;i++)
+        part(M.walnut,left+(i+.5)*span/n,panelHeight/2,.061,.078,panelHeight,.08);
+    }
+    function shade(left,right,top,depth){
+      const mid=(left+right)/2,w=right-left;
+      part(M.metal,mid,top,depth/2,w,.085,depth);
+      part(M.oak,mid,top-.054,depth/2,w-.06,.024,depth-.04);
+    }
+    function pier(u,w){
+      part(M.stone,u,panelHeight/2,.035,w,panelHeight,.07);
+      part(M.metal,u,1.62,.12,.135,.62,.1);
+      part(M.white,u,1.62,.172,.072,.51,.012);
+    }
+    return {battens,shade,pier};
+  }
+  const street=face(true,24.44,-height),side=face(false,8.7,-height);
+  street.battens(.12,.98);
+  street.pier(3.91,1.12);
+  street.shade(.06,9.12,2.7,.42);
+  side.battens(20.98,22.71);
+  side.shade(17.34,24.44,2.7,.42);
+  const suite=face(true,21.82,0),terrace=face(false,7.12,0);
+  suite.battens(.15,3.19);
+  suite.shade(.06,7.64,2.7,.52);
+  terrace.battens(17.43,18.14);
+  terrace.shade(14.72,21.82,2.7,.52);
+  const entry=face(false,5.5,-height);
+  entry.pier(9.96,.7);
+  entry.shade(9.55,12.38,2.7,.62);
+  const kitchen=face(false,7.5,-height),bedrooms=face(false,7.5,0);
+  kitchen.battens(.12,4.18);
+  bedrooms.battens(2.96,4.06);
+  bedrooms.battens(7.81,10.06);
+  bedrooms.shade(-.28,10.15,2.7,.41);
+}
+
+export function siteBuilder(models,meta,M,option){
   const {ground,upper,basement}=models;
   const height=meta.defaultCeilingHeight+meta.slab;
   const landscape=group(ground.root,'landscape');
@@ -231,6 +277,7 @@ export function siteBuilder(models,meta,M){
   }
   const accents=group(upper.root,'sunshades');
   const H=meta.defaultCeilingHeight;
+  if(option==='S')dressExterior(accents,M,H,height);
   const loggia=upper.rooms.find(r=>r.id==='loggia');
   const rightEdge=loggia?.vertices[1][0]??meta.roofs.upper[3][0];
   if(loggia){

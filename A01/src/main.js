@@ -86,7 +86,7 @@ async function start(){
     model.furniture=furnitureBuilder(model.root,items.filter(i=>model.rooms.some(r=>r.id===i.roomId)),M);
   }
   phase('structureAndFurniture');
-  const arrange=siteBuilder(models,data.meta,M);
+  const arrange=siteBuilder(models,data.meta,M,option);
   phase('site');
   const sky=lighting(renderer,scene,models,data.meta,M,enhanced);
   phase('lighting');
