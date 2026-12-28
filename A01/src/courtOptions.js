@@ -227,6 +227,23 @@ export function courtOptions(data,items,design){
       lounge.vertices.splice(-1,1,[7.95,4.8],[7.95,4.1],[west,4.1]);
       room('bed1').vertices.splice(2,3,[4.18,4.1],[3.5,4.1],[3.5,7.2]);
       room('bed2').vertices=rect(3.6,4.2,7.85,7.2);
+      const roomId='primary-terrace';
+      const [street,sideEdge]=meta.roofs.ground[2], [facade]=meta.roofs.upper[2];
+      rooms.push({...room('balcony'),id:roomId,name:'Primary terrace',
+        vertices:rect(facade,0,street,sideEdge),eye:[22.8,5.68],target:[23.25,2.3]});
+      Object.assign(door('guest-light'),{type:'sliding',stackAt:'start',sillHeight:0,height:2.4});
+      for(const [z,angle] of [[1.46,.32],[3.76,Math.PI-.32]]){
+        items.push({id:'primary-seat-'+z,roomId,builder:'sofa',position:[22.74,0,z],
+          rotationY:angle,dimensions:[.92,.85,.82],style:{material:'green'}});
+      }
+      items.push({id:'primary-coffee',roomId,builder:'round',position:[23.08,0,2.61],
+        rotationY:0,dimensions:[.66,.42,.66],style:{material:'oak'}});
+      for(const [x,z,h] of [[22.32,.47,1.65],[23.14,.52,.94],[23.96,3.22,1.15],
+          [22.35,7.97,1.54],[23.2,8.17,.88],[23.95,8.05,1.31]]){
+        items.push({...item('balcony-plant-55'),id:'primary-pot-'+z,roomId,
+          position:[x,0,z],dimensions:[.66,h,.66]});
+      }
+
       // Meet the folding tracks at their centre lines without a fixed corner jamb.
       const side=wall('court-west'),frontGlass=wall('ground-glass');
       const view=door('ground-court-view'),glass=door('ground-court-glass');

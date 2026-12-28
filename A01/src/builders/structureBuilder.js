@@ -105,6 +105,8 @@ export function structureBuilder(parent,data,level,M){
       const [left,,corner,outer]=terrace.vertices;
       barrier([left,outer,corner],'hall-terrace-rail');
     }
+    const deck=rooms.find(r=>r.id==='primary-terrace');
+    if(deck)barrier([...deck.vertices,data.meta.roofs.upper[2]],'primary-terrace-rail');
     const balcony=rooms.find(r=>r.id==='balcony').vertices;
     if(data.meta.stepped)barrier([balcony[2],balcony[3],balcony[0],balcony[1]],'rail');
     else if(data.meta.openTerraces){

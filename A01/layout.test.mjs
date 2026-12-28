@@ -65,6 +65,12 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.deepEqual(areas(data).report,areas({...data,rooms:data.rooms.filter(r=>r!==terrace)}).report);
     }
     if(design==='S'){
+      const deck=data.rooms.find(r=>r.id==='primary-terrace');
+      assert.ok(deck.outside && deck.level==='upper');
+      assert.equal(roomSize(deck).area.toFixed(2),'22.79');
+      const slider=data.openings.find(o=>o.wallId==='W50');
+      assert.deepEqual([slider.type,slider.sillHeight,slider.stackAt],['sliding',0,'start']);
+      assert.deepEqual(areas(data).report,areas({...data,rooms:data.rooms.filter(r=>r!==deck)}).report);
       const points=id=>data.rooms.find(r=>r.id===id).vertices;
       const side=data.walls.find(w=>w.id==='court-west'),glass=data.walls.find(w=>w.id==='ground-glass');
       const left=data.openings.find(o=>o.wallId===side.id),right=data.openings.find(o=>o.wallId===glass.id);

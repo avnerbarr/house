@@ -60,7 +60,7 @@ export function plotView(data){
   ${label(6,-1.15,'Estimated division  ·  '+dist(origin,end).toFixed(2)+' m     /     No. 30 ≈ '+area(lot).toFixed(0)+' m²')}
   ${ground.map(r=>poly(r.vertices,tone[r.id]??(r.outside?'#e7d8c3':r.id.startsWith('unit-')?'#ffe4bb':'#fffdf4'))).join('')}
   ${poly(data.rooms.find(r=>r.id==='balcony').vertices,'#fad597','#70552e',.09)}
-  ${data.rooms.filter(r=>r.id==='hall-terrace').map(r=>poly(r.vertices,'#fad597','#70552e',.09)).join('')}
+  ${data.rooms.filter(r=>r.id==='hall-terrace'||r.id==='primary-terrace').map(r=>poly(r.vertices,'#fad597','#70552e',.09)).join('')}
   ${data.walls.filter(w=>w.level==='ground').map(w=>poly(corners(w),'#3b514b')).join('')}
   <g stroke-dasharray=".32 .18">${poly(envelope,'none','#267347',.13)}</g>
   ${line(origin,end,'#c85b25','stroke-dasharray=".35 .15"')}
