@@ -1,4 +1,4 @@
-# Design C assets
+# Viewer assets · Designs C–S
 
 These [Poly Haven assets](https://polyhaven.com/license) are CC0. The offline build embeds local copies and makes no asset requests. The served viewer loads them from data/finishes.
 

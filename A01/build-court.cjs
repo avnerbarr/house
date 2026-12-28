@@ -12,7 +12,7 @@ const open=process.argv.includes('--open');
 const compact=open||process.argv.includes('--compact');
 const source=read('src/main.js')
   .replace("const asset=name=>'./data/finishes/'+name;",line=>{
-    if(!compact)return line;
+    if(!compact&&!unit)return line;
     const assets={};
     for(const name of fs.readdirSync('data/finishes').sort()){
       if(name.endsWith('.webp'))assets[name]='data:image/webp;base64,'+fs.readFileSync('data/finishes/'+name).toString('base64');

@@ -60,12 +60,13 @@ async function start(){
     document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; '+option+'.01</small>';
   }
   phase('model');
-  const enhanced=modern&&!unit&&!new URLSearchParams(location.search).has('basic');
+  const textured=modern&&!new URLSearchParams(location.search).has('basic');
+  const enhanced=textured&&!unit;
   const asset=name=>'./data/finishes/'+name;
   const bake=enhanced?(option==='D'?import('./irradianceD.js'):import('./irradiance.js')):null;
   const details=enhanced&&option==='C';
   const props=details?import('./builders/furnishings.js').then(m=>m.furnishings()):null;
-  const photos=enhanced?loadFinishes(asset):null;
+  const photos=textured?loadFinishes(asset).catch(()=>null):null;
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.localClippingEnabled=true;

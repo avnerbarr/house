@@ -26,7 +26,18 @@ export function furnitureBuilder(root,items,M){
       continue;
     }
     function part(m,x,y,z,a,b,c,r=.018){
-      return mesh(g,new RoundedBoxGeometry(a,b,c,1,r),M[m],x,y,z);
+      const geometry=new RoundedBoxGeometry(a,b,c,1,r);
+      // Use fabric and timber at a consistent scale on long and short cushions and panels.
+      if(M[m].map&&(M[m].sheen||['oak','ash','walnut','veneer'].includes(m))){
+        const {position,normal,uv}=geometry.attributes;
+        const repeat=M[m].sheen?1.45:1;
+        for(let i=0;i<uv.count;i++){
+          const nx=Math.abs(normal.getX(i)),ny=Math.abs(normal.getY(i)),nz=Math.abs(normal.getZ(i));
+          const u=position.getX(i)+x,v=position.getY(i)+y,t=position.getZ(i)+z;
+          uv.setXY(i,(nx>ny&&nx>nz?t:u)*repeat,(ny>nx&&ny>nz?t:v)*repeat);
+        }
+      }
+      return mesh(g,geometry,M[m],x,y,z);
     }
     function cylinder(m,x,y,z,r,height,bottom=r){
       return mesh(g,new T.CylinderGeometry(r,bottom,height,32),M[m],x,y,z);
