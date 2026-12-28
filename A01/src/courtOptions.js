@@ -227,6 +227,15 @@ export function courtOptions(data,items,design){
       lounge.vertices.splice(-1,1,[7.95,4.8],[7.95,4.1],[west,4.1]);
       room('bed1').vertices.splice(2,3,[4.18,4.1],[3.5,4.1],[3.5,7.2]);
       room('bed2').vertices=rect(3.6,4.2,7.85,7.2);
+      const slider=door('O01'),gardenWall=wall(slider.wallId);
+      slider.width=gardenWall.end[1]-gardenWall.start[1]-2*slider.offset;
+      for(const id of ['window-cabinet-left','window-cabinet-right']){
+        const base=item(id);
+        base.style={...base.style,upper:true};
+      }
+      // The fixed top row clears the 2.44 m wall units and both French door leaves.
+      wall('W04').overhead={bottom:2.45,depth:.354,panels:8};
+
       const roomId='primary-terrace';
       const [street,sideEdge]=meta.roofs.ground[2], [facade]=meta.roofs.upper[2];
       rooms.push({...room('balcony'),id:roomId,name:'Primary terrace',

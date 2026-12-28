@@ -1,5 +1,6 @@
 import {buildStairs} from './stairs.js?v=suite2';
 import * as T from 'three';
+import {panel} from './details.js?v=suite2';
 import {hingedDoor} from './doors.js';
 import {group,mesh,box} from './materials.js';
 
@@ -12,7 +13,7 @@ export function structureBuilder(parent,data,level,M){
   const patioPanels=[];
   const paint=M.wall.clone();
   const wet=rooms.filter(r=>r.floorMaterial==='marble');
-  const linings=[];
+  const linings=[],overheads=[];
   function surface(g,id,points,mat,y,...cuts){
     const shape=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));
     for(const rooflight of cuts){
@@ -234,6 +235,15 @@ export function structureBuilder(parent,data,level,M){
         }
       }
     }
+    if(w.overhead){
+      const {bottom,depth,panels}=w.overhead;
+      const row=group(g,w.id+'-cabinet-casing'),width=len-.02,h=w.height-bottom-.01;
+      row.position.set(.01,bottom,-t/2);
+      overheads.push(row);
+      box(row,M.walnut,width/2,h/2,-(depth-.024)/2,width,h,depth-.024);
+      for(let i=0;i<panels;i++)
+        panel(row,M.veneer,(i+.5)*width/panels,h/2,-depth+.012,width/panels-.012,h,.024);
+    }
     let cursor=0;
     for(const o of data.openings.filter(o=>o.wallId===w.id).sort((a,b)=>a.offset-b.offset)){
       const l=o.offset,s=o.width,r=l+s,y=o.sillHeight,h=o.height;
@@ -318,6 +328,7 @@ export function structureBuilder(parent,data,level,M){
   function view(mode){
     const full=mode!=='plan',height=full?Infinity:.48;
     for(const sheet of linings)sheet.visible=full;
+    for(const row of overheads)row.visible=full;
     ceilings.visible=mode==='walk'||mode==='house';
     const stairs=root.getObjectByName('steps');
     if(stairs)stairs.scale.y=full?1:.15;
