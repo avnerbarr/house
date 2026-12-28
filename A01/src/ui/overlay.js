@@ -38,7 +38,7 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
   function instructions(){
     hint.textContent=tools.active?'Click two surfaces · Repeat to measure again':
       cameras.mode==='person'?'Tap floor or use WASD · Drag to orbit · Scroll or pinch to zoom':
-      cameras.mode==='walk'?'Double-click floor to move · Drag to look · WASD · F for Person':
+      cameras.mode==='walk'?'Look down for scale · Double-click to move · WASD · F for Person':
       cameras.mode==='house'?(spread?'Basement · Ground · Upper floor':'House & garden · Drag to orbit · Scroll to zoom'):
       tools.editor.editing?'Drag furniture · Arrow keys move 5 cm · Esc to finish':
       cameras.mode==='plan'?'Zoom for detail · Max = widest spans · E for IDs':

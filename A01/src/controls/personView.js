@@ -1,11 +1,21 @@
 import {stairHeight,stairLevel} from './stairTravel.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {personBuilder,residentHeight} from '../builders/person.js';
+import {personBuilder,residentHeight,eyeHeight} from '../builders/person.js';
 import {route,routeObstacles,clearance} from './navigation.js';
 
 export function personView(scene,canvas,transition,levels){
-  const {root,animate}=personBuilder(scene);
+  const {root,head,animate}=personBuilder(scene);
+  const bodyToggle=document.querySelector('#walk-body');
+  function firstPerson(eye,distance,dt){
+    head.visible=false;
+    root.visible=bodyToggle.checked;
+    // Keep the eyes ahead of the shoulders, independent of the look-down angle.
+    const yaw=eye.rotation.y;
+    root.rotation.y=yaw+Math.PI;
+    pos.set(eye.position.x+.23*Math.sin(yaw),eye.position.y-eyeHeight,eye.position.z+.23*Math.cos(yaw));
+    animate(distance,dt);
+  }
   // Moving feet use the local contact shadow. Do not bake the person into the sun map.
   root.traverse(o=>o.castShadow=false);
   const camera=new T.PerspectiveCamera(42,1,.04,150);
@@ -94,7 +104,7 @@ export function personView(scene,canvas,transition,levels){
   function hide(){
     zoom.hidden=true;
     restore();
-    if(root.visible){
+    if(orbit.enabled){
       openStorey(false);
       for(const mirror of mirrors)mirror.visible=true;
     }
@@ -190,7 +200,7 @@ export function personView(scene,canvas,transition,levels){
     const [x,z]=standingPoint(room);
     pos.set(x,0,z);
     pos.y=height();
-    animate(0,1);
+    head.visible=true;animate(0,1);
     root.rotation.y=heading?Math.atan2(heading.x,heading.z):.8;
     for(const mirror of mirrors)mirror.visible=false;
     zoom.hidden=false;
@@ -281,5 +291,5 @@ export function personView(scene,canvas,transition,levels){
       });
     }
   }
-  return {bind,blocked,standingPoint,routeTo,camera,show,hide,go,update,frame,position:pos,get walking(){return path.length>0},get elevation(){return elevation}};
+  return {firstPerson,bind,blocked,standingPoint,routeTo,camera,show,hide,go,update,frame,position:pos,get walking(){return path.length>0},get elevation(){return elevation}};
 }

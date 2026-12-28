@@ -164,7 +164,11 @@ export function cameraManager(canvas,scene,models,responsive){
   }
   function update(dt,intermediate=false){
     if(mode==='person')return resident.update(dt,keys,intermediate);
-    if(mode!=='walk'||(!keys.size&&!path.length))return;
+    if(mode!=='walk')return;
+    if(!keys.size&&!path.length){
+      resident.firstPerson(eye,0,1);
+      return;
+    }
     eye.rotation.y+=1.8*Math.min(dt,.05)*(keys.has('ArrowLeft')-keys.has('ArrowRight'));
     const fwd=eye.getWorldDirection(new T.Vector3());
     fwd.y=0;fwd.normalize();
@@ -188,6 +192,7 @@ export function cameraManager(canvas,scene,models,responsive){
     const change=stairLevel(building.stair,x,z,previousX,previousZ);
     if(change)resident.bind(transition(change));
     eye.position.y=building.root.position.y+eyeHeight+stairHeight(building.stair,x,z,true);
+    resident.firstPerson(eye,Math.hypot(x-previousX,z-previousZ),dt);
   }
   resize();
   return {show,resize,update,walk,resident,

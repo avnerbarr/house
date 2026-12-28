@@ -93,8 +93,8 @@ export function personBuilder(scene){
       thigh.rotation.x=-Math.atan2(forward,down)-Math.atan2(b*Math.sin(bend),a+b*Math.cos(bend));
       knee.rotation.x=bend;
       ankle.rotation.x=-bend-thigh.rotation.x;
-      arm.rotation.x=.085+forward*1.13;
-      elbow.rotation.x=-.23-.19*weight;
+      arm.rotation.x=(head.visible?.085:-.22)+forward*1.13;
+      elbow.rotation.x=(head.visible?-.23:-.50)-.19*weight;
     }
   }
   animate(0,0);
@@ -102,5 +102,5 @@ export function personBuilder(scene){
   const bounds=new T.Box3().setFromObject(root,true);
   console.assert(Math.abs(bounds.max.y-residentHeight)<.002&&Math.abs(bounds.min.y)<.002,'Resident scale');
   root.visible=false;
-  return {root,animate};
+  return {root,head,animate};
 }
