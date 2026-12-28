@@ -26,6 +26,8 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
   if(panels.length)toggle('open-patio','Open patio glass',true,open=>panels.forEach(set=>set(open)));
   const garden=models.ground.gardenPanels;
   if(garden.length)toggle('open-backyard','Open backyard glass',true,open=>garden.forEach(set=>set(open)));
+  const pyramid=models.upper.pyramid;
+  if(pyramid)toggle('court-roof','Glass pyramid roof',false,on=>pyramid.visible=on);
   const gateControls=models.ground.gates.map(gate=>{
     const label=document.createElement('label'),input=document.createElement('input');
     input.type='checkbox';

@@ -52,6 +52,40 @@ function dressExterior(accents,M,H,height){
   bedrooms.shade(-.28,10.15,2.7,.41);
 }
 
+function glassPyramid(roof,[x,z,right,front],height,M){
+  const frame=group(roof,'court-pyramid');
+  frame.position.y=height+.055;
+  frame.visible=false;
+  const corners=[[x,z],[right,z],[right,front],[x,front]].map(([u,v])=>new T.Vector3(u,0,v));
+  const peak=new T.Vector3((x+right)/2,1.55,(z+front)/2);
+  const axis=new T.Vector3(0,1,0),points=[];
+  function bar(a,b,size){
+    const center=a.clone().lerp(b,.5);
+    const member=box(frame,M.metal,center.x,center.y,center.z,size,a.distanceTo(b),size);
+    member.quaternion.setFromUnitVectors(axis,b.clone().sub(a).normalize());
+  }
+  for(const [i,a] of corners.entries()){
+    const b=corners[(i+1)%4];
+    points.push(a,peak,b);
+    bar(a,b,.11);
+    bar(a,peak,.055);
+    // Two families of ribs parallel to the hips form a diamond lattice.
+    const n=Math.ceil(a.distanceTo(b)/.78);
+    for(let j=1;j<n;j++){
+      const f=j/n,p=a.clone().lerp(b,f);
+      bar(p,a.clone().lerp(peak,f),.023);
+      bar(p,b.clone().lerp(peak,1-f),.023);
+    }
+  }
+  const glass=M.glass.clone();
+  glass.side=T.DoubleSide;
+  glass.opacity=.29;
+  const geo=new T.BufferGeometry().setFromPoints(points);
+  geo.computeVertexNormals();
+  mesh(frame,geo,glass,0,0,0);
+  return frame;
+}
+
 export function siteBuilder(models,meta,M,option){
   const {ground,upper,basement}=models;
   const height=meta.defaultCeilingHeight+meta.slab;
@@ -272,6 +306,7 @@ export function siteBuilder(models,meta,M,option){
       box(roof,M.metal,(x+u)/2+Math.sign(dz)*.012,height-.032,(z+v)/2-Math.sign(dx)*.012,
         Math.abs(dx)+.035,.056,Math.abs(dz)+.035);
     }
+    if(level==='upper'&&option==='S')upper.pyramid=glassPyramid(roof,meta.court,height,M);
     if(level==='upper'&&meta.solarRows)photovoltaics(roof,meta,M,height);
     roofs.push(roof);
   }
