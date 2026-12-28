@@ -9,7 +9,7 @@ export function batchDetails(scene){
   scene.traverse(group=>{
     if(!group.isGroup)return;
     const name=group.name;
-    if(group.userData.builder){
+    if(group.userData.builder||group.userData.household){
       if(['hob','rug'].includes(group.userData.builder))return;
     }else if(!['solar-array','neighbors','olive','tropical-court','entry-palms','entrance-court','street','left-neighbor','portico','steps','sunshades','primary-privacy','court-pyramid','landscape','living-chandelier'].includes(name)
       &&!/-flight$|-hinge$|-glazing$|-casing$|-gate-\d+$|^tree-/.test(name))return;

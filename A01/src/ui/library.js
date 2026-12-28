@@ -55,8 +55,10 @@ export function library(models,items,M,design,cameras,tools){
     // Keep the editor's object, placement, visibility and collision footprint.
     const next=furnitureBuilder(new T.Group(),[{...item,style}],M).children[0];
     batchDetails(next);
+    const extras=obj.children.filter(child=>child.userData.household);
+    for(const child of extras)obj.remove(child);
     obj.traverse(o=>{if(o.geometry&&!o.userData.sharedGeometry)o.geometry.dispose()});
-    obj.clear();obj.add(...next.children.slice());
+    obj.clear();obj.add(...next.children.slice(),...extras);
     if(variant||finish)choices.set(id,{variant,finish});else choices.delete(id);
   }
   function updatePiece(){

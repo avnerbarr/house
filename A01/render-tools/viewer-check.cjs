@@ -25,6 +25,22 @@ const {pathToFileURL}=require('node:url');
   await page.click('#grid');
   console.log('Scale, grid and locked floor switch passed');
   await page.selectOption('#level','ground');
+  if(process.argv[2].endsWith('Olive-Court-S.html')){
+    await page.click('#settings');
+    assert.ok(await page.isChecked('#open-backyard'));
+    await page.uncheck('#open-backyard');
+    assert.ok(await page.isChecked('#open-patio'));
+    assert.ok(!await page.isChecked('#court-roof'));
+    await page.check('#court-roof');
+    for(const id of ['daily-kitchen','daily-family','daily-clothes','daily-bulky','storage-map']){
+      assert.ok(!await page.isChecked('#'+id));
+      await page.check('#'+id);
+    }
+    assert.match(await page.innerText('#storage-list'),/Wardrobe.*1.86 × 0.48/);
+    await page.uncheck('#storage-map');
+    assert.ok(await page.isHidden('#storage-list'));
+    await page.click('#settings');
+  }
   const sofa=async()=>{
     await page.click('#open-library');
     await page.selectOption('#lib-room','living');

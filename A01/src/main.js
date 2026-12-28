@@ -1,3 +1,4 @@
+import {household} from './ui/household.js';
 import {plotView} from './plot.js';
 import {indirect} from './indirect.js';
 import {planEditor} from './tools/planEditor.js';
@@ -99,6 +100,7 @@ async function start(){
   tools.editor=planEditor(canvas,cameras,models,data,items,layoutKey);
   library(models,items,M,layoutKey,cameras,tools);
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
+  if(option==='S')household(models,items,M);
   phase('controls');
   if(enhanced)
     sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight,(await bake).atlas);
