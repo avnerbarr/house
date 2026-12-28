@@ -10,7 +10,7 @@ import {wideUnit} from './src/wideUnit.js';
 import {drivewayUnit} from './src/drivewayUnit.js';
 import {compact} from './src/compact.js';
 import {courtyard} from './src/courtyard.js';
-import {placement,readLayout} from './src/tools/layout.js';
+import {footprint,placement,readLayout} from './src/tools/layout.js';
 
 for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S']){
   const [data,items]=['structure','furniture'].map(k=>
@@ -38,7 +38,7 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.ok(!items.some(i=>i.id==='kitchen-cabinet-8'));
       assert.ok(items.some(i=>i.id==='window-cabinet-left'));
       assert.equal(room('court').floorMaterial,'deck');
-      const glass=data.openings.filter(o=>o.foldAway);
+      const glass=data.openings.filter(o=>o.foldAway && !o.backyard);
       assert.equal(glass.length,4);
       assert.equal(glass.filter(o=>o.type==='sliding').length,data.meta.stairs.courtSide?2:1);
       const [west,,east]=data.meta.court;
@@ -71,10 +71,17 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       }
       const garden=data.openings.find(o=>o.id==='O01');
       assert.equal(garden.width.toFixed(2),'3.87');
+      assert.ok(garden.foldAway && garden.backyard);
+      assert.equal(data.rooms.find(r=>r.id==='kitchen').floorMaterial,'oak');
       const start=data.walls.find(w=>w.id===garden.wallId).start[1]+garden.offset;
       const sofa=items.find(i=>i.id==='living-sofa-2');
       const aisle=sofa.position[2]+sofa.dimensions[2]/2;
-      assert.ok(garden.stackAt==='start' && start+garden.width/2<aisle);
+      assert.equal(garden.stackAt,'start');
+      const count=Math.ceil(garden.width/.72);
+      for(const seat of items.filter(i=>i.roomId==='deck')){
+        const [,top,right,bottom]=footprint(seat,seat.position[0],seat.position[2]);
+        assert.ok(right<=-garden.width/count || bottom<start-.02 || top>start+count*.046);
+      }
       assert.ok(start+garden.width>=aisle+1.2);
       assert.ok(data.rooms.find(r=>r.id==='deck').vertices[2][1]>=start+garden.width);
       const kitchen=data.walls.find(w=>w.id==='W04');

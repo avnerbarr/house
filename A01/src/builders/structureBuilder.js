@@ -10,7 +10,7 @@ export function structureBuilder(parent,data,level,M){
   const walls={exterior:group(root,'exterior'),interior:group(root,'interior')};
   const rooms=data.rooms.filter(r=>r.level===level);
   const labels=[],blocks=[],sections=[],frames=[],doors=[],finishes=[];
-  const patioPanels=[];
+  const patioPanels=[],gardenPanels=[];
   const paint=M.wall.clone();
   const wet=rooms.filter(r=>r.floorMaterial==='marble');
   const linings=[],overheads=[];
@@ -282,16 +282,17 @@ export function structureBuilder(parent,data,level,M){
         if(vertical&&!access&&level==='ground'){
           barrier([[west-.02,z+l],[west-.02,z+r]],'patio-guard');
         }
-        patioPanels.push(open=>{
+        const panels=o.backyard?gardenPanels:patioPanels;
+        panels.push(open=>{
           for(const [i,leaf] of leaves.entries()){
             const stack=o.stackAt==='start'?i*.046:length-i*.046;
             leaf.rotation.y=open?Math.PI/2:0;
-            leaf.position.set(open?stack:(i+.5)*span,0,open?-(t+span)/2:0);
+            leaf.position.set(open?stack:(i+.5)*span,0,open?(o.backyard?1:-1)*(t+span)/2:0);
           }
           if(vertical&&level==='ground'){
             bounds.length=0;
-            if(open)bounds.push(west,z+l-.02,west+span,z+l+n*.046);
-            else bounds.push(west-t,z+l,west,z+r);
+            if(open)bounds.push(o.backyard?x-t/2-span:west,z+l-.02,o.backyard?x-t/2:west+span,z+l+n*.046);
+            else bounds.push(x-t/2,z+l,x+t/2,z+r);
           }
           if(access&&!vertical)bounds.splice(0,4,...(open?[east-.06-n*.046,edge-span,east,edge]:[x+l,z-t/2,x+r,z+t/2]));
         });
@@ -347,7 +348,7 @@ export function structureBuilder(parent,data,level,M){
     }
     for(const update of doors)update(!full);
   }
-  return {root,rooms,blocks,labels,patioPanels,stair,view,interior,site:data.meta.site,finish(wall,floor){
+  return {root,rooms,blocks,labels,patioPanels,gardenPanels,stair,view,interior,site:data.meta.site,finish(wall,floor){
     paint.color.copy(M[wall].color);
     for(const m of finishes)m.material=M[floor];
   }};

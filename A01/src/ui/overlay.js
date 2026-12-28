@@ -14,15 +14,18 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
       model.root.getObjectByName(i.id).scale.y=height.value/i.dimensions[1];
     }
   };
-  const panels=Object.values(models).flatMap(m=>m.patioPanels);
-  if(panels.length){
+  function toggle(id,title,checked,apply){
     const label=document.createElement('label'),input=document.createElement('input');
-    input.type='checkbox';input.id='open-patio';input.checked=true;
-    input.onchange=()=>panels.forEach(set=>set(input.checked));
+    input.type='checkbox';input.id=id;input.checked=checked;
+    input.onchange=()=>apply(input.checked);
     input.onchange();
-    label.append('Open patio glass',input);
+    label.append(title,input);
     $('#floors').parentElement.after(label);
   }
+  const panels=Object.values(models).flatMap(m=>m.patioPanels);
+  if(panels.length)toggle('open-patio','Open patio glass',true,open=>panels.forEach(set=>set(open)));
+  const garden=models.ground.gardenPanels;
+  if(garden.length)toggle('open-backyard','Open backyard glass',true,open=>garden.forEach(set=>set(open)));
   const gateControls=models.ground.gates.map(gate=>{
     const label=document.createElement('label'),input=document.createElement('input');
     input.type='checkbox';

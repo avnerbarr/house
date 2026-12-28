@@ -232,6 +232,12 @@ export function courtOptions(data,items,design){
       // Carry the sofa–island aisle through the open half of the slider onto the deck.
       gardenWall.end[1]=kitchen.start[1]=4.34;
       slider.width=gardenWall.end[1]-gardenWall.start[1]-2*slider.offset;
+      slider.foldAway=true;
+      slider.backyard=true;
+      room('kitchen').floorMaterial=living.floorMaterial;
+      // Keep the parked leaves clear of the deck seating.
+      place('deck-sofa-33',-3.39,2.16);
+      item('deck-sofa-33').rotationY=Math.PI/2;
       const deck=room('deck').vertices;
       deck[2][1]=deck[3][1]=gardenWall.end[1];
       for(const opening of openings.filter(o=>o.wallId===kitchen.id && o.french))
