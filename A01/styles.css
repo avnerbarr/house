@@ -128,3 +128,14 @@ border:1px solid #203f3226;box-shadow:0 2px 8px #1c342811;font-size:14px}
 @media(max-width:650px){
  #plan-aids{position:absolute;top:100%;right:0;margin-top:4px;border:1px solid #203f3214;background:#fffffff5;border-radius:12px;padding:3px}
 }
+#library{border-block:1px solid #203f3222;padding:12px 0;margin:8px 0}
+#library summary{font:600 18px Georgia;cursor:pointer}
+#library p,#lib-status{font-size:12px;line-height:1.45;color:#53675f;margin:7px 0}
+#library select{max-width:188px;text-overflow:ellipsis;padding:0 5px}
+#lib-restore,#lib-reset{font-size:12px;padding:0 8px;background:#edf2ec;height:31px}
+#swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 3px}
+#swatches button{padding:0;height:29px;border:1px solid #142e2930;justify-content:center}
+#swatches button[aria-pressed=true]{outline:2px solid #184c42;outline-offset:2px}
+#open-library{background:#e1ece5}
+@media(max-width:840px){#layout button{padding:0 5px}}
+@media(max-width:460px){#layout{gap:0;padding:3px}#layout button{font-size:11px;padding:0 4px}#export-layout{margin-left:0}}

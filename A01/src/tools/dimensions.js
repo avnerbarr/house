@@ -124,16 +124,27 @@ export function planDimensions(data){
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#203f39';
     const scale=h*camera.zoom/(camera.top-camera.bottom);
     const X=x=>w/2+(x-camera.position.x)*scale,Z=z=>h/2+(z-camera.position.z)*scale;
+    const [l,t,r,b]=bounds.get(model.root.name);
     ctx.save();
     if(grid.getAttribute('aria-pressed')==='true'&&scale>=6){
+      ctx.save();
       ctx.beginPath();
+      ctx.rect(X(l-.5),Z(t-.5),(r-l+1)*scale,(b-t+1)*scale);
+      if(model.root.name==='ground'&&model.rooms.some(room=>room.id==='pool'&&model.root.getObjectByName('pool')?.visible)){
+        ctx.rect(0,0,w,h);
+      }
+      for(const room of model.rooms.filter(room=>room.outside&&model.root.getObjectByName(room.id)?.visible)){
+        const {width,depth}=sizes.get(room.id);
+        ctx.rect(X(Math.min(...room.vertices.map(v=>v[0]))),Z(Math.min(...room.vertices.map(v=>v[1]))),width*scale,depth*scale);
+      }
+      ctx.clip();ctx.beginPath();
       const step=scale/2;
       for(let x=X(0)%step;x<w;x+=step){ctx.moveTo(x,0);ctx.lineTo(x,h)}
       for(let z=Z(0)%step;z<h;z+=step){ctx.moveTo(0,z);ctx.lineTo(w,z)}
-      ctx.strokeStyle='rgba(14,58,52,.23)';ctx.lineWidth=.8;ctx.stroke();
+      ctx.strokeStyle='#0e3a34';ctx.globalAlpha=Math.min(.24,step*.02);ctx.lineWidth=.8;ctx.stroke();ctx.restore();
     }
     // Use whole metric intervals even when zoomed into a piece of furniture.
-    const limit=Math.min(w*.39,300)/scale;
+    const limit=Math.min(w*.39,450)/scale;
     let unit=1;
     while(unit>limit)unit/=10;
     const ticks=[0,1,2,5].filter(n=>n*unit<=limit);
@@ -150,7 +161,6 @@ export function planDimensions(data){
     }
     ctx.restore();
     if(mode===2||hide||document.body.classList.contains('editing'))return;
-    const [l,t,r,b]=bounds.get(model.root.name);
     dimension(X((l+r)/2),Z(t)-24,(r-l)*scale,r-l);
     const west=Math.min(l,...model.rooms.filter(room=>room.level==='upper').flatMap(room=>room.vertices.map(([x])=>x)));
     dimension(X(west)-24,Z((t+b)/2),(b-t)*scale,b-t,true);

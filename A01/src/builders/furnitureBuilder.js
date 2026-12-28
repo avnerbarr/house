@@ -18,9 +18,11 @@ export function furnitureBuilder(root,items,M){
     g.rotation.y=rotationY;
     const mat=roomId==='kitchen'&&style.material==='oak'&&M.veneer?'veneer':style.material;
     if(position[1]===0&&builder!=='rug')contact(g,w,d,roomId==='living'&&['round','sofa'].includes(builder)?.016:.002);
-    if(M.props&&(builder==='plant'||(builder==='chair'&&roomId==='dining'))){
-      for(const {geometry,material} of M.props[builder])
-        mesh(g,geometry,material,0,0,0).scale.set(w,h,d);
+    if(!style.variant&&!style.custom&&M.props&&(builder==='plant'||(builder==='chair'&&roomId==='dining'))){
+      for(const {geometry,material} of M.props[builder]){
+        const prop=mesh(g,geometry,material,0,0,0);
+        prop.scale.set(w,h,d);prop.userData.sharedGeometry=true;
+      }
       continue;
     }
     function part(m,x,y,z,a,b,c,r=.018){
@@ -46,6 +48,32 @@ export function furnitureBuilder(root,items,M){
         }
       }
     }
+    const v=style.variant;
+    if(v&&builder==='sofa'){
+      const soft=v===1,frame=soft?mat:'walnut';
+      part(frame,0,.18,0,w-.04,.26,d-.04,soft?.115:.025);
+      part(frame,0,h*.55,-d*.405,w,h*.87,d*.19,soft?.08:.025);
+      const n=soft?Math.max(1,Math.round(w/1.12)):1,a=(w-.24)/n;
+      for(let i=0;i<n;i++){
+        const x=(i-(n-1)/2)*a;
+        part(mat,x,.385,d*.09,a-.01,.22,d*.79,soft?.1:.045);
+        part(mat,x,h-.18,-d*.21,a-.015,.36,d*.26,soft?.116:.06).rotation.x=-.11;
+      }
+      for(const s of [-1,1])part(frame,s*(w-.12)/2,.415,.025,.12,.38,d-.09,.055);
+      continue;
+    }
+    if(v&&builder==='chair'){
+      legs(.42,.058);
+      part(mat,0,.443,0,w,.086,d,.04);
+      if(v===1){
+        for(let j=-2;j<=2;j++)cylinder('walnut',j*(w-.08)/4,(h+.46)/2,-d*.42,.014,h-.46);
+        part('walnut',0,h-.04,-d*.42,w,.08,.06,.026);
+      }else{
+        part(mat,0,(h+.44)/2,-d*.4,w,h-.44,d*.2,.04);
+        for(const s of [-1,1])part(mat,s*(w-.06)/2,.55,-d*.13,.06,.22,d*.64,.026);
+      }
+      continue;
+    }
     switch(builder){
       case 'art':
         part(mat,0,h/2,-.004,w,h,d-.008,.004);
@@ -54,6 +82,14 @@ export function furnitureBuilder(root,items,M){
         break;
       case 'rug':
         part(mat,0,h/2,0,w,h,d);
+        if(v===2)break;
+        if(v===1){
+          for(const sign of [-1,1]){
+            part('walnut',sign*(w/2-.07),h+.001,0,.035,.002,d-.11);
+            part('walnut',0,h+.001,sign*(d/2-.07),w-.11,.002,.035);
+          }
+          break;
+        }
         for(const sign of [-1,1])for(let i=0;i<3;i++)
           part('linen',0,h+.001,sign*(d/2-.09-.042*i),w-.1,.002,.013);
         break;
@@ -92,7 +128,10 @@ export function furnitureBuilder(root,items,M){
       }
       case 'bed':
         part('walnut',0,.155,0,w,.31,d,.04);
-        part('linen',0,h/2,-d/2+.05,w,h,.1,.045);
+        if(v){
+          const n=Math.round(w/(v===1?.22:.095));
+          for(let i=0;i<n;i++)part(v===1?mat:'oak',w*((i+.5)/n-.5),h/2,-d/2+.05,w/n-.009,h,.1,v===1?.04:.008);
+        }else part('linen',0,h/2,-d/2+.05,w,h,.1,.045);
         part('white',0,.44,.05,w-.02,.26,d-.1,.07);
         part('linen',0,.57,d*.14,w,.14,d*.72,.065);
         part(mat,0,.65,d*.31,w,.047,d*.22,.02);
@@ -109,11 +148,15 @@ export function furnitureBuilder(root,items,M){
         cylinder('linen',0,h+.24,0,.11,.16,.15);
         break;
       case 'round':case 'stool':
-        cylinder('walnut',0,(h-.07)/2,0,w*.22,h-.07,w*.29);
+        if(v===1)cylinder(mat,0,(h-.07)/2,0,w*.44,h-.07);
+        else if(v===2)for(let j=0;j<3;j++)cylinder('walnut',w*.3*Math.cos(j*2.094),(h-.07)/2,w*.3*Math.sin(j*2.094),.035,h-.07);
+        else cylinder('walnut',0,(h-.07)/2,0,w*.22,h-.07,w*.29);
         cylinder(mat,0,h-.035,0,w/2,.07);
         break;
       case 'table':case 'lounger':
-        legs(h-.09);
+        if(v===1)for(const s of [-1,1])part(mat,s*w*.3,(h-.09)/2,0,.09,h-.09,d*.78);
+        else if(v===2)cylinder('metal',0,(h-.09)/2,0,.12,h-.09,Math.min(w,d)*.33);
+        else legs(h-.09);
         part(mat,0,h-.045,0,w,.09,d,.028);
         if(builder==='lounger')part(mat,-w*.35,h+.098,0,w*.28,.08,d,.04).rotation.z=-.25;
         break;

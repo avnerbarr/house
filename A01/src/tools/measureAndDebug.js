@@ -56,6 +56,7 @@ export function measureAndDebug(scene,canvas,cameras,getModels,data){
     const hit=ray.intersectObjects(targets,false)[0];
     if(!hit)return;
     if(!measuring){
+      if(api.selectPiece?.(hit.object))return;
       if(hit.object.userData.toggleDoor){
         if(e.detail!==2)hit.object.userData.toggleDoor();
       }
@@ -74,7 +75,8 @@ export function measureAndDebug(scene,canvas,cameras,getModels,data){
       result.hidden=false;
     }
   });
-  return {refresh,update,toggleIds(){layer.hidden=debug;return debug=!debug},
+  const api={refresh,update,toggleIds(){layer.hidden=debug;return debug=!debug},
     measure(){reset();measuring=!measuring;canvas.classList.toggle('measure',measuring);return measuring},
     get active(){return measuring}};
+  return api;
 }

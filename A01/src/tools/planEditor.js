@@ -190,5 +190,5 @@ export function planEditor(canvas,cameras,models,data,items,design){
     if(!valid(selected.item,x,z)){hint.textContent='Blocked · choose clear floor';return}
     commit(x,z);hint.textContent=locationText(x,z);
   });
-  return {show,update,get editing(){return editing}};
+  return {show,update,get selectedId(){return selected?.item.id},get editing(){return editing}};
 }

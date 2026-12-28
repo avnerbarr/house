@@ -106,9 +106,6 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
     show(cameras.mode);
   };
   $('#fit').onclick=()=>{site=false;show(cameras.mode==='walk'?'orbit':cameras.mode)};
-  $('#walls').onchange=$('#floors').onchange=()=>{
-    for(const m of Object.values(models))m.finish($('#walls').value,$('#floors').value);
-  };
   $('#measure').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',tools.measure());instructions()};
   $('#ids').onclick=e=>e.currentTarget.setAttribute('aria-pressed',tools.toggleIds());
   window.addEventListener('keydown',e=>{

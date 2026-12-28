@@ -61,9 +61,26 @@ designPicker.onchange=()=>{
 <button id="settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg> Rooms & finishes</button>
 </nav>
 <aside class="panel" hidden>
-<h3>Finishes</h3>
+<details id="library">
+<summary>Furniture library</summary>
+<p>Pick a piece in Plan or Floor, or choose below. Replacements keep its footprint.</p>
+<div id="lib-choices">
+<label>Room<select id="lib-room"></select></label>
+<label>Piece<select id="lib-piece"></select></label>
+<p id="lib-size"></p>
+<label>Style<select id="lib-shape"></select></label>
+<div id="swatches" role="group" aria-label="Furniture finish"></div>
+<button id="lib-restore">Restore this piece</button>
+</div>
+</details>
+<h3>House finishes</h3>
+<label>Palette<select id="scheme"><option value="" disabled>Custom</option></select></label>
 <label>Walls<select id="walls"><option value="wall">Chalk</option><option value="sand">Sand</option><option value="sage">Sage</option></select></label>
 <label>Timber floors<select id="floors"><option value="oak">Honey oak</option><option value="ash">Pale ash</option><option value="walnut">Walnut</option><option value="stone">Stone</option></select></label>
+<label>Metalwork<select id="metal"><option value="original">Original</option><option value="#677773">Pewter</option><option value="#6d5543">Bronze</option><option value="#354d47">Forest</option><option value="#303332">Carbon</option></select></label>
+<label>Decking<select id="deck"><option value="original">Original</option><option value="#c6a67e">Blond</option><option value="#a87148">Teak</option><option value="#987353">Cedar</option><option value="#94654c">Chestnut</option></select></label>
+<p id="lib-status" role="status">Furniture and finishes save on this device</p>
+<button id="lib-reset">Reset furniture &amp; finishes</button>
 <label>Wardrobes (m)<input id="height" type="number" min="1" step="0.05"></label>
 <label>First-person body<input id="walk-body" type="checkbox" checked></label>
 <h3>Open gates</h3><div id="gates"></div>
@@ -75,6 +92,7 @@ designPicker.onchange=()=>{
 <button id="grid" aria-pressed="false" title="Show a 50 cm grid">50 cm grid</button>
 <button id="zoom-lock" aria-pressed="false" title="Keep scale and position when switching floors">Lock zoom</button>
 </div>
+<button id="open-library">Library</button>
 <button id="move" aria-pressed="false">Move</button>
 <button id="undo" title="Undo last change (Ctrl or Cmd + Z)">Undo</button>
 <button id="reset-layout" disabled title="Restore all original positions">Reset</button>

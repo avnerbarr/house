@@ -20,6 +20,7 @@ import {structureBuilder} from './builders/structureBuilder.js?v=suite2';
 import {furnitureBuilder} from './builders/furnitureBuilder.js?v=suite2';
 import {cameraManager} from './controls/cameraManager.js?v=dims1';
 import {measureAndDebug} from './tools/measureAndDebug.js?v=dims2';
+import {library} from './ui/library.js';
 import {overlay} from './ui/overlay.js?v=dims1';
 
 async function start(){
@@ -93,7 +94,9 @@ async function start(){
   const cameras=cameraManager(canvas,scene,models,modern);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
   const layout=data.meta.frontSuite?option+'-suite':['B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(option)?option:'A';
-  tools.editor=planEditor(canvas,cameras,models,data,items,layout+(data.meta.smallBasement?'-mamad':''));
+  const layoutKey=layout+(data.meta.smallBasement?'-mamad':'');
+  tools.editor=planEditor(canvas,cameras,models,data,items,layoutKey);
+  library(models,items,M,layoutKey,cameras,tools);
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   phase('controls');
   if(enhanced)
