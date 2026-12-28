@@ -234,11 +234,14 @@ export function structureBuilder(parent,data,level,M){
         doors.push(hingedDoor(frame,o,t,M,blocks));
       }else if(o.foldAway){
         // Sliding glass leaves park perpendicular to the track, on the patio side.
-        const n=Math.ceil(s/.72),span=s/n,leaves=[];
+        // Corner doors meet on the track axes while the lintels butt at the wall face.
+        const start=o.trackStart??0,length=s+(o.trackEnd??0)-start;
+        const n=Math.ceil(length/.72),span=length/n,leaves=[];
         const panes=group(frame,o.id+'-glazing');
+        panes.position.x=start;
         frames.push({panes,y,h,symbol:group(frame,o.id+'-plan')});
-        box(panes,M.metal,s/2,h-.018,0,s,.036,.06);
-        box(panes,M.metal,s/2,.006,0,s,.012,.06);
+        box(panes,M.metal,length/2,h-.018,0,length,.036,.06);
+        box(panes,M.metal,length/2,.006,0,length,.012,.06);
         for(let i=0;i<n;i++){
           const leaf=group(panes,o.id+'-'+i+'-glazing');
           leaves.push(leaf);
@@ -259,7 +262,7 @@ export function structureBuilder(parent,data,level,M){
         }
         patioPanels.push(open=>{
           for(const [i,leaf] of leaves.entries()){
-            const stack=o.stackAt==='start'?i*.046:s-i*.046;
+            const stack=o.stackAt==='start'?i*.046:length-i*.046;
             leaf.rotation.y=open?Math.PI/2:0;
             leaf.position.set(open?stack:(i+.5)*span,0,open?-(t+span)/2:0);
           }

@@ -43,7 +43,7 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.equal(glass.filter(o=>o.type==='sliding').length,data.meta.stairs.courtSide?2:1);
       const [west,,east]=data.meta.court;
       for(const o of glass.filter(o=>o.id.endsWith('court-glass')))
-        assert.ok(Math.abs(o.width+.12-(east-west))<1e-6);
+        assert.ok(Math.abs(o.width-(design==='S'&&o.id==='ground-court-glass'?east-west-.06:east-west-.12))<1e-6);
       assert.equal(roomSize(room('living')).area.toFixed(2),{J:'17.57',K:'27.66',L:'28.26',M:'17.90',N:'36.76',O:'26.73',P:'28.26',Q:'17.90',R:'17.90',S:'19.37'}[design]);
       assert.equal(roomSize(room('court')).area.toFixed(2),design==='S'?'17.38':['J','M','O','Q','R','S'].includes(design)?'22.24':'13.50');
     }
@@ -66,6 +66,13 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
     }
     if(design==='S'){
       const points=id=>data.rooms.find(r=>r.id===id).vertices;
+      const side=data.walls.find(w=>w.id==='court-west'),glass=data.walls.find(w=>w.id==='ground-glass');
+      const left=data.openings.find(o=>o.wallId===side.id),right=data.openings.find(o=>o.wallId===glass.id);
+      assert.equal(side.start[0],glass.start[0]+right.trackStart);
+      assert.ok(Math.abs(side.end[1]+left.trackEnd-glass.start[1])<1e-6);
+      assert.ok(Math.abs(side.start[1]+left.offset+left.width-side.end[1])<1e-6);
+      assert.equal(right.offset,0);
+      assert.equal(left.height,right.height);
       const coral=points('bed1'),blue=points('bed2');
       assert.equal(coral[4][0]-coral[5][0],3.2);
       assert.equal(blue[1][0]-blue[0][0],4.25);

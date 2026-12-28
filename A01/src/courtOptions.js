@@ -227,6 +227,12 @@ export function courtOptions(data,items,design){
       lounge.vertices.splice(-1,1,[7.95,4.8],[7.95,4.1],[west,4.1]);
       room('bed1').vertices.splice(2,3,[4.18,4.1],[3.5,4.1],[3.5,7.2]);
       room('bed2').vertices=rect(3.6,4.2,7.85,7.2);
+      // Meet the folding tracks at their centre lines without a fixed corner jamb.
+      const side=wall('court-west'),frontGlass=wall('ground-glass');
+      const view=door('ground-court-view'),glass=door('ground-court-glass');
+      view.width=side.end[1]-side.start[1]-view.offset;
+      view.trackEnd=-side.thickness/2;
+      Object.assign(glass,{trackStart:-side.thickness/2,offset:0,width:east-.06-frontGlass.start[0],height:view.height});
       place('inner-court-settee',7.84,.85);
       place('inner-court-chair',6.72,1.85);
       place('inner-court-coffee',7.96,1.85);
