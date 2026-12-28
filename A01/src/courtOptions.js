@@ -238,8 +238,8 @@ export function courtOptions(data,items,design){
       }
       items.push({id:'primary-coffee',roomId,builder:'round',position:[23.08,0,2.61],
         rotationY:0,dimensions:[.66,.42,.66],style:{material:'oak'}});
-      for(const [x,z,h] of [[22.32,.47,1.65],[23.14,.52,.94],[23.96,3.22,1.15],
-          [22.35,7.97,1.54],[23.2,8.17,.88],[23.95,8.05,1.31]]){
+      for(const [x,z,h] of [[22.32,.47,1.65],[23.14,.52,.94],[23.81,3.22,1.15],
+          [22.35,7.97,1.54],[23.2,8.17,.88],[23.81,7.4,1.31]]){
         items.push({...item('balcony-plant-55'),id:'primary-pot-'+z,roomId,
           position:[x,0,z],dimensions:[.66,h,.66]});
       }

@@ -106,7 +106,17 @@ export function structureBuilder(parent,data,level,M){
       barrier([left,outer,corner],'hall-terrace-rail');
     }
     const deck=rooms.find(r=>r.id==='primary-terrace');
-    if(deck)barrier([...deck.vertices,data.meta.roofs.upper[2]],'primary-terrace-rail');
+    if(deck){
+      barrier([...deck.vertices,data.meta.roofs.upper[2]],'primary-terrace-rail');
+      // Tilt the street-facing blades up towards the viewer below the terrace.
+      const screen=group(root,'primary-privacy'),[, [edge,from],[,to]]=deck.vertices;
+      const x=edge-.13,span=to-from,bays=Math.ceil(span/1.5);
+      for(let i=0;i<=bays;i++)
+        box(screen,M.metal,x-.075,.85,from+.04+(span-.08)*i/bays,.045,1.7,.045);
+      for(let i=0;i<12;i++)
+        box(screen,M.walnut,x,.38+i*.115,(from+to)/2,.14,.025,span-.04).rotation.z=.68;
+      blocks.push([x-.1,from,edge,to]);
+    }
     const balcony=rooms.find(r=>r.id==='balcony').vertices;
     if(data.meta.stepped)barrier([balcony[2],balcony[3],balcony[0],balcony[1]],'rail');
     else if(data.meta.openTerraces){
