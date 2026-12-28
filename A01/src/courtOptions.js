@@ -228,15 +228,21 @@ export function courtOptions(data,items,design){
       room('bed1').vertices.splice(2,3,[4.18,4.1],[3.5,4.1],[3.5,7.2]);
       room('bed2').vertices=rect(3.6,4.2,7.85,7.2);
       const slider=door('O01'),gardenWall=wall(slider.wallId);
-      slider.width=gardenWall.end[1]-gardenWall.start[1]-2*slider.offset;
       const kitchen=wall('W04'),run=item('window-cabinet-left');
+      // Carry the sofa–island aisle through the open half of the slider onto the deck.
+      gardenWall.end[1]=kitchen.start[1]=4.34;
+      slider.width=gardenWall.end[1]-gardenWall.start[1]-2*slider.offset;
+      const deck=room('deck').vertices;
+      deck[2][1]=deck[3][1]=gardenWall.end[1];
       for(const opening of openings.filter(o=>o.wallId===kitchen.id && o.french))
         openings.splice(openings.indexOf(opening),1);
       items.splice(items.indexOf(item('window-cabinet-right')),1);
       run.position[2]=(kitchen.start[1]+kitchen.end[1])/2;
       run.dimensions[0]=kitchen.end[1]-kitchen.start[1]-.02;
       run.style={...run.style,upper:true};
-      kitchen.overhead={bottom:2.45,depth:.354,panels:7};
+      kitchen.overhead={bottom:2.45,depth:.354,panels:5};
+      item('kitchen-island-11').style.material=run.style.material;
+      item('kitchen-cabinet-186').style.material='veneer';
 
       const roomId='primary-terrace';
       const [street,sideEdge]=meta.roofs.ground[2], [facade]=meta.roofs.upper[2];

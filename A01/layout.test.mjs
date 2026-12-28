@@ -70,13 +70,20 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
         assert.ok(list.some(i=>i.id==='inner-court-coffee'));
       }
       const garden=data.openings.find(o=>o.id==='O01');
-      assert.equal(garden.width.toFixed(2),'2.63');
+      assert.equal(garden.width.toFixed(2),'3.87');
+      const start=data.walls.find(w=>w.id===garden.wallId).start[1]+garden.offset;
+      const sofa=items.find(i=>i.id==='living-sofa-2');
+      const aisle=sofa.position[2]+sofa.dimensions[2]/2;
+      assert.ok(garden.stackAt==='start' && start+garden.width/2<aisle);
+      assert.ok(start+garden.width>=aisle+1.2);
+      assert.ok(data.rooms.find(r=>r.id==='deck').vertices[2][1]>=start+garden.width);
       const kitchen=data.walls.find(w=>w.id==='W04');
       assert.ok(!data.openings.some(o=>o.wallId===kitchen.id));
       const run=items.find(i=>i.id==='window-cabinet-left');
       assert.ok(run.style.upper && kitchen.overhead.bottom<kitchen.height);
       assert.ok(!items.some(i=>i.id==='window-cabinet-right'));
-      assert.equal(run.dimensions[0].toFixed(2),'4.08');
+      assert.equal(run.dimensions[0].toFixed(2),'2.84');
+      assert.equal(items.find(i=>i.id==='kitchen-island-11').style.material,run.style.material);
       assert.equal(run.position[2],(kitchen.start[1]+kitchen.end[1])/2);
       const deck=data.rooms.find(r=>r.id==='primary-terrace');
       assert.ok(deck.outside && deck.level==='upper');
