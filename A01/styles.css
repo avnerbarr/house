@@ -139,3 +139,8 @@ border:1px solid #203f3226;box-shadow:0 2px 8px #1c342811;font-size:14px}
 #open-library{background:#e1ece5}
 @media(max-width:840px){#layout button{padding:0 5px}}
 @media(max-width:460px){#layout{gap:0;padding:3px}#layout button{font-size:11px;padding:0 4px}#export-layout{margin-left:0}}
+
+#walk-settings input[type=range]{width:99px;margin:0}
+#walk-settings span{width:48px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+#walk-settings button{font-size:12px;height:30px;padding:0 9px;background:#edf2ec}
+#walk-settings #look-down{margin:7px 0}

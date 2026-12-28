@@ -7,13 +7,16 @@ import {route,routeObstacles,clearance} from './navigation.js';
 export function personView(scene,canvas,transition,levels){
   const {root,head,animate}=personBuilder(scene);
   const bodyToggle=document.querySelector('#walk-body');
-  function firstPerson(eye,distance,dt){
+  const originalScale=root.scale.x;
+  function firstPerson(eye,height,distance,dt){
+    const ratio=height/eyeHeight;
+    root.scale.setScalar(originalScale*ratio);
     head.visible=false;
     root.visible=bodyToggle.checked;
     // Keep the eyes ahead of the shoulders, independent of the look-down angle.
     const yaw=eye.rotation.y;
     root.rotation.y=yaw+Math.PI;
-    pos.set(eye.position.x+.23*Math.sin(yaw),eye.position.y-eyeHeight,eye.position.z+.23*Math.cos(yaw));
+    pos.set(eye.position.x+.23*ratio*Math.sin(yaw),eye.position.y-height,eye.position.z+.23*ratio*Math.cos(yaw));
     animate(distance,dt);
   }
   // Moving feet use the local contact shadow. Do not bake the person into the sun map.
@@ -200,6 +203,7 @@ export function personView(scene,canvas,transition,levels){
     const [x,z]=standingPoint(room);
     pos.set(x,0,z);
     pos.y=height();
+    root.scale.setScalar(originalScale);
     head.visible=true;animate(0,1);
     root.rotation.y=heading?Math.atan2(heading.x,heading.z):.8;
     for(const mirror of mirrors)mirror.visible=false;

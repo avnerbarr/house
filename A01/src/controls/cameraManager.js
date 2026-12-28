@@ -1,4 +1,3 @@
-import {eyeHeight} from '../builders/person.js';
 import {stairHeight,stairLevel} from './stairTravel.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -18,7 +17,9 @@ export function cameraManager(canvas,scene,models,responsive){
   const orbitCam=new T.PerspectiveCamera(36,1,.05,500);
   const plan=new T.OrthographicCamera(-1,1,1,-1,.1,100);
   plan.up.set(0,0,-1);
-  const eye=new T.PerspectiveCamera(74,1,.035,140);
+  const fov=document.querySelector('#walk-fov'),height=document.querySelector('#walk-height');
+  const eye=new T.PerspectiveCamera(+fov.value,1,.035,140);
+  let eyeHeight=+height.value;
   const walk=new PointerLockControls(eye,canvas);
   const orbit=new OrbitControls(orbitCam,canvas), pan=new OrbitControls(plan,canvas);
   pan.enableRotate=false;
@@ -31,6 +32,25 @@ export function cameraManager(canvas,scene,models,responsive){
   const keys=new Set();
   let camera,mode,building,span=12;
   eye.rotation.order='YXZ';
+  function setLens(){
+    const next=+height.value;
+    if(mode==='walk')eye.position.y+=next-eyeHeight;
+    eyeHeight=next;
+    eye.fov=+fov.value;eye.updateProjectionMatrix();
+    document.querySelector('#fov-value').textContent=eye.fov+'°';
+    document.querySelector('#eye-value').textContent=eyeHeight.toFixed(2)+' m';
+  }
+  for(const slider of [fov,height]){
+    const key='olive-'+slider.id;
+    try{slider.value=localStorage.getItem(key)??slider.defaultValue}catch{}
+    slider.oninput=setLens;
+    slider.onchange=()=>{try{localStorage.setItem(key,slider.value)}catch{}};
+  }
+  setLens();
+  document.querySelector('#reset-camera').onclick=()=>{
+    for(const slider of [fov,height]){slider.value=slider.defaultValue;slider.onchange()}
+    setLens();
+  };
   const pad=document.querySelector('#pad');
   let drag=null,path=[];
   function go(point){
@@ -166,7 +186,7 @@ export function cameraManager(canvas,scene,models,responsive){
     if(mode==='person')return resident.update(dt,keys,intermediate);
     if(mode!=='walk')return;
     if(!keys.size&&!path.length){
-      resident.firstPerson(eye,0,1);
+      resident.firstPerson(eye,eyeHeight,0,1);
       return;
     }
     eye.rotation.y+=1.8*Math.min(dt,.05)*(keys.has('ArrowLeft')-keys.has('ArrowRight'));
@@ -192,7 +212,7 @@ export function cameraManager(canvas,scene,models,responsive){
     const change=stairLevel(building.stair,x,z,previousX,previousZ);
     if(change)resident.bind(transition(change));
     eye.position.y=building.root.position.y+eyeHeight+stairHeight(building.stair,x,z,true);
-    resident.firstPerson(eye,Math.hypot(x-previousX,z-previousZ),dt);
+    resident.firstPerson(eye,eyeHeight,Math.hypot(x-previousX,z-previousZ),dt);
   }
   resize();
   return {show,resize,update,walk,resident,

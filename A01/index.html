@@ -82,7 +82,13 @@ designPicker.onchange=()=>{
 <p id="lib-status" role="status">Furniture and finishes save on this device</p>
 <button id="lib-reset">Reset furniture &amp; finishes</button>
 <label>Wardrobes (m)<input id="height" type="number" min="1" step="0.05"></label>
+<section id="walk-settings" hidden>
+<h3>First person<button id="reset-camera">Reset view</button></h3>
+<label>Vertical FOV<input id="walk-fov" type="range" min="35" max="90" value="55"><span id="fov-value"></span></label>
+<label>Eye height<input id="walk-height" type="range" min="1.1" max="2" step=".01" value="1.69"><span id="eye-value"></span></label>
 <label>First-person body<input id="walk-body" type="checkbox" checked></label>
+<button id="look-down">Look down at body</button>
+</section>
 <h3>Open gates</h3><div id="gates"></div>
 <h3>Go to room <small>FURNITURE</small></h3><div id="rooms"></div>
 </aside>
@@ -107,7 +113,7 @@ designPicker.onchange=()=>{
 <button data-mode="orbit"><svg viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>Floor</button>
 <button data-mode="plan"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12h9V3m0 9h3m3 0h3M9 16v5"/></svg>Plan</button>
 <button data-mode="person" title="Third person · 1.85 m"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M4 20v-3a8 7 0 0 1 16 0v3z"/></svg>Person</button>
-<button data-mode="walk" title="Eye level · 1.69 m · F"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>First person</button>
+<button data-mode="walk" title="First person · F"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>First person</button>
 <i></i>
 <button id="measure" title="Measure between two points" aria-label="Measure"><svg viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 2 2m2-6 3 3"/></svg></button>
 <button id="ids" title="Show IDs (E)" aria-label="Show IDs"><svg viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1.5"/></svg></button>

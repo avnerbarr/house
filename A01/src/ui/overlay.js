@@ -32,9 +32,25 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
     return ()=>input.checked=gate.open;
   });
   function drawer(open){
-    if(open)gateControls.forEach(sync=>sync());
+    if(open){
+      gateControls.forEach(sync=>sync());
+      if(cameras.mode==='walk'){
+        panel.prepend($('#walk-settings'));
+        panel.scrollTop=0;
+        $('#look-down').textContent=cameras.camera.rotation.x< -1?'Look forward':'Look down at body';
+      }
+    }
     panel.hidden=!open;$('#settings').setAttribute('aria-expanded',open);
   }
+  $('#look-down').onclick=()=>{
+    const rotation=cameras.camera.rotation;
+    if(rotation.x< -1)rotation.x=0;
+    else{
+      $('#walk-body').checked=true;
+      rotation.x=-1.5;
+    }
+    drawer(false);
+  };
   function instructions(){
     hint.textContent=tools.active?'Click two surfaces · Repeat to measure again':
       cameras.mode==='person'?'Tap floor or use WASD · Drag to orbit · Scroll or pinch to zoom':
@@ -45,6 +61,7 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
       'Drag to orbit · Scroll to zoom · Right-drag to pan';
   }
   function show(mode,room){
+    $('#walk-settings').hidden=mode!=='walk';
     const house=mode==='house';
     if(!house)spread=false;
     const model=house?models.ground:models[level.value];
