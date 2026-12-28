@@ -206,3 +206,7 @@ Build with `node build-court.cjs --L` and validate with `python3 check.py --L`, 
 ### Design R · Recessed primary wing
 
 R pulls Q's upper street wall back 2.62 m. The shared shower moves beside the blue bedroom. The lounge projects over the entrance and the terrace moves toward the garden. Build with `node build-court.cjs --R` and check with `python3 check.py --R`.
+
+### Design S · Wider children's rooms
+
+S keeps R's recessed primary wing. A 6.95 × 2.50 m courtyard lets the 1.20 m hall shift 70 cm toward the patio. Coral has a 3.20 m sleeping area and Blue measures 4.25 × 3.00 m. Build with `node build-court.cjs --S` and validate with `python3 check.py --S`.

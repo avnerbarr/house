@@ -82,6 +82,11 @@ export function structureBuilder(parent,data,level,M){
     const [,t,r]=data.meta.stairs.opening;
     barrier([[r,t],[r,data.walls.find(w=>w.id==='W51').start[1]]],'lounge-guard');
   }
+  if(data.meta.stairs.courtSide&&!stair.alongX&&level!=='basement'){
+    const [left,,,end]=data.meta.stairs.opening;
+    const edge=data.meta.court[3]+.1;
+    if(end-edge>.3)barrier([[left,edge],[left,end]],'stair-side-guard');
+  }
   if(stair.alongX&&level!=='basement'){
     const [left,top,right]=data.meta.stairs.opening;
     barrier([[left,top+.02],[right,top+.02]],'stair-guard');

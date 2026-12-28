@@ -1,7 +1,7 @@
 // Run from A01 with esbuild 0.25.12 and three 0.170.0 available.
 const fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
-const alternate=process.argv.find(a=>/^--[LMNOPQR]$/.test(a))?.slice(2);
+const alternate=process.argv.find(a=>/^--[LMNOPQRS]$/.test(a))?.slice(2);
 const rear=alternate|| (process.argv.includes('--large-court')?'J':process.argv.includes('--large-living')?'K':null);
 const patio=rear||process.argv.includes('--patio');
 const stepped=patio||process.argv.includes('--stepped');

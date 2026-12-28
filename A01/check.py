@@ -11,7 +11,7 @@ items = json.loads(Path('data/furniture.json').read_text())
 suite='--suite' in sys.argv
 small='--mamad' in sys.argv
 rear='J' if '--large-court' in sys.argv else 'K' if '--large-living' in sys.argv else None
-alternate=next((k for k in 'LMNOPQR' if '--'+k in sys.argv),None)
+alternate=next((k for k in 'LMNOPQRS' if '--'+k in sys.argv),None)
 rear=alternate or rear
 long_wall=alternate in ('N','O')
 patio=bool(rear) or '--patio' in sys.argv
@@ -46,7 +46,7 @@ if '--court' in sys.argv or compact:
             if(suite)frontSuite(data,items);
             if(patio)patioStair(data,items);
             if(rear)rearCourt(data,items,rear);
-            if(['L','M','N','O','P','Q','R'].includes(rear))courtOptions(data,items,rear);
+            if(['L','M','N','O','P','Q','R','S'].includes(rear))courtOptions(data,items,rear);
             console.log(JSON.stringify([data,items]));
         """], input=json.dumps([data,items,compact,open_decks,unit,wide,gallery,stepped,suite,small,patio,rear]), capture_output=True, text=True, check=True)
     data,items = json.loads(result.stdout)
@@ -140,7 +140,7 @@ assert rooms['living']['openToAbove']
 assert corner == [x,b] and x < a and z < b
 landing_start = walls['terrace-front']['end'][0] if rear else x
 assert [a,b] in rooms['landing']['vertices'] and [landing_start,b] in rooms['landing']['vertices']
-if rear in ('P','Q','R'):
+if rear in ('P','Q','R','S'):
     assert math.isclose(landing_start,data['meta']['atriumRail'][0][0])
     assert a-landing_start >= 1.2-1e-6
 table = next(i for i in items if i['roomId']=='living' and i['builder']=='round')
@@ -169,8 +169,8 @@ if open_decks:
 else:
     assert inside(rooms['loggia']['vertices'],12.4,8)
 if 'court' in data['meta']:
-    assert inside(rooms['lounge']['vertices'],16 if rear=='R' else 18,4)
-    assert inside(rooms['master' if unit else 'guest']['vertices'],20 if rear=='R' else 22,4)
+    assert inside(rooms['lounge']['vertices'],16 if rear in ('R','S') else 18,4)
+    assert inside(rooms['master' if unit else 'guest']['vertices'],20 if rear in ('R','S') else 22,4)
     assert sum(i['roomId']=='dining' and i['builder']=='chair' for i in items)==(6 if stepped else 8)
     for room in rooms.values():
         if room['level']=='upper':
@@ -202,7 +202,7 @@ if patio:
                     assert len(cover)<=1,(level,x,z,cover)
         for level in ('ground','upper'):
             assert any(o['id']==level+'-stair-light' for o in data['openings'])
-    if rear=='R':
+    if rear in ('R','S'):
         upper=data['meta']['roofs']['upper']
         assert math.isclose(max(x for x,z in slab)-max(x for x,z in upper),2.62)
         for r in rooms.values():
@@ -217,7 +217,7 @@ if patio:
                 for dx,dz in [(-.58,-.91),(.58,-.91),(-.58,.91),(.58,.91)]:
                     assert inside(upper,x+1.24*i+dx,z+dz)
     if rear:
-        assert math.isclose(area('court'),6.95*3.2 if rear in ('J','M','O','Q','R') else 4.5*3)
+        assert math.isclose(area('court'),6.95*2.5 if rear=='S' else 6.95*3.2 if rear in ('J','M','O','Q','R','S') else 4.5*3)
         assert all(inside(p,2,2) for p in data['meta']['roofs'].values())
         assert inside(rooms['living']['vertices'],2,2)
         if long_wall:
@@ -235,12 +235,12 @@ if patio:
             if rooms[i['roomId']]['level']==level:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
-    if rear in ('P','Q','R'):
-        tx=13 if rear=='R' else 16
+    if rear in ('P','Q','R','S'):
+        tx=13 if rear in ('R','S') else 16
         assert inside(slab,tx,6) and not inside(slab,tx,6.71)
         assert inside(rooms['hall-terrace']['vertices'],tx,6)
         assert not inside(data['meta']['roofs']['upper'],tx,6)
-        assert not inside(slab,11 if rear=='R' else 13,6)
+        assert not inside(slab,11 if rear in ('R','S') else 13,6)
     else:
         assert all(not inside(p,16,8 if long_wall else 6) for p in data['meta']['roofs'].values())
     assert inside(rooms['porch']['vertices'],16,8 if long_wall else 6)

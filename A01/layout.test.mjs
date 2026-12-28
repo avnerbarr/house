@@ -12,26 +12,26 @@ import {compact} from './src/compact.js';
 import {courtyard} from './src/courtyard.js';
 import {placement,readLayout} from './src/tools/layout.js';
 
-for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R']){
+for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S']){
   const [data,items]=['structure','furniture'].map(k=>
     JSON.parse(fs.readFileSync(new URL('./data/'+k+'.json',import.meta.url))));
   if(design!=='A')courtyard(data,items);
-  if(['C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(design))compact(data,items);
-  if(['D','E','F','H','I','J','K','L','M','N','O','P','Q','R'].includes(design)){
+  if(['C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design))compact(data,items);
+  if(['D','E','F','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design)){
     const indoor=structuredClone(data.rooms.filter(r=>!r.outside));
     openTerraces(data,items);
     assert.deepEqual(data.rooms.filter(r=>!r.outside),indoor);
   }
-  if(['E','F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(design))drivewayUnit(data,items);
-  if(['F','G','H','I','J','K','L','M','N','O','P','Q','R'].includes(design))wideUnit(data,items,design==='G');
-  if(['H','I','J','K','L','M','N','O','P','Q','R'].includes(design)){
+  if(['E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design))drivewayUnit(data,items);
+  if(['F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design))wideUnit(data,items,design==='G');
+  if(['H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design)){
     const reduced=structuredClone(data),contents=structuredClone(items);
     stepped(reduced,contents,true);
     stepped(data,items);
     if(design!=='H'){patioStair(data,items);patioStair(reduced,contents)}
-    if(['J','K','L','M','N','O','P','Q','R'].includes(design)){
+    if(['J','K','L','M','N','O','P','Q','R','S'].includes(design)){
       rearCourt(data,items,design);rearCourt(reduced,contents,design);
-      if(['L','M','N','O','P','Q','R'].includes(design)){
+      if(['L','M','N','O','P','Q','R','S'].includes(design)){
         courtOptions(data,items,design);courtOptions(reduced,contents,design);
       }
       const room=id=>data.rooms.find(r=>r.id===id);
@@ -44,14 +44,14 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       const [west,,east]=data.meta.court;
       for(const o of glass.filter(o=>o.id.endsWith('court-glass')))
         assert.ok(Math.abs(o.width+.12-(east-west))<1e-6);
-      assert.equal(roomSize(room('living')).area.toFixed(2),{J:'17.57',K:'27.66',L:'28.26',M:'17.90',N:'36.76',O:'26.73',P:'28.26',Q:'17.90',R:'17.90'}[design]);
-      assert.equal(roomSize(room('court')).area.toFixed(2),['J','M','O','Q','R'].includes(design)?'22.24':'13.50');
+      assert.equal(roomSize(room('living')).area.toFixed(2),{J:'17.57',K:'27.66',L:'28.26',M:'17.90',N:'36.76',O:'26.73',P:'28.26',Q:'17.90',R:'17.90',S:'19.37'}[design]);
+      assert.equal(roomSize(room('court')).area.toFixed(2),design==='S'?'17.38':['J','M','O','Q','R','S'].includes(design)?'22.24':'13.50');
     }
-    if(['P','Q','R'].includes(design)){
+    if(['P','Q','R','S'].includes(design)){
       const area=id=>roomSize(data.rooms.find(r=>r.id===id)).area.toFixed(2);
-      assert.equal(area('landing'),design==='P'?'5.39':'2.83');
-      assert.equal(area('bed1'),design==='R'?'13.72':'16.53');
-      assert.equal(area('bed2'),design==='P'?'15.89':design==='R'?'12.53':'13.04');
+      assert.equal(area('landing'),design==='S'?'1.99':design==='P'?'5.39':'2.83');
+      assert.equal(area('bed1'),design==='S'?'16.12':design==='R'?'13.72':'16.53');
+      assert.equal(area('bed2'),design==='S'?'12.75':design==='P'?'15.89':design==='R'?'12.53':'13.04');
       for(const [id,wall] of [['O19','study-return'],['O20',design==='P'?'W29':'bed-return']]){
         const door=data.openings.find(o=>o.id===id);
         assert.deepEqual([door.wallId,door.width,door.swingDirection],[wall,.86,'start+']);
@@ -63,6 +63,16 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.equal(slider.type,'sliding');
       assert.equal(slider.sillHeight,0);
       assert.deepEqual(areas(data).report,areas({...data,rooms:data.rooms.filter(r=>r!==terrace)}).report);
+    }
+    if(design==='S'){
+      const points=id=>data.rooms.find(r=>r.id===id).vertices;
+      const coral=points('bed1'),blue=points('bed2');
+      assert.equal(coral[4][0]-coral[5][0],3.2);
+      assert.equal(blue[1][0]-blue[0][0],4.25);
+      assert.equal(blue[2][1]-blue[1][1],3);
+      assert.equal((blue[0][1]-.1-(data.meta.court[3]+.1)).toFixed(2),'1.20');
+      assert.deepEqual(areas(data).report.slice(0,3).map(([,n])=>n.toFixed(2)),['233.99','135.53','98.46']);
+      assert.equal(data.openings.find(o=>o.id==='shower-door').wallId,'shower-front');
     }
     if(design==='R'){
       const [above,ground,upper]=areas(data).report;
@@ -79,7 +89,7 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
     const above=d=>d.rooms.filter(r=>r.level!=='basement');
     assert.deepEqual(above(data),above(reduced));
   }
-  if(['H','I','J','K','L','M','N','O','P','Q','R'].includes(design)){
+  if(['H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design)){
     for(const level of data.meta.levels){
       const depths=planSpans(data,level).filter(s=>s.axis===1).map(s=>[s.from.toFixed(2),s.to.toFixed(2)].join('-'));
       if(data.meta.stairs.alongX){
@@ -87,7 +97,7 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
         continue;
       }
       assert.ok(depths.includes(design!=='H'?'0.30-3.60':'4.80-8.20'));
-      if(level==='ground')assert.ok(depths.includes('5.50-9.70')&&depths.includes(['K','L','P'].includes(design)?'3.40-5.20':'3.60-5.20'));
+      if(level==='ground')assert.ok(depths.includes('5.50-9.70')&&depths.includes(design==='S'?'2.90-5.20':['K','L','P'].includes(design)?'3.40-5.20':'3.60-5.20'));
     }
     assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59','3.20','15.68']);
     for(const r of data.rooms)for(const [x,z] of r.vertices){

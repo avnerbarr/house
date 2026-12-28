@@ -6,8 +6,9 @@ export function courtOptions(data,items,design){
   const line=(id,x,z,u,v)=>Object.assign(wall(id),{start:[x,z],end:[u,v]});
   const rect=(x,z,u,v)=>[[x,z],[u,z],[u,v],[x,v]];
   function place(id,x,z){const p=item(id).position;p[0]=x;p[2]=z}
-  const along=design==='N'||design==='O',large=['M','O','Q','R'].includes(design);
-  if(['P','Q','R'].includes(design)){
+  const shallow=design==='S';
+  const along=design==='N'||design==='O',large=['M','O','Q','R','S'].includes(design);
+  if(['P','Q','R','S'].includes(design)){
     // Extend only the slab above the entrance, leaving the inner patio open.
     const id='hall-terrace',vertices=rect(14.34,5.1,17.34,6.7);
     rooms.push({...room('balcony'),id,name:'Hall terrace',vertices,eye:[15.58,5.85],target:[14,9]});
@@ -65,7 +66,7 @@ export function courtOptions(data,items,design){
   if(!along){
     const join=living.vertices[4][0];
     living.vertices.splice(1,3,[face,.3],[face,front],[join,front]);
-    const threshold=large?[]:[[12.63,front],[12.63,3.6]];
+    const threshold=large&&!shallow?[]:[[12.63,front],[12.63,3.6]];
     hall.vertices.splice(0,large?2:4,[join,front],...threshold,[14.93,3.6]);
     landing.vertices.splice(1,4,[face,2.54],[face,front],[west,front],[west,4.8]);
     lounge.vertices.splice(0,2,[west,front],...threshold,[14.93,3.6]);
@@ -153,7 +154,7 @@ export function courtOptions(data,items,design){
   basement.eye=along?[10.83,1.97]:[14,4.27];
   basement.target=[b-.65,4.4];
   landing.lights=along?[[3.4,3.16],[turn+.56,3.06],[turn+.53,6.12],[10.57,1.43]]:[[3.4,3.16],[face-.65,3.24]];
-  if(['P','Q','R'].includes(design)){
+  if(['P','Q','R','S'].includes(design)){
     // Stop the hall at Bedroom 1. Q can absorb the return beside Bedroom 2 as well.
     const stop=large?4.28:4.85,depth=large?4.8:3.84;
     wall('terrace-front').end[0]=stop;
@@ -169,7 +170,7 @@ export function courtOptions(data,items,design){
     meta.atriumRail[0][0]=stop;
     landing.lights=large?[[4.88,3.54]]:[[5.53,3.16],[7.28,3.24]];
   }
-  if(design==='R'){
+  if(design==='R'||shallow){
     // Move Q's suite and sitting area into the width freed by the shared shower.
     const shift=2.62;
     const back=p=>{p[0]-=shift};
@@ -213,18 +214,40 @@ export function courtOptions(data,items,design){
     place('second-basin',9.48,5.29);
     Object.assign(item('second-basin'),{dimensions:[.62,.89,.46],rotationY:-Math.PI/2});
     place('second-wc',9.49,5.96);
-    // Move the shared partition and keep the balcony exit on the clear side of the bed.
-    line('W30',2.35,4.9,2.35,7.2);
-    wall('W29').start[0]=2.3;
-    room('bed1').vertices[3][0]=room('bed1').vertices[4][0]=2.3;
-    room('bed1').eye=[2.46,3.62];
-    door('O17').width=1.49;
-    door('O16').stackAt='end';
-    place('bed1-bed-39',1.30,6.61);
-    place('bed1-cabinet-42',3.24,4.54);
-    item('bed1-cabinet-42').rotationY=Math.PI;
-    room('bed2').vertices=rect(2.4,4.9,7.85,7.2);
-    place('bed2-cabinet-46',2.67,6.1);
+    if(shallow){
+      // Let the landing turn into the wider space outside the shower.
+      line('study-return',4.23,2.64,4.23,4.1);
+      line('W29',3.5,4.15,4.28,4.15);
+      line('W30',3.55,4.2,3.55,7.2);
+      line('bed-return',4.28,4.15,7.95,4.15);
+      wall('linen-side').start[1]=4.2;
+      walls.push({...wall('bed-return'),id:'shower-front',start:[7.95,4.85],end:[9.85,4.85]});
+      Object.assign(door('shower-door'),{wallId:'shower-front',offset:.12});
+      landing.vertices.splice(-2,2,[west,4.1],[4.28,4.1]);
+      lounge.vertices.splice(-1,1,[7.95,4.8],[7.95,4.1],[west,4.1]);
+      room('bed1').vertices.splice(2,3,[4.18,4.1],[3.5,4.1],[3.5,7.2]);
+      room('bed2').vertices=rect(3.6,4.2,7.85,7.2);
+      place('inner-court-settee',7.84,.85);
+      place('inner-court-chair',6.72,1.85);
+      place('inner-court-coffee',7.96,1.85);
+      door('O16').stackAt='end';
+      place('bed1-bed-39',1.39,6.57);
+      place('bed1-cabinet-42',3.23,5.32);
+      place('bed2-cabinet-46',3.87,5.66);
+    }else{
+      // Move the shared partition and keep the balcony exit on the clear side of the bed.
+      line('W30',2.35,4.9,2.35,7.2);
+      wall('W29').start[0]=2.3;
+      room('bed1').vertices[3][0]=room('bed1').vertices[4][0]=2.3;
+      room('bed1').eye=[2.46,3.62];
+      door('O17').width=1.49;
+      door('O16').stackAt='end';
+      place('bed1-bed-39',1.30,6.61);
+      place('bed1-cabinet-42',3.24,4.54);
+      item('bed1-cabinet-42').rotationY=Math.PI;
+      room('bed2').vertices=rect(2.4,4.9,7.85,7.2);
+      place('bed2-cabinet-46',2.67,6.1);
+    }
     room('bed2').target=[7.24,6.1];
     place('bed2-bed-43',7.28,6.13);
     item('bed2-bed-43').rotationY=Math.PI;
@@ -253,6 +276,7 @@ export function courtOptions(data,items,design){
     }
     place('billiards',6.28,5.47);
     meta.daylightPanels.court=along?[west+.25,edge-.87,west+1.82,edge-.24]:[west+.09,edge-.82,large?7.52:8.43,edge-.22];
+    if(shallow)meta.daylightPanels.court=[8.68,1.92,10.08,2.57];
     if(along)delete meta.daylightPanels.porch;
     basement.lights=[[2,5],[4,1],[8,5],[13,4],[16,4],[17,6],[19,2],[22,2]];
   }
