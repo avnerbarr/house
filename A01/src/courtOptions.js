@@ -229,12 +229,14 @@ export function courtOptions(data,items,design){
       room('bed2').vertices=rect(3.6,4.2,7.85,7.2);
       const slider=door('O01'),gardenWall=wall(slider.wallId);
       slider.width=gardenWall.end[1]-gardenWall.start[1]-2*slider.offset;
-      for(const id of ['window-cabinet-left','window-cabinet-right']){
-        const base=item(id);
-        base.style={...base.style,upper:true};
-      }
-      // The fixed top row clears the 2.44 m wall units and both French door leaves.
-      wall('W04').overhead={bottom:2.45,depth:.354,panels:8};
+      const kitchen=wall('W04'),run=item('window-cabinet-left');
+      for(const opening of openings.filter(o=>o.wallId===kitchen.id && o.french))
+        openings.splice(openings.indexOf(opening),1);
+      items.splice(items.indexOf(item('window-cabinet-right')),1);
+      run.position[2]=(kitchen.start[1]+kitchen.end[1])/2;
+      run.dimensions[0]=kitchen.end[1]-kitchen.start[1]-.02;
+      run.style={...run.style,upper:true};
+      kitchen.overhead={bottom:2.45,depth:.354,panels:7};
 
       const roomId='primary-terrace';
       const [street,sideEdge]=meta.roofs.ground[2], [facade]=meta.roofs.upper[2];
