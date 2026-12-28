@@ -84,6 +84,8 @@ export function planSpans(data,level){
 
 export function planDimensions(data){
   const layer=document.querySelector('#dimensions'),button=document.querySelector('#dims');
+  const grid=document.querySelector('#grid');
+  grid.onclick=()=>grid.setAttribute('aria-pressed',grid.getAttribute('aria-pressed')!=='true');
   const ctx=layer.getContext('2d');
   const sizes=new Map(data.rooms.map(r=>[r.id,roomSize(r)]));
   const bounds=new Map(data.meta.levels.map(id=>[id,outsideFaces(data.walls.filter(w=>w.level===id))]));
@@ -112,7 +114,7 @@ export function planDimensions(data){
   }
   return (camera,model,hide,dpr=Math.min(devicePixelRatio,2))=>{
     button.hidden=!camera.isOrthographicCamera;
-    layer.hidden=button.hidden||mode===2||hide;
+    layer.hidden=button.hidden;
     if(layer.hidden)return;
     const w=innerWidth,h=innerHeight;
     if(layer.width!==Math.round(w*dpr)||layer.height!==Math.round(h*dpr)){
@@ -122,6 +124,32 @@ export function planDimensions(data){
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#203f39';
     const scale=h*camera.zoom/(camera.top-camera.bottom);
     const X=x=>w/2+(x-camera.position.x)*scale,Z=z=>h/2+(z-camera.position.z)*scale;
+    ctx.save();
+    if(grid.getAttribute('aria-pressed')==='true'&&scale>=6){
+      ctx.beginPath();
+      const step=scale/2;
+      for(let x=X(0)%step;x<w;x+=step){ctx.moveTo(x,0);ctx.lineTo(x,h)}
+      for(let z=Z(0)%step;z<h;z+=step){ctx.moveTo(0,z);ctx.lineTo(w,z)}
+      ctx.strokeStyle='rgba(14,58,52,.23)';ctx.lineWidth=.8;ctx.stroke();
+    }
+    // Use whole metric intervals even when zoomed into a piece of furniture.
+    const limit=Math.min(w*.39,300)/scale;
+    let unit=1;
+    while(unit>limit)unit/=10;
+    const ticks=[0,1,2,5].filter(n=>n*unit<=limit);
+    const length=ticks.at(-1)*unit*scale;
+    ctx.translate(Math.round(w*.03)+10,h-(w<=1060?183:99));
+    ctx.fillStyle='#fffffff2';ctx.beginPath();ctx.roundRect(-10,-24,length+38,36,7);ctx.fill();
+    ctx.font='600 11px system-ui';ctx.fillStyle='#193f37';
+    ctx.fillRect(0,0,length,2);
+    for(const n of ticks){
+      const v=n*unit,u=v*scale;
+      ctx.fillRect(u-1,-4,2,10);
+      if(n===0||n===ticks.at(-1)||unit*scale>32)
+        ctx.fillText(n===0?'0':v>=1?v+' m':+(v*100).toPrecision(3)+' cm',u,-13);
+    }
+    ctx.restore();
+    if(mode===2||hide||document.body.classList.contains('editing'))return;
     const [l,t,r,b]=bounds.get(model.root.name);
     dimension(X((l+r)/2),Z(t)-24,(r-l)*scale,r-l);
     const west=Math.min(l,...model.rooms.filter(room=>room.level==='upper').flatMap(room=>room.vertices.map(([x])=>x)));

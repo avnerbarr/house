@@ -26,6 +26,8 @@ export function cameraManager(canvas,scene,models,responsive){
   pan.touches.ONE=T.TOUCH.PAN;
   orbit.minDistance=1;orbit.maxDistance=240;
   orbit.maxPolarAngle=Math.PI*.49;
+  const zoomLock=document.querySelector('#zoom-lock');
+  zoomLock.onclick=()=>zoomLock.setAttribute('aria-pressed',zoomLock.getAttribute('aria-pressed')!=='true');
   const keys=new Set();
   let camera,mode,building,span=12;
   eye.rotation.order='YXZ';
@@ -95,7 +97,9 @@ export function cameraManager(canvas,scene,models,responsive){
     const transfer=model===building&&!room&&mode!==next&&
       [mode,next].every(view=>view==='person'||view==='walk');
     const heading=transfer?camera.getWorldDirection(new T.Vector3()).setY(0).normalize():null;
+    const keepPlan=mode==='plan'&&next==='plan'&&building!==model&&zoomLock.getAttribute('aria-pressed')==='true';
     building=model;mode=next;
+    if(keepPlan)return;
     if(walk.isLocked)walk.unlock();
     orbit.enabled=mode==='orbit'||mode==='house';pan.enabled=mode==='plan';
     pad.hidden=mode!=='walk';

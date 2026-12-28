@@ -85,7 +85,7 @@ canvas:focus{outline:none}
 #export-layout{margin-left:5px;border-left:1px solid #203f3222;border-radius:0 9px 9px 0}
 #selection{position:fixed;pointer-events:none;border:2px solid #00856c;background:#30dfb32b;box-shadow:0 0 0 1px white;border-radius:4px}
 #selection.invalid{border-color:#bb321f;background:#ef50273d}
-.editing #dimensions,.editing #dims{display:none}
+.editing #dims{display:none}
 canvas.editing{cursor:move}
 @media(max-width:840px){#layout{top:105px;left:auto;right:3vw;transform:none}#layout button{padding:0 7px}}
 @media(max-width:390px){#layout button{padding:0 5px;font-size:11px}}
@@ -123,3 +123,8 @@ border:1px solid #203f3226;box-shadow:0 2px 8px #1c342811;font-size:14px}
 @media(max-width:490px){body:has(#suite) #lighting{position:static;min-width:0}body:has(#suite) #settings{font-size:0;gap:0;padding:0 6px}}
 #basement-switch{position:fixed;left:3vw;bottom:30px;padding:0 14px}
 @media(max-width:1060px){#basement-switch{bottom:119px}}
+
+#plan-aids{display:flex;gap:2px;border-right:1px solid #203f3222;padding-right:4px}
+@media(max-width:650px){
+ #plan-aids{position:absolute;top:100%;right:0;margin-top:4px;border:1px solid #203f3214;background:#fffffff5;border-radius:12px;padding:3px}
+}
