@@ -65,6 +65,10 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.deepEqual(areas(data).report,areas({...data,rooms:data.rooms.filter(r=>r!==terrace)}).report);
     }
     if(design==='S'){
+      for(const list of [items,contents]){
+        assert.ok(!list.some(i=>i.roomId==='court' && i.builder==='sofa'));
+        assert.ok(list.some(i=>i.id==='inner-court-coffee'));
+      }
       const garden=data.openings.find(o=>o.id==='O01');
       assert.equal(garden.width.toFixed(2),'2.63');
       const kitchen=data.walls.find(w=>w.id==='W04');

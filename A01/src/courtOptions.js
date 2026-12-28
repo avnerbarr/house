@@ -261,8 +261,10 @@ export function courtOptions(data,items,design){
       view.width=side.end[1]-side.start[1]-view.offset;
       view.trackEnd=-side.thickness/2;
       Object.assign(glass,{trackStart:-side.thickness/2,offset:0,width:east-.06-frontGlass.start[0],height:view.height});
-      place('inner-court-settee',7.84,.85);
-      place('inner-court-chair',6.72,1.85);
+      for(const id of ['inner-court-settee','inner-court-chair']){
+        const seat=item(id);
+        if(seat)items.splice(items.indexOf(seat),1);
+      }
       place('inner-court-coffee',7.96,1.85);
       door('O16').stackAt='end';
       place('bed1-bed-39',1.39,6.57);
