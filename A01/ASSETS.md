@@ -1,6 +1,6 @@
 # Viewer assets · Designs C–S
 
-These [Poly Haven assets](https://polyhaven.com/license) are CC0. The offline build embeds local copies and makes no asset requests. The served viewer loads them from data/finishes.
+These [Poly Haven assets](https://polyhaven.com/license) are CC0. The offline build embeds local copies and makes no asset requests. The served viewer loads them from ../assets/textures.
 
 | Use | Source | Artist |
 |---|---|---|
@@ -11,4 +11,4 @@ These [Poly Haven assets](https://polyhaven.com/license) are CC0. The offline bu
 
 The diffuse maps are neutralized to accept the viewer's finish colors. Roughness and height maps use half the color resolution. The source JPEGs were converted to WebP. Use ?basic on the standalone file to compare procedural finishes.
 
-C also uses Poly Haven CC0 models [Dining Chair 02](https://polyhaven.com/a/dining_chair_02) by James Ray Cock and [Potted Plant 01](https://polyhaven.com/a/potted_plant_01) by Rico Cilliers. The glTF meshes were simplified offline with meshoptimizer, omitting loose gravel. The packed data in data/furnishings.js uses 16-bit indices and 8 signed 16-bit values per vertex at scale 16384. The 512 px WebP textures include the leaf cutout mask.
+C also uses Poly Haven CC0 models [Dining Chair 02](https://polyhaven.com/a/dining_chair_02) by James Ray Cock and [Potted Plant 01](https://polyhaven.com/a/potted_plant_01) by Rico Cilliers. The glTF meshes were simplified offline with meshoptimizer, omitting loose gravel. The packed data in ../assets/furnishings.json uses 16-bit indices and 8 signed 16-bit values per vertex at scale 16384. The 512 px WebP textures include the leaf cutout mask.

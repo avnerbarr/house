@@ -16,7 +16,7 @@ for(const entry of entries){
  const payload=JSON.stringify({catalog,config,variants,assets}).replaceAll('<','\\u003c');
  const template=config.viewer.template==='walkthrough'?'templates/walkthrough.html':'index.html';
  const html=read(path.join(app,template)).replace('<body>',`<body data-option="${entry.id}">`)
-  .replace(/<link rel="stylesheet".*\n<script id="libraries">[\s\S]*?<\/script>/,()=>'<style>'+read(path.join(app,'styles.css'))+'</style>')
+  .replace(/<link rel="stylesheet".*\n<script id="libraries"[^>]*>[\s\S]*?<\/script>/,()=>'<style>'+read(path.join(app,'styles.css'))+'</style>')
   .replace(/<script type="module"[^>]*><\/script>/,()=>'<script id="house-data" type="application/json">'+payload+'</script>\n<script>'+js.replaceAll('</script','<\\/script')+'</script>');
  fs.writeFileSync(path.join(root,entry.output),html);
  console.log('Built '+entry.output);

@@ -1,3 +1,5 @@
+> Current source layout and commands: [repository README](../README.md). The sections below retain design history; the old transformation chain has been replaced by complete JSON layouts in `../designs/`.
+
 # Two Blocks · A.01
 
 Extract the ZIP, open a terminal in the folder containing index.html and run
@@ -48,9 +50,9 @@ Choose First person or press F for 1.69 m eye height. Press F again to return to
 
 ## Editing
 
-- data/structure.json owns the levels, polygons, wall centerlines, opening schedules, site bounds, upper void and material presets. Coordinates are in meters, with +X right, +Z down the sheet and +Y up. The origin is the northwest outside corner of the western building grid aligned across all levels. Each level uses local floor Y = 0.
+- Each `../designs/<design>/<variant>/structure.json` owns the levels, polygons, wall centerlines, opening schedules, site bounds, upper void and material presets. Coordinates are in meters, with +X right, +Z down the sheet and +Y up. The origin is the northwest outside corner of the western building grid aligned across all levels. Each level uses local floor Y = 0.
 - Wall runs follow increasing X or Z and butt together at intersections. Opening offsets run from the start to the near jamb. For hinged leaves, start or end identifies the hinge jamb. The sign gives the side of the open leaf in local Z. Positive means +Z on horizontal walls and −X on vertical walls. Sliding stackAt marks the glazed half. Doors start open.
-- data/furniture.json places each item at its bottom center. Dimensions are width, height and depth. rotationY uses radians. The hob sits on its counter. ID references use room IDs, independent of display names.
+- Each sibling `furniture.json` places each item at its bottom center. Dimensions are width, height and depth. rotationY uses radians. The hob sits on its counter. ID references use room IDs, independent of display names.
 - src/builders contains the structural, furniture and shared procedural material builders. Cameras, measuring and HUD logic live in src/controls, src/tools and src/ui. src/main.js assembles the scene. src/lighting.js controls the environment, sunlight and downlights. House, Person and First person use a procedural skybox. Select Living space in First person to see the chandelier in the 5.82 m void. Select Outdoor kitchen for the grill, sink and shared table.
 - Run python3 check.py after edits to verify IDs, wall footprints, opening intervals, door sweeps and furniture support and clearance. This optional check uses only the Python standard library.
 
@@ -66,7 +68,7 @@ Opening positions and hinge sides follow visible symbols. Sill heights, head hei
 
 Open the standalone `Olive-Court.html` in the repository root, or serve A01 and append `?option=B` to the viewer URL. The default A.01 drawing stays available without that parameter. Use Floor to orbit the cutaway, Plan to measure, or House → Rooms & finishes → Courtyard passage for a walk-through. Select Upper floor for the enlarged bedrooms, office, gallery, lounge and guest suite.
 
-The layout in `src/courtyard.js` adapts the original data in memory. The court opens through both roof slabs. Its tree sits in a conceptual planter above the basement. The laundry retains the original walk-in closet door from the master bedroom and has a second entrance from the parking path. The dressing room is reached through the guest bedroom. Kitchen pantry storage is a tall cabinet. Check structure, planter loading, drainage, daylight, fire safety and clearances with a local professional before construction.
+The courtyard layout is stored directly in each design’s resolved JSON data. The court opens through both roof slabs. Its tree sits in a conceptual planter above the basement. The laundry retains the original walk-in closet door from the master bedroom and has a second entrance from the parking path. The dressing room is reached through the guest bedroom. Kitchen pantry storage is a tall cabinet. Check structure, planter loading, drainage, daylight, fire safety and clearances with a local professional before construction.
 
 To rebuild the separate viewer from A01 with Node.js, install esbuild 0.25.12 and three 0.170.0 in a separate dependency directory, then run `NODE_PATH=/path/to/dependencies/node_modules node build-court.cjs`.
 
