@@ -1,0 +1,27 @@
+{
+  "id": "H",
+  "name": "Olive Court Stepped",
+  "output": "Olive-Court-H.html",
+  "directory": "olive-court-h",
+  "title": "Olive Court · Two Blocks H.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   H.01",
+  "viewer": {
+    "modern": true,
+    "unit": true,
+    "textures": true,
+    "irradiance": null,
+    "details": false,
+    "areas": true,
+    "plot": true,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default",
+    "suite",
+    "mamad",
+    "suite-mamad"
+  ]
+}

@@ -1,6 +1,6 @@
 import {execFileSync} from 'node:child_process';
 import {strict as assert} from 'node:assert';
-import {atlas} from './src/irradiance.js';
+import atlas from '../assets/lighting/closed.json' with {type:'json'};
 
 execFileSync(process.execPath,['render-tools/bake.mjs','--check'],{cwd:new URL('.',import.meta.url)});
 execFileSync(process.execPath,['render-tools/bake.mjs','--check','--open'],{cwd:new URL('.',import.meta.url)});

@@ -1,0 +1,24 @@
+{
+  "id": "C",
+  "name": "Olive Court Compact",
+  "output": "Olive-Court-C.html",
+  "directory": "olive-court-c",
+  "title": "Olive Court · Two Blocks C.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   C.01",
+  "viewer": {
+    "modern": true,
+    "unit": false,
+    "textures": true,
+    "irradiance": "closed",
+    "details": true,
+    "areas": true,
+    "plot": false,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default"
+  ]
+}

@@ -7,7 +7,7 @@ import * as T from 'three';
 import {group,box,mesh} from './materials.js';
 
 // Local u runs along the facade, depth points outwards. All pieces share the sunshade batch.
-function dressExterior(accents,M,H,height){
+function dressExterior(accents,M,H,height,faces){
   function face(street,plane,base){
     const panelHeight=H-.18;
     const part=(mat,u,y,d,w,h,t)=>street
@@ -31,25 +31,11 @@ function dressExterior(accents,M,H,height){
     }
     return {battens,shade,pier};
   }
-  const street=face(true,24.44,-height),side=face(false,8.7,-height);
-  street.battens(.12,.98);
-  street.pier(3.91,1.12);
-  street.shade(.06,9.12,2.7,.42);
-  side.battens(20.98,22.71);
-  side.shade(17.34,24.44,2.7,.42);
-  const suite=face(true,21.82,0),terrace=face(false,7.12,0);
-  suite.battens(.15,3.19);
-  suite.shade(.06,7.64,2.7,.52);
-  terrace.battens(17.43,18.14);
-  terrace.shade(14.72,21.82,2.7,.52);
-  const entry=face(false,5.5,-height);
-  entry.pier(9.96,.7);
-  entry.shade(9.55,12.38,2.7,.62);
-  const kitchen=face(false,7.5,-height),bedrooms=face(false,7.5,0);
-  kitchen.battens(.12,4.18);
-  bedrooms.battens(2.96,4.06);
-  bedrooms.battens(7.81,10.06);
-  bedrooms.shade(-.28,10.15,2.7,.41);
+  for(const spec of faces){
+    const target=face(spec.axis==='street',spec.plane,spec.level==='ground'?-height:0);
+    for(const [key,method] of [['battens','battens'],['shades','shade'],['piers','pier']])
+      for(const args of spec[key]??[])target[method](...args);
+  }
 }
 
 function glassPyramid(roof,[x,z,right,front],height,M){
@@ -312,7 +298,7 @@ export function siteBuilder(models,meta,M,features={}){
   }
   const accents=group(upper.root,'sunshades');
   const H=meta.defaultCeilingHeight;
-  if(features.exteriorDetails)dressExterior(accents,M,H,height);
+  if(features.exteriorDetails)dressExterior(accents,M,H,height,meta.exteriorFaces??[]);
   const loggia=upper.rooms.find(r=>r.id==='loggia');
   const rightEdge=loggia?.vertices[1][0]??meta.roofs.upper[3][0];
   if(loggia){

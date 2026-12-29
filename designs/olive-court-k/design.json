@@ -1,0 +1,27 @@
+{
+  "id": "K",
+  "name": "Olive Court Large Living Room",
+  "output": "Olive-Court-K.html",
+  "directory": "olive-court-k",
+  "title": "Olive Court · Two Blocks K.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   K.01",
+  "viewer": {
+    "modern": true,
+    "unit": true,
+    "textures": true,
+    "irradiance": null,
+    "details": false,
+    "areas": true,
+    "plot": true,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default",
+    "suite",
+    "mamad",
+    "suite-mamad"
+  ]
+}

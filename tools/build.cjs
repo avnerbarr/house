@@ -4,11 +4,12 @@ const deps=require('node:module').createRequire(path.join(app,'render-tools/pack
 const read=file=>fs.readFileSync(file,'utf8');
 const json=file=>JSON.parse(read(file));
 const catalog=json(path.join(root,'designs/index.json'));
-const args=process.argv.slice(2),requested=args[args.indexOf('--design')+1];
+const args=process.argv.slice(2),requested=args.includes('--design')?args[args.indexOf('--design')+1]:null;
+if(args.includes('--design')&&!catalog.some(d=>d.id===requested))throw Error('Unknown design: '+requested);
 const entries=args.includes('--all')?catalog:[catalog.find(d=>d.id===requested||d.flags?.some(f=>args.includes(f)))||catalog.find(d=>d.id==='B')];
 const js=deps('esbuild').buildSync({entryPoints:[path.join(app,'src/main.js')],bundle:true,minify:true,write:false,nodePaths:[path.join(app,'render-tools/node_modules')]}).outputFiles[0].text;
 const assets={};
-for(const name of fs.readdirSync(path.join(app,'data/finishes')).sort())if(name.endsWith('.webp'))assets[name]='data:image/webp;base64,'+fs.readFileSync(path.join(app,'data/finishes',name)).toString('base64');
+for(const name of fs.readdirSync(path.join(root,'assets/textures')).sort())if(name.endsWith('.webp'))assets[name]='data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/textures',name)).toString('base64');
 for(const entry of entries){
  const dir=path.join(root,'designs',entry.directory),config=json(path.join(dir,'design.json')),variants={};
  for(const key of config.variants)variants[key]={data:json(path.join(dir,key,'structure.json')),items:json(path.join(dir,key,'furniture.json'))};

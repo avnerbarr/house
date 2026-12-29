@@ -474,7 +474,144 @@
           2.8
         ]
       ]
-    }
+    },
+    "exteriorFaces": [
+      {
+        "axis": "street",
+        "plane": 24.44,
+        "level": "ground",
+        "battens": [
+          [
+            0.12,
+            0.98
+          ]
+        ],
+        "piers": [
+          [
+            3.91,
+            1.12
+          ]
+        ],
+        "shades": [
+          [
+            0.06,
+            9.12,
+            2.7,
+            0.42
+          ]
+        ]
+      },
+      {
+        "axis": "side",
+        "plane": 8.7,
+        "level": "ground",
+        "battens": [
+          [
+            20.98,
+            22.71
+          ]
+        ],
+        "shades": [
+          [
+            17.34,
+            24.44,
+            2.7,
+            0.42
+          ]
+        ]
+      },
+      {
+        "axis": "street",
+        "plane": 21.82,
+        "level": "upper",
+        "battens": [
+          [
+            0.15,
+            3.19
+          ]
+        ],
+        "shades": [
+          [
+            0.06,
+            7.64,
+            2.7,
+            0.52
+          ]
+        ]
+      },
+      {
+        "axis": "side",
+        "plane": 7.12,
+        "level": "upper",
+        "battens": [
+          [
+            17.43,
+            18.14
+          ]
+        ],
+        "shades": [
+          [
+            14.72,
+            21.82,
+            2.7,
+            0.52
+          ]
+        ]
+      },
+      {
+        "axis": "side",
+        "plane": 5.5,
+        "level": "ground",
+        "piers": [
+          [
+            9.96,
+            0.7
+          ]
+        ],
+        "shades": [
+          [
+            9.55,
+            12.38,
+            2.7,
+            0.62
+          ]
+        ]
+      },
+      {
+        "axis": "side",
+        "plane": 7.5,
+        "level": "ground",
+        "battens": [
+          [
+            0.12,
+            4.18
+          ]
+        ]
+      },
+      {
+        "axis": "side",
+        "plane": 7.5,
+        "level": "upper",
+        "battens": [
+          [
+            2.96,
+            4.06
+          ],
+          [
+            7.81,
+            10.06
+          ]
+        ],
+        "shades": [
+          [
+            -0.28,
+            10.15,
+            2.7,
+            0.41
+          ]
+        ]
+      }
+    ]
   },
   "rooms": [
     {
@@ -715,7 +852,7 @@
     },
     {
       "id": "unit-living",
-      "name": "Unit · Living & kitchen",
+      "name": "Unit \u00b7 Living & kitchen",
       "level": "ground",
       "vertices": [
         [
@@ -766,7 +903,7 @@
     },
     {
       "id": "unit-bedroom",
-      "name": "Unit · Bedroom",
+      "name": "Unit \u00b7 Bedroom",
       "level": "ground",
       "vertices": [
         [
@@ -800,7 +937,7 @@
     },
     {
       "id": "unit-bath",
-      "name": "Unit · Bath & laundry",
+      "name": "Unit \u00b7 Bath & laundry",
       "level": "ground",
       "vertices": [
         [
@@ -1089,7 +1226,7 @@
     },
     {
       "id": "bed1",
-      "name": "Child’s room · Coral",
+      "name": "Child\u2019s room \u00b7 Coral",
       "level": "upper",
       "vertices": [
         [
@@ -1138,7 +1275,7 @@
     },
     {
       "id": "bed2",
-      "name": "Child’s room · Blue",
+      "name": "Child\u2019s room \u00b7 Blue",
       "level": "upper",
       "vertices": [
         [
@@ -1730,7 +1867,7 @@
     },
     {
       "id": "unit-patio",
-      "name": "Unit · Garden patio",
+      "name": "Unit \u00b7 Garden patio",
       "level": "ground",
       "outside": true,
       "floorMaterial": "deck",

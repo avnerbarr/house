@@ -1,5 +1,6 @@
 import * as T from 'three';
-import {maps,models} from '../../data/furnishings.js';
+import assets from '../../../assets/furnishings.json' with {type:'json'};
+const {maps,models}=assets;
 
 const bytes=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0)).buffer;
 

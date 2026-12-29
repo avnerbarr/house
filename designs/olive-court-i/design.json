@@ -1,0 +1,27 @@
+{
+  "id": "I",
+  "name": "Olive Court Patio Stair",
+  "output": "Olive-Court-I.html",
+  "directory": "olive-court-i",
+  "title": "Olive Court · Two Blocks I.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   I.01",
+  "viewer": {
+    "modern": true,
+    "unit": true,
+    "textures": true,
+    "irradiance": null,
+    "details": false,
+    "areas": true,
+    "plot": true,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default",
+    "suite",
+    "mamad",
+    "suite-mamad"
+  ]
+}

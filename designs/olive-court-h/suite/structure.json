@@ -1,0 +1,3447 @@
+{
+  "meta": {
+    "units": "m",
+    "origin": "NW outer corner of west block, +X right, +Z down sheet, Y up.",
+    "scaleAnchor": "Ground living depth 4.73 m / 280 px, checked against 2.00 m / 118 px entrance. Piecewise snapped to written dimensions.",
+    "defaultCeilingHeight": 2.8,
+    "levels": [
+      "upper",
+      "ground",
+      "basement"
+    ],
+    "site": [
+      -17.733439382404814,
+      0,
+      30.45,
+      12.69307898172095
+    ],
+    "void": [
+      [
+        4.19,
+        0.3
+      ],
+      [
+        4.19,
+        2.64
+      ],
+      [
+        11.53,
+        2.64
+      ]
+    ],
+    "slab": 0.22,
+    "roofs": {
+      "ground": [
+        [
+          3.89,
+          0
+        ],
+        [
+          24.44,
+          0
+        ],
+        [
+          24.44,
+          8.7
+        ],
+        [
+          17.34,
+          8.7
+        ],
+        [
+          17.34,
+          8.5
+        ],
+        [
+          14.64,
+          8.5
+        ],
+        [
+          14.64,
+          5.5
+        ],
+        [
+          9.55,
+          5.5
+        ],
+        [
+          9.55,
+          7.86
+        ],
+        [
+          4.24,
+          7.86
+        ],
+        [
+          4.24,
+          7.5
+        ],
+        [
+          -1.6667,
+          7.5
+        ],
+        [
+          -1.6667,
+          4.8168
+        ],
+        [
+          -0.2833,
+          4.8168
+        ],
+        [
+          -0.2833,
+          2.54
+        ],
+        [
+          3.89,
+          2.54
+        ]
+      ],
+      "upper": [
+        [
+          3.89,
+          0
+        ],
+        [
+          24.44,
+          0
+        ],
+        [
+          24.44,
+          7.12
+        ],
+        [
+          17.64,
+          7.12
+        ],
+        [
+          17.64,
+          8.5
+        ],
+        [
+          14.64,
+          8.5
+        ],
+        [
+          14.64,
+          5.1
+        ],
+        [
+          9.55,
+          5.1
+        ],
+        [
+          9.55,
+          7.5
+        ],
+        [
+          -0.2833,
+          7.5
+        ],
+        [
+          -0.2833,
+          2.54
+        ],
+        [
+          3.89,
+          2.54
+        ]
+      ]
+    },
+    "trees": [
+      [
+        -15.1,
+        2,
+        3.7
+      ],
+      [
+        -15.1,
+        9.238027783238172,
+        3
+      ],
+      [
+        15.1,
+        11.00141516602362,
+        2.5
+      ],
+      [
+        28.6,
+        2.2,
+        3.9
+      ],
+      [
+        -3.8,
+        1.15,
+        3.1
+      ],
+      [
+        -1.22,
+        9.9699283528674,
+        2.7
+      ],
+      [
+        26.98,
+        0.65,
+        3.2
+      ]
+    ],
+    "boundary": {
+      "height": 2.4,
+      "thickness": 0.2,
+      "vehicle": [
+        7.42,
+        4.62
+      ],
+      "pedestrian": [
+        4.46,
+        1.2
+      ],
+      "apron": 1.6,
+      "sharedWall": [
+        "W01",
+        "W21",
+        "W36"
+      ]
+    },
+    "stairs": {
+      "opening": [
+        14.94,
+        4.8,
+        17.34,
+        8.2
+      ],
+      "run": 2.2,
+      "count": 8,
+      "wallReturn": {
+        "toe": 18.34,
+        "rear": 8.2
+      }
+    },
+    "court": [
+      11.83,
+      0.3,
+      14.83,
+      3.5
+    ],
+    "tropical": true,
+    "cypresses": [
+      [
+        -15.1,
+        4.2,
+        8.6
+      ],
+      [
+        -15.1,
+        6.8,
+        7.6
+      ],
+      [
+        -15.1,
+        9.24118797568044,
+        8.1
+      ],
+      [
+        -5.15,
+        1.08,
+        7.2
+      ],
+      [
+        -3.34,
+        9.835936193315245,
+        7.6
+      ],
+      [
+        2.07,
+        10.177869015568623,
+        6.9
+      ],
+      [
+        8.62,
+        10.59185422550571,
+        7.8
+      ],
+      [
+        16.91,
+        11.115814132433714,
+        6.8
+      ],
+      [
+        21.77,
+        11.422984837822147,
+        7.8
+      ],
+      [
+        28.08,
+        0.85,
+        7.6
+      ],
+      [
+        29.23,
+        3.52,
+        8.3
+      ]
+    ],
+    "flowerBeds": [
+      [
+        0.42,
+        2.91
+      ],
+      [
+        6.7,
+        9.45
+      ]
+    ],
+    "solarRows": [
+      [
+        1.56,
+        3.91,
+        8
+      ],
+      [
+        1.56,
+        6.14,
+        6
+      ],
+      [
+        15.36,
+        6.51,
+        1
+      ],
+      [
+        15.36,
+        4.43,
+        1
+      ],
+      [
+        17.37,
+        3.28,
+        5
+      ],
+      [
+        17.37,
+        5.47,
+        5
+      ]
+    ],
+    "atriumRail": [
+      [
+        4.19,
+        2.62
+      ],
+      [
+        11.53,
+        2.62
+      ]
+    ],
+    "entryBedZ": 7.64,
+    "openTerraces": true,
+    "diningCenter": [
+      7.16,
+      6.13
+    ],
+    "entryBenchShift": 1.03,
+    "stepped": true,
+    "lot": [
+      [
+        30.45,
+        0
+      ],
+      [
+        29.84061837558137,
+        12.69307898172095
+      ],
+      [
+        -17.733439382404814,
+        9.686215426224928
+      ],
+      [
+        -17.039655912166204,
+        0
+      ]
+    ],
+    "entryBedX": 13.57,
+    "smallBasement": false,
+    "basementOptions": {
+      "full": [
+        [
+          0.3,
+          0.3
+        ],
+        [
+          15.13,
+          0.3
+        ],
+        [
+          15.13,
+          2.9
+        ],
+        [
+          17.6,
+          2.9
+        ],
+        [
+          17.6,
+          0.3
+        ],
+        [
+          24.14,
+          0.3
+        ],
+        [
+          24.14,
+          4.8
+        ],
+        [
+          20.29,
+          4.8
+        ],
+        [
+          20.29,
+          8.2
+        ],
+        [
+          18.34,
+          8.2
+        ],
+        [
+          18.34,
+          7
+        ],
+        [
+          16.14,
+          7
+        ],
+        [
+          16.14,
+          4.8
+        ],
+        [
+          14.94,
+          4.8
+        ],
+        [
+          14.94,
+          7.2
+        ],
+        [
+          0.3,
+          7.2
+        ]
+      ],
+      "reduced": [
+        [
+          17.34,
+          4.8
+        ],
+        [
+          17.34,
+          6.4
+        ],
+        [
+          20.29,
+          6.4
+        ],
+        [
+          20.29,
+          8.2
+        ],
+        [
+          18.34,
+          8.2
+        ],
+        [
+          18.34,
+          7
+        ],
+        [
+          16.14,
+          7
+        ],
+        [
+          16.14,
+          4.8
+        ]
+      ],
+      "laundry": [
+        [
+          15.13,
+          0.3
+        ],
+        [
+          17.5,
+          0.3
+        ],
+        [
+          17.5,
+          2.8
+        ],
+        [
+          15.13,
+          2.8
+        ]
+      ]
+    },
+    "daylightPanels": {
+      "deck": [
+        0.55,
+        1.86,
+        3.42,
+        2.48
+      ],
+      "court": [
+        12.08,
+        2.45,
+        14.58,
+        3.25
+      ],
+      "porch": [
+        11.98,
+        5.85,
+        14.25,
+        6.77
+      ]
+    },
+    "frontSuite": true
+  },
+  "rooms": [
+    {
+      "id": "living",
+      "name": "Living space",
+      "level": "ground",
+      "vertices": [
+        [
+          4.2375,
+          0.3
+        ],
+        [
+          11.53,
+          0.3
+        ],
+        [
+          11.53,
+          3.6
+        ],
+        [
+          9.25,
+          3.6
+        ],
+        [
+          9.25,
+          4.8
+        ],
+        [
+          6,
+          4.8
+        ],
+        [
+          6,
+          4.1
+        ],
+        [
+          4.2375,
+          4.1
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        10.74,
+        3.43
+      ],
+      "target": [
+        7.51,
+        1.68
+      ],
+      "outside": false,
+      "openToAbove": true,
+      "targetHeight": 2.25,
+      "rooflight": [
+        9.16,
+        1.29,
+        10.92,
+        2.32
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "level": "ground",
+      "vertices": [
+        [
+          0.3,
+          3.1
+        ],
+        [
+          4.2375,
+          3.1
+        ],
+        [
+          4.2375,
+          4.1
+        ],
+        [
+          6,
+          4.1
+        ],
+        [
+          6,
+          7.56
+        ],
+        [
+          4.54,
+          7.56
+        ],
+        [
+          4.54,
+          7.2
+        ],
+        [
+          0.3,
+          7.2
+        ]
+      ],
+      "floorMaterial": "tile",
+      "eye": [
+        5.65,
+        4.55
+      ],
+      "target": [
+        2.55,
+        6.8
+      ],
+      "outside": false,
+      "targetHeight": 1.32,
+      "lights": [
+        [
+          3.14,
+          5.18
+        ],
+        [
+          1.6,
+          6.3
+        ],
+        [
+          5.45,
+          5.7
+        ]
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Entrance hall",
+      "level": "ground",
+      "vertices": [
+        [
+          9.25,
+          3.6
+        ],
+        [
+          14.93,
+          3.6
+        ],
+        [
+          14.93,
+          3.2
+        ],
+        [
+          17.34,
+          3.2
+        ],
+        [
+          17.34,
+          4.8
+        ],
+        [
+          14.64,
+          4.8
+        ],
+        [
+          14.64,
+          5.2
+        ],
+        [
+          9.25,
+          5.2
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        13.42,
+        4
+      ],
+      "target": [
+        18.82,
+        4
+      ],
+      "outside": false,
+      "targetHeight": 1.36,
+      "clearWidth": 1.6
+    },
+    {
+      "id": "guest-wc",
+      "name": "Guest bathroom",
+      "level": "ground",
+      "vertices": [
+        [
+          14.93,
+          0.3
+        ],
+        [
+          17.34,
+          0.3
+        ],
+        [
+          17.34,
+          3.1
+        ],
+        [
+          14.93,
+          3.1
+        ]
+      ],
+      "floorMaterial": "marble",
+      "eye": [
+        15.54,
+        2.05
+      ],
+      "target": [
+        16.71,
+        0.74
+      ],
+      "targetHeight": 0.98,
+      "outside": false
+    },
+    {
+      "id": "unit-living",
+      "name": "Private sitting room",
+      "level": "ground",
+      "vertices": [
+        [
+          21.09,
+          4.8
+        ],
+        [
+          24.14,
+          4.8
+        ],
+        [
+          24.14,
+          8.4
+        ],
+        [
+          21.09,
+          8.4
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        23.49,
+        5.31
+      ],
+      "target": [
+        21.57,
+        6.76
+      ],
+      "outside": false,
+      "lights": [
+        [
+          22.69,
+          6.47
+        ]
+      ]
+    },
+    {
+      "id": "unit-bedroom",
+      "name": "Master bedroom",
+      "level": "ground",
+      "vertices": [
+        [
+          20.64,
+          0.3
+        ],
+        [
+          24.14,
+          0.3
+        ],
+        [
+          24.14,
+          4.8
+        ],
+        [
+          20.64,
+          4.8
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        21.5,
+        3.46
+      ],
+      "target": [
+        22.63,
+        0.6
+      ],
+      "outside": false,
+      "targetHeight": 1.35
+    },
+    {
+      "id": "unit-bath",
+      "name": "En suite",
+      "level": "ground",
+      "vertices": [
+        [
+          17.64,
+          0.3
+        ],
+        [
+          20.54,
+          0.3
+        ],
+        [
+          20.54,
+          2.7
+        ],
+        [
+          17.64,
+          2.7
+        ]
+      ],
+      "floorMaterial": "marble",
+      "eye": [
+        19.42,
+        1.84
+      ],
+      "target": [
+        18.12,
+        1.13
+      ],
+      "outside": false
+    },
+    {
+      "id": "deck",
+      "name": "Outdoor seating",
+      "level": "ground",
+      "vertices": [
+        [
+          0,
+          0.2
+        ],
+        [
+          3.949,
+          0.2
+        ],
+        [
+          3.949,
+          2.8
+        ],
+        [
+          0,
+          2.8
+        ]
+      ],
+      "floorMaterial": "deck",
+      "eye": [
+        3.42,
+        2.31
+      ],
+      "target": [
+        1,
+        1.4
+      ],
+      "outside": true
+    },
+    {
+      "id": "porch",
+      "name": "Entrance courtyard",
+      "level": "ground",
+      "vertices": [
+        [
+          9.55,
+          5.5
+        ],
+        [
+          14.64,
+          5.5
+        ],
+        [
+          14.64,
+          9.7
+        ],
+        [
+          9.55,
+          9.7
+        ]
+      ],
+      "floorMaterial": "deck",
+      "eye": [
+        11.08,
+        7.63
+      ],
+      "target": [
+        11.08,
+        2.1
+      ],
+      "outside": true,
+      "targetHeight": 1.12,
+      "focusHeight": 1.05
+    },
+    {
+      "id": "drive",
+      "name": "Driveway",
+      "level": "ground",
+      "vertices": [
+        [
+          24.44,
+          4.18
+        ],
+        [
+          29.98,
+          4.18
+        ],
+        [
+          29.56,
+          12.22
+        ],
+        [
+          23.55,
+          11.98
+        ],
+        [
+          23.55,
+          10.75
+        ],
+        [
+          14.64,
+          10.75
+        ],
+        [
+          14.64,
+          8.5
+        ],
+        [
+          17.34,
+          8.5
+        ],
+        [
+          17.34,
+          8.7
+        ],
+        [
+          24.44,
+          8.7
+        ],
+        [
+          24.44,
+          7.91
+        ],
+        [
+          28.94,
+          7.91
+        ],
+        [
+          28.94,
+          5.79
+        ],
+        [
+          24.44,
+          5.79
+        ]
+      ],
+      "floorMaterial": "paver",
+      "eye": [
+        29.76,
+        5.12
+      ],
+      "target": [
+        24.44,
+        4.98
+      ],
+      "outside": true
+    },
+    {
+      "id": "pool",
+      "name": "Pool",
+      "level": "ground",
+      "vertices": [
+        [
+          -13.6,
+          1.52
+        ],
+        [
+          -10.1,
+          1.52
+        ],
+        [
+          -10.1,
+          7.05
+        ],
+        [
+          -8.83,
+          7.05
+        ],
+        [
+          -8.83,
+          8.74
+        ],
+        [
+          -13.6,
+          8.74
+        ]
+      ],
+      "floorMaterial": "water",
+      "eye": [
+        -11.77,
+        8.18
+      ],
+      "target": [
+        -11.77,
+        2
+      ],
+      "outside": true
+    },
+    {
+      "id": "sun",
+      "name": "Pool deck",
+      "level": "ground",
+      "vertices": [
+        [
+          -8.0391,
+          1.2312
+        ],
+        [
+          -5.5396,
+          1.2312
+        ],
+        [
+          -5.5396,
+          8.518
+        ],
+        [
+          -8.0391,
+          8.518
+        ]
+      ],
+      "floorMaterial": "deck",
+      "eye": [
+        -7.1102,
+        2.2297
+      ],
+      "target": [
+        -7.0596,
+        7.1541
+      ],
+      "outside": true
+    },
+    {
+      "id": "landing",
+      "name": "Upper landing",
+      "level": "upper",
+      "vertices": [
+        [
+          2.45,
+          2.64
+        ],
+        [
+          4.19,
+          2.64
+        ],
+        [
+          11.53,
+          2.64
+        ],
+        [
+          11.53,
+          3.6
+        ],
+        [
+          11.83,
+          3.6
+        ],
+        [
+          11.83,
+          4.8
+        ],
+        [
+          9.35,
+          4.8
+        ],
+        [
+          9.35,
+          3.84
+        ],
+        [
+          2.45,
+          3.84
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        8.92,
+        3.43
+      ],
+      "target": [
+        7,
+        1.2
+      ],
+      "outside": false,
+      "targetHeight": -1.55,
+      "clearWidth": 1.2
+    },
+    {
+      "id": "bed1",
+      "name": "Child’s room · Coral",
+      "level": "upper",
+      "vertices": [
+        [
+          0.0167,
+          2.64
+        ],
+        [
+          2.35,
+          2.64
+        ],
+        [
+          2.35,
+          3.94
+        ],
+        [
+          3.47,
+          3.94
+        ],
+        [
+          3.47,
+          7.2
+        ],
+        [
+          0.3,
+          7.2
+        ],
+        [
+          0.3,
+          4.54
+        ],
+        [
+          0.0167,
+          4.54
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        2.74,
+        4.22
+      ],
+      "target": [
+        0.75,
+        6.1
+      ],
+      "outside": false
+    },
+    {
+      "id": "bed2",
+      "name": "Child’s room · Blue",
+      "level": "upper",
+      "vertices": [
+        [
+          3.57,
+          3.94
+        ],
+        [
+          9.25,
+          3.94
+        ],
+        [
+          9.25,
+          7.2
+        ],
+        [
+          3.57,
+          7.2
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        4.38,
+        4.33
+      ],
+      "target": [
+        6,
+        6.38
+      ],
+      "outside": false
+    },
+    {
+      "id": "balcony",
+      "name": "Balcony",
+      "level": "upper",
+      "vertices": [
+        [
+          -1.6667,
+          4.8168
+        ],
+        [
+          -0.2833,
+          4.8168
+        ],
+        [
+          -0.2833,
+          7.5
+        ],
+        [
+          -1.6667,
+          7.5
+        ]
+      ],
+      "floorMaterial": "deck",
+      "eye": [
+        -0.95,
+        6.64
+      ],
+      "target": [
+        -1,
+        5.2
+      ],
+      "outside": true
+    },
+    {
+      "id": "ground-stairs",
+      "name": "Stairwell",
+      "level": "ground",
+      "vertices": [
+        [
+          14.94,
+          4.8
+        ],
+        [
+          17.34,
+          4.8
+        ],
+        [
+          17.34,
+          8.2
+        ],
+        [
+          14.94,
+          8.2
+        ]
+      ],
+      "eye": [
+        16.74,
+        4.2
+      ],
+      "target": [
+        16.74,
+        7.6
+      ],
+      "floorMaterial": "stone",
+      "outside": false,
+      "targetHeight": 1.32
+    },
+    {
+      "id": "upper-stairs",
+      "name": "Stairwell",
+      "level": "upper",
+      "vertices": [
+        [
+          14.94,
+          4.8
+        ],
+        [
+          17.34,
+          4.8
+        ],
+        [
+          17.34,
+          8.2
+        ],
+        [
+          14.94,
+          8.2
+        ]
+      ],
+      "eye": [
+        15.54,
+        4.2
+      ],
+      "target": [
+        15.54,
+        7.6
+      ],
+      "floorMaterial": "stone",
+      "outside": false,
+      "targetHeight": 0.12
+    },
+    {
+      "id": "open-basement",
+      "name": "Open basement",
+      "level": "basement",
+      "vertices": [
+        [
+          0.3,
+          0.3
+        ],
+        [
+          15.13,
+          0.3
+        ],
+        [
+          15.13,
+          2.9
+        ],
+        [
+          17.6,
+          2.9
+        ],
+        [
+          17.6,
+          0.3
+        ],
+        [
+          24.14,
+          0.3
+        ],
+        [
+          24.14,
+          4.8
+        ],
+        [
+          20.29,
+          4.8
+        ],
+        [
+          20.29,
+          8.2
+        ],
+        [
+          18.34,
+          8.2
+        ],
+        [
+          18.34,
+          7
+        ],
+        [
+          16.14,
+          7
+        ],
+        [
+          16.14,
+          4.8
+        ],
+        [
+          14.94,
+          4.8
+        ],
+        [
+          14.94,
+          7.2
+        ],
+        [
+          0.3,
+          7.2
+        ]
+      ],
+      "eye": [
+        11.74,
+        4.23
+      ],
+      "target": [
+        6.5,
+        1.8
+      ],
+      "floorMaterial": "oak",
+      "outside": false,
+      "targetHeight": 0.95,
+      "lights": [
+        [
+          2,
+          1
+        ],
+        [
+          5.6,
+          2
+        ],
+        [
+          5.6,
+          5.6
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          8.8,
+          5.6
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          22,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "basement-stairs",
+      "name": "Stairwell",
+      "level": "basement",
+      "vertices": [
+        [
+          14.94,
+          4.8
+        ],
+        [
+          16.14,
+          4.8
+        ],
+        [
+          16.14,
+          7
+        ],
+        [
+          18.34,
+          7
+        ],
+        [
+          18.34,
+          8.2
+        ],
+        [
+          14.94,
+          8.2
+        ]
+      ],
+      "eye": [
+        19.45,
+        7.6
+      ],
+      "target": [
+        16.14,
+        7.6
+      ],
+      "floorMaterial": "stone",
+      "outside": false,
+      "targetHeight": 1.32
+    },
+    {
+      "id": "lounge",
+      "name": "Family lounge & library",
+      "level": "upper",
+      "vertices": [
+        [
+          11.83,
+          3.6
+        ],
+        [
+          14.93,
+          3.6
+        ],
+        [
+          14.93,
+          2.8
+        ],
+        [
+          20.3,
+          2.8
+        ],
+        [
+          20.3,
+          6.82
+        ],
+        [
+          17.34,
+          6.82
+        ],
+        [
+          17.34,
+          4.8
+        ],
+        [
+          11.83,
+          4.8
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        16.85,
+        3.95
+      ],
+      "target": [
+        18.41,
+        5.42
+      ],
+      "outside": false,
+      "lights": [
+        [
+          14.24,
+          4.2
+        ],
+        [
+          18.32,
+          4.73
+        ]
+      ]
+    },
+    {
+      "id": "bbq",
+      "name": "Outdoor kitchen",
+      "level": "ground",
+      "vertices": [
+        [
+          -5.25,
+          4.44
+        ],
+        [
+          -0.15,
+          4.44
+        ],
+        [
+          -0.15,
+          9.6
+        ],
+        [
+          -5.25,
+          9.6
+        ]
+      ],
+      "floorMaterial": "paver",
+      "eye": [
+        -1.13,
+        5.03
+      ],
+      "target": [
+        -3.73,
+        7.34
+      ],
+      "outside": true
+    },
+    {
+      "id": "court",
+      "name": "Tropical courtyard",
+      "level": "ground",
+      "vertices": [
+        [
+          11.83,
+          0.3
+        ],
+        [
+          14.83,
+          0.3
+        ],
+        [
+          14.83,
+          3.5
+        ],
+        [
+          11.83,
+          3.5
+        ]
+      ],
+      "eye": [
+        12.32,
+        3.05
+      ],
+      "target": [
+        13.52,
+        1.42
+      ],
+      "floorMaterial": "stone",
+      "outside": true,
+      "focusHeight": 2.2,
+      "targetHeight": 1.8
+    },
+    {
+      "id": "dining",
+      "name": "Dining for six",
+      "level": "ground",
+      "vertices": [
+        [
+          6,
+          4.8
+        ],
+        [
+          9.25,
+          4.8
+        ],
+        [
+          9.25,
+          7.56
+        ],
+        [
+          6,
+          7.56
+        ]
+      ],
+      "eye": [
+        8.77,
+        4.43
+      ],
+      "target": [
+        7.16,
+        6.13
+      ],
+      "floorMaterial": "oak",
+      "outside": false
+    },
+    {
+      "id": "shower",
+      "name": "Shower room",
+      "level": "upper",
+      "vertices": [
+        [
+          14.93,
+          0.3
+        ],
+        [
+          17.45,
+          0.3
+        ],
+        [
+          17.45,
+          2.7
+        ],
+        [
+          14.93,
+          2.7
+        ]
+      ],
+      "eye": [
+        16.28,
+        2.2
+      ],
+      "target": [
+        15.61,
+        0.89
+      ],
+      "floorMaterial": "marble",
+      "outside": false,
+      "rooflight": [
+        15.38,
+        0.67,
+        16.86,
+        1.56
+      ]
+    },
+    {
+      "id": "closet",
+      "name": "Walk-in closet",
+      "level": "upper",
+      "vertices": [
+        [
+          17.55,
+          0.3
+        ],
+        [
+          20.3,
+          0.3
+        ],
+        [
+          20.3,
+          2.7
+        ],
+        [
+          17.55,
+          2.7
+        ]
+      ],
+      "eye": [
+        19.1,
+        1.8
+      ],
+      "target": [
+        19.27,
+        0.69
+      ],
+      "floorMaterial": "oak",
+      "outside": false
+    },
+    {
+      "id": "master",
+      "name": "Primary bedroom",
+      "level": "upper",
+      "vertices": [
+        [
+          20.4,
+          2.8
+        ],
+        [
+          24.14,
+          2.8
+        ],
+        [
+          24.14,
+          6.82
+        ],
+        [
+          20.4,
+          6.82
+        ]
+      ],
+      "eye": [
+        21.12,
+        5.88
+      ],
+      "target": [
+        22.62,
+        3.68
+      ],
+      "floorMaterial": "oak",
+      "outside": false
+    },
+    {
+      "id": "guest-bath",
+      "name": "Primary en suite",
+      "level": "upper",
+      "vertices": [
+        [
+          20.4,
+          0.3
+        ],
+        [
+          24.14,
+          0.3
+        ],
+        [
+          24.14,
+          2.7
+        ],
+        [
+          20.4,
+          2.7
+        ]
+      ],
+      "eye": [
+        21.22,
+        2.24
+      ],
+      "target": [
+        22.95,
+        0.86
+      ],
+      "floorMaterial": "marble",
+      "outside": false,
+      "rooflight": [
+        21.3,
+        0.95,
+        23.13,
+        1.86
+      ],
+      "targetHeight": 1.04,
+      "lights": [
+        [
+          21.14,
+          1.24
+        ],
+        [
+          23.44,
+          1.38
+        ]
+      ]
+    },
+    {
+      "id": "mamad",
+      "name": "Mamad (proposed)",
+      "level": "basement",
+      "outside": false,
+      "vertices": [
+        [
+          20.54,
+          5.05
+        ],
+        [
+          24.14,
+          5.05
+        ],
+        [
+          24.14,
+          8.4
+        ],
+        [
+          20.54,
+          8.4
+        ]
+      ],
+      "floorMaterial": "tile",
+      "eye": [
+        21.23,
+        7.58
+      ],
+      "target": [
+        23.47,
+        5.7
+      ]
+    },
+    {
+      "id": "laundry",
+      "level": "basement",
+      "name": "Laundry",
+      "outside": false,
+      "vertices": [
+        [
+          15.13,
+          0.3
+        ],
+        [
+          17.5,
+          0.3
+        ],
+        [
+          17.5,
+          2.8
+        ],
+        [
+          15.13,
+          2.8
+        ]
+      ],
+      "floorMaterial": "tile",
+      "eye": [
+        15.76,
+        2.26
+      ],
+      "target": [
+        16.33,
+        0.56
+      ],
+      "targetHeight": 1.05
+    },
+    {
+      "id": "unit-patio",
+      "name": "Private terrace",
+      "level": "ground",
+      "outside": true,
+      "floorMaterial": "deck",
+      "vertices": [
+        [
+          24.44,
+          5.79
+        ],
+        [
+          28.94,
+          5.79
+        ],
+        [
+          28.94,
+          7.91
+        ],
+        [
+          24.44,
+          7.91
+        ]
+      ],
+      "eye": [
+        25.13,
+        6.63
+      ],
+      "target": [
+        28.39,
+        6.82
+      ]
+    },
+    {
+      "id": "unit-dressing",
+      "name": "Walk-in wardrobe",
+      "level": "ground",
+      "vertices": [
+        [
+          17.64,
+          4.8
+        ],
+        [
+          20.99,
+          4.8
+        ],
+        [
+          20.99,
+          8.4
+        ],
+        [
+          17.64,
+          8.4
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        19.29,
+        5.1
+      ],
+      "target": [
+        19.29,
+        8.32
+      ],
+      "outside": false,
+      "lights": [
+        [
+          19.32,
+          6.6
+        ]
+      ]
+    },
+    {
+      "id": "unit-foyer",
+      "name": "Suite entry",
+      "level": "ground",
+      "vertices": [
+        [
+          17.64,
+          2.8
+        ],
+        [
+          20.54,
+          2.8
+        ],
+        [
+          20.54,
+          3.5
+        ],
+        [
+          20.64,
+          3.5
+        ],
+        [
+          20.64,
+          4.8
+        ],
+        [
+          17.64,
+          4.8
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        18.76,
+        3.65
+      ],
+      "target": [
+        22,
+        3.65
+      ],
+      "outside": false,
+      "lights": [
+        [
+          19.1,
+          3.8
+        ]
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "W01",
+      "level": "ground",
+      "start": [
+        3.949,
+        0.15
+      ],
+      "end": [
+        24.44,
+        0.15
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior",
+      "partyWall": true
+    },
+    {
+      "id": "W02",
+      "level": "ground",
+      "start": [
+        4.09325,
+        0.3
+      ],
+      "end": [
+        4.09325,
+        2.8
+      ],
+      "thickness": 0.2885,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W03",
+      "level": "ground",
+      "start": [
+        0,
+        2.95
+      ],
+      "end": [
+        4.2375,
+        2.95
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W04",
+      "level": "ground",
+      "start": [
+        0.15,
+        3.1
+      ],
+      "end": [
+        0.15,
+        7.2
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W05",
+      "level": "ground",
+      "start": [
+        4.24,
+        7.71
+      ],
+      "end": [
+        9.55,
+        7.71
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W06",
+      "level": "ground",
+      "start": [
+        9.4,
+        5.5
+      ],
+      "end": [
+        9.4,
+        7.56
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W07",
+      "level": "ground",
+      "start": [
+        9.25,
+        5.35
+      ],
+      "end": [
+        14.64,
+        5.35
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W08",
+      "level": "ground",
+      "start": [
+        17.49,
+        4.8
+      ],
+      "end": [
+        17.49,
+        8.4
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W09",
+      "level": "ground",
+      "start": [
+        17.34,
+        8.55
+      ],
+      "end": [
+        24.44,
+        8.55
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W10",
+      "level": "ground",
+      "start": [
+        24.29,
+        0.3
+      ],
+      "end": [
+        24.29,
+        8.4
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W16",
+      "level": "ground",
+      "start": [
+        17.49,
+        3.2
+      ],
+      "end": [
+        17.49,
+        4.8
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W17",
+      "level": "ground",
+      "start": [
+        14.93,
+        3.15
+      ],
+      "end": [
+        17.64,
+        3.15
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W19",
+      "level": "ground",
+      "start": [
+        21.04,
+        4.8
+      ],
+      "end": [
+        21.04,
+        8.4
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W20",
+      "level": "ground",
+      "start": [
+        20.59,
+        0.3
+      ],
+      "end": [
+        20.59,
+        3.5
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W21",
+      "level": "upper",
+      "start": [
+        3.89,
+        0.15
+      ],
+      "end": [
+        24.44,
+        0.15
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior",
+      "partyWall": true
+    },
+    {
+      "id": "W22",
+      "level": "upper",
+      "start": [
+        4.04,
+        0.3
+      ],
+      "end": [
+        4.04,
+        2.54
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W23",
+      "level": "upper",
+      "start": [
+        9.4,
+        5.1
+      ],
+      "end": [
+        9.4,
+        7.2
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W24",
+      "level": "upper",
+      "start": [
+        -0.1333,
+        2.64
+      ],
+      "end": [
+        -0.1333,
+        4.54
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W25",
+      "level": "upper",
+      "start": [
+        0.00835,
+        4.8168
+      ],
+      "end": [
+        0.00835,
+        7.2
+      ],
+      "thickness": 0.5833,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W26",
+      "level": "upper",
+      "start": [
+        -0.2833,
+        7.35
+      ],
+      "end": [
+        6.84,
+        7.35
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W28",
+      "level": "upper",
+      "start": [
+        6.84,
+        7.35
+      ],
+      "end": [
+        9.55,
+        7.35
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W29",
+      "level": "upper",
+      "start": [
+        2.35,
+        3.89
+      ],
+      "end": [
+        9.35,
+        3.89
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W30",
+      "level": "upper",
+      "start": [
+        3.52,
+        3.94
+      ],
+      "end": [
+        3.52,
+        7.2
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W31",
+      "level": "upper",
+      "start": [
+        9.3,
+        3.94
+      ],
+      "end": [
+        9.3,
+        4.8
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W49",
+      "level": "upper",
+      "start": [
+        11.68,
+        0.3
+      ],
+      "end": [
+        11.68,
+        3.6
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "W50",
+      "level": "upper",
+      "start": [
+        24.29,
+        0.3
+      ],
+      "end": [
+        24.29,
+        6.82
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W51",
+      "level": "upper",
+      "start": [
+        17.34,
+        6.97
+      ],
+      "end": [
+        24.44,
+        6.97
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W52",
+      "level": "upper",
+      "start": [
+        17.49,
+        7.12
+      ],
+      "end": [
+        17.49,
+        8.2
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "W53",
+      "level": "upper",
+      "start": [
+        9.25,
+        4.95
+      ],
+      "end": [
+        14.94,
+        4.95
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "terrace-front",
+      "level": "upper",
+      "start": [
+        -0.2833,
+        2.59
+      ],
+      "end": [
+        4.19,
+        2.59
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "terrace-return",
+      "level": "upper",
+      "start": [
+        -0.2833,
+        4.6784
+      ],
+      "end": [
+        0.3,
+        4.6784
+      ],
+      "thickness": 0.2768,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "court-west",
+      "level": "ground",
+      "start": [
+        11.68,
+        0.3
+      ],
+      "end": [
+        11.68,
+        3.6
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "ground-glass",
+      "level": "ground",
+      "start": [
+        11.83,
+        3.55
+      ],
+      "end": [
+        14.93,
+        3.55
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "ground-return",
+      "level": "ground",
+      "start": [
+        14.88,
+        0.3
+      ],
+      "end": [
+        14.88,
+        3.5
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "upper-glass",
+      "level": "upper",
+      "start": [
+        11.83,
+        3.55
+      ],
+      "end": [
+        14.93,
+        3.55
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "upper-return",
+      "level": "upper",
+      "start": [
+        14.88,
+        0.3
+      ],
+      "end": [
+        14.88,
+        3.5
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "wardrobe-end",
+      "level": "ground",
+      "start": [
+        17.49,
+        0.3
+      ],
+      "end": [
+        17.49,
+        3.1
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "upper-core",
+      "level": "upper",
+      "start": [
+        14.93,
+        2.75
+      ],
+      "end": [
+        24.14,
+        2.75
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "linen-side",
+      "level": "upper",
+      "start": [
+        17.5,
+        0.3
+      ],
+      "end": [
+        17.5,
+        2.7
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "guest-store",
+      "level": "upper",
+      "start": [
+        20.35,
+        0.3
+      ],
+      "end": [
+        20.35,
+        2.7
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "guest-side",
+      "level": "upper",
+      "start": [
+        20.35,
+        2.8
+      ],
+      "end": [
+        20.35,
+        6.82
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "study-return",
+      "level": "upper",
+      "start": [
+        2.4,
+        2.64
+      ],
+      "end": [
+        2.4,
+        3.84
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "unit-bath-return",
+      "level": "ground",
+      "start": [
+        17.64,
+        2.75
+      ],
+      "end": [
+        20.54,
+        2.75
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "garden-side",
+      "level": "ground",
+      "start": [
+        0,
+        7.35
+      ],
+      "end": [
+        4.24,
+        7.35
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "kitchen-step",
+      "level": "ground",
+      "start": [
+        4.39,
+        7.2
+      ],
+      "end": [
+        4.39,
+        7.56
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "entry-side",
+      "level": "ground",
+      "start": [
+        14.79,
+        4.8
+      ],
+      "end": [
+        14.79,
+        8.2
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "stair-end",
+      "level": "ground",
+      "start": [
+        14.64,
+        8.35
+      ],
+      "end": [
+        17.34,
+        8.35
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "upper-entry-side",
+      "level": "upper",
+      "start": [
+        14.79,
+        5.1
+      ],
+      "end": [
+        14.79,
+        8.2
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "upper-stair-end",
+      "level": "upper",
+      "start": [
+        14.64,
+        8.35
+      ],
+      "end": [
+        17.64,
+        8.35
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "basement-end",
+      "level": "basement",
+      "start": [
+        14.64,
+        8.35
+      ],
+      "end": [
+        20.29,
+        8.35
+      ],
+      "thickness": 0.3,
+      "type": "exterior",
+      "height": 2.8
+    },
+    {
+      "id": "end-return",
+      "level": "basement",
+      "start": [
+        20.415,
+        8.2
+      ],
+      "end": [
+        20.415,
+        8.4
+      ],
+      "thickness": 0.25,
+      "type": "exterior",
+      "height": 2.8
+    },
+    {
+      "id": "W54",
+      "level": "basement",
+      "start": [
+        24.29,
+        0.3
+      ],
+      "end": [
+        24.29,
+        8.4
+      ],
+      "thickness": 0.3,
+      "type": "exterior",
+      "height": 2.8
+    },
+    {
+      "id": "W55",
+      "level": "basement",
+      "start": [
+        20.29,
+        8.55
+      ],
+      "end": [
+        24.44,
+        8.55
+      ],
+      "thickness": 0.3,
+      "type": "exterior",
+      "height": 2.8
+    },
+    {
+      "id": "mamad-back",
+      "level": "basement",
+      "start": [
+        20.29,
+        4.925
+      ],
+      "end": [
+        24.14,
+        4.925
+      ],
+      "thickness": 0.25,
+      "type": "interior",
+      "height": 2.8
+    },
+    {
+      "id": "mamad-entry",
+      "level": "basement",
+      "start": [
+        20.415,
+        5.05
+      ],
+      "end": [
+        20.415,
+        8.2
+      ],
+      "thickness": 0.25,
+      "type": "interior",
+      "height": 2.8
+    },
+    {
+      "id": "W36",
+      "level": "basement",
+      "start": [
+        0,
+        0.15
+      ],
+      "end": [
+        24.44,
+        0.15
+      ],
+      "thickness": 0.3,
+      "type": "exterior",
+      "height": 2.8
+    },
+    {
+      "id": "W37",
+      "level": "basement",
+      "start": [
+        0.15,
+        0.3
+      ],
+      "end": [
+        0.15,
+        7.2
+      ],
+      "thickness": 0.3,
+      "type": "exterior",
+      "height": 2.8
+    },
+    {
+      "id": "W41",
+      "level": "basement",
+      "start": [
+        0,
+        7.35
+      ],
+      "end": [
+        14.94,
+        7.35
+      ],
+      "thickness": 0.3,
+      "type": "exterior",
+      "height": 2.8
+    },
+    {
+      "id": "basement-step",
+      "level": "basement",
+      "start": [
+        14.79,
+        7.5
+      ],
+      "end": [
+        14.79,
+        8.2
+      ],
+      "thickness": 0.3,
+      "type": "exterior",
+      "height": 2.8
+    },
+    {
+      "id": "laundry-entry",
+      "level": "basement",
+      "start": [
+        15.13,
+        2.85
+      ],
+      "end": [
+        17.6,
+        2.85
+      ],
+      "thickness": 0.1,
+      "type": "interior",
+      "height": 2.8
+    },
+    {
+      "id": "laundry-back",
+      "level": "basement",
+      "start": [
+        17.55,
+        0.3
+      ],
+      "end": [
+        17.55,
+        2.8
+      ],
+      "thickness": 0.1,
+      "type": "interior",
+      "height": 2.8
+    }
+  ],
+  "openings": [
+    {
+      "id": "O01",
+      "wallId": "W02",
+      "type": "sliding",
+      "offset": 0.0847,
+      "width": 2.3,
+      "height": 2.4,
+      "sillHeight": 0,
+      "swingDirection": null,
+      "stackAt": "start"
+    },
+    {
+      "id": "O02",
+      "wallId": "W04",
+      "type": "door",
+      "offset": 0.98,
+      "width": 0.75,
+      "height": 2.35,
+      "sillHeight": 0,
+      "swingDirection": "start+",
+      "french": true
+    },
+    {
+      "id": "O03",
+      "wallId": "W05",
+      "type": "window",
+      "offset": 1.05,
+      "width": 1.22,
+      "height": 1.29,
+      "sillHeight": 0.96,
+      "swingDirection": null
+    },
+    {
+      "id": "O04",
+      "wallId": "W07",
+      "type": "door",
+      "offset": 1.11,
+      "width": 1.44,
+      "height": 2.58,
+      "sillHeight": 0,
+      "swingDirection": "start+",
+      "grand": true
+    },
+    {
+      "id": "O05",
+      "wallId": "W07",
+      "type": "window",
+      "offset": 2.61,
+      "width": 0.42,
+      "height": 2.5,
+      "sillHeight": 0.08,
+      "swingDirection": null
+    },
+    {
+      "id": "O06",
+      "wallId": "W07",
+      "type": "sliding",
+      "offset": 3.18,
+      "width": 2.06,
+      "height": 2.35,
+      "sillHeight": 0,
+      "swingDirection": null,
+      "stackAt": "end"
+    },
+    {
+      "id": "O07",
+      "wallId": "W09",
+      "type": "window",
+      "offset": 2,
+      "width": 1.52,
+      "height": 1.4,
+      "sillHeight": 0.9,
+      "swingDirection": null
+    },
+    {
+      "id": "suite-light",
+      "wallId": "W10",
+      "type": "window",
+      "offset": 4.22,
+      "width": 1.08,
+      "height": 1.52,
+      "sillHeight": 0.83,
+      "swingDirection": null
+    },
+    {
+      "id": "O13",
+      "wallId": "W20",
+      "type": "door",
+      "offset": 1.35,
+      "width": 0.9,
+      "height": 2.16,
+      "sillHeight": 0,
+      "swingDirection": "end+"
+    },
+    {
+      "id": "O14",
+      "wallId": "W22",
+      "type": "window",
+      "offset": 0.1,
+      "width": 2.04,
+      "height": 2.45,
+      "sillHeight": 0.12,
+      "swingDirection": null
+    },
+    {
+      "id": "O16",
+      "wallId": "W25",
+      "type": "sliding",
+      "offset": 0.22,
+      "width": 1.7859,
+      "height": 2.35,
+      "sillHeight": 0,
+      "swingDirection": null,
+      "stackAt": "start"
+    },
+    {
+      "id": "O17",
+      "wallId": "W26",
+      "type": "window",
+      "offset": 0.9393,
+      "width": 2.2037,
+      "height": 1.4,
+      "sillHeight": 0.85,
+      "swingDirection": null
+    },
+    {
+      "id": "O18",
+      "wallId": "W26",
+      "type": "window",
+      "offset": 4.4398,
+      "width": 2.1951,
+      "height": 1.4,
+      "sillHeight": 0.85,
+      "swingDirection": null
+    },
+    {
+      "id": "O19",
+      "wallId": "W29",
+      "type": "door",
+      "offset": 0.23850000000000016,
+      "width": 0.7459,
+      "height": 2.16,
+      "sillHeight": 0,
+      "swingDirection": "end+"
+    },
+    {
+      "id": "O20",
+      "wallId": "W29",
+      "type": "door",
+      "offset": 1.3373000000000004,
+      "width": 0.756,
+      "height": 2.16,
+      "sillHeight": 0,
+      "swingDirection": "start+"
+    },
+    {
+      "id": "O32",
+      "wallId": "W53",
+      "type": "window",
+      "offset": 0.42,
+      "width": 4.85,
+      "height": 1.6,
+      "sillHeight": 0.92,
+      "swingDirection": null
+    },
+    {
+      "id": "O33",
+      "wallId": "W28",
+      "type": "window",
+      "offset": 0.12,
+      "width": 1.13,
+      "height": 2.15,
+      "sillHeight": 0.32,
+      "swingDirection": null
+    },
+    {
+      "id": "O34",
+      "wallId": "W23",
+      "type": "window",
+      "offset": 0.26,
+      "width": 1.56,
+      "height": 0.65,
+      "sillHeight": 1.65,
+      "swingDirection": null
+    },
+    {
+      "id": "suite-window",
+      "wallId": "W10",
+      "type": "window",
+      "offset": 0.77,
+      "width": 2.24,
+      "height": 1.52,
+      "sillHeight": 0.83,
+      "swingDirection": null
+    },
+    {
+      "id": "terrace-slider",
+      "wallId": "terrace-front",
+      "type": "window",
+      "offset": 2.77,
+      "width": 1.66,
+      "height": 1.4300000000000002,
+      "sillHeight": 0.92,
+      "swingDirection": null
+    },
+    {
+      "id": "ground-court-view",
+      "wallId": "court-west",
+      "offset": 0.08,
+      "width": 3.04,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 0.08,
+      "height": 2.52
+    },
+    {
+      "id": "ground-court-glass",
+      "wallId": "ground-glass",
+      "offset": 0.07,
+      "width": 2.86,
+      "swingDirection": null,
+      "type": "sliding",
+      "sillHeight": 0,
+      "height": 2.55,
+      "stackAt": "end"
+    },
+    {
+      "id": "upper-court-view",
+      "wallId": "W49",
+      "offset": 0.08,
+      "width": 3.04,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 0.08,
+      "height": 2.52
+    },
+    {
+      "id": "upper-court-glass",
+      "wallId": "upper-glass",
+      "offset": 0.07,
+      "width": 2.86,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 0.06,
+      "height": 2.55
+    },
+    {
+      "id": "wc-door",
+      "wallId": "W17",
+      "offset": 0.13,
+      "width": 0.86,
+      "swingDirection": "start-",
+      "type": "door",
+      "sillHeight": 0,
+      "height": 2.16
+    },
+    {
+      "id": "closet-window",
+      "wallId": "W09",
+      "offset": 0.76,
+      "width": 1,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 1.15,
+      "height": 1.19
+    },
+    {
+      "id": "closet-light",
+      "wallId": "W09",
+      "offset": 5.47,
+      "width": 1.04,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 1.15,
+      "height": 1.19
+    },
+    {
+      "id": "shower-door",
+      "wallId": "upper-core",
+      "offset": 1.36,
+      "width": 0.86,
+      "swingDirection": "end-",
+      "type": "door",
+      "sillHeight": 0,
+      "height": 2.16
+    },
+    {
+      "id": "closet-door",
+      "wallId": "guest-store",
+      "offset": 1.17,
+      "width": 0.9,
+      "swingDirection": "end+",
+      "type": "door",
+      "sillHeight": 0,
+      "height": 2.16
+    },
+    {
+      "id": "guest-bath-door",
+      "wallId": "upper-core",
+      "offset": 5.7,
+      "width": 0.87,
+      "swingDirection": "start-",
+      "type": "door",
+      "sillHeight": 0,
+      "height": 2.16
+    },
+    {
+      "id": "guest-entry",
+      "wallId": "guest-side",
+      "offset": 0.15,
+      "width": 0.89,
+      "swingDirection": "start+",
+      "type": "door",
+      "sillHeight": 0,
+      "height": 2.16
+    },
+    {
+      "id": "guest-light",
+      "wallId": "W50",
+      "offset": 3,
+      "width": 2.83,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 0.65,
+      "height": 1.75
+    },
+    {
+      "id": "lounge-light",
+      "wallId": "W51",
+      "offset": 0.26,
+      "width": 2.38,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 0.56,
+      "height": 1.88
+    },
+    {
+      "id": "guest-front",
+      "wallId": "W51",
+      "offset": 3.4899999999999998,
+      "width": 2.88,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 0.56,
+      "height": 1.88
+    },
+    {
+      "id": "mamad-door",
+      "wallId": "mamad-entry",
+      "offset": 2.05,
+      "width": 1,
+      "height": 2.15,
+      "sillHeight": 0,
+      "type": "door",
+      "swingDirection": "end+"
+    },
+    {
+      "id": "study-window",
+      "wallId": "terrace-front",
+      "type": "window",
+      "offset": 0.57,
+      "width": 1.83,
+      "height": 1.45,
+      "sillHeight": 0.92,
+      "swingDirection": null
+    },
+    {
+      "id": "laundry-door",
+      "wallId": "laundry-entry",
+      "type": "door",
+      "offset": 0.26,
+      "width": 1,
+      "height": 2.16,
+      "sillHeight": 0,
+      "swingDirection": "end-"
+    },
+    {
+      "id": "unit-slider",
+      "wallId": "W10",
+      "type": "sliding",
+      "offset": 5.64,
+      "width": 2.04,
+      "height": 2.35,
+      "sillHeight": 0,
+      "stackAt": "end"
+    },
+    {
+      "id": "unit-link",
+      "wallId": "W16",
+      "offset": 0.35,
+      "width": 0.9,
+      "swingDirection": "end-",
+      "type": "door",
+      "sillHeight": 0,
+      "height": 2.16
+    },
+    {
+      "id": "kitchen-french-right",
+      "wallId": "W04",
+      "type": "door",
+      "offset": 1.73,
+      "width": 0.75,
+      "height": 2.35,
+      "sillHeight": 0,
+      "swingDirection": "end+",
+      "french": true
+    },
+    {
+      "id": "ground-stair-court",
+      "wallId": "entry-side",
+      "type": "window",
+      "offset": 0.89,
+      "width": 2.32,
+      "height": 2.32,
+      "sillHeight": 0.24,
+      "swingDirection": null
+    },
+    {
+      "id": "ground-stair-view",
+      "wallId": "stair-end",
+      "type": "window",
+      "offset": 0.5,
+      "width": 2,
+      "height": 2.32,
+      "sillHeight": 0.24,
+      "swingDirection": null
+    },
+    {
+      "id": "upper-stair-court",
+      "wallId": "upper-entry-side",
+      "type": "window",
+      "offset": 0.19,
+      "width": 2.72,
+      "height": 2.32,
+      "sillHeight": 0.24,
+      "swingDirection": null
+    },
+    {
+      "id": "upper-stair-view",
+      "wallId": "upper-stair-end",
+      "type": "window",
+      "offset": 0.5,
+      "width": 2,
+      "height": 2.32,
+      "sillHeight": 0.24,
+      "swingDirection": null
+    }
+  ],
+  "materials": {
+    "oak": {
+      "color": "#d6b58d",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "wood"
+    },
+    "ash": {
+      "color": "#e2d9c6",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "wood"
+    },
+    "walnut": {
+      "color": "#935f40",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "wood"
+    },
+    "tile": {
+      "color": "#d6d9d4",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "tile"
+    },
+    "paver": {
+      "color": "#bcbdb6",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "tile"
+    },
+    "deck": {
+      "color": "#b08561",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "deck"
+    },
+    "water": {
+      "color": "#56b5bf",
+      "roughness": 0.42,
+      "metalness": 0,
+      "texture": "water"
+    },
+    "stone": {
+      "color": "#c1b5a8",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "tile"
+    },
+    "wall": {
+      "color": "#f6f3e9",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": null
+    },
+    "sand": {
+      "color": "#e2cbb2",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": null
+    },
+    "sage": {
+      "color": "#a6b7a5",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": null
+    },
+    "cut": {
+      "color": "#374541",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": null
+    },
+    "metal": {
+      "color": "#495657",
+      "roughness": 0.42,
+      "metalness": 0.55,
+      "texture": "metal"
+    },
+    "white": {
+      "color": "#faf9f2",
+      "roughness": 0.42,
+      "metalness": 0,
+      "texture": null
+    },
+    "linen": {
+      "color": "#e6dfd0",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "fabric"
+    },
+    "green": {
+      "color": "#64867c",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "fabric"
+    },
+    "clay": {
+      "color": "#bc6948",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "fabric"
+    },
+    "blue": {
+      "color": "#7892a1",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "fabric"
+    },
+    "rug": {
+      "color": "#c4ad92",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "fabric"
+    },
+    "black": {
+      "color": "#202c33",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": null
+    },
+    "leaf": {
+      "color": "#427b55",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": null
+    },
+    "lawn": {
+      "color": "#98ad80",
+      "roughness": 0.82,
+      "metalness": 0,
+      "texture": "fabric"
+    },
+    "marble": {
+      "color": "#fffaf3",
+      "roughness": 0.44,
+      "texture": "marble"
+    }
+  }
+}

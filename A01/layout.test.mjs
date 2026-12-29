@@ -1,39 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {openTerraces} from './src/openTerraces.js';
 import {setbacks,lot} from './src/plot.js';
-import {courtOptions} from './src/courtOptions.js';
-import {rearCourt} from './src/rearCourt.js';
-import {patioStair} from './src/patioStair.js';
-import {stepped} from './src/stepped.js';
-import {wideUnit} from './src/wideUnit.js';
-import {drivewayUnit} from './src/drivewayUnit.js';
-import {compact} from './src/compact.js';
-import {courtyard} from './src/courtyard.js';
 import {footprint,placement,readLayout} from './src/tools/layout.js';
 
 for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S']){
-  const [data,items]=['structure','furniture'].map(k=>
-    JSON.parse(fs.readFileSync(new URL('./data/'+k+'.json',import.meta.url))));
-  if(design!=='A')courtyard(data,items);
-  if(['C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design))compact(data,items);
-  if(['D','E','F','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design)){
-    const indoor=structuredClone(data.rooms.filter(r=>!r.outside));
-    openTerraces(data,items);
-    assert.deepEqual(data.rooms.filter(r=>!r.outside),indoor);
-  }
-  if(['E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design))drivewayUnit(data,items);
-  if(['F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design))wideUnit(data,items,design==='G');
+  const load=(variant,name)=>JSON.parse(fs.readFileSync(new URL('../designs/olive-court-'+design.toLowerCase()+'/'+variant+'/'+name+'.json',import.meta.url)));
+  const data=load('default','structure'),items=load('default','furniture');
   if(['H','I','J','K','L','M','N','O','P','Q','R','S'].includes(design)){
-    const reduced=structuredClone(data),contents=structuredClone(items);
-    stepped(reduced,contents,true);
-    stepped(data,items);
-    if(design!=='H'){patioStair(data,items);patioStair(reduced,contents)}
+    const reduced=load('mamad','structure'),contents=load('mamad','furniture');
     if(['J','K','L','M','N','O','P','Q','R','S'].includes(design)){
-      rearCourt(data,items,design);rearCourt(reduced,contents,design);
-      if(['L','M','N','O','P','Q','R','S'].includes(design)){
-        courtOptions(data,items,design);courtOptions(reduced,contents,design);
-      }
       const room=id=>data.rooms.find(r=>r.id===id);
       assert.ok(!items.some(i=>i.id==='kitchen-cabinet-8'));
       assert.ok(items.some(i=>i.id==='window-cabinet-left'));

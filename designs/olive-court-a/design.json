@@ -1,0 +1,24 @@
+{
+  "id": "A",
+  "name": "Two Blocks",
+  "output": "Two-Blocks.html",
+  "directory": "olive-court-a",
+  "title": "Two Blocks · House study",
+  "brand": "Two Blocks",
+  "subtitle": "HOUSE STUDY   /   A.01",
+  "viewer": {
+    "modern": false,
+    "unit": false,
+    "textures": false,
+    "irradiance": null,
+    "details": false,
+    "areas": false,
+    "plot": false,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "Q",
+  "name": "M with hall terrace · 6.95 m patio",
+  "output": "Olive-Court-Q.html",
+  "directory": "olive-court-q",
+  "title": "Olive Court · Two Blocks Q.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   Q.01",
+  "viewer": {
+    "modern": true,
+    "unit": true,
+    "textures": true,
+    "irradiance": null,
+    "details": false,
+    "areas": true,
+    "plot": true,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default",
+    "suite",
+    "mamad",
+    "suite-mamad"
+  ]
+}

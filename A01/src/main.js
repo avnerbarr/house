@@ -1,3 +1,5 @@
+import closedAtlas from '../../assets/lighting/closed.json' with {type:'json'};
+import openAtlas from '../../assets/lighting/open.json' with {type:'json'};
 import {loadDesign} from './design.js';
 import {household} from './ui/household.js';
 import {plotView} from './plot.js';
@@ -33,8 +35,8 @@ async function start(){
   const enhanced=textured&&!unit;
   const embedded=document.querySelector('#house-data');
   const assets=embedded?JSON.parse(embedded.textContent).assets:null;
-  const asset=name=>assets?assets[name]:'./data/finishes/'+name;
-  const bake=enhanced?(config.viewer.irradiance==='open'?import('./irradianceD.js'):import('./irradiance.js')):null;
+  const asset=name=>assets?assets[name]:'../assets/textures/'+name;
+  const atlas=config.viewer.irradiance==='open'?openAtlas:closedAtlas;
   const details=enhanced&&config.viewer.details;
   const props=details?import('./builders/furnishings.js').then(m=>m.furnishings()):null;
   const photos=textured?loadFinishes(asset).catch(()=>null):null;
@@ -72,7 +74,7 @@ async function start(){
   if(config.viewer.household)household(models,items,M);
   phase('controls');
   if(enhanced)
-    sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight,(await bake).atlas);
+    sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight,atlas);
   function resize(){renderer.setSize(innerWidth,innerHeight);cameras.resize()}
   window.addEventListener('resize',resize);resize();
   phase('probesAndResize');

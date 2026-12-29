@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {maps,models} from './data/furnishings.js';
+import assets from '../assets/furnishings.json' with {type:'json'};
+const {maps,models}=assets;
 
 for(const parts of [models.dining,models.potted]){
   for(const [key,vertices,indices] of parts){

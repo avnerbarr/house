@@ -1,0 +1,27 @@
+{
+  "id": "N",
+  "name": "Long-wall stair · 4.50 m patio",
+  "output": "Olive-Court-N.html",
+  "directory": "olive-court-n",
+  "title": "Olive Court · Two Blocks N.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   N.01",
+  "viewer": {
+    "modern": true,
+    "unit": true,
+    "textures": true,
+    "irradiance": null,
+    "details": false,
+    "areas": true,
+    "plot": true,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default",
+    "suite",
+    "mamad",
+    "suite-mamad"
+  ]
+}

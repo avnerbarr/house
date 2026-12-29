@@ -3,10 +3,8 @@ from pathlib import Path
 import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
-DESIGNS = [
-    "Two-Blocks.html", "Olive-Court.html", "Olive-Court-C.html",
-    "Olive-Court-D.html", "Olive-Court-E.html", "Olive-Court-F.html", "Olive-Court-G.html", "Olive-Court-H.html",
-]
+import json
+DESIGNS = [d['output'] for d in json.loads((ROOT / 'designs/index.json').read_text())]
 
 
 def build(destination):
@@ -15,10 +13,10 @@ def build(destination):
     destination.mkdir(parents=True, exist_ok=True)
     for source in DESIGNS:
         html = (ROOT / source).read_text()
-        if html.count('id="design"') != 1 or 'data-file="Olive-Court-C.html"' not in html:
+        if html.count('id="design"') != 1 or 'id="house-data"' not in html:
             raise ValueError(f"Missing or invalid design selector in {source}")
         target = "index.html" if source == "Olive-Court-C.html" else source
-        html = html.replace('data-file="Olive-Court-C.html"', 'data-file="index.html"', 1)
+        html = html.replace('"output":"Olive-Court-C.html"', '"output":"index.html"')
         (destination / target).write_text(html)
 
 

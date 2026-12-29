@@ -1,0 +1,24 @@
+{
+  "id": "E",
+  "name": "Olive Court Front Unit",
+  "output": "Olive-Court-E.html",
+  "directory": "olive-court-e",
+  "title": "Olive Court · Two Blocks E.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   E.01",
+  "viewer": {
+    "modern": true,
+    "unit": true,
+    "textures": true,
+    "irradiance": null,
+    "details": false,
+    "areas": true,
+    "plot": false,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "D",
+  "name": "Olive Court Open",
+  "output": "Olive-Court-D.html",
+  "directory": "olive-court-d",
+  "title": "Olive Court · Two Blocks D.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   D.01",
+  "viewer": {
+    "modern": true,
+    "unit": false,
+    "textures": true,
+    "irradiance": "open",
+    "details": false,
+    "areas": true,
+    "plot": false,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default"
+  ]
+}

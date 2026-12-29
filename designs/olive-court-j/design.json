@@ -1,0 +1,27 @@
+{
+  "id": "J",
+  "name": "Olive Court Large Patio",
+  "output": "Olive-Court-J.html",
+  "directory": "olive-court-j",
+  "title": "Olive Court · Two Blocks J.01",
+  "brand": "Olive Court",
+  "subtitle": "TWO BLOCKS   /   J.01",
+  "viewer": {
+    "modern": true,
+    "unit": true,
+    "textures": true,
+    "irradiance": null,
+    "details": false,
+    "areas": true,
+    "plot": true,
+    "household": false,
+    "glassPyramid": false,
+    "exteriorDetails": false
+  },
+  "variants": [
+    "default",
+    "suite",
+    "mamad",
+    "suite-mamad"
+  ]
+}
