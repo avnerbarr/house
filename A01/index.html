@@ -19,41 +19,8 @@ document.head.append(imports);
 <div id="labels" hidden></div><output id="distance" hidden></output>
 <header><svg viewBox="0 0 42 40" width="42" height="40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 11 19 2l12 6-17 9zM2 11v17l12 7V17m0 18 9-5V13m0 17 6 3 11-6V12l-9-4m-8 7 6 3 11-6M29 18v15"/></svg><div>Two Blocks<small>HOUSE STUDY &nbsp; / &nbsp; A.01</small></div>
 <select id="design" aria-label="Switch house design" autocomplete="off">
-<option title="Two Blocks" value="A" data-file="Two-Blocks.html">Design A</option>
-<option title="Olive Court" value="B" data-file="Olive-Court.html">Design B</option>
-<option title="Olive Court Compact" value="C" data-file="Olive-Court-C.html">Design C</option>
-<option title="Olive Court Open" value="D" data-file="Olive-Court-D.html">Design D</option>
-<option title="Olive Court Front Unit" value="E" data-file="Olive-Court-E.html">Design E</option>
-<option title="Olive Court Wide Unit" value="F" data-file="Olive-Court-F.html">Design F</option>
-<option title="Olive Court Open Gallery" value="G" data-file="Olive-Court-G.html">Design G</option>
-<option title="Olive Court Stepped" value="H" data-file="Olive-Court-H.html">Design H</option>
-<option title="Olive Court Patio Stair" value="I" data-file="Olive-Court-I.html">Design I</option>
-<option title="Olive Court Large Patio" value="J" data-file="Olive-Court-J.html">Design J</option>
-<option title="Olive Court Large Living Room" value="K" data-file="Olive-Court-K.html">Design K</option>
-<option title="Bathroom-side stair · 4.50 m patio" value="L" data-file="Olive-Court-L.html">Design L</option>
-<option title="Bathroom-side stair · 6.95 m patio" value="M" data-file="Olive-Court-M.html">Design M</option>
-<option title="Long-wall stair · 4.50 m patio" value="N" data-file="Olive-Court-N.html">Design N</option>
-<option title="Long-wall stair · 6.95 m patio" value="O" data-file="Olive-Court-O.html">Design O</option>
-<option title="L with hall terrace · 4.50 m patio" value="P" data-file="Olive-Court-P.html">Design P</option>
-<option title="M with hall terrace · 6.95 m patio" value="Q" data-file="Olive-Court-Q.html">Design Q</option>
-<option title="Q with a recessed primary wing" value="R" data-file="Olive-Court-R.html">Design R</option>
-<option title="Wider bedrooms · 6.95 × 2.50 m patio" value="S" data-file="Olive-Court-S.html">Design S</option>
 </select>
-<script>
-const designPicker=document.getElementById('design');
-const standalone=document.body.dataset.option;
-const currentDesign=standalone||new URLSearchParams(location.search).get('option')||'A';
-designPicker.value=currentDesign;
-designPicker.onchange=()=>{
-  const target=standalone?designPicker.selectedOptions[0].dataset.file:'?option='+designPicker.value;
-  designPicker.value=currentDesign;
-  if(document.querySelector('#reset-layout:enabled')&&
-     !confirm('Switch designs? Unexported furniture changes will be lost. Cancel to export first.'))return;
-  const url=new URL(target,location.href);
-  if(new URLSearchParams(location.search).has('basic'))url.searchParams.set('basic','');
-  location.assign(url);
-};
-</script>
+
 </header>
 <nav class="panel">
 <button id="lighting" title="Toggle Daylight / Warm Evening">☀ Daylight</button>

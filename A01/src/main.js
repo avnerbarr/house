@@ -1,17 +1,9 @@
+import {loadDesign} from './design.js';
 import {household} from './ui/household.js';
 import {plotView} from './plot.js';
 import {indirect} from './indirect.js';
 import {planEditor} from './tools/planEditor.js';
 import {areaPanel} from './ui/areas.js';
-import {courtOptions} from './courtOptions.js';
-import {rearCourt} from './rearCourt.js';
-import {patioStair} from './patioStair.js';
-import {stepped,frontSuite} from './stepped.js';
-import {wideUnit} from './wideUnit.js';
-import {drivewayUnit} from './drivewayUnit.js';
-import {openTerraces} from './openTerraces.js';
-import {compact} from './compact.js';
-import {courtyard} from './courtyard.js';
 import {batchDetails,renderLoop} from './rendering.js?v=suite2';
 import * as T from 'three';
 import {lighting} from './lighting.js?v=suite2';
@@ -32,40 +24,18 @@ async function start(){
     startup[name]=Math.round((t-last)*10)/10;
     last=t;
   }
-  const [data,items]=await Promise.all(['structure','furniture'].map(async name=>{
-    const response=await fetch('./data/'+name+'.json?v=guest1');
-    if(!response.ok)throw Error(response.status+' '+name);
-    return response.json();
-  }));
-  const option=document.body.dataset.option??new URLSearchParams(location.search).get('option');
-  const unit=['E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(option);
-  const modern=option==='C'||option==='D'||unit;
-  if(option==='B'||modern){
-    courtyard(data,items);
-    if(modern){
-      compact(data,items);
-      if(['D','E','F','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(option))openTerraces(data,items);
-      if(unit)drivewayUnit(data,items);
-      if(['F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(option))wideUnit(data,items,option==='G');
-      if(['H','I','J','K','L','M','N','O','P','Q','R','S'].includes(option)){
-        stepped(data,items,new URLSearchParams(location.search).get('basement')==='mamad');
-        if(new URLSearchParams(location.search).get('suite')==='1')frontSuite(data,items);
-        if(option!=='H')patioStair(data,items);
-        if(['J','K','L','M','N','O','P','Q','R','S'].includes(option))rearCourt(data,items,option);
-        if(['L','M','N','O','P','Q','R','S'].includes(option))courtOptions(data,items,option);
-        plotView(data);
-      }
-      areaPanel(data);
-    }
-    document.title='Olive Court · Two Blocks '+option+'.01';
-    document.querySelector('header div').innerHTML='Olive Court<small>TWO BLOCKS &nbsp; / &nbsp; '+option+'.01</small>';
-  }
+  const {data,items,config}=await loadDesign();
+  const {modern,unit}=config.viewer;
+  if(config.viewer.plot)plotView(data);
+  if(config.viewer.areas)areaPanel(data);
   phase('model');
-  const textured=modern&&!new URLSearchParams(location.search).has('basic');
+  const textured=config.viewer.textures&&!new URLSearchParams(location.search).has('basic');
   const enhanced=textured&&!unit;
-  const asset=name=>'./data/finishes/'+name;
-  const bake=enhanced?(option==='D'?import('./irradianceD.js'):import('./irradiance.js')):null;
-  const details=enhanced&&option==='C';
+  const embedded=document.querySelector('#house-data');
+  const assets=embedded?JSON.parse(embedded.textContent).assets:null;
+  const asset=name=>assets?assets[name]:'./data/finishes/'+name;
+  const bake=enhanced?(config.viewer.irradiance==='open'?import('./irradianceD.js'):import('./irradiance.js')):null;
+  const details=enhanced&&config.viewer.details;
   const props=details?import('./builders/furnishings.js').then(m=>m.furnishings()):null;
   const photos=textured?loadFinishes(asset).catch(()=>null):null;
   const canvas=document.querySelector('canvas');
@@ -87,7 +57,7 @@ async function start(){
     model.furniture=furnitureBuilder(model.root,items.filter(i=>model.rooms.some(r=>r.id===i.roomId)),M);
   }
   phase('structureAndFurniture');
-  const arrange=siteBuilder(models,data.meta,M,option);
+  const arrange=siteBuilder(models,data.meta,M,config.viewer);
   phase('site');
   const sky=lighting(renderer,scene,models,data.meta,M,enhanced);
   phase('lighting');
@@ -95,12 +65,11 @@ async function start(){
   phase('batch');
   const cameras=cameraManager(canvas,scene,models,modern);
   const tools=measureAndDebug(scene,canvas,cameras,()=>Object.values(models).filter(m=>m.root.visible),data);
-  const layout=data.meta.frontSuite?option+'-suite':['B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S'].includes(option)?option:'A';
-  const layoutKey=layout+(data.meta.smallBasement?'-mamad':'');
+  const layoutKey=config.id+(data.meta.frontSuite?'-suite':'')+(data.meta.smallBasement?'-mamad':'');
   tools.editor=planEditor(canvas,cameras,models,data,items,layoutKey);
   library(models,items,M,layoutKey,cameras,tools);
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
-  if(option==='S')household(models,items,M);
+  if(config.viewer.household)household(models,items,M);
   phase('controls');
   if(enhanced)
     sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight,(await bake).atlas);

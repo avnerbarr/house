@@ -86,7 +86,7 @@ function glassPyramid(roof,[x,z,right,front],height,M){
   return frame;
 }
 
-export function siteBuilder(models,meta,M,option){
+export function siteBuilder(models,meta,M,features={}){
   const {ground,upper,basement}=models;
   const height=meta.defaultCeilingHeight+meta.slab;
   const landscape=group(ground.root,'landscape');
@@ -306,13 +306,13 @@ export function siteBuilder(models,meta,M,option){
       box(roof,M.metal,(x+u)/2+Math.sign(dz)*.012,height-.032,(z+v)/2-Math.sign(dx)*.012,
         Math.abs(dx)+.035,.056,Math.abs(dz)+.035);
     }
-    if(level==='upper'&&option==='S')upper.pyramid=glassPyramid(roof,meta.court,height,M);
+    if(level==='upper'&&features.glassPyramid)upper.pyramid=glassPyramid(roof,meta.court,height,M);
     if(level==='upper'&&meta.solarRows)photovoltaics(roof,meta,M,height);
     roofs.push(roof);
   }
   const accents=group(upper.root,'sunshades');
   const H=meta.defaultCeilingHeight;
-  if(option==='S')dressExterior(accents,M,H,height);
+  if(features.exteriorDetails)dressExterior(accents,M,H,height);
   const loggia=upper.rooms.find(r=>r.id==='loggia');
   const rightEdge=loggia?.vertices[1][0]??meta.roofs.upper[3][0];
   if(loggia){

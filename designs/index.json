@@ -1,0 +1,173 @@
+[
+  {
+    "id": "A",
+    "name": "Two Blocks",
+    "output": "Two-Blocks.html",
+    "directory": "olive-court-a",
+    "flags": [
+      "--original"
+    ]
+  },
+  {
+    "id": "B",
+    "name": "Olive Court",
+    "output": "Olive-Court.html",
+    "directory": "olive-court-b",
+    "flags": [
+      "--court"
+    ]
+  },
+  {
+    "id": "C",
+    "name": "Olive Court Compact",
+    "output": "Olive-Court-C.html",
+    "directory": "olive-court-c",
+    "flags": [
+      "--compact"
+    ]
+  },
+  {
+    "id": "D",
+    "name": "Olive Court Open",
+    "output": "Olive-Court-D.html",
+    "directory": "olive-court-d",
+    "flags": [
+      "--open"
+    ]
+  },
+  {
+    "id": "E",
+    "name": "Olive Court Front Unit",
+    "output": "Olive-Court-E.html",
+    "directory": "olive-court-e",
+    "flags": [
+      "--unit"
+    ]
+  },
+  {
+    "id": "F",
+    "name": "Olive Court Wide Unit",
+    "output": "Olive-Court-F.html",
+    "directory": "olive-court-f",
+    "flags": [
+      "--wide"
+    ]
+  },
+  {
+    "id": "G",
+    "name": "Olive Court Open Gallery",
+    "output": "Olive-Court-G.html",
+    "directory": "olive-court-g",
+    "flags": [
+      "--gallery"
+    ]
+  },
+  {
+    "id": "H",
+    "name": "Olive Court Stepped",
+    "output": "Olive-Court-H.html",
+    "directory": "olive-court-h",
+    "flags": [
+      "--stepped"
+    ]
+  },
+  {
+    "id": "I",
+    "name": "Olive Court Patio Stair",
+    "output": "Olive-Court-I.html",
+    "directory": "olive-court-i",
+    "flags": [
+      "--patio"
+    ]
+  },
+  {
+    "id": "J",
+    "name": "Olive Court Large Patio",
+    "output": "Olive-Court-J.html",
+    "directory": "olive-court-j",
+    "flags": [
+      "--large-court"
+    ]
+  },
+  {
+    "id": "K",
+    "name": "Olive Court Large Living Room",
+    "output": "Olive-Court-K.html",
+    "directory": "olive-court-k",
+    "flags": [
+      "--large-living"
+    ]
+  },
+  {
+    "id": "L",
+    "name": "Bathroom-side stair \u00b7 4.50 m patio",
+    "output": "Olive-Court-L.html",
+    "directory": "olive-court-l",
+    "flags": [
+      "--L"
+    ]
+  },
+  {
+    "id": "M",
+    "name": "Bathroom-side stair \u00b7 6.95 m patio",
+    "output": "Olive-Court-M.html",
+    "directory": "olive-court-m",
+    "flags": [
+      "--M"
+    ]
+  },
+  {
+    "id": "N",
+    "name": "Long-wall stair \u00b7 4.50 m patio",
+    "output": "Olive-Court-N.html",
+    "directory": "olive-court-n",
+    "flags": [
+      "--N"
+    ]
+  },
+  {
+    "id": "O",
+    "name": "Long-wall stair \u00b7 6.95 m patio",
+    "output": "Olive-Court-O.html",
+    "directory": "olive-court-o",
+    "flags": [
+      "--O"
+    ]
+  },
+  {
+    "id": "P",
+    "name": "L with hall terrace \u00b7 4.50 m patio",
+    "output": "Olive-Court-P.html",
+    "directory": "olive-court-p",
+    "flags": [
+      "--P"
+    ]
+  },
+  {
+    "id": "Q",
+    "name": "M with hall terrace \u00b7 6.95 m patio",
+    "output": "Olive-Court-Q.html",
+    "directory": "olive-court-q",
+    "flags": [
+      "--Q"
+    ]
+  },
+  {
+    "id": "R",
+    "name": "Q with a recessed primary wing",
+    "output": "Olive-Court-R.html",
+    "directory": "olive-court-r",
+    "flags": [
+      "--R"
+    ]
+  },
+  {
+    "id": "S",
+    "name": "Wider bedrooms \u00b7 6.95 \u00d7 2.50 m patio",
+    "output": "Olive-Court-S.html",
+    "directory": "olive-court-s",
+    "flags": [
+      "--S"
+    ]
+  }
+]
