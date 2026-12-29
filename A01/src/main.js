@@ -76,6 +76,7 @@ async function start(){
   library(models,items,M,layoutKey,cameras,tools);
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
   if(config.viewer.household)household(models,items,M);
+  if(new URLSearchParams(location.search).get('view')==='shadows')document.querySelector('#shadow-view')?.click();
   phase('controls');
   if(enhanced)
     sky.indirect=indirect(scene,models,M,data.meta.defaultCeilingHeight,atlas);

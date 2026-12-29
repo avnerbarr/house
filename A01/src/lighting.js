@@ -33,7 +33,7 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
   Object.assign(sun.shadow.camera,{left:-30,right:30,top:26,bottom:-26,near:.2,far:85});
   sun.shadow.mapSize.set(2048,2048);
   sun.shadow.normalBias=.015;sun.shadow.bias=-.0005;
-  if(enhanced){
+  if(enhanced||meta.solar){
     sun.shadow.radius=1.65;
     sun.shadow.normalBias=.023;
     if(!matchMedia('(pointer:coarse)').matches&&renderer.capabilities.maxTextureSize>=4096)
@@ -235,12 +235,15 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     const controls=solarControls(next=>{
       solarPosition=next;
       change(false,true);
+    },meta.solar,meta.neighbors,visible=>{
+      scene.getObjectByName('neighbor-houses').visible=visible;
+      renderer.shadowMap.needsUpdate=true;
     });
     solarPosition=controls.initial;
     sky.updateCompass=cam=>controls.update(cam,button.getAttribute('aria-pressed')==='true');
   }
   function illuminate(t){
-    const skylight=(1-t)*(!solarPosition?1:.36+.64*Math.sqrt(solarPosition.y));
+    const skylight=(1-t)*(!solarPosition?1:.36+.64*Math.sqrt(Math.max(0,solarPosition.y)));
     daylight.intensity=7*skylight;
     for(const {point,power} of fills)point.intensity=power*skylight;
     sky.material.uniforms.dusk.value=t;
@@ -251,7 +254,17 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     if(solarPosition){
       const {x,y,z}=solarPosition;
       direction.set(x,y,z).lerp(sunset,t).normalize();
-      sun.position.copy(sun.target.position).addScaledVector(direction,42);
+      sun.position.copy(sun.target.position).addScaledVector(direction,meta.solar?140:42);
+      sun.visible=y>0||t>0;
+      if(meta.solar?.shadowBounds){
+        // Fit all neighboring casters, including houses outside the property.
+        sun.updateMatrixWorld();sun.target.updateMatrixWorld();sun.shadow.updateMatrices(sun);
+        const {min,max}=meta.solar.shadowBounds;
+        const bounds=new T.Box3(new T.Vector3(...min),new T.Vector3(...max)).applyMatrix4(sun.shadow.camera.matrixWorldInverse);
+        Object.assign(sun.shadow.camera,{left:bounds.min.x-2,right:bounds.max.x+2,bottom:bounds.min.y-2,top:bounds.max.y+2,
+          near:Math.max(.1,-bounds.max.z-2),far:-bounds.min.z+2});
+        sun.shadow.camera.updateProjectionMatrix();
+      }
       const strength=T.MathUtils.smoothstep(y,0,.45);
       sun.intensity*=strength+(1-strength)*t;
       sun.color.lerp(lowSun,(1-strength)*(1-t));

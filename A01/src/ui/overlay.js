@@ -116,6 +116,9 @@ export function overlay(models,cameras,tools,arrange,items,ceiling){
   }
   level.onchange=changeLevel;
   modes.forEach(b=>b.onclick=()=>{site=false;spread=false;show(b.dataset.mode)});
+  window.addEventListener('shadowview',event=>{
+    spread=false;show('house');cameras.shadowView(event.detail);drawer(false);
+  });
   $('#settings').onclick=()=>drawer(panel.hidden);
   $('#site').onclick=()=>{
     if(cameras.mode==='person'){

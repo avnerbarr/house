@@ -73,8 +73,13 @@ canvas:focus{outline:none}
 #solar button{height:auto;flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
 #solar svg{width:43px;height:43px}
 #solar button[aria-expanded=true]{background:#fff;color:#224f45}
-#solar section{position:absolute;top:0;left:66px;width:min(238px,70vw);padding:8px 14px;font-size:13px}
+#solar section{position:absolute;top:0;left:66px;width:min(290px,70vw);padding:8px 14px;font-size:13px}
 #solar input{width:100%;margin:10px 0 2px;cursor:pointer}
+#solar input[type=checkbox]{width:auto;margin:0 0 0 8px}
+#solar input[type=date]{font:inherit;padding:5px;border:1px solid #224f4533;border-radius:5px;background:white;color:inherit}
+#solar #shadow-view{width:100%;margin:7px 0;background:#224f45;color:white}
+#solar ul{padding-left:16px;font-size:11px}
+#solar .solar-note{display:block;margin-top:9px;font-size:11px;line-height:1.4;color:#556963;font-weight:400;letter-spacing:normal;text-transform:none}
 #solar section span{float:right}
 #solar section div,#solar p{font-size:12px;color:#556963}
 #solar p{margin:10px 0 4px}

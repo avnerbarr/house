@@ -78,3 +78,13 @@ Migration checkpoints:
 Use `git show <commit>:<path>` to inspect an earlier file. Use `git revert <commit>` to undo a checkpoint while retaining history; revert dependent later commits first. The old layout transformation scripts are available in Git, not active sources.
 
 Design history and existing modelling assumptions remain in [A01/README.md](A01/README.md). Assets and attribution are documented in [A01/ASSETS.md](A01/ASSETS.md).
+
+## Design S neighboring houses and shadows
+
+Open `Olive-Court-S.html?view=shadows`, or open the compass and choose **Site shadow view**. This assembles the full house and neighboring volumes, rather than casting shadows from a floor cutaway. Choose a date and local time; Israel standard/daylight offset is determined for that date. Toggle **Neighbor houses** to compare their shading contribution.
+
+All four S variants store their neighbor bounding rectangles and heights in `structure.json → meta.neighbors`. The four current volumes are estimated two-storey envelopes, about 6.5–6.8 m high, not measured existing buildings. Their assumed sizes are shown in the solar panel. Update these data fields when surveyed footprints or roof levels are available.
+
+`meta.solar` stores location, default date/time, the north rotation derived from the existing survey axes, and the bounds of the shadow-casting scene. The renderer fits its sunlight shadow map around those bounds. Solar direction uses the [NOAA fractional-year approximation](https://gml.noaa.gov/grad/solcalc/solareqns.PDF). Location is approximate and survey grid north is used as the north approximation; this is a geometric shading study, not a certified daylight assessment. The initial view uses 21 December at 14:00 so winter shadows are easy to inspect.
+
+Run `node tools/shadows.test.mjs` for the neighbor shadow-volume and courtyard ray-occlusion checks. Existing C/D lighting bakes keep their original July reference sun.

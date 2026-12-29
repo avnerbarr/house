@@ -57,7 +57,7 @@ export function renderLoop(renderer,scene,cameras,tools,sky,compact,startup){
     if(event?.target!==renderer.domElement)renderer.shadowMap.needsUpdate=true;
   }
   // Doors, finish controls, levels, lighting and furniture can change the static scene.
-  for(const event of ['click','change','resize','pageshow'])window.addEventListener(event,invalidate);
+  for(const event of ['click','change','resize','pageshow','shadowview'])window.addEventListener(event,invalidate);
   document.addEventListener('input',event=>{if(event.target.closest('#solar')){invalidate(event);lastMotion=performance.now()}});
   window.addEventListener('layoutchange',event=>{
     dirty=true;

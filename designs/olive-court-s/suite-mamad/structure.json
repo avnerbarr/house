@@ -612,7 +612,85 @@
           ]
         ]
       }
-    ]
+    ],
+    "neighbors": [
+      {
+        "id": "neighbor-attached",
+        "name": "Attached house \u00b7 No. 28",
+        "bounds": [
+          4,
+          -8,
+          24.44,
+          0
+        ],
+        "height": 6.7,
+        "color": "#c7c2b7",
+        "estimated": true
+      },
+      {
+        "id": "neighbor-side",
+        "name": "Outer-side house",
+        "bounds": [
+          6.5,
+          15.9,
+          22.5,
+          24.9
+        ],
+        "height": 6.8,
+        "color": "#c0b8a8",
+        "estimated": true
+      },
+      {
+        "id": "neighbor-rear",
+        "name": "Rear house",
+        "bounds": [
+          -38,
+          0,
+          -24,
+          10
+        ],
+        "height": 6.5,
+        "color": "#b7beb5",
+        "estimated": true
+      },
+      {
+        "id": "neighbor-opposite",
+        "name": "Across the street",
+        "bounds": [
+          43,
+          -5,
+          57,
+          6
+        ],
+        "height": 6.8,
+        "color": "#c9c4ba",
+        "estimated": true
+      }
+    ],
+    "solar": {
+      "location": "Ramat HaSharon",
+      "latitude": 32.14,
+      "longitude": 34.84,
+      "timeZone": "Asia/Jerusalem",
+      "date": "2026-12-21",
+      "hour": 14,
+      "northAngle": 49.78945770518069,
+      "shadowBounds": {
+        "min": [
+          -42,
+          -1,
+          -16
+        ],
+        "max": [
+          60,
+          12,
+          29
+        ]
+      },
+      "orientationSource": "2008 survey points 1G\u20137G; plan axes as reconstructed in plot.js. Grid north used as the north approximation.",
+      "source": "https://archive.gis-net.co.il/ramathasharon/files/srika-rishuy/1000-1999/1527/20080460/20080460-T.PDF",
+      "note": "Solar direction uses date, Israel civil time and survey orientation. Neighbor footprints and heights are estimated massing, not measured existing buildings."
+    }
   },
   "rooms": [
     {

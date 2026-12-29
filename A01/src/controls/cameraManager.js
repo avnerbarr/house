@@ -182,6 +182,14 @@ export function cameraManager(canvas,scene,models,responsive){
     orbitCam.aspect=aspect;
     resize();controls.update();
   }
+  function shadowView(bounds){
+    if(!bounds)return;
+    const [left,,back]=bounds.min,[right,,front]=bounds.max;
+    orbit.target.set((left+right)/2,.4,(back+front)/2);
+    fitDistance=aspect=>Math.max((right-left)/aspect,front-back)*.62/Math.tan(orbitCam.fov*Math.PI/360);
+    orbitCam.position.copy(orbit.target).addScaledVector(new T.Vector3(.12,1,.4).normalize(),fitDistance(orbitCam.aspect));
+    orbit.update();
+  }
   function update(dt,intermediate=false){
     if(mode==='person')return resident.update(dt,keys,intermediate);
     if(mode!=='walk')return;
@@ -215,7 +223,7 @@ export function cameraManager(canvas,scene,models,responsive){
     resident.firstPerson(eye,eyeHeight,Math.hypot(x-previousX,z-previousZ),dt);
   }
   resize();
-  return {show,resize,update,walk,resident,
+  return {show,shadowView,resize,update,walk,resident,
     onLevelChange(fn){levelChanged=fn},
     get active(){return (mode==='person'&&(resident.walking||keys.size>0))||(mode==='walk'&&(keys.size>0||path.length>0))},
     go,hidePerson:resident.hide,get camera(){return camera},get mode(){return mode}};
