@@ -50,38 +50,30 @@
         ],
         [
           17.34,
-          7.12
+          8.385
         ],
         [
-          14.72,
-          7.12
+          9.25,
+          8.385
         ],
         [
-          14.72,
-          6.7
-        ],
-        [
-          11.72,
-          6.7
-        ],
-        [
-          11.72,
-          5.5
-        ],
-        [
-          10.15,
-          5.5
-        ],
-        [
-          10.15,
-          7.86
+          9.25,
+          8.069
         ],
         [
           4.24,
-          7.86
+          8.069
         ],
         [
           4.24,
+          7.783
+        ],
+        [
+          -0.2833,
+          7.783
+        ],
+        [
+          -0.2833,
           7.5
         ],
         [
@@ -111,32 +103,56 @@
           0
         ],
         [
-          21.82,
+          24.44,
           0
         ],
         [
-          21.82,
-          7.12
+          24.44,
+          8.7
         ],
         [
-          14.72,
-          7.12
+          17.34,
+          8.7
         ],
         [
-          14.72,
-          5.1
+          17.34,
+          8.385
         ],
         [
-          10.15,
-          5.1
+          9.25,
+          8.385
         ],
         [
-          10.15,
-          7.5
+          9.25,
+          8.069
+        ],
+        [
+          4.24,
+          8.069
+        ],
+        [
+          4.24,
+          7.783
+        ],
+        [
+          -0.2833,
+          7.783
         ],
         [
           -0.2833,
           7.5
+        ],
+        [
+          -1.6667,
+          7.5
+        ],
+        [
+          -1.6667,
+          4.8168
+        ],
+        [
+          -0.2833,
+          4.8168
         ],
         [
           -0.2833,
@@ -327,7 +343,7 @@
         2.52
       ]
     ],
-    "entryBedZ": 7.64,
+    "entryBedZ": 9.05,
     "openTerraces": true,
     "diningCenter": [
       7.16,
@@ -353,7 +369,7 @@
         0
       ]
     ],
-    "entryBedX": 13.57,
+    "entryBedX": 16.4,
     "smallBasement": true,
     "basementOptions": {
       "full": [
@@ -522,7 +538,7 @@
       },
       {
         "axis": "street",
-        "plane": 21.82,
+        "plane": 24.44,
         "level": "upper",
         "battens": [
           [
@@ -533,7 +549,7 @@
         "shades": [
           [
             0.06,
-            7.64,
+            8.64,
             2.7,
             0.52
           ]
@@ -541,7 +557,7 @@
       },
       {
         "axis": "side",
-        "plane": 7.12,
+        "plane": 8.7,
         "level": "upper",
         "battens": [
           [
@@ -551,8 +567,8 @@
         ],
         "shades": [
           [
-            14.72,
-            21.82,
+            17.34,
+            24.44,
             2.7,
             0.52
           ]
@@ -560,7 +576,7 @@
       },
       {
         "axis": "side",
-        "plane": 5.5,
+        "plane": 8.385,
         "level": "ground",
         "piers": [
           [
@@ -568,18 +584,11 @@
             0.7
           ]
         ],
-        "shades": [
-          [
-            9.55,
-            12.38,
-            2.7,
-            0.62
-          ]
-        ]
+        "shades": []
       },
       {
         "axis": "side",
-        "plane": 7.5,
+        "plane": 7.783,
         "level": "ground",
         "battens": [
           [
@@ -590,26 +599,15 @@
       },
       {
         "axis": "side",
-        "plane": 7.5,
+        "plane": 7.783,
         "level": "upper",
         "battens": [
           [
             2.96,
             4.06
-          ],
-          [
-            7.81,
-            10.06
           ]
         ],
-        "shades": [
-          [
-            -0.28,
-            10.15,
-            2.7,
-            0.41
-          ]
-        ]
+        "shades": []
       }
     ],
     "neighbors": [
@@ -669,7 +667,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6258,
         "clippedToSharedBoundary": false,
         "baseElevation": 3.8087,
@@ -779,7 +777,7 @@
         "color": "#c7c2b7",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6415,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.6187,
@@ -865,7 +863,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6246,
         "clippedToSharedBoundary": false,
         "baseElevation": 2.1875,
@@ -983,7 +981,7 @@
         "color": "#c7c2b7",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6378,
         "clippedToSharedBoundary": false,
         "baseElevation": 1.9445,
@@ -1101,7 +1099,7 @@
         "color": "#b7beb5",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6264,
         "clippedToSharedBoundary": false,
         "baseElevation": 2.9323,
@@ -1243,7 +1241,7 @@
         "color": "#c9c4ba",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6327,
         "clippedToSharedBoundary": false,
         "baseElevation": -1.6613,
@@ -1345,7 +1343,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6238,
         "clippedToSharedBoundary": false,
         "baseElevation": -0.0879,
@@ -1439,7 +1437,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6324,
         "clippedToSharedBoundary": false,
         "baseElevation": -3.1016,
@@ -1537,7 +1535,7 @@
         "color": "#b7beb5",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6241,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.3232,
@@ -1599,7 +1597,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6247,
         "clippedToSharedBoundary": false,
         "baseElevation": -0.1541,
@@ -1701,7 +1699,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6239,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.5291,
@@ -1747,7 +1745,7 @@
         "color": "#b7beb5",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6325,
         "clippedToSharedBoundary": false,
         "baseElevation": -2.1192,
@@ -1817,7 +1815,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6242,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.9787,
@@ -1927,7 +1925,7 @@
         "color": "#c9c4ba",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6328,
         "clippedToSharedBoundary": false,
         "baseElevation": -0.6778,
@@ -2021,7 +2019,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6245,
         "clippedToSharedBoundary": false,
         "baseElevation": 1.9904,
@@ -2075,7 +2073,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6334,
         "clippedToSharedBoundary": false,
         "baseElevation": -1.9319,
@@ -2117,7 +2115,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6326,
         "clippedToSharedBoundary": true,
         "baseElevation": 0.3617,
@@ -2219,7 +2217,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6251,
         "clippedToSharedBoundary": false,
         "baseElevation": 2.2619,
@@ -2285,7 +2283,7 @@
         "color": "#b7beb5",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6243,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.5973,
@@ -2379,7 +2377,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6337,
         "clippedToSharedBoundary": false,
         "baseElevation": -1.0545,
@@ -2406,7 +2404,7 @@
           83.3744
         ]
       },
-      "orientationSource": "2008 survey points 1G–7G; plan axes as reconstructed in plot.js. Grid north used as the north approximation.",
+      "orientationSource": "2008 survey points 1G\u20137G; plan axes as reconstructed in plot.js. Grid north used as the north approximation.",
       "source": "https://archive.gis-net.co.il/ramathasharon/files/srika-rishuy/1000-1999/1527/20080460/20080460-T.PDF",
       "note": "Municipal building polygons and recorded floors; heights estimated as 3.1 m per floor plus 0.6 m for the roof. Internal shared boundary is inferred.",
       "viewBounds": {
@@ -2515,19 +2513,19 @@
         ],
         [
           6,
-          7.56
+          7.769000000000001
         ],
         [
           4.54,
-          7.56
+          7.769000000000001
         ],
         [
           4.54,
-          7.2
+          7.4830000000000005
         ],
         [
           0.3,
-          7.2
+          7.4830000000000005
         ]
       ],
       "floorMaterial": "oak",
@@ -2562,7 +2560,7 @@
       "level": "ground",
       "vertices": [
         [
-          7.579999999999999,
+          7.58,
           2.9
         ],
         [
@@ -2587,18 +2585,26 @@
         ],
         [
           17.34,
-          5.2
+          8.084999999999999
+        ],
+        [
+          9.55,
+          8.084999999999999
+        ],
+        [
+          9.55,
+          7.769000000000001
         ],
         [
           9.25,
-          5.2
+          7.769000000000001
         ],
         [
           9.25,
           4.8
         ],
         [
-          7.579999999999999,
+          7.58,
           4.8
         ]
       ],
@@ -2665,7 +2671,7 @@
     },
     {
       "id": "unit-living",
-      "name": "Unit · Living & kitchen",
+      "name": "Unit \u00b7 Living & kitchen",
       "level": "ground",
       "vertices": [
         [
@@ -2716,7 +2722,7 @@
     },
     {
       "id": "unit-bedroom",
-      "name": "Unit · Bedroom",
+      "name": "Unit \u00b7 Bedroom",
       "level": "ground",
       "vertices": [
         [
@@ -2750,7 +2756,7 @@
     },
     {
       "id": "unit-bath",
-      "name": "Unit · Bath & laundry",
+      "name": "Unit \u00b7 Bath & laundry",
       "level": "ground",
       "vertices": [
         [
@@ -2821,11 +2827,11 @@
       "vertices": [
         [
           9.55,
-          5.5
+          8.385
         ],
         [
           17.34,
-          5.5
+          8.385
         ],
         [
           17.34,
@@ -3039,7 +3045,7 @@
     },
     {
       "id": "bed1",
-      "name": "Child’s room · Coral",
+      "name": "Child\u2019s room \u00b7 Coral",
       "level": "upper",
       "vertices": [
         [
@@ -3060,11 +3066,11 @@
         ],
         [
           3.5,
-          7.2
+          7.4830000000000005
         ],
         [
           0.3,
-          7.2
+          7.4830000000000005
         ],
         [
           0.3,
@@ -3088,7 +3094,7 @@
     },
     {
       "id": "bed2",
-      "name": "Child’s room · Blue",
+      "name": "Child\u2019s room \u00b7 Blue",
       "level": "upper",
       "vertices": [
         [
@@ -3101,11 +3107,19 @@
         ],
         [
           7.85,
-          7.2
+          7.769000000000001
+        ],
+        [
+          4.54,
+          7.769000000000001
+        ],
+        [
+          4.54,
+          7.4830000000000005
         ],
         [
           3.6,
-          7.2
+          7.4830000000000005
         ]
       ],
       "floorMaterial": "oak",
@@ -3337,14 +3351,38 @@
         ],
         [
           17.68,
-          6.82
+          8.4
         ],
         [
-          15.02,
-          6.82
+          17.64,
+          8.4
         ],
         [
-          15.02,
+          17.64,
+          8.084999999999999
+        ],
+        [
+          9.55,
+          8.084999999999999
+        ],
+        [
+          9.55,
+          7.769000000000001
+        ],
+        [
+          10.15,
+          7.769000000000001
+        ],
+        [
+          10.15,
+          5.1
+        ],
+        [
+          9.85,
+          5.1
+        ],
+        [
+          9.85,
           4.8
         ],
         [
@@ -3464,11 +3502,11 @@
         ],
         [
           9.25,
-          7.56
+          7.769000000000001
         ],
         [
           6,
-          7.56
+          7.769000000000001
         ]
       ],
       "eye": [
@@ -3505,11 +3543,11 @@
         ],
         [
           9.85,
-          7.2
+          7.769000000000001
         ],
         [
           7.95,
-          7.2
+          7.769000000000001
         ]
       ],
       "eye": [
@@ -3572,16 +3610,16 @@
           2.8
         ],
         [
-          21.52,
+          24.14,
           2.8
         ],
         [
-          21.52,
-          6.82
+          24.14,
+          8.4
         ],
         [
           17.779999999999998,
-          6.82
+          8.4
         ]
       ],
       "eye": [
@@ -3605,11 +3643,11 @@
           0.3
         ],
         [
-          21.52,
+          24.14,
           0.3
         ],
         [
-          21.52,
+          24.14,
           2.7
         ],
         [
@@ -3680,7 +3718,7 @@
     },
     {
       "id": "unit-patio",
-      "name": "Unit · Garden patio",
+      "name": "Unit \u00b7 Garden patio",
       "level": "ground",
       "outside": true,
       "floorMaterial": "deck",
@@ -3710,72 +3748,6 @@
         28.39,
         6.82
       ]
-    },
-    {
-      "id": "hall-terrace",
-      "name": "Hall terrace",
-      "level": "upper",
-      "vertices": [
-        [
-          11.719999999999999,
-          5.1
-        ],
-        [
-          14.719999999999999,
-          5.1
-        ],
-        [
-          14.719999999999999,
-          6.7
-        ],
-        [
-          11.719999999999999,
-          6.7
-        ]
-      ],
-      "floorMaterial": "deck",
-      "eye": [
-        12.96,
-        5.85
-      ],
-      "target": [
-        11.379999999999999,
-        9
-      ],
-      "outside": true
-    },
-    {
-      "id": "primary-terrace",
-      "name": "Primary terrace",
-      "level": "upper",
-      "vertices": [
-        [
-          21.82,
-          0
-        ],
-        [
-          24.44,
-          0
-        ],
-        [
-          24.44,
-          8.7
-        ],
-        [
-          21.82,
-          8.7
-        ]
-      ],
-      "floorMaterial": "deck",
-      "eye": [
-        22.8,
-        5.68
-      ],
-      "target": [
-        23.25,
-        2.3
-      ],
-      "outside": true
     }
   ],
   "walls": [
@@ -3819,7 +3791,7 @@
       ],
       "end": [
         0.15,
-        7.2
+        7.4830000000000005
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -3835,11 +3807,11 @@
       "level": "ground",
       "start": [
         4.24,
-        7.71
+        7.9190000000000005
       ],
       "end": [
-        9.55,
-        7.71
+        9.25,
+        7.9190000000000005
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -3850,11 +3822,11 @@
       "level": "ground",
       "start": [
         9.4,
-        5.5
+        7.769000000000001
       ],
       "end": [
         9.4,
-        7.56
+        8.084999999999999
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -3865,11 +3837,11 @@
       "level": "ground",
       "start": [
         9.25,
-        5.35
+        8.235
       ],
       "end": [
         17.34,
-        5.35
+        8.235
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -3884,11 +3856,11 @@
       ],
       "end": [
         17.49,
-        8.4
+        8.084999999999999
       ],
       "thickness": 0.3,
       "height": 2.8,
-      "type": "exterior"
+      "type": "interior"
     },
     {
       "id": "W09",
@@ -3988,7 +3960,7 @@
         0.15
       ],
       "end": [
-        21.82,
+        24.44,
         0.15
       ],
       "thickness": 0.3,
@@ -4020,11 +3992,11 @@
       ],
       "end": [
         10,
-        7.2
+        7.769000000000001
       ],
       "thickness": 0.3,
       "height": 2.8,
-      "type": "exterior"
+      "type": "interior"
     },
     {
       "id": "W24",
@@ -4050,7 +4022,7 @@
       ],
       "end": [
         0.00835,
-        7.2
+        7.4830000000000005
       ],
       "thickness": 0.5833,
       "height": 2.8,
@@ -4061,11 +4033,11 @@
       "level": "upper",
       "start": [
         -0.2833,
-        7.35
+        7.633
       ],
       "end": [
-        6.84,
-        7.35
+        4.24,
+        7.633
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -4075,12 +4047,12 @@
       "id": "W28",
       "level": "upper",
       "start": [
-        6.84,
-        7.35
+        4.24,
+        7.9190000000000005
       ],
       "end": [
-        10.15,
-        7.35
+        9.25,
+        7.9190000000000005
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -4110,7 +4082,7 @@
       ],
       "end": [
         3.55,
-        7.2
+        7.4830000000000005
       ],
       "thickness": 0.1,
       "height": 2.8,
@@ -4135,12 +4107,12 @@
       "id": "W50",
       "level": "upper",
       "start": [
-        21.669999999999998,
+        24.29,
         0.3
       ],
       "end": [
-        21.669999999999998,
-        6.82
+        24.29,
+        8.4
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -4150,12 +4122,12 @@
       "id": "W51",
       "level": "upper",
       "start": [
-        14.719999999999999,
-        6.97
+        17.34,
+        8.55
       ],
       "end": [
-        21.82,
-        6.97
+        24.44,
+        8.55
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -4165,12 +4137,12 @@
       "id": "W52",
       "level": "upper",
       "start": [
-        14.869999999999997,
-        5.1
+        17.49,
+        8.084999999999999
       ],
       "end": [
-        14.869999999999997,
-        6.82
+        17.49,
+        8.4
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -4180,12 +4152,12 @@
       "id": "W53",
       "level": "upper",
       "start": [
-        9.85,
-        4.95
+        9.25,
+        8.235
       ],
       "end": [
-        15.02,
-        4.95
+        17.34,
+        8.235
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -4319,7 +4291,7 @@
         2.75
       ],
       "end": [
-        21.52,
+        24.14,
         2.75
       ],
       "thickness": 0.1,
@@ -4335,7 +4307,7 @@
       ],
       "end": [
         7.9,
-        7.2
+        7.769000000000001
       ],
       "thickness": 0.1,
       "height": 2.8,
@@ -4365,7 +4337,7 @@
       ],
       "end": [
         17.73,
-        6.82
+        8.4
       ],
       "thickness": 0.1,
       "height": 2.8,
@@ -4406,11 +4378,11 @@
       "level": "ground",
       "start": [
         0,
-        7.35
+        7.633
       ],
       "end": [
         4.24,
-        7.35
+        7.633
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -4421,11 +4393,11 @@
       "level": "ground",
       "start": [
         4.39,
-        7.2
+        7.4830000000000005
       ],
       "end": [
         4.39,
-        7.56
+        7.769000000000001
       ],
       "thickness": 0.3,
       "height": 2.8,
@@ -4610,6 +4582,66 @@
       "thickness": 0.1,
       "height": 2.8,
       "type": "interior"
+    },
+    {
+      "id": "front-wing-return",
+      "level": "ground",
+      "start": [
+        17.49,
+        8.084999999999999
+      ],
+      "end": [
+        17.49,
+        8.4
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "upper-kitchen-step",
+      "level": "upper",
+      "start": [
+        4.39,
+        7.4830000000000005
+      ],
+      "end": [
+        4.39,
+        7.769000000000001
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "upper-entry-return",
+      "level": "upper",
+      "start": [
+        9.4,
+        7.769000000000001
+      ],
+      "end": [
+        9.4,
+        8.084999999999999
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "exterior"
+    },
+    {
+      "id": "shower-back",
+      "level": "upper",
+      "start": [
+        9.55,
+        7.919
+      ],
+      "end": [
+        10.15,
+        7.919
+      ],
+      "thickness": 0.3,
+      "height": 2.8,
+      "type": "interior"
     }
   ],
   "openings": [
@@ -4731,9 +4763,9 @@
     },
     {
       "id": "O18",
-      "wallId": "W26",
+      "wallId": "W28",
       "type": "window",
-      "offset": 4.4398,
+      "offset": 0.55,
       "width": 2.1951,
       "height": 1.4,
       "sillHeight": 0.85,
@@ -4760,31 +4792,11 @@
       "swingDirection": "start+"
     },
     {
-      "id": "O32",
-      "wallId": "W53",
-      "type": "window",
-      "offset": 0.12,
-      "width": 1.62,
-      "height": 1.6,
-      "sillHeight": 0.92,
-      "swingDirection": null
-    },
-    {
-      "id": "O33",
+      "id": "O34",
       "wallId": "W28",
       "type": "window",
-      "offset": 0.12,
-      "width": 0.74,
-      "height": 2.15,
-      "sillHeight": 0.32,
-      "swingDirection": null
-    },
-    {
-      "id": "O34",
-      "wallId": "W23",
-      "type": "window",
-      "offset": 0.26,
-      "width": 1.56,
+      "offset": 4,
+      "width": 1,
       "height": 0.65,
       "sillHeight": 1.65,
       "swingDirection": null
@@ -4935,15 +4947,15 @@
       "offset": 3,
       "width": 2.83,
       "swingDirection": null,
-      "type": "sliding",
-      "sillHeight": 0,
-      "height": 2.4,
+      "type": "window",
+      "sillHeight": 0.6,
+      "height": 1.8,
       "stackAt": "start"
     },
     {
       "id": "lounge-light",
-      "wallId": "W51",
-      "offset": 0.26,
+      "wallId": "W53",
+      "offset": 5.65,
       "width": 2.38,
       "swingDirection": null,
       "type": "window",
@@ -4953,7 +4965,7 @@
     {
       "id": "guest-front",
       "wallId": "W51",
-      "offset": 3.4899999999999998,
+      "offset": 2.24,
       "width": 2.88,
       "swingDirection": null,
       "type": "window",
@@ -5013,11 +5025,11 @@
     {
       "id": "landing-light",
       "wallId": "W53",
-      "type": "sliding",
+      "type": "window",
       "offset": 2.54,
       "width": 2.1,
-      "height": 2.35,
-      "sillHeight": 0,
+      "height": 1.79,
+      "sillHeight": 0.56,
       "swingDirection": null,
       "stackAt": "end"
     },
@@ -5044,6 +5056,16 @@
       "height": 2.57,
       "foldAway": false,
       "stackAt": "start"
+    },
+    {
+      "id": "ensuite-front-light",
+      "wallId": "W50",
+      "type": "window",
+      "offset": 0.65,
+      "width": 1.5,
+      "height": 0.75,
+      "sillHeight": 1.65,
+      "swingDirection": null
     }
   ],
   "materials": {

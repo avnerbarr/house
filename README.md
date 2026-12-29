@@ -106,3 +106,9 @@ node tools/build.cjs --all
 ```
 
 The importer validates the building match count, spatial spread, footprint overlap, scale and residual before replacing design data. It preserves the input hash and match records. Geometry tests check registration, clipping, mesh indices and exclusion of the house pad. This is neighborhood context; the acquisition date is unknown and the terrain is too coarse for foundation or drainage design.
+
+## Design S expanded floor plates
+
+All four S variants share an expanded upper perimeter over the ground floor, retaining the double-height living opening, courtyard and stairs. The former hall and primary terraces are indoor space. Kitchen/dining/entrance-side facade widths step through 7.783, 8.069 and 8.385 m, chosen against the sloping modeled side boundary to keep approximately 3 m clearance. The front wing stays 8.7 m wide. Indoor areas are 160.96 m² ground and 149.12 m² upper, including stairs. These are model quantities, not approved planning areas; decorative projections are excluded from the setback calculation.
+
+Rollback checkpoint before the footprint expansion: `1b4f573` (aligned terrain and roads). The expansion changes design data and its checks; shared viewer JavaScript stays unchanged.

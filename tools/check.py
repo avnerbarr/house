@@ -157,7 +157,7 @@ for room in rooms.values():
 if open_decks:
     assert not {'loggia','loft'}.intersection(rooms)
     assert all(o['type']=='window' and o['sillHeight']>=.9 for o in data['openings'] if o['id'] in ('O32','terrace-slider'))
-    for point in [(2,-1 if rear else 2),(12.5 if stepped else 14,7.75 if long_wall else 7),(12.5,8.5)]:
+    for point in [(2,-1 if rear else 2),(12.5,8.5)]+([] if rear=='S' else [(12.5 if stepped else 14,7.75 if long_wall else 7)]):
         assert not inside(slab,*point)
     for point in [(2,4.2 if stepped else 4),(13,5),(-1,7)]:
         assert inside(slab,*point)
@@ -199,14 +199,14 @@ if patio:
             assert any(o['id']==level+'-stair-light' for o in data['openings'])
     if rear in ('R','S'):
         upper=data['meta']['roofs']['upper']
-        assert math.isclose(max(x for x,z in slab)-max(x for x,z in upper),2.62)
+        assert math.isclose(max(x for x,z in slab)-max(x for x,z in upper),0 if rear=='S' else 2.62)
         for r in rooms.values():
             if r['level']!='upper': continue
             for x,z in r['vertices']:
                 for dx,dz in [(.005,.005),(-.005,.005),(.005,-.005),(-.005,-.005)]:
                     if inside(r['vertices'],x+dx,z+dz):
                         assert inside(slab,x+dx,z+dz),r['id']
-                        assert inside(upper,x+dx,z+dz)!=r['outside'],r['id']
+                        assert (inside(upper,x+dx,z+dz) or r['outside']) if rear=='S' else inside(upper,x+dx,z+dz)!=r['outside'],r['id']
         for x,z,n in data['meta']['solarRows']:
             for i in range(n):
                 for dx,dz in [(-.58,-.91),(.58,-.91),(-.58,.91),(.58,.91)]:
@@ -230,7 +230,11 @@ if patio:
             if rooms[i['roomId']]['level']==level:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
-    if rear in ('P','Q','R','S'):
+    if rear=='S':
+        assert not {'hall-terrace','primary-terrace'}.intersection(rooms)
+        assert inside(upper,13,7.5) and inside(upper,23,8)
+        assert inside(rooms['hall']['vertices'],13,7.5)
+    elif rear in ('P','Q','R'):
         tx=13 if rear in ('R','S') else 16
         assert inside(slab,tx,6) and not inside(slab,tx,6.71)
         assert inside(rooms['hall-terrace']['vertices'],tx,6)
@@ -238,7 +242,7 @@ if patio:
         assert not inside(slab,11 if rear in ('R','S') else 13,6)
     else:
         assert all(not inside(p,16,8 if long_wall else 6) for p in data['meta']['roofs'].values())
-    assert inside(rooms['porch']['vertices'],16,8 if long_wall else 6)
+    assert inside(rooms['porch']['vertices'],16,9 if rear=='S' else 8 if long_wall else 6)
     sys.exit(0)
 if stepped:
     assert 'entryVoid' not in data['meta'] and 'entry' not in rooms
