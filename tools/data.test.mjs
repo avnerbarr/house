@@ -19,6 +19,17 @@ for(const entry of catalog){
     const {data,items}=payload.variants[variant];
     assert.deepEqual(data,JSON.parse(read(base+variant+'/structure.json')));
     assert.deepEqual(items,JSON.parse(read(base+variant+'/furniture.json')));
+    if(config.viewer.engine==='walkthrough'){
+      const groups=new Set(data.groups.map(g=>g.id));
+      assert.equal(new Set(data.parts.map(p=>p.id)).size,data.parts.length);
+      assert.equal(data.groups.find(g=>g.id==='Upper').position[1],data.meta.H);
+      assert.ok(data.parts.some(p=>p.position.some(v=>v!==0)),'Architectural transforms were lost');
+      for(const part of data.parts)assert.ok(groups.has(part.group),part.id+' has no group');
+      for(const batch of items)assert.ok(groups.has(batch.group));
+      for(const [name,x,d,level] of data.meta.stops)
+        assert.ok(!data.meta.obstacles[level].some(([a,b,c,e])=>x>a-.16&&x<c+.16&&d>b-.16&&d<e+.16),'Blocked viewpoint: '+name);
+      continue;
+    }
     const ids=[...data.rooms,...data.walls,...data.openings,...items].map(r=>r.id);
     assert.equal(new Set(ids).size,ids.length,entry.id+'/'+variant+' duplicate IDs');
     const roomIds=new Set(data.rooms.map(r=>r.id)),wallIds=new Set(data.walls.map(w=>w.id));

@@ -26,15 +26,19 @@ async function start(){
     startup[name]=Math.round((t-last)*10)/10;
     last=t;
   }
-  const {data,items,config}=await loadDesign();
+  const loaded=await loadDesign();
+  if(loaded.redirect){location.replace('../'+loaded.redirect+location.search);return}
+  const {data,items,config,assets}=loaded;
+  if(config.viewer.engine==='walkthrough'){
+    const {startWalkthrough}=await import('./walkthrough.js');
+    startWalkthrough(data,items,config);return;
+  }
   const {modern,unit}=config.viewer;
   if(config.viewer.plot)plotView(data);
   if(config.viewer.areas)areaPanel(data);
   phase('model');
   const textured=config.viewer.textures&&!new URLSearchParams(location.search).has('basic');
   const enhanced=textured&&!unit;
-  const embedded=document.querySelector('#house-data');
-  const assets=embedded?JSON.parse(embedded.textContent).assets:null;
   const asset=name=>assets?assets[name]:'../assets/textures/'+name;
   const atlas=config.viewer.irradiance==='open'?openAtlas:closedAtlas;
   const details=enhanced&&config.viewer.details;

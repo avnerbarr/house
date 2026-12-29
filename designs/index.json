@@ -169,5 +169,13 @@
     "flags": [
       "--S"
     ]
+  },
+  {
+    "id": "HaNeviim",
+    "name": "30 HaNeviim",
+    "label": "30 HaNeviim",
+    "output": "HaNeviim-30.html",
+    "directory": "ha-neviim-30",
+    "flags": []
   }
 ]

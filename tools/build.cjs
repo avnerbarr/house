@@ -14,9 +14,10 @@ for(const entry of entries){
  const dir=path.join(root,'designs',entry.directory),config=json(path.join(dir,'design.json')),variants={};
  for(const key of config.variants)variants[key]={data:json(path.join(dir,key,'structure.json')),items:json(path.join(dir,key,'furniture.json'))};
  const payload=JSON.stringify({catalog,config,variants,assets}).replaceAll('<','\\u003c');
- const html=read(path.join(app,'index.html')).replace('<body>',`<body data-option="${entry.id}">`)
+ const template=config.viewer.template==='walkthrough'?'templates/walkthrough.html':'index.html';
+ const html=read(path.join(app,template)).replace('<body>',`<body data-option="${entry.id}">`)
   .replace(/<link rel="stylesheet".*\n<script id="libraries">[\s\S]*?<\/script>/,()=>'<style>'+read(path.join(app,'styles.css'))+'</style>')
-  .replace(/<script type="module".*/,()=>'<script id="house-data" type="application/json">'+payload+'</script>\n<script>'+js.replaceAll('</script','<\\/script')+'</script>');
+  .replace(/<script type="module"[^>]*><\/script>/,()=>'<script id="house-data" type="application/json">'+payload+'</script>\n<script>'+js.replaceAll('</script','<\\/script')+'</script>');
  fs.writeFileSync(path.join(root,entry.output),html);
  console.log('Built '+entry.output);
 }

@@ -11,14 +11,15 @@ export async function loadDesign(){
     if(!response.ok)throw Error('Could not load '+path+' ('+response.status+')');
     return response.json();
   };
-  let catalog,config,variants;
-  if(embedded)({catalog,config,variants}=JSON.parse(embedded.textContent));
+  let catalog,config,variants,assets;
+  if(embedded)({catalog,config,variants,assets}=JSON.parse(embedded.textContent));
   else{
     catalog=await json('../designs/index.json');
     const entry=catalog.find(d=>d.id===(params.get('option')||'A'));
     if(!entry)throw Error('Unknown house design');
     const base='../designs/'+entry.directory+'/';
     config=await json(base+'design.json');
+    if(config.viewer.template==='walkthrough')return {redirect:config.output};
     const key=variantKey(params,config.variants);
     const [data,items]=await Promise.all(['structure','furniture'].map(n=>json(base+key+'/'+n+'.json')));
     variants={[key]:{data,items}};
@@ -27,12 +28,13 @@ export async function loadDesign(){
   const {data,items}=variants[key];
   document.body.dataset.option=config.id;
   document.title=config.title;
+  if(config.viewer.engine==='walkthrough')return {data,items,config,assets};
   const heading=document.querySelector('header div');
   heading.textContent=config.brand;
   const subtitle=document.createElement('small');subtitle.textContent=config.subtitle;heading.append(subtitle);
   const picker=document.querySelector('#design');
   picker.replaceChildren(...catalog.map(d=>{
-    const option=new Option('Design '+d.id,d.id);option.title=d.name;option.dataset.file=d.output;return option;
+    const option=new Option(d.label??'Design '+d.id,d.id);option.title=d.name;option.dataset.file=d.output;return option;
   }));
   picker.value=config.id;
   picker.onchange=()=>{
@@ -43,5 +45,5 @@ export async function loadDesign(){
     if(params.has('basic'))url.searchParams.set('basic','');
     location.assign(url);
   };
-  return {data,items,config};
+  return {data,items,config,assets};
 }

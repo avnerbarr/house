@@ -13,7 +13,7 @@ def build(destination):
     destination.mkdir(parents=True, exist_ok=True)
     for source in DESIGNS:
         html = (ROOT / source).read_text()
-        if html.count('id="design"') != 1 or 'id="house-data"' not in html:
+        if 'id="house-data"' not in html:
             raise ValueError(f"Missing or invalid design selector in {source}")
         target = "index.html" if source == "Olive-Court-C.html" else source
         html = html.replace('"output":"Olive-Court-C.html"', '"output":"index.html"')

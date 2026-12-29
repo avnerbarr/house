@@ -21,6 +21,16 @@ if variant not in config['variants']:
     raise ValueError('Unsupported variant: '+variant)
 data = json.loads((base / variant / 'structure.json').read_text())
 items = json.loads((base / variant / 'furniture.json').read_text())
+if config['viewer'].get('engine') == 'walkthrough':
+    groups = {g['id'] for g in data['groups']}
+    assert len({p['id'] for p in data['parts']}) == len(data['parts'])
+    assert all(p['group'] in groups for p in data['parts'])
+    assert all(b['group'] in groups for b in items)
+    assert next(g for g in data['groups'] if g['id'] == 'Upper')['position'][1] == data['meta']['H']
+    for name,x,d,level,*_ in data['meta']['stops']:
+        assert not any(x > a-.16 and x < c+.16 and d > b-.16 and d < e+.16 for a,b,c,e in data['meta']['obstacles'][level]), name
+    print(f"Checked {len(data['parts'])} architectural parts and {len(data['meta']['stops'])} room viewpoints.")
+    sys.exit(0)
 suite='--suite' in sys.argv
 small='--mamad' in sys.argv
 rear='J' if '--large-court' in sys.argv else 'K' if '--large-living' in sys.argv else None
