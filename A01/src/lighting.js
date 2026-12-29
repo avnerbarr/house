@@ -254,7 +254,9 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     if(solarPosition){
       const {x,y,z}=solarPosition;
       direction.set(x,y,z).lerp(sunset,t).normalize();
-      sun.position.copy(sun.target.position).addScaledVector(direction,meta.solar?140:42);
+      const shadowBounds=meta.solar?.shadowBounds;
+      const distance=shadowBounds?Math.hypot(...shadowBounds.max.map((v,i)=>v-shadowBounds.min[i]))+10:42;
+      sun.position.copy(sun.target.position).addScaledVector(direction,distance);
       sun.visible=y>0||t>0;
       if(meta.solar?.shadowBounds){
         // Fit all neighboring casters, including houses outside the property.

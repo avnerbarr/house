@@ -48,7 +48,7 @@ export function solarControls(setTime,settings={},neighbors=[],setNeighbors=()=>
       <p></p>
       <button id="shadow-view">Site shadow view</button>
       <label id="neighbor-toggle" hidden>Neighbor houses<input type="checkbox" checked></label>
-      <details id="neighbor-sizes" hidden><summary>Neighbor sizes · estimated</summary><ul></ul></details>
+      <details id="neighbor-sizes" hidden><summary>Neighbor sizes & sources</summary><ul></ul></details>
       <small class="solar-note"></small>
     </section>`;
   document.body.append(panel);
@@ -63,13 +63,17 @@ export function solarControls(setTime,settings={},neighbors=[],setNeighbors=()=>
     panel.querySelector('input[type=checkbox]').onchange=e=>setNeighbors(e.target.checked);
     for(const spec of neighbors){
       const [left,back,right,front]=spec.bounds,li=document.createElement('li');
-      li.textContent=spec.name+': '+(right-left).toFixed(1)+' × '+(front-back).toFixed(1)+' × '+spec.height.toFixed(1)+' m high';
+      li.textContent=spec.name+': '+(right-left).toFixed(1)+' × '+(front-back).toFixed(1)+' m outline, '+spec.height.toFixed(1)+' m estimated height'+(spec.floors?' ('+spec.floors+' '+(spec.floors===1?'floor':'floors')+' recorded)':'');
       panel.querySelector('ul').append(li);
     }
   }
+  if(settings.neighborSource){
+    const link=document.createElement('a');link.href=settings.neighborSource;link.target='_blank';link.rel='noopener';
+    link.textContent=settings.neighborSourceName;panel.querySelector('#neighbor-sizes').append(link);
+  }
   panel.querySelector('#shadow-view').onclick=()=>{
     setTime(read());
-    window.dispatchEvent(new CustomEvent('shadowview',{detail:settings.shadowBounds}));
+    window.dispatchEvent(new CustomEvent('shadowview',{detail:settings.viewBounds??settings.shadowBounds}));
   };
   function expand(show){
     section.hidden=!show;

@@ -127,7 +127,12 @@ export function siteBuilder(models,meta,M,features={}){
       const [left,back,right,front]=spec.bounds;
       const finish=new T.MeshStandardMaterial({color:spec.color,roughness:.95});
       const house=group(houses,spec.id);
-      box(house,finish,(left+right)/2,spec.height/2,(back+front)/2,right-left,spec.height,front-back);
+      if(spec.footprint){
+        const outline=new T.Shape(spec.footprint.map(([x,z])=>new T.Vector2(x,-z)));
+        const geometry=new T.ExtrudeGeometry(outline,{depth:spec.height,bevelEnabled:false});
+        geometry.rotateX(-Math.PI/2);
+        mesh(house,geometry,finish,0,0,0);
+      }else box(house,finish,(left+right)/2,spec.height/2,(back+front)/2,right-left,spec.height,front-back);
     }
   }else for(const [x,z,w,h,finish] of [[14,-4,20,5.75,M.sand],[-6,-7,12,4.9,M.wall],[-22,5,10,5.6,M.stone]]){
     // Keep the rear lawns outside the plot. Their undersides sit below
