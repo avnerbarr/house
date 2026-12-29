@@ -66,12 +66,13 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       const run=items.find(i=>i.id==='window-cabinet-left');
       assert.ok(run.style.upper && kitchen.overhead.bottom<kitchen.height);
       assert.ok(!items.some(i=>i.id==='window-cabinet-right'));
-      assert.equal(run.dimensions[0].toFixed(2),'3.12');
+      assert.equal(run.dimensions[0].toFixed(2),'3.62');
       assert.equal(items.find(i=>i.id==='kitchen-island-11').style.material,run.style.material);
       assert.equal(run.position[2],(kitchen.start[1]+kitchen.end[1])/2);
-      assert.ok(!data.rooms.some(r=>['hall-terrace','primary-terrace'].includes(r.id)));
-      assert.equal(data.openings.find(o=>o.id==='guest-light').type,'window');
-      assert.deepEqual(data.meta.roofs.upper,data.meta.roofs.ground);
+      assert.ok(!data.rooms.some(r=>r.id==='hall-terrace'));
+      assert.ok(data.rooms.find(r=>r.id==='primary-terrace').outside);
+      assert.equal(data.openings.find(o=>o.id==='guest-light').type,'sliding');
+      assert.equal(Math.max(...data.meta.roofs.upper.map(p=>p[0])),21.82);
       assert.ok(data.rooms.find(r=>r.id==='living').openToAbove);
       const points=id=>data.rooms.find(r=>r.id===id).vertices;
       const side=data.walls.find(w=>w.id==='court-west'),glass=data.walls.find(w=>w.id==='ground-glass');
@@ -86,8 +87,20 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.equal(blue[1][0]-blue[0][0],4.25);
       assert.equal((blue[2][1]-blue[1][1]).toFixed(3),'3.569');
       assert.equal((blue[0][1]-.1-(data.meta.court[3]+.1)).toFixed(2),'1.20');
-      assert.deepEqual(areas(data).report.slice(0,3).map(([,n])=>n.toFixed(2)),['310.08','160.96','149.12']);
+      assert.deepEqual(areas(data).report.slice(0,3).map(([,n])=>n.toFixed(2)),['248.39','142.11','106.28']);
       assert.equal(data.openings.find(o=>o.id==='shower-door').wallId,'shower-front');
+      for(const variant of ['default','suite','mamad','suite-mamad']){
+        const plan=load(variant,'structure');
+        assert.ok(areas(plan).report[0][1]<250);
+        const study=plan.rooms.find(r=>r.id==='guest-bath');
+        assert.ok(study.name.includes('future bedroom 4'));
+        assert.ok(roomSize(study).area>=11);
+        assert.ok(study.vertices.every(([x,z])=>x>=16.8&&x<=21.52&&z>=.3&&z<=2.7));
+        const entry=plan.openings.find(o=>o.id==='guest-bath-door');
+        const wall=plan.walls.find(w=>w.id===entry.wallId);
+        assert.ok(wall.start[0]+entry.offset>=16.8&&wall.start[0]+entry.offset+entry.width<=17.68);
+        assert.equal(plan.openings.find(o=>o.id==='ensuite-front-light').sillHeight,.9);
+      }
     }
     if(design==='R'){
       const [above,ground,upper]=areas(data).report;
@@ -112,10 +125,10 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
         continue;
       }
       assert.ok(depths.includes(design!=='H'?'0.30-3.60':'4.80-8.20'));
-      if(level==='ground'&&design==='S')assert.ok(depths.includes('8.38-9.70'));
+      if(level==='ground'&&design==='S')assert.ok(depths.includes('5.49-9.70'));
       if(level==='ground'&&design!=='S')assert.ok(depths.includes('5.50-9.70')&&depths.includes(['K','L','P'].includes(design)?'3.40-5.20':'3.60-5.20'));
     }
-    assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59',design==='S'?'3.00':'3.20','15.68']);
+    assert.deepEqual(setbacks(data).map(x=>x.actual.toFixed(2)),['5.59',design==='S'?'2.50':'3.20','15.68']);
     for(const r of data.rooms)for(const [x,z] of r.vertices){
       for(let i=0;i<lot.length;i++){
         const [a,b]=lot[i],[u,v]=lot[(i+1)%lot.length];

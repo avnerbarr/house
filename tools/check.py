@@ -199,7 +199,7 @@ if patio:
             assert any(o['id']==level+'-stair-light' for o in data['openings'])
     if rear in ('R','S'):
         upper=data['meta']['roofs']['upper']
-        assert math.isclose(max(x for x,z in slab)-max(x for x,z in upper),0 if rear=='S' else 2.62)
+        assert math.isclose(max(x for x,z in slab)-max(x for x,z in upper),2.62)
         for r in rooms.values():
             if r['level']!='upper': continue
             for x,z in r['vertices']:
@@ -231,9 +231,9 @@ if patio:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
     if rear=='S':
-        assert not {'hall-terrace','primary-terrace'}.intersection(rooms)
-        assert inside(upper,13,7.5) and inside(upper,23,8)
-        assert inside(rooms['hall']['vertices'],13,7.5)
+        assert 'hall-terrace' not in rooms and rooms['primary-terrace']['outside']
+        assert inside(upper,13,5) and not inside(upper,13,6)
+        assert inside(rooms['hall']['vertices'],13,5)
     elif rear in ('P','Q','R'):
         tx=13 if rear in ('R','S') else 16
         assert inside(slab,tx,6) and not inside(slab,tx,6.71)
