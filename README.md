@@ -90,3 +90,19 @@ All four S variants store municipal neighbor footprints, recorded floor counts a
 `meta.solar` stores location, default date/time, the north rotation derived from the existing survey axes, and separate view and shadow-casting bounds. The wider shadow bounds include taller buildings outside the initial camera view. The renderer fits its sunlight shadow map around those bounds. Solar direction uses the [NOAA fractional-year approximation](https://gml.noaa.gov/grad/solcalc/solareqns.PDF). The location comes from the municipal address point and grid north is used as the north approximation; this is a geometric shading study, not a certified daylight assessment. The initial view uses 21 December at 14:00 so winter shadows are easy to inspect.
 
 Run `node tools/shadows.test.mjs` for the neighbor shadow-volume and courtyard ray-occlusion checks. Existing C/D lighting bakes keep their original July reference sun.
+
+## Aligned Cadmapper terrain and roads
+
+Design S loads `environment.json` once for all its variants. The standalone HTML embeds it, including the supplied attribution/license. The import uses ten municipal building matches across roughly 169 m; its rigid registration has 1.86 m RMS residual. The geometry agrees with metre scale (implied scale 1.002), so no scaling is applied. Imported road widths are the Cadmapper export widths, not surveyed carriageways.
+
+The DXF's 30 m terrain grid and road/path meshes provide background relief. A height datum at the vehicle entrance ties the context to the existing house ground level. The designed plot remains flat and terrain/roads are cut out around it and its entrance apron. Cut/fill skirts close the boundary visually. Neighbor foundations follow the imported grade; their heights still come from recorded floor counts. The terrain receives shadows but is not used as a high-resolution terrain-shadow caster.
+
+Reproduce the import with the original DXF and its sibling `LICENSE.txt`:
+
+```sh
+python3 tools/import-cadmapper.py /path/to/cadmapper.dxf --design olive-court-s
+python3 tools/environment.test.py
+node tools/build.cjs --all
+```
+
+The importer validates the building match count, spatial spread, footprint overlap, scale and residual before replacing design data. It preserves the input hash and match records. Geometry tests check registration, clipping, mesh indices and exclusion of the house pad. This is neighborhood context; the acquisition date is unknown and the terrain is too coarse for foundation or drainage design.

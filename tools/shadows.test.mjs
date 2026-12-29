@@ -12,14 +12,16 @@ const casters=neighbors.map(n=>{
     assert.ok(u>=solar.shadowBounds.min[0]&&u<=solar.shadowBounds.max[0]);
     assert.ok(v>=solar.shadowBounds.min[2]&&v<=solar.shadowBounds.max[2]);
   }
-  assert.ok(n.height<=solar.shadowBounds.max[1]);
+  assert.ok((n.baseElevation??0)+n.height<=solar.shadowBounds.max[1]);
+  assert.ok((n.foundationBase??0)>=solar.shadowBounds.min[1]);
   assert.equal(n.footprintSource,'municipal GIS');
   assert.equal(n.height,Math.round((n.floors*3.1+.6)*100)/100);
   const outline=new T.Shape(n.footprint.map(([u,v])=>new T.Vector2(u,-v)));
-  const geometry=new T.ExtrudeGeometry(outline,{depth:n.height,bevelEnabled:false});
-  geometry.rotateX(-Math.PI/2);geometry.computeBoundingBox();
+  const base=n.foundationBase??n.baseElevation??0,top=(n.baseElevation??0)+n.height;
+  const geometry=new T.ExtrudeGeometry(outline,{depth:top-base,bevelEnabled:false});
+  geometry.rotateX(-Math.PI/2);geometry.translate(0,base,0);geometry.computeBoundingBox();
   const box=geometry.boundingBox;
-  for(const [actual,expected] of [[box.min.x,x],[box.min.z,z],[box.max.x,a],[box.max.z,b],[box.max.y,n.height]])
+  for(const [actual,expected] of [[box.min.x,x],[box.min.z,z],[box.max.x,a],[box.max.z,b],[box.max.y,top]])
     assert.ok(Math.abs(actual-expected)<1e-4,'Municipal footprint extrusion changed its dimensions');
   const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial());mesh.updateMatrixWorld();
   if(n.clippedToSharedBoundary)assert.ok(n.footprint.every(p=>p[1]<=0),'Existing house must not overlap the designed replacement');

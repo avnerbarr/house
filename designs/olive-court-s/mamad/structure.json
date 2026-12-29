@@ -671,7 +671,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6258,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 3.8087,
+        "foundationBase": 3.0203
       },
       {
         "id": "gis-building-6415",
@@ -779,7 +781,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6415,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 0.6187,
+        "foundationBase": -0.2341
       },
       {
         "id": "gis-building-6246",
@@ -863,7 +867,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6246,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 2.1875,
+        "foundationBase": 1.4521
       },
       {
         "id": "gis-building-6378",
@@ -979,7 +985,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6378,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 1.9445,
+        "foundationBase": 1.0223
       },
       {
         "id": "gis-building-6264",
@@ -1095,7 +1103,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6264,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 2.9323,
+        "foundationBase": 1.7834
       },
       {
         "id": "gis-building-6327",
@@ -1235,7 +1245,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6327,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": -1.6613,
+        "foundationBase": -2.5197
       },
       {
         "id": "gis-building-6238",
@@ -1335,7 +1347,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6238,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": -0.0879,
+        "foundationBase": -1.1003
       },
       {
         "id": "gis-building-6324",
@@ -1427,7 +1441,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6324,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": -3.1016,
+        "foundationBase": -3.8554
       },
       {
         "id": "gis-building-6241",
@@ -1523,7 +1539,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6241,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 0.3232,
+        "foundationBase": -0.3132
       },
       {
         "id": "gis-building-6247",
@@ -1583,7 +1601,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6247,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": -0.1541,
+        "foundationBase": -0.9458
       },
       {
         "id": "gis-building-6239",
@@ -1683,7 +1703,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6239,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 0.5291,
+        "foundationBase": -0.524
       },
       {
         "id": "gis-building-6325",
@@ -1727,7 +1749,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6325,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": -2.1192,
+        "foundationBase": -2.6195
       },
       {
         "id": "gis-building-6242",
@@ -1795,7 +1819,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6242,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 0.9787,
+        "foundationBase": 0.1563
       },
       {
         "id": "gis-building-6328",
@@ -1903,7 +1929,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6328,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": -0.6778,
+        "foundationBase": -1.6272
       },
       {
         "id": "gis-building-6245",
@@ -1995,7 +2023,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6245,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 1.9904,
+        "foundationBase": 1.3301
       },
       {
         "id": "gis-building-6334",
@@ -2047,7 +2077,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6334,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": -1.9319,
+        "foundationBase": -2.5566
       },
       {
         "id": "gis-building-6326",
@@ -2087,7 +2119,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6326,
-        "clippedToSharedBoundary": true
+        "clippedToSharedBoundary": true,
+        "baseElevation": 0.3617,
+        "foundationBase": -0.145
       },
       {
         "id": "gis-building-6251",
@@ -2187,7 +2221,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6251,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 2.2619,
+        "foundationBase": 1.3215
       },
       {
         "id": "gis-building-6243",
@@ -2251,7 +2287,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6243,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": 0.5973,
+        "foundationBase": 0.02
       },
       {
         "id": "gis-building-6337",
@@ -2343,7 +2381,9 @@
         "footprintSource": "municipal GIS",
         "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6337,
-        "clippedToSharedBoundary": false
+        "clippedToSharedBoundary": false,
+        "baseElevation": -1.0545,
+        "foundationBase": -1.732
       }
     ],
     "solar": {
@@ -2357,12 +2397,12 @@
       "shadowBounds": {
         "min": [
           -74.3187,
-          -1,
+          -4.8553999999999995,
           -102.3555
         ],
         "max": [
           105.6313,
-          24.3,
+          23.6222,
           83.3744
         ]
       },

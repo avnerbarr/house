@@ -1,3 +1,4 @@
+import {environmentBuilder} from './environment.js';
 import {summerGarden,photovoltaics} from './garden.js';
 import {tropical,entranceCourt} from './tropical.js';
 import {olive} from './olive.js';
@@ -72,7 +73,7 @@ function glassPyramid(roof,[x,z,right,front],height,M){
   return frame;
 }
 
-export function siteBuilder(models,meta,M,features={}){
+export function siteBuilder(models,meta,M,features={},environment){
   const {ground,upper,basement}=models;
   const height=meta.defaultCeilingHeight+meta.slab;
   const landscape=group(ground.root,'landscape');
@@ -120,6 +121,7 @@ export function siteBuilder(models,meta,M,features={}){
     }
   }
   const neighbors=group(ground.root,'neighbors');
+  if(environment)environmentBuilder(neighbors,environment);
   const glazing=new T.MeshStandardMaterial({color:0x52696d,roughness:.22,metalness:.38});
   if(meta.neighbors){
     const houses=group(neighbors,'neighbor-houses');
@@ -129,9 +131,10 @@ export function siteBuilder(models,meta,M,features={}){
       const house=group(houses,spec.id);
       if(spec.footprint){
         const outline=new T.Shape(spec.footprint.map(([x,z])=>new T.Vector2(x,-z)));
-        const geometry=new T.ExtrudeGeometry(outline,{depth:spec.height,bevelEnabled:false});
+        const base=spec.foundationBase??spec.baseElevation??0;
+        const geometry=new T.ExtrudeGeometry(outline,{depth:(spec.baseElevation??0)+spec.height-base,bevelEnabled:false});
         geometry.rotateX(-Math.PI/2);
-        mesh(house,geometry,finish,0,0,0);
+        mesh(house,geometry,finish,0,base,0);
       }else box(house,finish,(left+right)/2,spec.height/2,(back+front)/2,right-left,spec.height,front-back);
     }
   }else for(const [x,z,w,h,finish] of [[14,-4,20,5.75,M.sand],[-6,-7,12,4.9,M.wall],[-22,5,10,5.6,M.stone]]){
@@ -161,6 +164,8 @@ export function siteBuilder(models,meta,M,features={}){
   const {apron,vehicle,pedestrian}=meta.boundary;
   const curb=right+apron,roadWidth=6.4;
   const street=group(neighbors,'street');
+  const lotZ=front+6.5,driveZ=lotZ-1.8;
+  if(!environment){
   street.position.x=curb;
   const asphalt=new T.MeshStandardMaterial({color:0x52575a,roughness:.96});
   const concrete=new T.MeshStandardMaterial({color:0xc8c5ba,roughness:.94});
@@ -170,7 +175,6 @@ export function siteBuilder(models,meta,M,features={}){
     box(street,M.white,roadWidth/2,-.037,z+1,.105,.006,2);
 
   // Leave flush crossings at the existing aprons and the neighbor's drive.
-  const lotZ=front+6.5,driveZ=lotZ-1.8;
   function sidewalk(x,a,b){
     const count=Math.ceil((b-a)/1.6),length=(b-a)/count;
     for(let i=0;i<count;i++)
@@ -183,6 +187,7 @@ export function siteBuilder(models,meta,M,features={}){
     cursor=z+width;
   }
   sidewalk(-apron/2,cursor,end);
+  }
 
   if(!meta.neighbors){
   const villa=group(neighbors,'left-neighbor');

@@ -23,5 +23,6 @@
     "suite",
     "mamad",
     "suite-mamad"
-  ]
+  ],
+  "environmentFile": "environment.json"
 }

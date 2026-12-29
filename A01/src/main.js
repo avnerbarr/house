@@ -28,7 +28,7 @@ async function start(){
   }
   const loaded=await loadDesign();
   if(loaded.redirect){location.replace('../'+loaded.redirect+location.search);return}
-  const {data,items,config,assets}=loaded;
+  const {data,items,config,assets,environment}=loaded;
   if(config.viewer.engine==='walkthrough'){
     const {startWalkthrough}=await import('./walkthrough.js');
     startWalkthrough(data,items,config);return;
@@ -53,6 +53,7 @@ async function start(){
   renderer.toneMapping=enhanced?T.AgXToneMapping:T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.05;
   const ground=new T.Mesh(new T.PlaneGeometry(150,150),new T.ShadowMaterial({opacity:.17}));
+  ground.visible=!environment;
   ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
   phase('webgl');
   const models={},M=materials(data.materials,await photos,details);
@@ -63,7 +64,7 @@ async function start(){
     model.furniture=furnitureBuilder(model.root,items.filter(i=>model.rooms.some(r=>r.id===i.roomId)),M);
   }
   phase('structureAndFurniture');
-  const arrange=siteBuilder(models,data.meta,M,config.viewer);
+  const arrange=siteBuilder(models,data.meta,M,config.viewer,environment);
   phase('site');
   const sky=lighting(renderer,scene,models,data.meta,M,enhanced);
   phase('lighting');

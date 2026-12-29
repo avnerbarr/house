@@ -149,3 +149,8 @@ border:1px solid #203f3226;box-shadow:0 2px 8px #1c342811;font-size:14px}
 #walk-settings span{width:48px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
 #walk-settings button{font-size:12px;height:30px;padding:0 9px;background:#edf2ec}
 #walk-settings #look-down{margin:7px 0}
+
+#environment-credit{position:fixed;right:12px;bottom:5px;z-index:3;padding:3px 7px;font-size:10px;max-width:min(360px,94vw)}
+#environment-credit summary{cursor:pointer}
+#environment-credit[open]{bottom:85px;padding:12px;max-height:65vh;overflow:auto;font-size:12px}
+#environment-credit pre{white-space:pre-wrap;font:inherit}

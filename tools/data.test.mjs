@@ -12,6 +12,7 @@ for(const entry of catalog){
   assert.ok(match,entry.output+' lacks embedded data or JavaScript');
   const payload=JSON.parse(match[1]);
   assert.deepEqual(payload.config,config);
+  if(config.environmentFile)assert.deepEqual(payload.environment,JSON.parse(read(base+config.environmentFile)));
   assert.deepEqual(payload.catalog,catalog);
   shared??=match[2];assert.equal(match[2],shared,'Standalone viewers must use identical shared JavaScript');
   assert.ok(!/<script[^>]+src=|<link rel="stylesheet"/.test(html),'Standalone viewer has external code or styles');
