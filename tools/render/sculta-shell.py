@@ -7,8 +7,7 @@ H=s['meta']['defaultCeilingHeight'];slab=s['meta']['slab'];lines=['units("m")']
 def num(x):return f'{x:.8g}'
 def poly(v):return '['+','.join(f'({num(x)},{num(-z)})' for x,z in v)+']'
 for w in s['walls']:
- if w['level']=='basement':continue
- x,z=w['start'];a,b=w['end'];base=0 if w['level']=='ground' else H+slab
+ x,z=w['start'];a,b=w['end'];base={'basement':-(H+slab),'ground':0,'upper':H+slab}[w['level']]
  vertical=x==a;length=abs(b-z) if vertical else abs(a-x);cx=(x+a)/2;cy=-(z+b)/2;t=w['thickness']
  name='wall_'+w['id'].replace('-','_')
  expr=f'{name} = box({num(t if vertical else length)},{num(length if vertical else t)},{num(H)},at=({num(cx)},{num(cy)},{num(base+H/2)}))'

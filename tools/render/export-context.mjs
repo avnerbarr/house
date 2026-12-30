@@ -14,7 +14,7 @@ const M=materials(data.materials,photos,false);
 for(const [name,m] of Object.entries(M))if(m?.isMaterial)m.name=name;
 const scene=new T.Scene(),models={};
 for(const level of data.meta.levels){const m=models[level]=structureBuilder(scene,data,level,M);m.furniture=furnitureBuilder(m.root,items.filter(i=>m.rooms.some(r=>r.id===i.roomId)),M);}
-siteBuilder(models,data.meta,M,config.viewer,load('designs/olive-court-s/environment.json'))('house',models.ground,true,false);
+siteBuilder(models,data.meta,M,config.viewer,load('designs/olive-court-s/environment.json'))('walk',models.ground,true,false);
 scene.updateMatrixWorld(true);
 const geometries=[],geometryIds=new Map(),materialsOut=[],materialIds=new Map(),meshes=[];
 const wallIds=new Set(data.walls.map(w=>w.id));
@@ -23,7 +23,7 @@ scene.traverseVisible(o=>{
  let p=o,wall=false,roof=false,path=[],builder=null;
  while(p){if(p.userData.builder)builder=p.userData.builder;path.unshift(p.name);if(wallIds.has(p.name))wall=true;if(p.name==='ground-roof'||p.name==='upper-roof')roof=true;p=p.parent;}
  const ms=Array.isArray(o.material)?o.material:[o.material];
- if(ms.some(m=>m.name==='edge'))return;
+ if(ms.some(m=>m.name==='edge'||(m.isMeshBasicMaterial&&m.transparent&&!m.depthWrite)))return;
  if((wall||roof)&&ms.every(m=>m.name==='wall'||m.name==='cut'))return;
  const geo=o.geometry;
  if(!geometryIds.has(geo)){

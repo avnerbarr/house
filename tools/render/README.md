@@ -29,3 +29,14 @@ The first image is an architectural visualization, not a photograph. Existing pl
 Environment attribution: map data © OpenStreetMap contributors, via Cadmapper; OSM license: https://www.openstreetmap.org/copyright. Terrain sources listed by the supplied Cadmapper license: USGS National Elevation Dataset and NASA Shuttle Radar Topography Mission, public domain. Full source/license and registration details remain in `designs/olive-court-s/environment.json` and `environment-source.json`. Surface textures retain the existing asset credits in `A01/ASSETS.md`.
 
 Validate the packed material scene with `"$BLENDER" -b --python-exit-code 1 --python tools/render/check-materials.py`. This checks that every selected material is applied, architectural texture coordinates use metres, scalar maps have data color space, and images are packed.
+
+## Interior views
+
+The default interior set includes the main house, front unit and full basement. The eye-level cameras, labels and lens lengths are pure data in `designs/olive-court-s/render-views.json`. Rebuild the shell/context first when changing the plan. Then create the complete scene and render the interiors:
+
+```sh
+BUILD_ONLY=1 "$BLENDER" -b -t 6 --python-exit-code 1 --python tools/render/cycles-house.py
+WIDTH=1800 SAMPLES=160 "$BLENDER" -b -t 6 --python-exit-code 1 --python tools/render/interiors.py
+```
+
+The script checks that each camera is inside its named room. Interior light panels supplement the existing daylight, and the canvas-only picture placeholders use an original abstract print. Offline contact shadows replace the viewer’s alpha shadow cards. It writes `renders/olive-court-s/interiors/*.png` and a packed `interiors.blend` with all cameras. For a subset, set `VIEWS=living,kitchen`; this still creates all camera objects in the saved scene. Geometry, dimensions and live viewer behavior are unchanged.

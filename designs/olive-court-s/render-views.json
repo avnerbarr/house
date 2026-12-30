@@ -1,0 +1,299 @@
+{
+  "living": {
+    "label": "Double-height living room",
+    "room": "living",
+    "eye": [
+      5.05,
+      2.35,
+      1.65
+    ],
+    "target": [
+      1.8,
+      1.2,
+      1.5
+    ],
+    "lens": 21
+  },
+  "kitchen": {
+    "label": "Kitchen and dining",
+    "room": "dining",
+    "eye": [
+      8.9,
+      7.9,
+      1.65
+    ],
+    "target": [
+      2.4,
+      5.8,
+      1.2
+    ],
+    "lens": 24
+  },
+  "entrance-hall": {
+    "label": "Entrance and courtyard",
+    "room": "hall",
+    "eye": [
+      14,
+      4.7,
+      1.65
+    ],
+    "target": [
+      8,
+      3.3,
+      1.5
+    ],
+    "lens": 24
+  },
+  "primary-bedroom": {
+    "label": "Primary bedroom",
+    "room": "master",
+    "eye": [
+      18.25,
+      7.5,
+      1.65
+    ],
+    "target": [
+      20,
+      4,
+      1.1
+    ],
+    "lens": 23
+  },
+  "coral-bedroom": {
+    "label": "Coral bedroom",
+    "room": "bed1",
+    "eye": [
+      2.74,
+      4.22,
+      1.6
+    ],
+    "target": [
+      1.4,
+      6.45,
+      1.0
+    ],
+    "lens": 21
+  },
+  "blue-bedroom": {
+    "label": "Blue bedroom",
+    "room": "bed2",
+    "eye": [
+      4.7,
+      4.55,
+      1.6
+    ],
+    "target": [
+      7,
+      6.4,
+      1.0
+    ],
+    "lens": 22
+  },
+  "upstairs-lounge": {
+    "label": "Upstairs lounge and courtyard",
+    "room": "lounge",
+    "eye": [
+      12.2,
+      4.2,
+      1.65
+    ],
+    "target": [
+      16,
+      4.5,
+      1.15
+    ],
+    "lens": 25
+  },
+  "study": {
+    "label": "Study / future fourth bedroom",
+    "room": "guest-bath",
+    "eye": [
+      17.2,
+      2.28,
+      1.6
+    ],
+    "target": [
+      20.6,
+      1.4,
+      1.0
+    ],
+    "lens": 23
+  },
+  "shower-room": {
+    "label": "Shared shower room",
+    "room": "shower",
+    "eye": [
+      8.35,
+      5.15,
+      1.6
+    ],
+    "target": [
+      8.95,
+      7.05,
+      1.15
+    ],
+    "lens": 18
+  },
+  "unit-living": {
+    "label": "Front unit living and kitchen",
+    "room": "unit-living",
+    "eye": [
+      23.28,
+      6.49,
+      1.65
+    ],
+    "target": [
+      19.48,
+      4.38,
+      1.15
+    ],
+    "lens": 23
+  },
+  "unit-bedroom": {
+    "label": "Front unit bedroom",
+    "room": "unit-bedroom",
+    "eye": [
+      21.5,
+      3.46,
+      1.6
+    ],
+    "target": [
+      22.63,
+      0.9,
+      1.15
+    ],
+    "lens": 22
+  },
+  "unit-bath": {
+    "label": "Front unit bath and laundry",
+    "room": "unit-bath",
+    "eye": [
+      19.42,
+      1.84,
+      1.6
+    ],
+    "target": [
+      18.12,
+      1.13,
+      1.1
+    ],
+    "lens": 20
+  },
+  "basement": {
+    "label": "Basement media room",
+    "room": "open-basement",
+    "eye": [
+      1,
+      3.3,
+      1.65
+    ],
+    "target": [
+      6,
+      2.3,
+      1.2
+    ],
+    "lens": 23,
+    "lights": [
+      [
+        2,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        14,
+        4.2
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        22,
+        4
+      ],
+      [
+        22,
+        7
+      ]
+    ]
+  },
+  "mamad": {
+    "label": "Mamad \u00b7 unfurnished",
+    "room": "mamad",
+    "eye": [
+      9.05,
+      0.65,
+      1.6
+    ],
+    "target": [
+      11.6,
+      3.55,
+      1.3
+    ],
+    "lens": 22
+  },
+  "laundry": {
+    "label": "Basement laundry",
+    "room": "laundry",
+    "eye": [
+      15.76,
+      2.26,
+      1.6
+    ],
+    "target": [
+      16.33,
+      0.56,
+      1.15
+    ],
+    "lens": 20
+  },
+  "basement-games": {
+    "label": "Basement games and gym",
+    "room": "open-basement",
+    "eye": [
+      14,
+      4.27,
+      1.65
+    ],
+    "target": [
+      20.8,
+      4.4,
+      1.2
+    ],
+    "lens": 23
+  },
+  "upstairs-gallery": {
+    "label": "Upstairs gallery and courtyard",
+    "room": "lounge",
+    "eye": [
+      15.3,
+      4.2,
+      1.65
+    ],
+    "target": [
+      9.4,
+      3.6,
+      1.4
+    ],
+    "lens": 24
+  }
+}

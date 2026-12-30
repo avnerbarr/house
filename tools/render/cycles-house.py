@@ -107,7 +107,7 @@ for item in context['meshes']:
 
 # The model context has finite terrain; a matching distant ground avoids a horizon edge.
 ground=material('distant-earth',(.18,.21,.14),.95);pbr.pbr(ground,'grass',.01)
-bpy.ops.mesh.primitive_plane_add(size=2000,location=(0,0,-.4));bpy.context.object.data.materials.append(ground)
+bpy.ops.mesh.primitive_plane_add(size=2000,location=(0,0,-20));bpy.context.object.data.materials.append(ground)
 world=bpy.data.worlds.new('Mediterranean sky');scene.world=world;world.use_nodes=True;n=world.node_tree.nodes;l=world.node_tree.links;sky=n.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_elevation=math.radians(24);sky.sun_rotation=math.radians(145);sky.air_density=1.1;sky.dust_density=.8;l.new(sky.outputs['Color'],n.get('Background').inputs['Color']);n.get('Background').inputs['Strength'].default_value=.08
 sun_data=bpy.data.lights.new('Late afternoon sunlight','SUN');sun_data.energy=1.8;sun_data.angle=math.radians(1.3);sun=bpy.data.objects.new('Late afternoon sunlight',sun_data);scene.collection.objects.link(sun);sun.rotation_euler=(math.radians(35),math.radians(-25),math.radians(-40))
 # Soft interior warmth remains secondary to the daylight.
@@ -118,5 +118,6 @@ cam.location=(33,-33,14);target=Vector((11,-4,2.5));cam.rotation_euler=(target-c
 scene.render.filepath=str(out/'exterior.png')
 scene['texture_credit']='Powered by Poly Haven · CC0 assets';bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'olive-court-s.blend'))
-bpy.ops.render.render(write_still=True)
-print('RENDER_COMPLETE',scene.render.filepath)
+if os.environ.get('BUILD_ONLY')!='1':
+ bpy.ops.render.render(write_still=True)
+ print('RENDER_COMPLETE',scene.render.filepath)

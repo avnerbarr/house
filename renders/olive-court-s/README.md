@@ -11,3 +11,7 @@ Generated from the default 248.39 m² Plan S data using a Sculta solid shell and
 Furniture and landscaping reuse the existing viewer assets. Plant silhouettes and neighboring buildings remain simplified; the lighting is an artistic late-afternoon setup.
 
 The current images use the reviewed 14-surface PBR library in `assets/render-materials/README.md`, with 56 original 2K maps and metre-scale mapping. Previous render comparisons remain in `exterior-before-textures.png` and `entrance-before-textures.png`.
+
+## Interior set
+
+`interiors/index.html` is the local gallery of 17 eye-level views covering the main house, front unit and full basement. The PNGs use the same geometry and PBR library. `interiors.blend` contains the packed scene with the named interior cameras and lighting. Camera data lives in `designs/olive-court-s/render-views.json`. The supplementary ceiling lights are illustrative; views do not certify illumination or circulation clearances.
