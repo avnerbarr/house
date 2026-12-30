@@ -71,7 +71,9 @@ for item in context['meshes']:
   if g['normal'] and not item.get('instances'):
    for p in mesh.polygons:p.use_smooth=True
    ns=g['normal'];mesh.normals_split_custom_set_from_vertices([ns[i:i+3] for i in range(0,len(ns),3)])
-  if item.get('instances'):
+  if g.get('color') and not item.get('instances'):
+   rgb=g['color'];colors=[component for i in range(0,len(rgb),3) for component in [*rgb[i:i+3],1]]
+  if item.get('instances') or g.get('color'):
    attribute=mesh.color_attributes.new(name='foliage_color',type='FLOAT_COLOR',domain='POINT');attribute.data.foreach_set('color',colors)
    for slot in range(len(mesh.materials)):
     colored=mesh.materials[slot].copy();colored.name='vegetation';mesh.materials[slot]=colored;nodes=colored.node_tree.nodes;links=colored.node_tree.links;attr=nodes.new('ShaderNodeAttribute');attr.attribute_name='foliage_color';links.new(attr.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
