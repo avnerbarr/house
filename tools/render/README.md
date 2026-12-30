@@ -42,3 +42,9 @@ WIDTH=1800 SAMPLES=160 "$BLENDER" -b -t 6 --python-exit-code 1 --python tools/re
 The script checks that each camera is inside its named room. Interior light panels supplement the existing daylight, and the canvas-only picture placeholders use an original abstract print. Offline contact shadows replace the viewer’s alpha shadow cards. It writes `renders/olive-court-s/interiors/*.png` and a packed `interiors.blend` with all cameras. For a subset, set `VIEWS=living,kitchen`; this still creates all camera objects in the saved scene. Geometry, dimensions and live viewer behavior are unchanged.
 
 Interior cameras now use an explicit 36 mm horizontal sensor, 32–40 mm lenses and level aim at 1.45 m. Vertical lens shift frames the furniture without pitching the camera; tight rooms are shown as details rather than stretched overviews. The prior wide-angle images are retained locally under `interiors-wide-angle`. A spot check of the bed, island, dining table and sofa confirmed matching plan footprints (allowing for trim, fittings and table rotation).
+
+### Wide Plan S views
+
+After building `interiors.blend`, run `blender -b --python-exit-code 1 -P tools/render/wide.py` on the Metal render host. Camera positions in `designs/olive-court-s/wide-views.json` use plan x, z and absolute height in metres. The six level perspectives use a 36 mm horizontal sensor and square pixels. The overview uses parallel projection. Each top-down section spans 26.4 m at the same center, with the camera clipping plane 1.34 m above the respective floor. Open voids show the floor below. No geometry is rescaled or removed.
+
+Output goes to `renders/olive-court-s/wide/`. For quick proofs, set `DEST=wide-proof WIDTH=640 SAMPLES=5`. Use `VIEWS=hall,deck` to render a subset.
