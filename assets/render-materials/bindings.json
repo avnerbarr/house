@@ -1,0 +1,72 @@
+{
+  "oak": {
+    "role": "oak-floor",
+    "height": 0.0015
+  },
+  "veneer": {
+    "role": "oak-joinery",
+    "height": 0.0005
+  },
+  "joinery": {
+    "role": "oak-joinery",
+    "height": 0.0005
+  },
+  "battens": {
+    "role": "oak-joinery",
+    "height": 0.001
+  },
+  "walnut": {
+    "role": "walnut",
+    "height": 0.001
+  },
+  "deck": {
+    "role": "deck",
+    "height": 0.004
+  },
+  "wall": {
+    "role": "plaster",
+    "height": 0.0006,
+    "colorMix": 0.08
+  },
+  "lime_plaster": {
+    "role": "plaster",
+    "height": 0.0006,
+    "colorMix": 0.08
+  },
+  "stone": {
+    "role": "stone",
+    "height": 0.006,
+    "colorMix": 0.6
+  },
+  "sand": {
+    "role": "stone",
+    "height": 0.006,
+    "colorMix": 0.6
+  },
+  "paver": {
+    "role": "paving",
+    "height": 0.004
+  },
+  "marble": {
+    "role": "marble",
+    "height": 0.0003
+  },
+  "polished": {
+    "role": "marble",
+    "height": 0.0002
+  },
+  "linen": {
+    "role": "linen",
+    "height": 0.0005,
+    "preserveColor": true
+  },
+  "rug": {
+    "role": "linen",
+    "height": 0.0015,
+    "preserveColor": true
+  },
+  "lawn": {
+    "role": "grass",
+    "height": 0.015
+  }
+}

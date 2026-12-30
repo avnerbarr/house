@@ -1,0 +1,556 @@
+{
+  "provider": "Powered by Poly Haven",
+  "licenseSource": "https://polyhaven.com/license",
+  "materials": {
+    "plaster": {
+      "asset": "white_plaster_02",
+      "name": "White Plaster 02",
+      "source": "https://polyhaven.com/a/white_plaster_02",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "tileMeters": [
+        1.0,
+        1.0
+      ],
+      "maps": {
+        "color": {
+          "file": "white_plaster_02/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg",
+          "sha256": "0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e",
+          "bytes": 2568315
+        },
+        "roughness": {
+          "file": "white_plaster_02/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_rough_2k.jpg",
+          "sha256": "a3dc1911f6e25d88fdb0031fe0cfb602eec5496084c508774c60691bed087417",
+          "bytes": 1604444
+        },
+        "height": {
+          "file": "white_plaster_02/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/white_plaster_02/white_plaster_02_disp_2k.png",
+          "sha256": "3666a4aca5519215f9a53ae74bc7d326d0c1593e4bfe7a86f33ec6e06ce50419",
+          "bytes": 8351540
+        },
+        "normal": {
+          "file": "white_plaster_02/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/white_plaster_02/white_plaster_02_nor_gl_2k.png",
+          "sha256": "097bd8bc72bcb5c75fd26bc11f981dad5944ceec4a5d02481b24915c76c34839",
+          "bytes": 24664332
+        }
+      }
+    },
+    "oak-floor": {
+      "asset": "oak_wood_planks",
+      "name": "Oak Wood Planks",
+      "source": "https://polyhaven.com/a/oak_wood_planks",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "tileMeters": [
+        1.2,
+        1.2
+      ],
+      "maps": {
+        "color": {
+          "file": "oak_wood_planks/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_wood_planks/oak_wood_planks_diff_2k.jpg",
+          "sha256": "ec3d2deb1fe21150ede5f987b48c691b3c7dbffe4183850a9b8717e904917a46",
+          "bytes": 2736142
+        },
+        "roughness": {
+          "file": "oak_wood_planks/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_wood_planks/oak_wood_planks_rough_2k.jpg",
+          "sha256": "18b2a97f44b18e1a794652dbb2ec4bbdfc35869e2f028e4bbb85441258da1018",
+          "bytes": 3396426
+        },
+        "height": {
+          "file": "oak_wood_planks/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/oak_wood_planks/oak_wood_planks_disp_2k.png",
+          "sha256": "5480de55d8ba4d09ee1ac234a5eafac577638ea9bef52eef6f320782fa7762e8",
+          "bytes": 6005206
+        },
+        "normal": {
+          "file": "oak_wood_planks/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/oak_wood_planks/oak_wood_planks_nor_gl_2k.png",
+          "sha256": "6b499e196c13315cd2329414a118fb2980a3226fe0481ebc43881bf67402b42b",
+          "bytes": 20512520
+        }
+      }
+    },
+    "oak-joinery": {
+      "asset": "oak_veneer_04",
+      "name": "Oak Veneer 04",
+      "source": "https://polyhaven.com/a/oak_veneer_04",
+      "license": "CC0-1.0",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "tileMeters": [
+        1.0,
+        1.0
+      ],
+      "maps": {
+        "color": {
+          "file": "oak_veneer_04/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_04/oak_veneer_04_diff_2k.jpg",
+          "sha256": "59e4402d8722bb0e778de87df0bc07e2e6d135d2d770252d388edb69b04146d2",
+          "bytes": 2052525
+        },
+        "roughness": {
+          "file": "oak_veneer_04/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_04/oak_veneer_04_rough_2k.jpg",
+          "sha256": "d107018688a986c63cfaf2ae0d86143bc6138128357fa690a8e6029961b50b80",
+          "bytes": 3034845
+        },
+        "height": {
+          "file": "oak_veneer_04/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/oak_veneer_04/oak_veneer_04_disp_2k.png",
+          "sha256": "83c35b5b596211cea838635926e67ac94b761e559645821223bb8eef2b63f134",
+          "bytes": 4994780
+        },
+        "normal": {
+          "file": "oak_veneer_04/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/oak_veneer_04/oak_veneer_04_nor_gl_2k.png",
+          "sha256": "9fff4554ea5d2dd47e350bd424bb316b13e6d6038b9e22fd9df396b9c9069817",
+          "bytes": 18218120
+        }
+      }
+    },
+    "walnut": {
+      "asset": "dark_wood",
+      "name": "Dark Wood",
+      "source": "https://polyhaven.com/a/dark_wood",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dario Barresi": "Baking",
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Tiling"
+      },
+      "tileMeters": [
+        2.0,
+        2.0
+      ],
+      "maps": {
+        "color": {
+          "file": "dark_wood/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wood/dark_wood_diff_2k.jpg",
+          "sha256": "ff811f97ab46f1148f2753451fd9d64abf0ab9101e85922ed9f45fc3595a3cf2",
+          "bytes": 2894186
+        },
+        "roughness": {
+          "file": "dark_wood/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_wood/dark_wood_rough_2k.jpg",
+          "sha256": "09eb42a24aeadcd5dd04d19f89d8df4116fd9cdbd405d0dab17e263b54ece133",
+          "bytes": 2325418
+        },
+        "height": {
+          "file": "dark_wood/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/dark_wood/dark_wood_disp_2k.png",
+          "sha256": "c48696f0fd9d8bf9462eb9482d2998abd6314758aa8e977c8437fa49398b452b",
+          "bytes": 7329884
+        },
+        "normal": {
+          "file": "dark_wood/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/dark_wood/dark_wood_nor_gl_2k.png",
+          "sha256": "5607cf76d8da2844ee285fbabdc79976e18240e13efe6927a368c8cb06bf9148",
+          "bytes": 18635244
+        }
+      }
+    },
+    "deck": {
+      "asset": "wooden_planks",
+      "name": "Wooden Planks",
+      "source": "https://polyhaven.com/a/wooden_planks",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Charlotte Baglioni": "Photography"
+      },
+      "tileMeters": [
+        2.0,
+        2.0
+      ],
+      "maps": {
+        "color": {
+          "file": "wooden_planks/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_planks/wooden_planks_diff_2k.jpg",
+          "sha256": "02a124390e368fe7ae4bb98235fd02113cd4159fd5a7ea580ccba3e319b3577b",
+          "bytes": 1940468
+        },
+        "roughness": {
+          "file": "wooden_planks/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wooden_planks/wooden_planks_rough_2k.jpg",
+          "sha256": "6b9761d9955a6405e73d0040348cf856bfa3d94127baab3b177cdd8d27390f95",
+          "bytes": 1010429
+        },
+        "height": {
+          "file": "wooden_planks/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/wooden_planks/wooden_planks_disp_2k.png",
+          "sha256": "9b7329dd76bc0dcb552f4a66caaef7468d676f3549dc452bc9aee999fff65d72",
+          "bytes": 4885652
+        },
+        "normal": {
+          "file": "wooden_planks/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/wooden_planks/wooden_planks_nor_gl_2k.png",
+          "sha256": "a38653b1a01f274bb6983887d7ca914074666b21ce7e42680144515d87d7b122",
+          "bytes": 20481276
+        }
+      }
+    },
+    "stone": {
+      "asset": "white_sandstone_blocks_02",
+      "name": "White Sandstone Blocks 02",
+      "source": "https://polyhaven.com/a/white_sandstone_blocks_02",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "tileMeters": [
+        2.0,
+        2.0
+      ],
+      "maps": {
+        "color": {
+          "file": "white_sandstone_blocks_02/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_diff_2k.jpg",
+          "sha256": "a6bf9a91fcd5221dfa6ea458740916b03cdc9ce56796779471c8f400c6937dd3",
+          "bytes": 3780151
+        },
+        "roughness": {
+          "file": "white_sandstone_blocks_02/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_rough_2k.jpg",
+          "sha256": "cc26076e4dcf108c3d74d5926866341eed44ac15c8f42ab94fd4de98792c0e95",
+          "bytes": 2545799
+        },
+        "height": {
+          "file": "white_sandstone_blocks_02/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_disp_2k.png",
+          "sha256": "2b8a069fda119e040b5fe92bd8f66b16fbb5157e5cf4d4cccba50a03df467347",
+          "bytes": 5765680
+        },
+        "normal": {
+          "file": "white_sandstone_blocks_02/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_nor_gl_2k.png",
+          "sha256": "fc7f5ca4376265237b9f6f21a643bd8140f89b5a1336e1bc55dc81861b89ac23",
+          "bytes": 7133722
+        }
+      }
+    },
+    "paving": {
+      "asset": "precast_stone_paving",
+      "name": "Precast Stone Paving",
+      "source": "https://polyhaven.com/a/precast_stone_paving",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "tileMeters": [
+        2.24,
+        2.24
+      ],
+      "maps": {
+        "color": {
+          "file": "precast_stone_paving/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/precast_stone_paving/precast_stone_paving_diff_2k.jpg",
+          "sha256": "85279cf14266da8d4e4bacd2caa33236d10c7f4a2a34eee155584e80289894ef",
+          "bytes": 2730938
+        },
+        "roughness": {
+          "file": "precast_stone_paving/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/precast_stone_paving/precast_stone_paving_rough_2k.jpg",
+          "sha256": "d6784447435791034b080cb0e64774d10ce93ad0a2698249967b6f22f49785e7",
+          "bytes": 1804691
+        },
+        "height": {
+          "file": "precast_stone_paving/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/precast_stone_paving/precast_stone_paving_disp_2k.png",
+          "sha256": "7c615b1c2fe108efa0eefc6573ea602492d4ae49d482671b663a0e9d1e297b8d",
+          "bytes": 6044767
+        },
+        "normal": {
+          "file": "precast_stone_paving/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/precast_stone_paving/precast_stone_paving_nor_gl_2k.png",
+          "sha256": "85b8fe8a3e828f24f726155db4df792d0a0f81adc7a98698a4aeb70bace1409a",
+          "bytes": 21480716
+        }
+      }
+    },
+    "roof": {
+      "asset": "concrete_floor_01",
+      "name": "Concrete Floor 01",
+      "source": "https://polyhaven.com/a/concrete_floor_01",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "tileMeters": [
+        2.0,
+        2.0
+      ],
+      "maps": {
+        "color": {
+          "file": "concrete_floor_01/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_01/concrete_floor_01_diff_2k.jpg",
+          "sha256": "ca24c52dabae67ef49093f91d8f9b9e5328a3b9fcb1327742ff6181ee542e017",
+          "bytes": 2967720
+        },
+        "roughness": {
+          "file": "concrete_floor_01/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_01/concrete_floor_01_rough_2k.jpg",
+          "sha256": "e66fa941d6daa33ba334c853bf126c85f1d77e7b72778073237e4ef8c7c97774",
+          "bytes": 1488360
+        },
+        "height": {
+          "file": "concrete_floor_01/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/concrete_floor_01/concrete_floor_01_disp_2k.png",
+          "sha256": "2c77539e0e815779943ed5f87515115ac0ba0fb8e2dfe18a9eaca857b7805e83",
+          "bytes": 8024092
+        },
+        "normal": {
+          "file": "concrete_floor_01/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/concrete_floor_01/concrete_floor_01_nor_gl_2k.png",
+          "sha256": "38fa64042bf57cd56cbaa92093d13fb09547d620c1ba5ce906512021c80d512e",
+          "bytes": 7626542
+        }
+      }
+    },
+    "asphalt": {
+      "asset": "asphalt_02",
+      "name": "Asphalt 02",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "tileMeters": [
+        3.0,
+        3.0
+      ],
+      "maps": {
+        "color": {
+          "file": "asphalt_02/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
+          "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
+          "bytes": 3075676
+        },
+        "roughness": {
+          "file": "asphalt_02/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_rough_2k.jpg",
+          "sha256": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c",
+          "bytes": 2230457
+        },
+        "height": {
+          "file": "asphalt_02/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/asphalt_02/asphalt_02_disp_2k.png",
+          "sha256": "b054079f3d7fc876d4aef72ba72b36543213d63fb4c7d71e1c9ccfc903690f40",
+          "bytes": 8503947
+        },
+        "normal": {
+          "file": "asphalt_02/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/asphalt_02/asphalt_02_nor_gl_2k.png",
+          "sha256": "f96c0a1664e556d233b3f76e8f70ab08af5b1c342786efb99b72b8854563440e",
+          "bytes": 9122344
+        }
+      }
+    },
+    "grass": {
+      "asset": "grass_ground",
+      "name": "Grass Ground",
+      "source": "https://polyhaven.com/a/grass_ground",
+      "license": "CC0-1.0",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "tileMeters": [
+        2.51,
+        2.51
+      ],
+      "maps": {
+        "color": {
+          "file": "grass_ground/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_diff_2k.jpg",
+          "sha256": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258",
+          "bytes": 3787330
+        },
+        "roughness": {
+          "file": "grass_ground/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_rough_2k.jpg",
+          "sha256": "afaed95537e894b8054db38c81712a6d9504b05b560274526621d91d5a95fbe7",
+          "bytes": 1525000
+        },
+        "height": {
+          "file": "grass_ground/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/grass_ground/grass_ground_disp_2k.png",
+          "sha256": "536f0c619ba74e3b29c9d38b7e9dcdcc2d8f597acb6cf297a6c752ec9e90e082",
+          "bytes": 7439841
+        },
+        "normal": {
+          "file": "grass_ground/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/grass_ground/grass_ground_nor_gl_2k.png",
+          "sha256": "d215b1ef91e7fddaef060064b3a9219551bdec51c64a14deed8aa7ce0e68d012",
+          "bytes": 24557731
+        }
+      }
+    },
+    "soil": {
+      "asset": "brown_mud_leaves_01",
+      "name": "Brown Mud Leaves 01",
+      "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "tileMeters": [
+        1.3,
+        1.3
+      ],
+      "maps": {
+        "color": {
+          "file": "brown_mud_leaves_01/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg",
+          "sha256": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda",
+          "bytes": 4539452
+        },
+        "roughness": {
+          "file": "brown_mud_leaves_01/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_leaves_01/brown_mud_leaves_01_rough_2k.jpg",
+          "sha256": "9556215f5fef905c37cdf19c77aef7822f124890f8fb7dcce65d57c5eafc0ca5",
+          "bytes": 2421908
+        },
+        "height": {
+          "file": "brown_mud_leaves_01/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_mud_leaves_01/brown_mud_leaves_01_disp_2k.png",
+          "sha256": "a6d41eee4c01717b7b0b71e6fbd9a46b903312ee440c3ada3d3c013cafc65263",
+          "bytes": 6888729
+        },
+        "normal": {
+          "file": "brown_mud_leaves_01/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.png",
+          "sha256": "1737073d6e4af451ed7f818c12644d7eb197bfadec14ba6ea00d17c9e043db49",
+          "bytes": 24179463
+        }
+      }
+    },
+    "linen": {
+      "asset": "rough_linen",
+      "name": "Rough Linen",
+      "source": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "tileMeters": [
+        0.2707,
+        0.2713
+      ],
+      "maps": {
+        "color": {
+          "file": "rough_linen/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg",
+          "sha256": "e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4",
+          "bytes": 3607181
+        },
+        "roughness": {
+          "file": "rough_linen/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_rough_2k.jpg",
+          "sha256": "48400d48fa203882bf5d984d5beb2f95edb1550309924601c018f2c4f3f80731",
+          "bytes": 4655974
+        },
+        "height": {
+          "file": "rough_linen/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rough_linen/rough_linen_disp_2k.png",
+          "sha256": "f50d326854357cfcce3b8af26169502d7065282f787439e0b63a7fed23444a55",
+          "bytes": 7711416
+        },
+        "normal": {
+          "file": "rough_linen/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rough_linen/rough_linen_nor_gl_2k.png",
+          "sha256": "1de2d1e782a54340b9a047a78382c1a0218cc1933bdffb331d6ed5fa2164e932",
+          "bytes": 22196908
+        }
+      }
+    },
+    "leather": {
+      "asset": "brown_leather",
+      "name": "Brown Leather",
+      "source": "https://polyhaven.com/a/brown_leather",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "tileMeters": [
+        0.4,
+        0.4
+      ],
+      "maps": {
+        "color": {
+          "file": "brown_leather/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_albedo_2k.jpg",
+          "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+          "bytes": 2137518
+        },
+        "roughness": {
+          "file": "brown_leather/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_rough_2k.jpg",
+          "sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+          "bytes": 2801956
+        },
+        "height": {
+          "file": "brown_leather/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_leather/brown_leather_disp_2k.png",
+          "sha256": "7b359e04854fe3b4cd84680affbdcfbea69c291b66b6f0b91a4d23edd364586b",
+          "bytes": 8130412
+        },
+        "normal": {
+          "file": "brown_leather/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_leather/brown_leather_nor_gl_2k.png",
+          "sha256": "a9a3f2bf3d04c0ffefc97fbe6aa7b9ed56992359a9a97e37571faa6a15aeefd3",
+          "bytes": 7284076
+        }
+      }
+    },
+    "marble": {
+      "asset": "marble_01",
+      "name": "Marble 01",
+      "source": "https://polyhaven.com/a/marble_01",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "tileMeters": [
+        1.5,
+        1.5
+      ],
+      "maps": {
+        "color": {
+          "file": "marble_01/color.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg",
+          "sha256": "d403786171716f86718bdd67eba923d4fb6125c0636bacef0e6a21dd5d623a48",
+          "bytes": 1269188
+        },
+        "roughness": {
+          "file": "marble_01/roughness.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_rough_2k.jpg",
+          "sha256": "1b970e033856c93ee7390d947da5340e101b489fc8c1463354ea9e6655ce039a",
+          "bytes": 281388
+        },
+        "height": {
+          "file": "marble_01/height.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/marble_01/marble_01_disp_2k.png",
+          "sha256": "d27d667db4e63e49c109f1afe74c00fcc7d9f579af8d611a441380985ab11587",
+          "bytes": 7618283
+        },
+        "normal": {
+          "file": "marble_01/normal.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/marble_01/marble_01_nor_gl_2k.png",
+          "sha256": "85cd2342c9afb9a49360dfdfd7c9193a35061111e5e1a3a0d83890684f2e54b3",
+          "bytes": 1811923
+        }
+      }
+    }
+  }
+}

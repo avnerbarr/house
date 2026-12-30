@@ -19,38 +19,29 @@ def material(name,color,rough=.6,metal=0):
  m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*color,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
  return m
 
-def texture(m,kind,scale=(1,1,1)):
- n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF');tex=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeVectorMath');mapping.operation='MULTIPLY';mapping.inputs[1].default_value=scale;l.new(tex.outputs['Generated'],mapping.inputs[0])
- for channel,socket in [('diff','Base Color'),('rough','Roughness'),('disp',None)]:
-  path=root/'assets/textures'/f'{kind}-{channel}.webp'
-  if not path.exists():continue
-  im=n.new('ShaderNodeTexImage');im.image=bpy.data.images.load(str(path),check_existing=True);im.extension='REPEAT';l.new(mapping.outputs[0],im.inputs['Vector'])
-  if channel!='diff':im.image.colorspace_settings.name='Non-Color'
-  if socket=='Base Color':
-   multiply=n.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY';multiply.inputs[0].default_value=1;multiply.inputs[1].default_value=p.inputs['Base Color'].default_value;l.new(im.outputs['Color'],multiply.inputs[2]);l.new(multiply.outputs[0],p.inputs[socket])
-  elif socket:l.new(im.outputs['Color'],p.inputs[socket])
-  else:
-   bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.25;bump.inputs['Distance'].default_value=.003 if kind!='stone' else .012;l.new(im.outputs['Color'],bump.inputs['Height']);l.new(bump.outputs['Normal'],p.inputs['Normal'])
+import importlib.util
+spec=importlib.util.spec_from_file_location('house_pbr',root/'tools/render/pbr-materials.py');pbr=importlib.util.module_from_spec(spec);spec.loader.exec_module(pbr)
 
 bpy.ops.import_scene.gltf(filepath=str(out/'shell.glb'))
 for o in list(scene.objects):
  if o.type=='MESH':
   bevel=o.modifiers.new('Millimetre edge highlights','BEVEL');bevel.width=.004;bevel.segments=2
 for m in bpy.data.materials:
- if m.name.startswith('lime_plaster'):texture(m,'plaster',(8,2,2))
+ if m.name.startswith('lime_plaster'):pbr.apply(m,'lime_plaster')
+roof_material=material('Roof · fine concrete',(.7,.7,.65));pbr.pbr(roof_material,'roof',.001,color_mix=.2)
+for obj in scene.objects:
+ if obj.type=='MESH' and obj.name.startswith('roof_'):obj.data.materials.clear();obj.data.materials.append(roof_material)
 
 context=json.loads((out/'context.json').read_text());mats=[]
 for i,s in enumerate(context['materials']):
  name=s['name'];m=material(name,s['color'],s['roughness'],s['metallic']);p=m.node_tree.nodes.get('Principled BSDF')
  if name in ['glass','water'] or (s['transparent'] and s['opacity']<.5):
   p.inputs['Base Color'].default_value=(.93,.98,.97,1);p.inputs['Transmission Weight'].default_value=1;p.inputs['Roughness'].default_value=.025;p.inputs['IOR'].default_value=1.333 if name=='water' else 1.45
- elif name in ['oak','walnut','veneer','joinery','battens']:texture(m,'veneer',(1,1,3))
- elif name in ['stone','sand']:texture(m,'stone',(4,4,4))
- elif name in ['wall','white']:texture(m,'plaster',(6,3,3))
- elif name=='deck':texture(m,'wood',(5,3,1))
  elif name in ['leaf','sprout','lawn']:
   p.inputs['Roughness'].default_value=.75;p.inputs['Subsurface Weight'].default_value=.06
   n=m.node_tree.nodes;l=m.node_tree.links;noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=25;bump=n.new('ShaderNodeBump');bump.inputs['Distance'].default_value=.025;bump.inputs['Strength'].default_value=.35;l.new(noise.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs['Normal'],p.inputs['Normal'])
+ pbr.apply(m,name)
+ if name in ['glass','ceramic','water']:pbr.micro_surface(m,name)
  mats.append(m)
 geometry={}
 C=Matrix(((1,0,0,0),(0,0,-1,0),(0,1,0,0),(0,0,0,1)))
@@ -83,14 +74,39 @@ for item in context['meshes']:
  a=item['matrix'];o.matrix_world=C@Matrix([a[i::4] for i in range(4)])
  if '/solar-array/' in item['name'] and any(context['materials'][m]['name']=='finish' for m in item['materials']):
   solar=bpy.data.materials.get('Photovoltaic cells') or material('Photovoltaic cells',(.008,.022,.045),.24,.25)
+  if not solar.get('cell_grid'):pbr.solar_cells(solar);solar['cell_grid']=True
   o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(solar)
  if 'cypress-crowns' in item['name']:
   sub=o.modifiers.new('Soft foliage silhouette','SUBSURF');sub.levels=1;sub.render_levels=1
+ if '/context-roads/' in item['name']:
+  role='asphalt' if max(context['materials'][item['materials'][0]]['color'])<.3 else 'paving'
+  road=bpy.data.materials.get('Context '+role)
+  if not road:road=material('Context '+role,(.3,.3,.3));pbr.pbr(road,role,.003)
+  o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(road)
+ if '/context-environment/context-environment-0' in item['name']:
+  soil=bpy.data.materials.get('Terrain · natural ground') or material('Terrain · natural ground',(.2,.25,.1));pbr.pbr(soil,'soil',.008);o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(soil)
+ if '/floors/' not in item['name'] and any(context['materials'][idx]['name']=='oak' for idx in item['materials']):
+  joinery=bpy.data.materials.get('Oak · solid joinery')
+  if not joinery:joinery=material('Oak · solid joinery',(.6,.4,.2));pbr.pbr(joinery,'oak-joinery',.0005)
+  o.data=o.data.copy()
+  for slot,idx in enumerate(item['materials']):
+   if context['materials'][idx]['name']=='oak':o.data.materials[slot]=joinery
+ if item.get('builder') in ['sofa','chair','bed','stool','lounger','rug','play-tent']:
+  for slot,idx in enumerate(item['materials']):
+   name=context['materials'][idx]['name']
+   if name not in ['blue','green','clay']:continue
+   role='leather' if name=='clay' and item['builder']=='sofa' else 'linen';key='Upholstery '+name+' '+role
+   cloth=bpy.data.materials.get(key)
+   if not cloth:cloth=mats[idx].copy();cloth.name=key;pbr.pbr(cloth,role,.0005,preserve=True)
+   o.data=o.data.copy();o.data.materials[slot]=cloth
+ if item.get('builder')=='car':
+  for m in o.data.materials:
+   if m.name=='blue':m.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value=.5
  # Alpha-shadow contact cards are replaced by real path-traced contact shadows.
  if any(token in item['name'] for token in ['/contact','/shadow']):o.hide_render=True
 
 # The model context has finite terrain; a matching distant ground avoids a horizon edge.
-ground=material('distant-earth',(.18,.21,.14),.95)
+ground=material('distant-earth',(.18,.21,.14),.95);pbr.pbr(ground,'grass',.01)
 bpy.ops.mesh.primitive_plane_add(size=2000,location=(0,0,-.4));bpy.context.object.data.materials.append(ground)
 world=bpy.data.worlds.new('Mediterranean sky');scene.world=world;world.use_nodes=True;n=world.node_tree.nodes;l=world.node_tree.links;sky=n.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_elevation=math.radians(24);sky.sun_rotation=math.radians(145);sky.air_density=1.1;sky.dust_density=.8;l.new(sky.outputs['Color'],n.get('Background').inputs['Color']);n.get('Background').inputs['Strength'].default_value=.08
 sun_data=bpy.data.lights.new('Late afternoon sunlight','SUN');sun_data.energy=1.8;sun_data.angle=math.radians(1.3);sun=bpy.data.objects.new('Late afternoon sunlight',sun_data);scene.collection.objects.link(sun);sun.rotation_euler=(math.radians(35),math.radians(-25),math.radians(-40))
@@ -100,6 +116,7 @@ for loc in [(3,-4,2.55),(12,-4,2.55),(19,-5,5.5)]:
 cam_data=bpy.data.cameras.new('Architectural camera');cam=bpy.data.objects.new('Architectural camera',cam_data);scene.collection.objects.link(cam);scene.camera=cam
 cam.location=(33,-33,14);target=Vector((11,-4,2.5));cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();cam_data.lens=42;cam_data.clip_end=2000
 scene.render.filepath=str(out/'exterior.png')
+scene['texture_credit']='Powered by Poly Haven · CC0 assets';bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'olive-court-s.blend'))
 bpy.ops.render.render(write_still=True)
 print('RENDER_COMPLETE',scene.render.filepath)

@@ -20,8 +20,8 @@ const geometries=[],geometryIds=new Map(),materialsOut=[],materialIds=new Map(),
 const wallIds=new Set(data.walls.map(w=>w.id));
 scene.traverseVisible(o=>{
  if(!o.isMesh)return;
- let p=o,wall=false,roof=false,path=[];
- while(p){path.unshift(p.name);if(wallIds.has(p.name))wall=true;if(p.name==='ground-roof'||p.name==='upper-roof')roof=true;p=p.parent;}
+ let p=o,wall=false,roof=false,path=[],builder=null;
+ while(p){if(p.userData.builder)builder=p.userData.builder;path.unshift(p.name);if(wallIds.has(p.name))wall=true;if(p.name==='ground-roof'||p.name==='upper-roof')roof=true;p=p.parent;}
  const ms=Array.isArray(o.material)?o.material:[o.material];
  if(ms.some(m=>m.name==='edge'))return;
  if((wall||roof)&&ms.every(m=>m.name==='wall'||m.name==='cut'))return;
@@ -35,7 +35,7 @@ scene.traverseVisible(o=>{
   return materialIds.get(m);
  });
  const instances=o.isInstancedMesh?Array.from({length:o.count},(_,i)=>{const m=new T.Matrix4();o.getMatrixAt(i,m);return m.toArray();}):null;
- meshes.push({name:path.join('/'),geometry:geometryIds.get(geo),materials:mids,matrix:o.matrixWorld.toArray(),instances,instanceColors:o.instanceColor?Array.from(o.instanceColor.array):null});
+ meshes.push({name:path.join('/'),builder,geometry:geometryIds.get(geo),materials:mids,matrix:o.matrixWorld.toArray(),instances,instanceColors:o.instanceColor?Array.from(o.instanceColor.array):null});
 });
 for(const g of geometries){
  if(g.color&&g.color.length!==g.position.length)throw new Error('Vertex color count does not match geometry');

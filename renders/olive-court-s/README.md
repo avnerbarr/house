@@ -9,3 +9,5 @@ Generated from the default 248.39 m² Plan S data using a Sculta solid shell and
 - `sculta-preview.png`: diagnostic geometry preview.
 
 Furniture and landscaping reuse the existing viewer assets. Plant silhouettes and neighboring buildings remain simplified; the lighting is an artistic late-afternoon setup.
+
+The current images use the reviewed 14-surface PBR library in `assets/render-materials/README.md`, with 56 original 2K maps and metre-scale mapping. Previous render comparisons remain in `exterior-before-textures.png` and `entrance-before-textures.png`.
