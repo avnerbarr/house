@@ -1,0 +1,26 @@
+# Sculta / Cycles exterior render
+
+This is an offline still-render workflow for the current Design S default variant. It reads the same design data and reuses the viewer's detailed furniture, glazing, landscaping, terrain and roads. Shared viewer JavaScript and published HTML are unchanged.
+
+The shell generator creates actual Sculta solids for the walls, opening cutouts and perforated slabs. Sculta strict mode checks manifold geometry. The context exporter excludes those original shell meshes to avoid overlapping walls/slabs. It preserves repeated vegetation transforms and colors. Blender Cycles supplies light transport, physical glass, texture-based materials and edge highlights. Canvas-only artwork and solar textures use render substitutes; the latter are dark photovoltaic finishes.
+
+Run from the repository root, using the installed Sculta and a Blender executable:
+
+```sh
+mkdir -p renders/olive-court-s
+python3 tools/render/sculta-shell.py
+sculta eval --strict --scene --json --out renders/olive-court-s/shell.glb --render renders/olive-court-s/sculta-preview.png --view iso --size 1200 renders/olive-court-s/house.sculta > /tmp/house-sculta-result.json
+node - <<'JS'
+require('./A01/render-tools/node_modules/esbuild').buildSync({entryPoints:['tools/render/export-context.mjs'],bundle:true,platform:'node',format:'cjs',outfile:'/tmp/house-export-context.cjs',nodePaths:[process.cwd()+'/A01/render-tools/node_modules']});
+JS
+node /tmp/house-export-context.cjs
+WIDTH=2400 SAMPLES=256 "$BLENDER" -b -t 6 --python tools/render/cycles-house.py
+```
+
+For an eye-level companion view after the first render, run `"$BLENDER" -b -t 6 --python tools/render/entry-view.py`. This also packs textures into the editable scene.
+
+Outputs: `renders/olive-court-s/exterior.png`, editable `olive-court-s.blend`, Sculta `house.sculta`, `shell.glb`, diagnostic preview and temporary context JSON. Generated binaries are ignored by Git. The headless canvas shim deliberately supplies no artwork pixels; it exports geometry only, and is never used in the viewer.
+
+The first image is an architectural visualization, not a photograph. Existing plant geometry and neighbor massing remain stylized; neighboring roof heights are estimates. Its late-afternoon lighting is an artistic setup, not the viewer's dated solar study. This render does not change the plan's area or establish planning/structural compliance.
+
+Environment attribution: map data © OpenStreetMap contributors, via Cadmapper; OSM license: https://www.openstreetmap.org/copyright. Terrain sources listed by the supplied Cadmapper license: USGS National Elevation Dataset and NASA Shuttle Radar Topography Mission, public domain. Full source/license and registration details remain in `designs/olive-court-s/environment.json` and `environment-source.json`. Surface textures retain the existing asset credits in `A01/ASSETS.md`.
