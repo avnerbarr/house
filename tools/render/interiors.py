@@ -40,7 +40,8 @@ selected=os.environ.get('VIEWS','').split(',') if os.environ.get('VIEWS') else l
 for id in views:
  v=views[id];room=rooms[v['room']];x,z,h=v['eye'];tx,tz,th=v['target'];base={'upper':height,'ground':0,'basement':-height}[room['level']]
  assert inside(room['vertices'],x,z),(id,'camera outside room')
- cam=bpy.data.objects.new(v['label'],bpy.data.cameras.new(v['label']));s.collection.objects.link(cam);cam.location=(x,-z,base+h);cam.rotation_euler=(Vector((tx,-tz,base+th))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=v['lens'];cam.data.clip_start=.04;cam.data.clip_end=1000
+ assert v['lens']>=32 and abs(h-th)<1e-6,(id,'use a level, natural-lens camera')
+ cam=bpy.data.objects.new(v['label'],bpy.data.cameras.new(v['label']));s.collection.objects.link(cam);cam.location=(x,-z,base+h);cam.rotation_euler=(Vector((tx,-tz,base+th))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=v['lens'];cam.data.sensor_width=36;cam.data.sensor_fit='HORIZONTAL';cam.data.shift_y=v.get('shiftY',0);cam.data.clip_start=.04;cam.data.clip_end=1000
  if id not in selected:continue
  s.camera=cam;s.render.filepath=str(dest/(id+'.png'))
  print('INTERIOR_START',id,flush=True);bpy.ops.render.render(write_still=True);print('INTERIOR_DONE',id,flush=True)

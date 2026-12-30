@@ -14,4 +14,4 @@ The current images use the reviewed 14-surface PBR library in `assets/render-mat
 
 ## Interior set
 
-`interiors/index.html` is the local gallery of 17 eye-level views covering the main house, front unit and full basement. The PNGs use the same geometry and PBR library. `interiors.blend` contains the packed scene with the named interior cameras and lighting. Camera data lives in `designs/olive-court-s/render-views.json`. The supplementary ceiling lights are illustrative; views do not certify illumination or circulation clearances.
+`interiors/index.html` is the local gallery of 18 level-camera views covering the main house, front unit and full basement. The PNGs use the same geometry and PBR library. `interiors.blend` contains the packed scene with the named interior cameras and lighting. Camera data lives in `designs/olive-court-s/render-views.json`. The supplementary ceiling lights are illustrative; views do not certify illumination or circulation clearances.
