@@ -231,7 +231,21 @@ if patio:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
     if rear=='S':
+        path = rooms['drive']['path']
+        gate,width = data['meta']['boundary']['pedestrian']
+        assert inside(path['vertices'],29.9,gate+width/2)
+        assert inside(rooms['porch']['vertices'],17.33,9.36)
+        cars = [bounds(i) for i in items if i['builder']=='car']
+        assert all(car[1]>max(z for x,z in path['vertices']) for car in cars)
+        for x,z in path['lights']:
+            assert not inside(path['vertices'],x,z)
+            assert not any(overlaps(rect(x,z,.2,.2),car) for car in cars)
         if suite:
+            grid = rooms['unit-bedroom']['coffers']
+            l,t,r,b = grid['bounds']
+            assert .073<grid['drop']<height and min(grid['rows'],grid['columns'])>0
+            assert all(inside(rooms['unit-bedroom']['vertices'],x,z)
+                       for x in (l+.01,r-.01) for z in (t+.01,b-.01))
             # Exterior trim is visible in walkthroughs but absent from the collision map.
             for key,axis,along in [('W10','street',1),('W09','side',0)]:
                 wall = walls[key]

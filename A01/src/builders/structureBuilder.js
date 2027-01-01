@@ -27,6 +27,28 @@ export function structureBuilder(parent,data,level,M){
     m.castShadow=false;
     return m;
   }
+  function coffers(room,{bounds:[l,t,r,b],columns,rows,drop}){
+    const grid=group(ceilings,room.id+'-coffers');
+    const w=(r-l)/columns,d=(b-t)/rows;
+    // Each stepped layer is one continuous grid, including the beam junctions.
+    function layer(material,inset,offset,depth){
+      const shape=new T.Shape();
+      shape.moveTo(l,-t);shape.lineTo(r,-t);shape.lineTo(r,-b);shape.lineTo(l,-b);shape.closePath();
+      for(let i=0;i<columns;i++)for(let j=0;j<rows;j++){
+        const x=l+i*w,z=t+j*d,a=x+w-inset,c=z+d-inset;
+        const hole=new T.Path();
+        hole.moveTo(x+inset,-z-inset);hole.lineTo(x+inset,-c);
+        hole.lineTo(a,-c);hole.lineTo(a,-z-inset);hole.closePath();
+        shape.holes.push(hole);
+      }
+      const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false});
+      mesh(grid,geo,material,0,H-offset-depth,0).rotation.x=-Math.PI/2;
+    }
+    layer(M.white,.15,0,.035);
+    layer(M.strip,.126,.035,.012);
+    layer(M.walnut,.117,.047,.026);
+    layer(M.white,.096,.073,drop-.073);
+  }
   const panels=data.meta.daylightPanels??{};
   const wells=Object.values(panels);
   const stair=buildStairs(root,level,data.meta,M,blocks);
@@ -56,10 +78,16 @@ export function structureBuilder(parent,data,level,M){
     }
     const finish=r.floorMaterial;
     const floor=surface(floors,r.id,r.vertices,M[finish],0,panels[r.id]);
+    if(r.path){
+      // The parent floor already rotates the plan into world space.
+      const path=surface(floor,r.id+'-path',r.path.vertices,M[r.path.material],0);
+      path.rotation.x=0;path.position.z=.009;
+    }
     if(finish==='oak')finishes.push(floor);
     labels.push([r.id,...r.eye,.08,'room']);
     // The perforated slab supplies the lower ceiling around the double-height opening.
     if(!r.outside&&!r.openToAbove){
+      if(r.coffers)coffers(r,r.coffers);
       const c=surface(ceilings,r.id+'-ceiling',r.ceilingVertices??r.vertices,M.white,H,r.rooflight,...(r.id==='open-basement'?wells:[]));
       c.geometry.setIndex([...c.geometry.index.array].reverse());
       c.geometry.computeVertexNormals();

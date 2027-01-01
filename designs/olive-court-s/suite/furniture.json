@@ -873,32 +873,13 @@
     }
   },
   {
-    "id": "drive-car-202",
-    "roomId": "drive",
-    "builder": "car",
-    "position": [
-      27.32,
-      0,
-      8.95
-    ],
-    "rotationY": 0,
-    "dimensions": [
-      4.44,
-      1.51,
-      1.83
-    ],
-    "style": {
-      "material": "white"
-    }
-  },
-  {
     "id": "drive-car-203",
     "roomId": "drive",
     "builder": "car",
     "position": [
       27.32,
       0,
-      11.2
+      11.09
     ],
     "rotationY": 0,
     "dimensions": [
@@ -1483,7 +1464,8 @@
     "rotationY": 3.141592653589793,
     "style": {
       "material": "rug",
-      "wardrobe": false
+      "wardrobe": false,
+      "variant": 1
     }
   },
   {
@@ -1597,13 +1579,14 @@
     ],
     "dimensions": [
       1.8,
-      1.12,
+      1.29,
       2.2
     ],
     "rotationY": 3.141592653589793,
     "style": {
       "material": "green",
-      "wardrobe": false
+      "wardrobe": false,
+      "variant": 1
     }
   },
   {
@@ -1623,7 +1606,8 @@
     "rotationY": 3.141592653589793,
     "style": {
       "material": "walnut",
-      "wardrobe": false
+      "wardrobe": false,
+      "bedsideLight": true
     }
   },
   {
@@ -1643,7 +1627,8 @@
     "rotationY": 3.141592653589793,
     "style": {
       "material": "walnut",
-      "wardrobe": false
+      "wardrobe": false,
+      "bedsideLight": true
     }
   },
   {
@@ -2402,6 +2387,45 @@
     "rotationY": -1.5707963267948966,
     "style": {
       "material": "oak"
+    }
+  },
+  {
+    "id": "suite-art",
+    "roomId": "unit-bedroom",
+    "builder": "art",
+    "position": [
+      21.835,
+      1.48,
+      8.379
+    ],
+    "dimensions": [
+      1.44,
+      0.8,
+      0.04
+    ],
+    "rotationY": 3.141592653589793,
+    "style": {
+      "material": "walnut",
+      "print": "arch"
+    }
+  },
+  {
+    "id": "suite-floor-lamp",
+    "roomId": "unit-bedroom",
+    "builder": "lamp",
+    "position": [
+      18.06,
+      0,
+      5.1
+    ],
+    "dimensions": [
+      0.39,
+      1.62,
+      0.39
+    ],
+    "rotationY": 0,
+    "style": {
+      "material": "walnut"
     }
   }
 ]

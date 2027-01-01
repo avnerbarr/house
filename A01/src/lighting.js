@@ -89,6 +89,11 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
         glow(model.root,x,height-2.52,z,12,6);
         continue;
       }
+      if(room.coffers){
+        const {bounds:[l,t,r,b],columns,rows}=room.coffers;
+        for(let i=0;i<columns;i++)for(let j=0;j<rows;j++)
+          glow(ceiling,l+(i+.5)*(r-l)/columns,height-.36,t+(j+.5)*(b-t)/rows,.58,1.65);
+      }
       const positions=room.lights??(room.id==='open-basement'?
         [2,6,10,14,18,22].flatMap(a=>(a>16?[1.6,5.1]:[1.6,4.5,7.7]).map(b=>[a,b])).filter(([u,v])=>!model.rooms.some(r=>(r.id==='mamad'&&u===2&&v===1.6)||(r.id==='laundry'&&u===14&&v===7.7))):
         room.id==='kitchen'?[[2.5,7.15]]:room.id==='bed3'?[[10,2.86]]:[[x,z]]);
@@ -125,7 +130,8 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
   }
   glow(models.ground.root,dx,1.68,dz,3.4,3.1);
   const exterior=group(models.ground.root.getObjectByName('landscape'),'garden-lights');
-  for(const [x,z] of [[-4.72,4.6],[-4.72,9.38],meta.stepped?[10,8.74]:[14.6,7.51],[20.7,9.72],[29.95,6.74]]){
+  const pathLights=models.ground.rooms.find(r=>r.id==='drive')?.path?.lights??[[20.7,9.72],[29.95,6.74]];
+  for(const [x,z] of [[-4.72,4.6],[-4.72,9.38],meta.stepped?[10,8.74]:[14.6,7.51],...pathLights]){
     mesh(exterior,new T.CylinderGeometry(.072,.096,.72,16),M.metal,x,.32,z);
     mesh(exterior,new T.CylinderGeometry(.07,.07,.16,16),bulb,x,.76,z).castShadow=false;
     mesh(exterior,trim,M.metal,x,.845,z);
@@ -141,6 +147,7 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
   }
   for(const model of Object.values(models)){
     for(const item of model.furniture.children){
+      if(item.userData.bedsideLight)glow(item,0,item.userData.dimensions[1]+.24,0,.55,1.8);
       if(item.userData.builder==='lamp')glow(item,0,1.36,0,3.1,3.6);
     }
   }

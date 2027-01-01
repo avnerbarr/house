@@ -157,7 +157,8 @@ export function furnitureBuilder(root,items,M){
       case 'nightstand':
         part(mat,0,h/2,0,w,h,d);
         cylinder('metal',0,h+.095,0,.025,.19);
-        cylinder('linen',0,h+.24,0,.11,.16,.15);
+        g.userData.bedsideLight=style.bedsideLight;
+        cylinder(style.bedsideLight?'strip':'linen',0,h+.24,0,.11,.16,.15);
         break;
       case 'round':case 'stool':
         if(v===1)cylinder(mat,0,(h-.07)/2,0,w*.44,h-.07);
