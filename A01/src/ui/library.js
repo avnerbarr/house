@@ -94,7 +94,7 @@ export function library(models,items,M,design,cameras,tools){
     swap(piece.value,variant,finish);
     updatePiece();save();
   }
-  for(const [value,label] of Object.entries({'':'Original',...tones})){
+  for(const [value,label] of Object.entries({'':'Original',...tones,oak:$('floors').querySelector('[value="oak"]').textContent})){
     const button=document.createElement('button');
     button.value=value;button.title=label;button.setAttribute('aria-label',label);
     if(value)button.style.backgroundColor='#'+M[value].color.getHexString();

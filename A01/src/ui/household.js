@@ -152,7 +152,7 @@ export function household(models,items,M){
       title.textContent=room.name;list.append(title);
       for(const i of pieces){
         const [w,h,d]=i.dimensions;
-        const name=i.style.wardrobe?'Wardrobe':i.style.pantry||i.style.tall?'Pantry':i.builder==='coatRack'?'4 hooks + shoe shelf':i.builder==='island'?'Sink run':i.style.upper?'Base units':'Cabinet';
+        const name=i.style.linen?'Linen & cleaning supplies':i.style.wardrobe?'Wardrobe':i.style.pantry||i.style.tall?'Pantry':i.builder==='coatRack'?'4 hooks + shoe shelf':i.builder==='island'?'Sink run':i.style.upper?'Base units':'Cabinet';
         const row=document.createElement('p');
         row.textContent=name+' · '+[w,d,h*objects.get(i.id).scale.y].map(n=>n.toFixed(2)).join(' × ');
         list.append(row);

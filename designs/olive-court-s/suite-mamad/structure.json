@@ -3510,8 +3510,8 @@
       "outside": false
     },
     {
-      "id": "shower",
-      "name": "Shower room",
+      "id": "linen-store",
+      "name": "Walk-in linen & storage",
       "level": "upper",
       "vertices": [
         [
@@ -3540,14 +3540,14 @@
         ]
       ],
       "eye": [
-        8.56,
-        5.68
+        8.59,
+        5.45
       ],
       "target": [
-        9.42,
-        6.43
+        9.34,
+        6.92
       ],
-      "floorMaterial": "marble",
+      "floorMaterial": "oak",
       "outside": false,
       "rooflight": [
         8.23,
@@ -3558,7 +3558,7 @@
     },
     {
       "id": "family-bath",
-      "name": "Family bath · washer & dryer",
+      "name": "Family bath · stacked laundry",
       "level": "upper",
       "vertices": [
         [
@@ -3630,12 +3630,12 @@
         ]
       ],
       "eye": [
-        18.5,
-        5.25
+        18.82,
+        5.1
       ],
       "target": [
-        19.92,
-        5.05
+        20.28,
+        6.84
       ],
       "floorMaterial": "oak",
       "outside": false
@@ -3663,12 +3663,12 @@
         ]
       ],
       "eye": [
-        18.34,
-        3.12
+        18.83,
+        2.91
       ],
       "target": [
-        19.86,
-        1.24
+        19.92,
+        1.52
       ],
       "floorMaterial": "oak",
       "outside": false,
@@ -5014,7 +5014,7 @@
       "height": 1.19
     },
     {
-      "id": "shower-door",
+      "id": "linen-door",
       "wallId": "shower-front",
       "offset": 0.12,
       "width": 0.86,

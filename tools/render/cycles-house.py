@@ -105,6 +105,18 @@ for item in context['meshes']:
  # Alpha-shadow contact cards are replaced by real path-traced contact shadows.
  if any(token in item['name'] for token in ['/contact','/shadow']):o.hide_render=True
 
+# Stain the original albedo maps in linear space, preserving plank and veneer grain.
+stains=json.loads((root/'designs/olive-court-s/design.json').read_text()).get('woodStain',{})
+for mat in bpy.data.materials:
+ key='joinery' if mat.name.startswith('Oak · solid joinery') else mat.name.split('.')[0]
+ if key not in stains:continue
+ tree=mat.node_tree
+ base=tree.nodes.get('Principled BSDF').inputs['Base Color']
+ src=base.links[0].from_socket
+ mix=tree.nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
+ mix.inputs[2].default_value=tuple(((c/255+.055)/1.055)**2.4 for c in bytes.fromhex(stains[key][1:]))+(1,)
+ tree.links.new(src,mix.inputs[1]);tree.links.new(mix.outputs[0],base)
+ print('Stained',mat.name)
 # The model context has finite terrain; a matching distant ground avoids a horizon edge.
 ground=material('distant-earth',(.18,.21,.14),.95);pbr.pbr(ground,'grass',.01)
 bpy.ops.mesh.primitive_plane_add(size=2000,location=(0,0,-20));bpy.context.object.data.materials.append(ground)

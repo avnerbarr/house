@@ -180,6 +180,27 @@ export function furnitureBuilder(root,items,M){
         part('metal',0,.42,.15,.74,.04,.08);
         break;
       case 'cabinet':case 'island':{
+        if(style.linen){
+          const n=Math.floor(w/.55),bay=(w-.04)/n;
+          part(mat,0,h/2,-d/2+.012,w,h,.024);
+          for(let i=0;i<=n;i++)part(mat,(i-n/2)*bay,h/2,0,.035,h,d);
+          for(const y of [.03,.72,1.05,1.38,1.82,h-.02])part(mat,0,y,0,w,.035,d);
+          for(let i=0;i<n;i++){
+            const x=(i+.5-n/2)*bay;
+            for(const [y,height] of [[.375,.65],[(h+1.82)/2,h-1.89]]){
+              part(mat,x,y,d/2-.01,bay-.03,height,.025);
+              part('metal',x,y,d/2+.014,.14,.018,.025);
+            }
+            for(let row=0;row<2;row++)for(let j=0;j<3;j++)
+              part(['linen','green','white'][(row+i)%3],x,.78+row*.33+j*.08,.04,bay-.13,.079,d-.15,.032);
+            for(let j=-1;j<=1;j++){
+              const a=x+j*.145,b=.21+.04*j;
+              cylinder(['sage','white','blue'][j+1],a,1.4+b/2,.09,.059,b);
+              cylinder('metal',a,1.425+b,.09,.035,.05);
+            }
+          }
+          break;
+        }
         if(h<1)counter(h);
         else part(mat,0,h/2,-.012,w,h,d-.024);
         // Leave a blind corner behind the perpendicular prep counter.
@@ -277,11 +298,20 @@ export function furnitureBuilder(root,items,M){
         for(const y of [1,1.9])part('chrome',0,y,rail+.032,.036,.036,.075);
         break;
       }
-      case 'dryer':case 'washer':
-        part(mat,0,h/2,0,w,h,d);
-        cylinder('metal',0,h*.47,d/2,.244,.05).rotation.x=Math.PI/2;
-        cylinder(builder==='dryer'?'chrome':'black',0,h*.47,d/2+.026,.19,.012).rotation.x=Math.PI/2;
+      case 'washer':{
+        const count=style.stackedDryer?2:1,unit=h/count;
+        for(let i=0;i<count;i++){
+          const y=i*unit;
+          part(mat,0,y+unit/2,0,w,unit,d);
+          cylinder('metal',0,y+unit*.47,d/2,.244,.05).rotation.x=Math.PI/2;
+          cylinder(i?'chrome':'black',0,y+unit*.47,d/2+.026,.19,.012).rotation.x=Math.PI/2;
+          if(style.stackedDryer){
+            part('black',.125,y+unit-.085,d/2,.28,.065,.018,.005);
+            cylinder('chrome',-.13,y+unit-.085,d/2,.044,.037).rotation.x=Math.PI/2;
+          }
+        }
         break;
+      }
       case 'tank':cylinder(mat,0,h/2,0,w/2,h);break;
       case 'plant':
         botanical(g,M,w,h);

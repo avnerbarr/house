@@ -111,22 +111,6 @@
     "lens": 35,
     "shiftY": -0.08
   },
-  "shower-room": {
-    "label": "Shared shower \u00b7 detail",
-    "room": "shower",
-    "eye": [
-      8.35,
-      5.15,
-      1.45
-    ],
-    "target": [
-      8.95,
-      7.05,
-      1.45
-    ],
-    "lens": 32,
-    "shiftY": -0.2
-  },
   "unit-living": {
     "label": "Front unit living and kitchen",
     "room": "unit-living",
@@ -160,7 +144,7 @@
     "shiftY": -0.08
   },
   "unit-bath": {
-    "label": "Front unit bathroom \u00b7 detail",
+    "label": "Front unit bathroom · detail",
     "room": "unit-bath",
     "eye": [
       19.42,
@@ -234,7 +218,7 @@
     "shiftY": -0.08
   },
   "mamad": {
-    "label": "Mamad \u00b7 unfurnished",
+    "label": "Mamad · unfurnished",
     "room": "mamad",
     "eye": [
       9.05,
@@ -250,7 +234,7 @@
     "shiftY": -0.08
   },
   "laundry": {
-    "label": "Family bathroom \u00b7 laundry",
+    "label": "Family bathroom · stacked laundry",
     "room": "family-bath",
     "eye": [
       15.58,
@@ -263,7 +247,7 @@
       1.45
     ],
     "lens": 32,
-    "shiftY": -0.25
+    "shiftY": -0.17
   },
   "basement-games": {
     "label": "Basement games and gym",
@@ -328,5 +312,21 @@
     ],
     "lens": 32,
     "shiftY": -0.08
+  },
+  "linen-store": {
+    "label": "Walk-in linen and storage",
+    "room": "linen-store",
+    "eye": [
+      8.41,
+      5.09,
+      1.45
+    ],
+    "target": [
+      9.23,
+      7.17,
+      1.45
+    ],
+    "lens": 32,
+    "shiftY": -0.09
   }
 }

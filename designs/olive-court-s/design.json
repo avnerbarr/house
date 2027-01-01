@@ -24,5 +24,13 @@
     "mamad",
     "suite-mamad"
   ],
-  "environmentFile": "environment.json"
+  "environmentFile": "environment.json",
+  "woodStain": {
+    "oak": "#807675",
+    "veneer": "#675e60",
+    "joinery": "#736668",
+    "battens": "#94868a",
+    "deck": "#92878a",
+    "walnut": "#b3a6a3"
+  }
 }

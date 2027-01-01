@@ -88,7 +88,7 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.equal((blue[2][1]-blue[1][1]).toFixed(3),'3.569');
       assert.equal((blue[0][1]-.1-(data.meta.court[3]+.1)).toFixed(2),'1.20');
       assert.deepEqual(areas(data).report.slice(0,3).map(([,n])=>n.toFixed(2)),['248.28','142.11','106.17']);
-      assert.equal(data.openings.find(o=>o.id==='shower-door').wallId,'shower-front');
+      assert.equal(data.openings.find(o=>o.id==='linen-door').wallId,'shower-front');
       for(const variant of ['default','suite','mamad','suite-mamad']){
         const plan=load(variant,'structure');
         assert.ok(areas(plan).report[0][1]<250);
@@ -99,7 +99,14 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
         assert.equal(roomSize(upper.find(r=>r.id==='bed4')).area.toFixed(2),'12.34');
         assert.ok(roomSize(upper.find(r=>r.id==='family-bath')).area>7);
         assert.deepEqual(fixtures.filter(i=>i.roomId==='family-bath').map(i=>i.builder).sort(),
-          ['basin','dryer','shower','toilet','washer']);
+          ['basin','cabinet','shower','toilet','washer']);
+        const item=id=>fixtures.find(i=>i.id===id);
+        assert.ok(item('family-washer').style.stackedDryer);
+        assert.ok(item('linen-shelves').style.linen);
+        assert.deepEqual(fixtures.filter(i=>upper.some(r=>r.id===i.roomId)&&i.builder==='shower').map(i=>i.roomId),['family-bath']);
+        const edge=id=>{const i=item(id);return footprint(i,i.position[0],i.position[2])};
+        for(const [bed,wardrobe] of [['master-bed-374','closet-return'],['bed4-bed','closet-rail']])
+          assert.ok(edge(bed)[0]-edge(wardrobe)[2]>.70);
         assert.ok(!fixtures.some(i=>i.roomId==='laundry'&&['washer','dryer'].includes(i.builder)));
         const objects=new Map(fixtures.map(i=>[i.id,{position:{x:i.position[0],z:i.position[2]},rotation:{y:i.rotationY},userData:i}]));
         const model={furniture:{getObjectByName:id=>objects.get(id)},root:{name:'ground',getObjectByName:()=>({userData:{stackWidth:.276}})}};

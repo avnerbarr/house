@@ -57,6 +57,8 @@ async function start(){
   ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
   phase('webgl');
   const models={},M=materials(data.materials,await photos,details);
+  for(const [key,tint] of Object.entries(config.woodStain??{}))M[key].color.multiply(new T.Color(tint));
+  if(config.woodStain?.oak)document.querySelector('#floors option[value="oak"]').textContent='Smoked oak';
   M.props=await props;
   phase('materials');
   for(const level of data.meta.levels){
