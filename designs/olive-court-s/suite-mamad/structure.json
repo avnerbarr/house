@@ -5087,16 +5087,6 @@
       "swingDirection": null
     },
     {
-      "id": "unit-slider",
-      "wallId": "W10",
-      "type": "sliding",
-      "offset": 5.64,
-      "width": 2.04,
-      "height": 2.35,
-      "sillHeight": 0,
-      "stackAt": "end"
-    },
-    {
       "id": "unit-link",
       "wallId": "W08",
       "offset": 0.35,
