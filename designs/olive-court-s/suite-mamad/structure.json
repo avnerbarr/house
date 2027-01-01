@@ -4758,7 +4758,7 @@
       "id": "O07",
       "wallId": "W09",
       "type": "window",
-      "offset": 2,
+      "offset": 1.19,
       "width": 1.52,
       "height": 1.4,
       "sillHeight": 0.9,
@@ -4924,26 +4924,6 @@
       "type": "door",
       "sillHeight": 0,
       "height": 2.16
-    },
-    {
-      "id": "closet-window",
-      "wallId": "W09",
-      "offset": 0.76,
-      "width": 1,
-      "swingDirection": null,
-      "type": "window",
-      "sillHeight": 1.15,
-      "height": 1.19
-    },
-    {
-      "id": "closet-light",
-      "wallId": "W09",
-      "offset": 5.47,
-      "width": 1.04,
-      "swingDirection": null,
-      "type": "window",
-      "sillHeight": 1.15,
-      "height": 1.19
     },
     {
       "id": "linen-door",
