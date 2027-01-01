@@ -1971,5 +1971,161 @@
     "style": {
       "material": "walnut"
     }
+  },
+  {
+    "id": "hall-shoes",
+    "roomId": "hall",
+    "builder": "shoeBench",
+    "position": [
+      13.64,
+      0,
+      4.99
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      1.97,
+      0.47,
+      0.38
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "cleaning-store",
+    "roomId": "guest-wc",
+    "builder": "cleaningStore",
+    "position": [
+      15.29,
+      0,
+      1.18
+    ],
+    "rotationY": 1.5707963267948966,
+    "dimensions": [
+      1.13,
+      2.32,
+      0.55
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "dining-library",
+    "roomId": "dining",
+    "builder": "bookcase",
+    "position": [
+      9.083,
+      0,
+      7.72
+    ],
+    "rotationY": -1.5707963267948966,
+    "dimensions": [
+      0.86,
+      2.29,
+      0.3
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "gallery-library",
+    "roomId": "lounge",
+    "builder": "bookcase",
+    "position": [
+      10.98,
+      0,
+      5.025
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      1.39,
+      2.26,
+      0.31
+    ],
+    "style": {
+      "material": "walnut"
+    }
+  },
+  {
+    "id": "hall-triptych-0",
+    "roomId": "hall",
+    "builder": "art",
+    "position": [
+      12.96,
+      1.04,
+      5.169
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      0.59,
+      0.87,
+      0.04
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "arch"
+    }
+  },
+  {
+    "id": "hall-triptych-1",
+    "roomId": "hall",
+    "builder": "art",
+    "position": [
+      13.64,
+      1.04,
+      5.169
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      0.59,
+      0.87,
+      0.04
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "rhythm"
+    }
+  },
+  {
+    "id": "hall-triptych-2",
+    "roomId": "hall",
+    "builder": "art",
+    "position": [
+      14.32,
+      1.04,
+      5.169
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      0.59,
+      0.87,
+      0.04
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "art"
+    }
+  },
+  {
+    "id": "front-landscape",
+    "roomId": "bed4",
+    "builder": "art",
+    "position": [
+      19.56,
+      1.16,
+      3.579
+    ],
+    "rotationY": 3.141592653589793,
+    "dimensions": [
+      1.38,
+      0.82,
+      0.04
+    ],
+    "style": {
+      "material": "walnut",
+      "print": "art"
+    }
   }
 ]

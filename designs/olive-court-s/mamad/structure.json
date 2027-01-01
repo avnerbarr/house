@@ -2446,7 +2446,8 @@
         "rotationY": 0,
         "width": 2.78,
         "projection": 2.24,
-        "drop": 0.34
+        "drop": 0.04,
+        "outlet": 1.28
       },
       {
         "id": "deck",
@@ -2458,7 +2459,8 @@
         "rotationY": -1.5707963267948966,
         "width": 4.04,
         "projection": 3.5,
-        "drop": 0.42
+        "drop": 0.055,
+        "outlet": -1.96
       },
       {
         "id": "unit-patio",
@@ -2470,9 +2472,242 @@
         "rotationY": 1.5707963267948966,
         "width": 2.28,
         "projection": 3.66,
-        "drop": 0.29
+        "drop": 0.06,
+        "outlet": 1.07
       }
-    ]
+    ],
+    "services": {
+      "shed": [
+        -8.17,
+        2.12
+      ],
+      "poolStation": [
+        -15.99,
+        5.55
+      ],
+      "heatPump": [
+        11.6,
+        4.31
+      ],
+      "rainLeader": [
+        14.45,
+        5.56
+      ],
+      "notes": [
+        "Entrance hall · Shoe drawers and a cushioned bench face the courtyard. The tall cupboard in the guest WC stores a vacuum and cleaning tools. Extra linen storage is upstairs.",
+        "Climate · High supply slots and corridor returns mark the air zones. The roof groups the AC unit and heat-pump water heater beside the solar array.",
+        "Power & data · Paired outlets and data ports serve desks and media walls. The upper gallery has a network cabinet. Ceiling discs mark Wi-Fi points.",
+        "Rain · The canopies fall toward concealed gutters. A roof leader and threshold channels mark drainage points. Confirm discharge and overflow routes with the site levels.",
+        "Pool deck · The timber shed holds tools. The controller and three valves beside it serve lawn, hedge and drip zones. Across the pool are the pump, filter, controls and separate lockable storage for brushes and test gear.",
+        "Concept only · Equipment sizes, supports, pipe and cable routes, chemicals storage and service clearances need specialist review."
+      ]
+    },
+    "fittings": {
+      "ground": {
+        "panels": [
+          [
+            2.96,
+            0.3,
+            0,
+            2.15,
+            "walnut"
+          ],
+          [
+            13.64,
+            5.19,
+            3.141592653589793,
+            2.69,
+            "sage"
+          ]
+        ],
+        "curtains": [
+          [
+            7.16,
+            8.16,
+            3.141592653589793,
+            1.22
+          ],
+          [
+            16.06,
+            5.08,
+            3.141592653589793,
+            2.1
+          ]
+        ],
+        "ports": [
+          [
+            2.18,
+            0.3,
+            0,
+            0.34
+          ],
+          [
+            4.33,
+            0.3,
+            0,
+            0.34
+          ],
+          [
+            14.79,
+            5.19,
+            3.141592653589793,
+            0.83
+          ],
+          [
+            5.59,
+            8.269,
+            3.141592653589793,
+            1.12
+          ],
+          [
+            8.58,
+            8.269,
+            3.141592653589793,
+            0.35
+          ]
+        ],
+        "vents": [
+          [
+            3.18,
+            0.3,
+            0
+          ],
+          [
+            13.64,
+            5.19,
+            3.141592653589793
+          ],
+          [
+            5.92,
+            8.269,
+            3.141592653589793
+          ],
+          [
+            22.9,
+            8.4,
+            3.141592653589793
+          ]
+        ],
+        "wifi": [
+          10.75,
+          4.15
+        ]
+      },
+      "upper": {
+        "panels": [
+          [
+            20.04,
+            3.7,
+            0,
+            2.73,
+            "sage"
+          ]
+        ],
+        "curtains": [
+          [
+            1.762,
+            7.37,
+            3.141592653589793,
+            2.2
+          ],
+          [
+            15.98,
+            5.08,
+            3.141592653589793,
+            2.38
+          ]
+        ],
+        "ports": [
+          [
+            0.76,
+            2.64,
+            0,
+            0.82
+          ],
+          [
+            6.42,
+            7.769,
+            3.141592653589793,
+            0.68
+          ],
+          [
+            21.52,
+            2.49,
+            -1.5707963267948966,
+            0.78
+          ],
+          [
+            19.95,
+            8.4,
+            3.141592653589793,
+            0.34
+          ],
+          [
+            19.03,
+            3.7,
+            0,
+            0.72
+          ]
+        ],
+        "vents": [
+          [
+            1.65,
+            2.64,
+            0
+          ],
+          [
+            6.64,
+            4.2,
+            0
+          ],
+          [
+            20.06,
+            3.7,
+            0
+          ],
+          [
+            19.68,
+            0.3,
+            0
+          ],
+          [
+            10.98,
+            5.19,
+            3.141592653589793
+          ]
+        ],
+        "wifi": [
+          11.89,
+          3.92
+        ],
+        "network": [
+          14.43,
+          5.19,
+          3.141592653589793
+        ]
+      },
+      "basement": {
+        "ports": [
+          [
+            10.3,
+            5.1,
+            3.141592653589793,
+            0.34
+          ]
+        ],
+        "vents": [
+          [
+            11.6,
+            5.1,
+            3.141592653589793
+          ]
+        ],
+        "wifi": [
+          11,
+          4.52
+        ]
+      }
+    }
   },
   "rooms": [
     {
@@ -3053,8 +3288,8 @@
         8.18
       ],
       "target": [
-        -11.77,
-        2
+        -15.99,
+        5.55
       ],
       "outside": true
     },
@@ -3082,12 +3317,12 @@
       ],
       "floorMaterial": "deck",
       "eye": [
-        -7.1102,
-        2.2297
+        -7.83,
+        4.84
       ],
       "target": [
-        -7.0596,
-        7.1541
+        -8.15,
+        2.1
       ],
       "outside": true
     },

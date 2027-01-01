@@ -4,10 +4,20 @@ import {group,mesh,box} from '../builders/materials.js';
 import {batchDetails} from '../rendering.js';
 
 // Attach belongings to the supporting furniture so they travel with layout edits.
-export function household(models,items,M){
+export function household(models,items,M,services){
   const panel=document.createElement('section');
   panel.innerHTML='<h3>Belongings &amp; storage</h3>';
   document.querySelector('#library').after(panel);
+  if(services){
+    const guide=document.createElement('details');
+    guide.innerHTML='<summary>Storage &amp; building services</summary>';
+    for(const note of services.notes){
+      const p=document.createElement('p');
+      p.textContent=note;
+      guide.append(p);
+    }
+    panel.append(guide);
+  }
   const objects=new Map();
   for(const model of Object.values(models))for(const obj of model.furniture.children)
     objects.set(obj.name,obj);
@@ -134,7 +144,7 @@ export function household(models,items,M){
 
   option('daily-bulky','Luggage, bins & laundry basket',i=>i.builder==='desk'||i.id==='master-bed-374'||i.id==='laundry-0'||i.id==='family-washer',fill);
 
-  const storage=i=>['cabinet','island','coatRack'].includes(i.builder);
+  const storage=i=>['cabinet','island','coatRack','shoeBench','cleaningStore','bookcase'].includes(i.builder);
   const tint=new T.MeshBasicMaterial({color:0x00dfbb,transparent:true,opacity:.43,depthWrite:false});
   const highlight=option('storage-map','Highlight storage',storage,(g,{dimensions:[w,h,d]})=>{
     box(g,tint,0,h/2,0,w+.025,h+.025,d+.025).raycast=()=>{};
@@ -152,7 +162,7 @@ export function household(models,items,M){
       title.textContent=room.name;list.append(title);
       for(const i of pieces){
         const [w,h,d]=i.dimensions;
-        const name=i.style.linen?'Linen & cleaning supplies':i.style.wardrobe?'Wardrobe':i.style.pantry||i.style.tall?'Pantry':i.builder==='coatRack'?'4 hooks + shoe shelf':i.style.sink===false?'Prep island':i.style.dishwasherBay!=null?'Sink & integrated dishwasher':i.builder==='island'?'Sink run':i.style.upper?'Base units':'Cabinet';
+        const name={shoeBench:'Shoe drawers',cleaningStore:'Vacuum & supplies',bookcase:'Bookshelves'}[i.builder]??(i.style.linen?'Linen & cleaning supplies':i.style.wardrobe?'Wardrobe':i.style.pantry||i.style.tall?'Pantry':i.builder==='coatRack'?'4 hooks + shoe shelf':i.style.sink===false?'Prep island':i.style.dishwasherBay!=null?'Sink & integrated dishwasher':i.builder==='island'?'Sink run':i.style.upper?'Base units':'Cabinet');
         const row=document.createElement('p');
         row.textContent=name+' · '+[w,d,h*objects.get(i.id).scale.y].map(n=>n.toFixed(2)).join(' × ');
         list.append(row);

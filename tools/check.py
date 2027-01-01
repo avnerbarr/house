@@ -235,6 +235,20 @@ if patio:
         for awning in awnings.values():
             assert awning['projection']>0 and awning['width']>0 and awning['drop']>0
             assert awning['mount'][1]-awning['drop']-.145 >= 2.1
+            assert abs(awning['outlet'])+.038 < awning['width']/2
+        services = data['meta']['services']
+        assert set(data['meta']['fittings']) == set(data['meta']['levels'])
+        x,z = services['heatPump']
+        plant = rect(x,z,2.65,1.15)
+        assert not any(overlaps(plant,r['rooflight']) for r in rooms.values() if 'rooflight' in r)
+        for u,v,n in data['meta']['solarRows']:
+            assert all(not overlaps(plant,rect(u+1.24*i,v,1.16,1.82)) for i in range(n))
+        for name,w,d in [('shed',2.2,1.8),('poolStation',1,2.16)]:
+            x,z = services[name]
+            for a in [x-w/2,x+w/2]:
+                for b in [z-d/2,z+d/2]:
+                    assert inside(data['meta']['lot'],a,b) and not inside(rooms['pool']['vertices'],a,b)
+            assert not overlaps(rect(x,z,w,d),rect(*rooms['sun']['eye'],.56,.56))
         entry = awnings['entrance']
         door = next(o for o in data['openings'] if o['id']=='O04')
         assert entry['mount'][1]-entry['drop']*door['width']/entry['projection']-.02>door['height']

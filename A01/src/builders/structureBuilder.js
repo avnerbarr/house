@@ -1,3 +1,4 @@
+import {interior as roomFittings} from './services.js';
 import {buildStairs} from './stairs.js?v=suite2';
 import * as T from 'three';
 import {panel} from './details.js?v=suite2';
@@ -52,6 +53,8 @@ export function structureBuilder(parent,data,level,M){
   const panels=data.meta.daylightPanels??{};
   const wells=Object.values(panels);
   const stair=buildStairs(root,level,data.meta,M,blocks);
+  const fittings=data.meta.fittings?.[level];
+  if(fittings)overheads.push(roomFittings(root,ceilings,M,H,fittings));
   stair.smallBasement=level==='basement'&&data.meta.smallBasement;
   for(const r of rooms){
     if(r.id.endsWith('-stairs')){

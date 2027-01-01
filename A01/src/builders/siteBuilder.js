@@ -1,3 +1,4 @@
+import {gardenServices,roofPlant} from './services.js';
 import {environmentBuilder} from './environment.js';
 import {summerGarden,photovoltaics} from './garden.js';
 import {tropical,entranceCourt} from './tropical.js';
@@ -5,7 +6,7 @@ import {olive} from './olive.js';
 import {planting} from './planting.js';
 import {boundary} from './boundary.js?v=garden1';
 import * as T from 'three';
-import {group,box,mesh} from './materials.js';
+import {group,box,mesh,timber} from './materials.js';
 
 // Local u runs along the facade, depth points outwards. All pieces share the sunshade batch.
 function dressExterior(accents,M,H,height,faces){
@@ -39,26 +40,27 @@ function dressExterior(accents,M,H,height,faces){
   }
 }
 
-function awning(parent,M,{id,mount,rotationY,width,projection,drop}){
+function awning(parent,M,{id,mount,rotationY,width:w,projection:d,drop,outlet}){
   const frame=group(parent,id+'-awning');
   frame.position.set(...mount);
   frame.rotation.y=rotationY;
-  const length=Math.hypot(projection,drop),pitch=Math.atan2(drop,projection);
-  const canopy=group(frame,'sunshades');
-  canopy.rotation.x=pitch;
-  box(frame,M.metal,0,-.018,.069,width+.06,.14,.138);
-  box(canopy,M.linen,0,0,length/2,width,.018,length);
-  const bays=Math.ceil(width/1.15);
-  for(let i=1;i<bays;i++)
-    box(canopy,M.sand,width*(i/bays-.5),.011,length/2,.014,.005,length);
+  const g=group(frame,'sunshades');
+  // The roof pitches back into a recessed wall gutter behind a level fascia.
+  box(g,M.metal,0,-drop/2,d/2+.05,w-.05,.035,d-.1).rotation.x=-Math.atan2(drop,d-.1);
+  box(g,M.metal,0,-.112,d/2,w-.04,.035,d-.04);
+  box(g,M.metal,0,-.078,.054,w-.04,.046,.11);
   for(const sign of [-1,1]){
-    const x=sign*(width/2-.075);
-    box(canopy,M.metal,x,-.052,length/2,.054,.085,length);
-    box(canopy,M.walnut,x,-.101,length/2,.048,.013,length);
+    box(g,M.metal,sign*(w/2-.012),-.061,d/2,.024,.174,d);
+    box(g,M.strip,sign*(w/2-.1),-.152,d/2,.019,.01,d-.32);
   }
-  box(frame,M.metal,0,-drop-.035,projection,width+.04,.084,.072);
-  box(frame,M.walnut,0,-drop-.059,projection+.043,width+.04,.032,.014);
-  box(frame,M.linen,0,-drop-.111,projection-.017,width,.068,.013);
+  box(g,M.metal,0,-.061,d,w+.01,.174,.036);
+  const n=Math.ceil((w-.28)/.095);
+  for(let i=0;i<n;i++)
+    timber(g,M.walnut,((i+.5)/n-.5)*(w-.28),-.14,d/2,(w-.28)/n-.009,.022,d-.1,i);
+  const h=mount[1];
+  box(g,M.metal,outlet,-h/2-.05,.064,.075,h-.1,.075);
+  box(g,M.metal,0,-h+.003,.166,w-.21,.009,.069);
+  for(const sign of [-1,1])box(g,M.chrome,0,-h+.009,.166+sign*.029,w-.21,.004,.009);
 }
 
 function glassPyramid(roof,[x,z,right,front],height,M){
@@ -336,12 +338,21 @@ export function siteBuilder(models,meta,M,features={},environment){
     }
     if(level==='upper'&&features.glassPyramid)upper.pyramid=glassPyramid(roof,meta.court,height,M);
     if(level==='upper'&&meta.solarRows)photovoltaics(roof,meta,M,height);
+    if(level==='upper'&&meta.services)roofPlant(roof,M,height,meta.services.heatPump);
     roofs.push(roof);
   }
   const accents=group(upper.root,'sunshades');
   const H=meta.defaultCeilingHeight;
   const awnings=group(ground.root,'awnings');
   for(const spec of meta.awnings??[])awning(awnings,M,spec);
+  let shedCap;
+  if(meta.services){
+    shedCap=gardenServices(landscape,ground.blocks,M,meta.services);
+    const [x,z]=meta.services.rainLeader;
+    box(accents,M.metal,x,-.065,z,.09,2*height-.13,.09);
+    box(accents,M.metal,x,height-.12,z-.038,.26,.19,.2);
+    box(accents,M.metal,x,-height+.012,z+.05,.24,.022,.21);
+  }
   if(features.exteriorDetails)dressExterior(accents,M,H,height,meta.exteriorFaces??[]);
   const loggia=upper.rooms.find(r=>r.id==='loggia');
   const rightEdge=loggia?.vertices[1][0]??meta.roofs.upper[3][0];
@@ -430,6 +441,7 @@ export function siteBuilder(models,meta,M,features={},environment){
     neighbors.visible=assembled&&!spread;
     if(!meta.stepped)ground.root.getObjectByName('basement-skylight').visible=site&&!spread;
     accents.visible=awnings.visible=assembled&&!spread;
+    if(shedCap)shedCap.visible=assembled;
     privacy.visible=landscape.visible=site&&!spread;
     for(const id of ['garden','coping','pool','sun','drive','bbq'])
       ground.root.getObjectByName(id).visible=site&&!spread;

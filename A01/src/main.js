@@ -78,7 +78,7 @@ async function start(){
   tools.editor=planEditor(canvas,cameras,models,data,items,layoutKey);
   library(models,items,M,layoutKey,cameras,tools);
   overlay(models,cameras,tools,arrange,items,data.meta.defaultCeilingHeight);
-  if(config.viewer.household)household(models,items,M);
+  if(config.viewer.household)household(models,items,M,data.meta.services);
   if(new URLSearchParams(location.search).get('view')==='shadows')document.querySelector('#shadow-view')?.click();
   phase('controls');
   if(enhanced)

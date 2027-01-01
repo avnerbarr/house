@@ -7,6 +7,28 @@ export function extras(item,g,M,part,cylinder,legs){
     mesh(g,new T.SphereGeometry(r,16,12),M[color],x,y,z);
   }
   switch(item.builder){
+    case 'shoeBench':
+      part(mat,0,.2,0,w,.4,d);
+      part('linen',0,.435,0,w-.04,.07,d-.02,.03);
+      for(const sign of [-1,1])for(const y of [.12,.304]){
+        part('oak',sign*w*.25,y,d/2,w/2-.02,.17,.019,.005);
+        part('metal',sign*w*.25,y+.042,d/2+.013,.19,.016,.019);
+      }
+      break;
+    case 'cleaningStore':
+      part(mat,0,h/2,-d/2+.02,w,h,.04);
+      for(const x of [-w/2+.02,0,w/2-.02])part(mat,x,h/2,0,.04,h,d);
+      for(const y of [.035,1.84,h-.025])part(mat,0,y,0,w-.04,.05,d-.02);
+      part(mat,w/4,h/2,d/2,w/2-.02,h-.02,.035);
+      part('metal',.063,1.08,d/2+.025,.014,.38,.028);
+      part('metal',-.29,.11,.05,.32,.1,.2);
+      cylinder('chrome',-.29,.78,.04,.018,1.31);
+      part('green',-.29,1.38,.04,.17,.32,.19,.05);
+      for(let i=0;i<3;i++){
+        cylinder(i?'white':'blue',-.43+i*.14,1.995,0,.055,.26);
+        cylinder('metal',-.43+i*.14,2.15,0,.021,.05);
+      }
+      break;
     case 'ping-pong':
       legs(h-.06,.18);
       part(mat,0,h-.03,0,w,.06,d,.006);
