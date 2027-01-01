@@ -159,9 +159,9 @@
     "roomId": "kitchen",
     "builder": "island",
     "position": [
-      3.12,
+      3.27,
       0,
-      5.17
+      5.52
     ],
     "rotationY": 0,
     "dimensions": [
@@ -178,9 +178,9 @@
     "roomId": "kitchen",
     "builder": "stool",
     "position": [
-      2.9,
+      3.05,
       0,
-      4.48
+      4.83
     ],
     "rotationY": 0,
     "dimensions": [
@@ -197,9 +197,9 @@
     "roomId": "kitchen",
     "builder": "stool",
     "position": [
-      3.58,
+      3.73,
       0,
-      4.48
+      4.83
     ],
     "rotationY": 0,
     "dimensions": [
