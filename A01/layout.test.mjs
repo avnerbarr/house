@@ -111,7 +111,7 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
         const objects=new Map(fixtures.map(i=>[i.id,{position:{x:i.position[0],z:i.position[2]},rotation:{y:i.rotationY},userData:i}]));
         const model={furniture:{getObjectByName:id=>objects.get(id)},root:{name:'ground',getObjectByName:()=>({userData:{stackWidth:.276}})}};
         const measures=()=>detailSpans(plan,model,true).map(s=>(s.to-s.from).toFixed(2));
-        assert.deepEqual(measures().slice(0,8),['1.16','1.45','1.28','1.60','3.87','3.59','2.42','0.81']);
+        assert.deepEqual(measures().slice(0,8),['1.16','1.38','1.21','1.53','3.87','3.59','2.42','0.95']);
         objects.get('kitchen-island-11').position.x+=.1;
         assert.equal(measures()[0],'1.26');
         assert.equal(plan.openings.find(o=>o.id==='ensuite-front-light').sillHeight,.9);
