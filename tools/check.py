@@ -231,6 +231,18 @@ if patio:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
     if rear=='S':
+        if suite:
+            # Exterior trim is visible in walkthroughs but absent from the collision map.
+            for key,axis,along in [('W10','street',1),('W09','side',0)]:
+                wall = walls[key]
+                face = next(f for f in data['meta']['exteriorFaces'] if f['level']=='ground'
+                            and f['axis']==axis and math.isclose(f['plane'],wall['start'][1-along]+wall['thickness']/2))
+                trim = face.get('battens',[]) + [(c-w/2,c+w/2) for c,w in face.get('piers',[])]
+                for o in data['openings']:
+                    if o['wallId']!=key: continue
+                    start = wall['start'][along]+o['offset']
+                    for left,right in trim:
+                        assert right<=start or left>=start+o['width'], (o['id'],left,right)
         kitchen = {i['id']: i for i in items if i['roomId']=='kitchen'}
         island, side, back, fridge, pantry, hob = [kitchen[data['meta']['planDetails'][key]]
             for key in ('island','side','back','fridge','pantry','hob')]
