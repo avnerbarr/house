@@ -231,6 +231,13 @@ if patio:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
     if rear=='S':
+        awnings = {a['id']:a for a in data['meta']['awnings']}
+        for awning in awnings.values():
+            assert awning['projection']>0 and awning['width']>0 and awning['drop']>0
+            assert awning['mount'][1]-awning['drop']-.145 >= 2.1
+        entry = awnings['entrance']
+        door = next(o for o in data['openings'] if o['id']=='O04')
+        assert entry['mount'][1]-entry['drop']*door['width']/entry['projection']-.02>door['height']
         path = rooms['drive']['path']
         gate,width = data['meta']['boundary']['pedestrian']
         assert inside(path['vertices'],29.9,gate+width/2)

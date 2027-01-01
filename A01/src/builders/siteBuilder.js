@@ -39,6 +39,28 @@ function dressExterior(accents,M,H,height,faces){
   }
 }
 
+function awning(parent,M,{id,mount,rotationY,width,projection,drop}){
+  const frame=group(parent,id+'-awning');
+  frame.position.set(...mount);
+  frame.rotation.y=rotationY;
+  const length=Math.hypot(projection,drop),pitch=Math.atan2(drop,projection);
+  const canopy=group(frame,'sunshades');
+  canopy.rotation.x=pitch;
+  box(frame,M.metal,0,-.018,.069,width+.06,.14,.138);
+  box(canopy,M.linen,0,0,length/2,width,.018,length);
+  const bays=Math.ceil(width/1.15);
+  for(let i=1;i<bays;i++)
+    box(canopy,M.sand,width*(i/bays-.5),.011,length/2,.014,.005,length);
+  for(const sign of [-1,1]){
+    const x=sign*(width/2-.075);
+    box(canopy,M.metal,x,-.052,length/2,.054,.085,length);
+    box(canopy,M.walnut,x,-.101,length/2,.048,.013,length);
+  }
+  box(frame,M.metal,0,-drop-.035,projection,width+.04,.084,.072);
+  box(frame,M.walnut,0,-drop-.059,projection+.043,width+.04,.032,.014);
+  box(frame,M.linen,0,-drop-.111,projection-.017,width,.068,.013);
+}
+
 function glassPyramid(roof,[x,z,right,front],height,M){
   const frame=group(roof,'court-pyramid');
   frame.position.y=height+.055;
@@ -318,6 +340,8 @@ export function siteBuilder(models,meta,M,features={},environment){
   }
   const accents=group(upper.root,'sunshades');
   const H=meta.defaultCeilingHeight;
+  const awnings=group(ground.root,'awnings');
+  for(const spec of meta.awnings??[])awning(awnings,M,spec);
   if(features.exteriorDetails)dressExterior(accents,M,H,height,meta.exteriorFaces??[]);
   const loggia=upper.rooms.find(r=>r.id==='loggia');
   const rightEdge=loggia?.vertices[1][0]??meta.roofs.upper[3][0];
@@ -405,7 +429,7 @@ export function siteBuilder(models,meta,M,features={},environment){
     if(pergola)pergola.visible=portico.visible;
     neighbors.visible=assembled&&!spread;
     if(!meta.stepped)ground.root.getObjectByName('basement-skylight').visible=site&&!spread;
-    accents.visible=assembled&&!spread;
+    accents.visible=awnings.visible=assembled&&!spread;
     privacy.visible=landscape.visible=site&&!spread;
     for(const id of ['garden','coping','pool','sun','drive','bbq'])
       ground.root.getObjectByName(id).visible=site&&!spread;

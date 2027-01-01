@@ -2448,7 +2448,45 @@
       "sofa": "living-sofa-2",
       "stool": "kitchen-stool-12",
       "exit": "O01"
-    }
+    },
+    "awnings": [
+      {
+        "id": "entrance",
+        "mount": [
+          11.57,
+          2.84,
+          5.49
+        ],
+        "rotationY": 0,
+        "width": 2.78,
+        "projection": 2.24,
+        "drop": 0.34
+      },
+      {
+        "id": "deck",
+        "mount": [
+          0,
+          2.7,
+          2.29
+        ],
+        "rotationY": -1.5707963267948966,
+        "width": 4.04,
+        "projection": 3.5,
+        "drop": 0.42
+      },
+      {
+        "id": "unit-patio",
+        "mount": [
+          24.44,
+          2.55,
+          6.79
+        ],
+        "rotationY": 1.5707963267948966,
+        "width": 2.28,
+        "projection": 3.66,
+        "drop": 0.29
+      }
+    ]
   },
   "rooms": [
     {

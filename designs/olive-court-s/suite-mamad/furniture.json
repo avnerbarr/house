@@ -1236,66 +1236,6 @@
     }
   },
   {
-    "id": "patio-sofa",
-    "roomId": "unit-patio",
-    "builder": "sofa",
-    "position": [
-      28.2,
-      0,
-      6.85
-    ],
-    "dimensions": [
-      1.68,
-      0.81,
-      0.78
-    ],
-    "rotationY": -1.5707963267948966,
-    "style": {
-      "material": "clay",
-      "wardrobe": false
-    }
-  },
-  {
-    "id": "patio-chair",
-    "roomId": "unit-patio",
-    "builder": "sofa",
-    "position": [
-      26.32,
-      0,
-      7.44
-    ],
-    "dimensions": [
-      0.88,
-      0.8,
-      0.76
-    ],
-    "rotationY": 3.141592653589793,
-    "style": {
-      "material": "green",
-      "wardrobe": false
-    }
-  },
-  {
-    "id": "patio-table",
-    "roomId": "unit-patio",
-    "builder": "round",
-    "position": [
-      27.12,
-      0,
-      6.72
-    ],
-    "dimensions": [
-      0.65,
-      0.4,
-      0.65
-    ],
-    "rotationY": 0,
-    "style": {
-      "material": "oak",
-      "wardrobe": false
-    }
-  },
-  {
     "id": "master-bed-374",
     "roomId": "master",
     "builder": "bed",
