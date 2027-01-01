@@ -5002,17 +5002,6 @@
       "swingDirection": null
     },
     {
-      "id": "O06",
-      "wallId": "W07",
-      "type": "sliding",
-      "offset": 3.18,
-      "width": 2.06,
-      "height": 2.35,
-      "sillHeight": 0,
-      "swingDirection": null,
-      "stackAt": "end"
-    },
-    {
       "id": "O07",
       "wallId": "W09",
       "type": "window",
