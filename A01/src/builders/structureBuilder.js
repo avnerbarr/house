@@ -311,16 +311,18 @@ export function structureBuilder(parent,data,level,M){
           for(const side of [-1,1])box(symbol,M.metal,s/2,.518,side*t*.27,s,.012,.016);
           for(let i=0;i<=n;i++)box(symbol,M.metal,.01+(s-.02)*i/n,.518,0,.02,.012,t);
         }
-        if(!slide)box(panes,M.white,s/2,.02,0,s,.04,t+.08);
+        // Seat the frame on the sill so their top faces never compete for depth.
+        const sill=slide?0:.04,frameHeight=h-sill;
+        if(sill)box(panes,M.white,s/2,sill/2,0,s,sill,t+.08);
         panes.position.y=y;frames.push({panes,y,h,symbol});
         for(let i=0;i<n;i++){
           const span=s/n;
           const u=slide?(o.stackAt==='end'?s/2:0)+(i+.5)*span/2:(i+.5)*span;
           const width=slide?span/2:span;
-          for(const side of [-1,1])box(panes,M.glass,u,h/2,side*.014,width-.04,h-.08,.006);
+          for(const side of [-1,1])box(panes,M.glass,u,sill+frameHeight/2,side*.014,width-.04,frameHeight-.08,.006);
           for(const dir of [-1,1]){
-            box(panes,M.metal,u+dir*(width-.02)/2,h/2,0,.02,h,.055);
-            box(panes,M.metal,u,(h+dir*(h-.04))/2,0,width-.04,.04,.055);
+            box(panes,M.metal,u+dir*(width-.02)/2,sill+frameHeight/2,0,.02,frameHeight,.055);
+            box(panes,M.metal,u,dir<0?sill+.02:h-.02,0,width-.04,.04,.055);
           }
         }
       }

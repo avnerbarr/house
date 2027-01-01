@@ -2742,35 +2742,35 @@
       "level": "ground",
       "vertices": [
         [
-          21.69,
+          17.64,
           0.3
         ],
         [
-          24.14,
+          20.09,
           0.3
         ],
         [
-          24.14,
+          20.09,
           3.1
         ],
         [
-          21.69,
+          17.64,
           3.1
         ]
       ],
       "floorMaterial": "marble",
       "eye": [
-        22.9,
-        2.33
+        19.05,
+        2.32
       ],
       "target": [
-        23.41,
-        0.56
+        19.51,
+        0.5
       ],
       "outside": false,
       "lights": [
         [
-          22.88,
+          18.9,
           1.64
         ]
       ]
@@ -2849,7 +2849,7 @@
       "level": "ground",
       "vertices": [
         [
-          24.44,
+          26.04,
           4.18
         ],
         [
@@ -2893,7 +2893,7 @@
           5.79
         ],
         [
-          24.44,
+          26.04,
           5.79
         ]
       ],
@@ -3829,6 +3829,14 @@
       "vertices": [
         [
           24.44,
+          3.38
+        ],
+        [
+          26.04,
+          3.38
+        ],
+        [
+          26.04,
           5.79
         ],
         [
@@ -3859,36 +3867,36 @@
       "level": "ground",
       "vertices": [
         [
-          17.64,
+          21.69,
           0.3
         ],
         [
-          20.09,
+          24.14,
           0.3
         ],
         [
-          20.09,
+          24.14,
           3.1
         ],
         [
-          17.64,
+          21.69,
           3.1
         ]
       ],
       "floorMaterial": "oak",
       "eye": [
-        19.47,
-        2.22
+        22.4,
+        2.32
       ],
       "target": [
-        18.17,
-        0.97
+        23.61,
+        1.1
       ],
       "outside": false,
       "lights": [
         [
-          19.12,
-          1.97
+          22.85,
+          1.84
         ]
       ]
     },
@@ -4559,7 +4567,7 @@
       "type": "interior"
     },
     {
-      "id": "unit-bath-return",
+      "id": "suite-closet-right",
       "level": "ground",
       "start": [
         21.69,
@@ -4949,7 +4957,7 @@
       "type": "interior"
     },
     {
-      "id": "suite-closet-return",
+      "id": "unit-bath-return",
       "level": "ground",
       "start": [
         17.64,
@@ -5031,24 +5039,14 @@
       "swingDirection": null
     },
     {
-      "id": "suite-light",
-      "wallId": "W10",
-      "type": "window",
-      "offset": 4.22,
-      "width": 1.08,
-      "height": 1.52,
-      "sillHeight": 0.83,
-      "swingDirection": null
-    },
-    {
       "id": "O13",
-      "wallId": "W20",
+      "wallId": "W19",
       "type": "door",
       "offset": 1.78,
       "width": 0.9,
       "height": 2.16,
       "sillHeight": 0,
-      "swingDirection": "end-"
+      "swingDirection": "end+"
     },
     {
       "id": "O14",
@@ -5306,7 +5304,7 @@
       "id": "unit-slider",
       "wallId": "W10",
       "type": "sliding",
-      "offset": 5.64,
+      "offset": 3.18,
       "width": 2.04,
       "height": 2.35,
       "sillHeight": 0,
@@ -5379,13 +5377,13 @@
     },
     {
       "id": "suite-closet-door",
-      "wallId": "W19",
+      "wallId": "W20",
       "type": "door",
       "offset": 1.78,
       "width": 0.9,
       "height": 2.16,
       "sillHeight": 0,
-      "swingDirection": "end+"
+      "swingDirection": "end-"
     }
   ],
   "materials": {
