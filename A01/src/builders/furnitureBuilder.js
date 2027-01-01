@@ -13,6 +13,7 @@ export function furnitureBuilder(root,items,M){
     const {id,roomId,dimensions:[w,h,d],builder,position,rotationY,style}=item;
     const g=group(furniture,id);
     g.userData.roomId=roomId;
+    g.userData.dimensions=item.dimensions;
     g.userData.builder=builder;
     g.position.set(...position);
     g.rotation.y=rotationY;
@@ -276,10 +277,10 @@ export function furnitureBuilder(root,items,M){
         for(const y of [1,1.9])part('chrome',0,y,rail+.032,.036,.036,.075);
         break;
       }
-      case 'washer':
+      case 'dryer':case 'washer':
         part(mat,0,h/2,0,w,h,d);
         cylinder('metal',0,h*.47,d/2,.244,.05).rotation.x=Math.PI/2;
-        cylinder('black',0,h*.47,d/2+.026,.19,.012).rotation.x=Math.PI/2;
+        cylinder(builder==='dryer'?'chrome':'black',0,h*.47,d/2+.026,.19,.012).rotation.x=Math.PI/2;
         break;
       case 'tank':cylinder(mat,0,h/2,0,w/2,h);break;
       case 'plant':

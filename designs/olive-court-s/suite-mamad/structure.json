@@ -668,7 +668,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6258,
         "clippedToSharedBoundary": false,
         "baseElevation": 3.8087,
@@ -778,7 +778,7 @@
         "color": "#c7c2b7",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6415,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.6187,
@@ -864,7 +864,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6246,
         "clippedToSharedBoundary": false,
         "baseElevation": 2.1875,
@@ -982,7 +982,7 @@
         "color": "#c7c2b7",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6378,
         "clippedToSharedBoundary": false,
         "baseElevation": 1.9445,
@@ -1100,7 +1100,7 @@
         "color": "#b7beb5",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6264,
         "clippedToSharedBoundary": false,
         "baseElevation": 2.9323,
@@ -1242,7 +1242,7 @@
         "color": "#c9c4ba",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6327,
         "clippedToSharedBoundary": false,
         "baseElevation": -1.6613,
@@ -1344,7 +1344,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6238,
         "clippedToSharedBoundary": false,
         "baseElevation": -0.0879,
@@ -1438,7 +1438,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6324,
         "clippedToSharedBoundary": false,
         "baseElevation": -3.1016,
@@ -1536,7 +1536,7 @@
         "color": "#b7beb5",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6241,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.3232,
@@ -1598,7 +1598,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6247,
         "clippedToSharedBoundary": false,
         "baseElevation": -0.1541,
@@ -1700,7 +1700,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6239,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.5291,
@@ -1746,7 +1746,7 @@
         "color": "#b7beb5",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6325,
         "clippedToSharedBoundary": false,
         "baseElevation": -2.1192,
@@ -1816,7 +1816,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6242,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.9787,
@@ -1926,7 +1926,7 @@
         "color": "#c9c4ba",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6328,
         "clippedToSharedBoundary": false,
         "baseElevation": -0.6778,
@@ -2020,7 +2020,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6245,
         "clippedToSharedBoundary": false,
         "baseElevation": 1.9904,
@@ -2074,7 +2074,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6334,
         "clippedToSharedBoundary": false,
         "baseElevation": -1.9319,
@@ -2116,7 +2116,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6326,
         "clippedToSharedBoundary": true,
         "baseElevation": 0.3617,
@@ -2218,7 +2218,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6251,
         "clippedToSharedBoundary": false,
         "baseElevation": 2.2619,
@@ -2284,7 +2284,7 @@
         "color": "#b7beb5",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6243,
         "clippedToSharedBoundary": false,
         "baseElevation": 0.5973,
@@ -2378,7 +2378,7 @@
         "color": "#c0b8a8",
         "estimated": true,
         "footprintSource": "municipal GIS",
-        "heightSource": "recorded floors \u00d7 3.1 m + 0.6 m roof allowance",
+        "heightSource": "recorded floors × 3.1 m + 0.6 m roof allowance",
         "sourceObjectId": 6337,
         "clippedToSharedBoundary": false,
         "baseElevation": -1.0545,
@@ -2405,7 +2405,7 @@
           83.3744
         ]
       },
-      "orientationSource": "2008 survey points 1G\u20137G; plan axes as reconstructed in plot.js. Grid north used as the north approximation.",
+      "orientationSource": "2008 survey points 1G–7G; plan axes as reconstructed in plot.js. Grid north used as the north approximation.",
       "source": "https://archive.gis-net.co.il/ramathasharon/files/srika-rishuy/1000-1999/1527/20080460/20080460-T.PDF",
       "note": "Municipal building polygons and recorded floors; heights estimated as 3.1 m per floor plus 0.6 m for the roof. Internal shared boundary is inferred.",
       "viewBounds": {
@@ -2423,6 +2423,18 @@
       "neighborSource": "https://gis.ramat-hasharon.muni.il/arcgis/rest/services/RH_Tichnun/MapServer/222",
       "neighborSourceName": "Ramat HaSharon municipal GIS",
       "neighborFootprints": "municipal polygons"
+    },
+    "planDetails": {
+      "island": "kitchen-island-11",
+      "side": "window-cabinet-left",
+      "back": "kitchen-cabinet-9",
+      "fridge": "kitchen-cabinet-10",
+      "pantry": "kitchen-cabinet-186",
+      "hob": "kitchen-hob-16",
+      "table": "kitchen-table-187",
+      "sofa": "living-sofa-2",
+      "stool": "kitchen-stool-12",
+      "exit": "O01"
     }
   },
   "rooms": [
@@ -3026,7 +3038,7 @@
     },
     {
       "id": "bed1",
-      "name": "Child\u2019s room \u00b7 Coral",
+      "name": "Child’s room · Coral",
       "level": "upper",
       "vertices": [
         [
@@ -3075,7 +3087,7 @@
     },
     {
       "id": "bed2",
-      "name": "Child\u2019s room \u00b7 Blue",
+      "name": "Child’s room · Blue",
       "level": "upper",
       "vertices": [
         [
@@ -3303,7 +3315,7 @@
     },
     {
       "id": "lounge",
-      "name": "Family lounge & library",
+      "name": "Upper landing & gallery",
       "level": "upper",
       "vertices": [
         [
@@ -3323,12 +3335,16 @@
           3.6
         ],
         [
-          14.93,
-          2.8
+          16.58,
+          3.6
+        ],
+        [
+          16.58,
+          2.48
         ],
         [
           17.68,
-          2.8
+          2.48
         ],
         [
           17.68,
@@ -3373,12 +3389,12 @@
       ],
       "floorMaterial": "oak",
       "eye": [
-        15.76,
-        3.89
+        15.35,
+        4.35
       ],
       "target": [
-        15.79,
-        5.42
+        10,
+        3.6
       ],
       "outside": false,
       "lights": [
@@ -3541,8 +3557,8 @@
       ]
     },
     {
-      "id": "closet",
-      "name": "Walk-in closet",
+      "id": "family-bath",
+      "name": "Family bath · washer & dryer",
       "level": "upper",
       "vertices": [
         [
@@ -3550,28 +3566,46 @@
           0.3
         ],
         [
-          16.7,
+          17.68,
           0.3
         ],
         [
-          16.7,
-          2.7
+          17.68,
+          2.38
+        ],
+        [
+          16.48,
+          2.38
+        ],
+        [
+          16.48,
+          3.5
         ],
         [
           14.93,
-          2.7
+          3.5
         ]
       ],
       "eye": [
-        16.48,
-        1.8
+        16.05,
+        2.16
       ],
       "target": [
-        16.65,
-        0.69
+        16.63,
+        0.6
       ],
-      "floorMaterial": "oak",
-      "outside": false
+      "floorMaterial": "marble",
+      "outside": false,
+      "lights": [
+        [
+          16.3,
+          1.62
+        ],
+        [
+          15.75,
+          2.94
+        ]
+      ]
     },
     {
       "id": "master",
@@ -3579,40 +3613,40 @@
       "level": "upper",
       "vertices": [
         [
-          17.779999999999998,
-          2.8
+          17.78,
+          3.7
         ],
         [
           21.52,
-          2.8
+          3.7
         ],
         [
           21.52,
           8.4
         ],
         [
-          17.779999999999998,
+          17.78,
           8.4
         ]
       ],
       "eye": [
         18.5,
-        5.88
+        5.25
       ],
       "target": [
-        20,
-        3.68
+        19.92,
+        5.05
       ],
       "floorMaterial": "oak",
       "outside": false
     },
     {
-      "id": "guest-bath",
-      "name": "Study \u00b7 future bedroom 4",
+      "id": "bed4",
+      "name": "Front bedroom 4",
       "level": "upper",
       "vertices": [
         [
-          16.8,
+          17.78,
           0.3
         ],
         [
@@ -3621,20 +3655,20 @@
         ],
         [
           21.52,
-          2.7
+          3.6
         ],
         [
-          16.8,
-          2.7
+          17.78,
+          3.6
         ]
       ],
       "eye": [
-        18.4,
-        1.6
+        18.34,
+        3.12
       ],
       "target": [
-        21.3,
-        1.5
+        19.86,
+        1.24
       ],
       "floorMaterial": "oak",
       "outside": false,
@@ -3647,12 +3681,8 @@
       "targetHeight": 1.04,
       "lights": [
         [
-          18.52,
-          1.24
-        ],
-        [
-          20.82,
-          1.38
+          19.75,
+          1.95
         ]
       ]
     },
@@ -4364,12 +4394,12 @@
       "id": "upper-core",
       "level": "upper",
       "start": [
-        14.93,
-        2.75
+        17.78,
+        3.65
       ],
       "end": [
         21.52,
-        2.75
+        3.65
       ],
       "thickness": 0.1,
       "height": 2.8,
@@ -4394,12 +4424,12 @@
       "id": "guest-store",
       "level": "upper",
       "start": [
-        16.75,
-        0.3
+        16.53,
+        2.38
       ],
       "end": [
-        16.75,
-        2.7
+        16.53,
+        3.5
       ],
       "thickness": 0.1,
       "height": 2.8,
@@ -4410,7 +4440,7 @@
       "level": "upper",
       "start": [
         17.73,
-        2.8
+        0.3
       ],
       "end": [
         17.73,
@@ -4704,6 +4734,36 @@
       "thickness": 0.3,
       "height": 2.8,
       "type": "interior"
+    },
+    {
+      "id": "bath-entrance",
+      "level": "upper",
+      "start": [
+        14.93,
+        3.55
+      ],
+      "end": [
+        16.58,
+        3.55
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
+    },
+    {
+      "id": "bath-return",
+      "level": "upper",
+      "start": [
+        16.58,
+        2.43
+      ],
+      "end": [
+        17.68,
+        2.43
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "type": "interior"
     }
   ],
   "openings": [
@@ -4964,21 +5024,21 @@
       "height": 2.16
     },
     {
-      "id": "closet-door",
-      "wallId": "guest-store",
-      "offset": 1.17,
-      "width": 0.9,
-      "swingDirection": "end+",
+      "id": "family-bath-door",
+      "wallId": "bath-entrance",
+      "offset": 0.67,
+      "width": 0.86,
+      "swingDirection": "end-",
       "type": "door",
       "sillHeight": 0,
       "height": 2.16
     },
     {
-      "id": "guest-bath-door",
-      "wallId": "upper-core",
-      "offset": 1.92,
-      "width": 0.8,
-      "swingDirection": "start-",
+      "id": "bed4-door",
+      "wallId": "guest-side",
+      "offset": 2.29,
+      "width": 0.88,
+      "swingDirection": "end-",
       "type": "door",
       "sillHeight": 0,
       "height": 2.16
@@ -4986,9 +5046,9 @@
     {
       "id": "guest-entry",
       "wallId": "guest-side",
-      "offset": 0.15,
+      "offset": 3.53,
       "width": 0.89,
-      "swingDirection": "start+",
+      "swingDirection": "start-",
       "type": "door",
       "sillHeight": 0,
       "height": 2.16
@@ -4996,7 +5056,7 @@
     {
       "id": "guest-light",
       "wallId": "W50",
-      "offset": 3,
+      "offset": 4.06,
       "width": 2.83,
       "swingDirection": null,
       "type": "sliding",

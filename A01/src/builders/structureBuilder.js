@@ -283,6 +283,7 @@ export function structureBuilder(parent,data,level,M){
           barrier([[west-.02,z+l],[west-.02,z+r]],'patio-guard');
         }
         const panels=o.backyard?gardenPanels:patioPanels;
+        if(o.backyard)panes.userData.stackWidth=n*.046;
         panels.push(open=>{
           for(const [i,leaf] of leaves.entries()){
             const stack=o.stackAt==='start'?i*.046:length-i*.046;

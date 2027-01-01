@@ -1,3 +1,5 @@
+import {footprint} from './layout.js';
+
 // All room boundaries in A.01 are orthogonal. Pick a label point in the largest
 // horizontal strip, including for L-shaped rooms.
 export function roomSize({vertices}){
@@ -80,6 +82,44 @@ export function planSpans(data,level){
     }
   }
   return wallSpans(walls);
+}
+
+// Recompute from the live layout so moving a counter also moves its arrows.
+export function detailSpans(data,model,open){
+  const ids=data.meta.planDetails;
+  if(!ids||model.root.name!=='ground')return [];
+  const box=key=>{
+    const obj=model.furniture.getObjectByName(ids[key]);
+    return footprint({dimensions:obj.userData.dimensions,rotationY:obj.rotation.y},obj.position.x,obj.position.z);
+  };
+  const spans=[];
+  function add(axis,from,to,at,label){
+    if(to>from)spans.push({axis,from,to,lo:at,hi:at,detail:true,label});
+  }
+  function gap(axis,a,b){
+    const k=1-axis,lo=Math.max(a[k],b[k]),hi=Math.min(a[k+2],b[k+2]);
+    if(lo<hi)add(axis,a[axis+2],b[axis],(lo+hi)/2);
+  }
+  const island=box('island'),side=box('side'),back=box('back'),fridge=box('fridge');
+  gap(0,side,island);
+  gap(1,island,back);
+  gap(1,island,fridge);
+  gap(1,box('sofa'),box('stool'));
+  const door=data.openings.find(o=>o.id===ids.exit);
+  const wall=data.walls.find(w=>w.id===door.wallId);
+  const start=wall.start[1]+door.offset,end=start+door.width;
+  add(1,start,end,wall.start[0]);
+  if(open){
+    const stack=model.root.getObjectByName(door.id+'-glazing').userData.stackWidth;
+    add(1,start+stack,end,wall.start[0]-.65,'clear');
+  }
+  const hob=box('hob');
+  for(const part of [island,side,back,fridge,box('pantry'),box('table'),hob]){
+    const [l,t,r,b]=part;
+    add(0,l,r,t+(b-t)*(part===back?.15:part===hob?.83:.35));
+    add(1,t,b,l+(r-l)*.90);
+  }
+  return spans;
 }
 
 export function planDimensions(data){
@@ -189,13 +229,15 @@ export function planDimensions(data){
     }
     if(mode===1){
       const labels=[];
-      for(const {axis,from,to,lo,hi} of spans.get(model.root.name)){
+      const details=detailSpans(data,model,document.querySelector('#open-backyard')?.checked);
+      for(const {axis,from,to,lo,hi,detail,label} of [...details,...spans.get(model.root.name)]){
         const len=(to-from)*scale;
-        if(len<49)continue;
+        const half=label?34:20;
+        if(len<half*2+9)continue;
         const mid=(from+to)/2;
-        for(const f of data.meta.stepped?[.35,.65,.18,.82,.1,.9]:[.35,.65,.18,.82]){
+        for(const f of detail?[0]:data.meta.stepped?[.35,.65,.18,.82,.1,.9]:[.35,.65,.18,.82]){
           const v=lo+(hi-lo)*f,x=X(axis?v:mid),y=Z(axis?mid:v);
-          const dx=axis?9:26,dy=axis?26:9;
+          const dx=axis?9:half+4,dy=axis?half+4:9;
           if(used.some(([u,v,p,q])=>Math.abs(x-u)<dx+p+2&&Math.abs(y-v)<dy+q+2))continue;
           used.push([x,y,dx,dy]);
           ctx.save();ctx.translate(x,y);
@@ -208,15 +250,15 @@ export function planDimensions(data){
           }
           ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke();
           ctx.strokeStyle='#143d36';ctx.lineWidth=1.4;ctx.stroke();
-          labels.push([x,y,axis,to-from]);
+          labels.push([x,y,axis,to-from,detail,label,half]);
           ctx.restore();break;
         }
       }
-      for(const [x,y,axis,value] of labels){
+      for(const [x,y,axis,value,detail,label,half] of labels){
           ctx.save();ctx.translate(x,y);
           if(axis)ctx.rotate(-Math.PI/2);
-          ctx.fillStyle='#153f38';ctx.fillRect(-20,-8,40,16);
-          ctx.fillStyle='white';ctx.font='600 10px system-ui';ctx.fillText(value.toFixed(2)+' m',0,0);
+          ctx.fillStyle=detail?'#90441f':'#153f38';ctx.fillRect(-half,-8,half*2,16);
+          ctx.fillStyle='white';ctx.font='600 10px system-ui';ctx.fillText(value.toFixed(2)+' m'+(label?' '+label:''),0,0);
           ctx.restore();
       }
       return;

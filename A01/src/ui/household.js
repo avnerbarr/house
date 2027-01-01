@@ -132,7 +132,7 @@ export function household(models,items,M){
   option('daily-family','Books, study & coffee tables',i=>['desk','workstation','round'].includes(i.builder),fill);
   option('daily-clothes','Coats, shoes, laundry & toiletries',i=>['coatRack','bed','basin'].includes(i.builder)||i.id==='laundry-shelf',fill);
 
-  option('daily-bulky','Luggage, bins & laundry basket',i=>i.builder==='desk'||i.id==='master-bed-374'||i.id==='laundry-0',fill);
+  option('daily-bulky','Luggage, bins & laundry basket',i=>i.builder==='desk'||i.id==='master-bed-374'||i.id==='laundry-0'||i.id==='family-washer',fill);
 
   const storage=i=>['cabinet','island','coatRack'].includes(i.builder);
   const tint=new T.MeshBasicMaterial({color:0x00dfbb,transparent:true,opacity:.43,depthWrite:false});

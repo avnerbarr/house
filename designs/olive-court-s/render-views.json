@@ -51,17 +51,17 @@
     "label": "Primary bedroom",
     "room": "master",
     "eye": [
-      18.3,
-      8.05,
+      21.34,
+      7.47,
       1.45
     ],
     "target": [
-      20.07,
-      4.2,
+      19.67,
+      4.65,
       1.45
     ],
-    "lens": 35,
-    "shiftY": -0.12
+    "lens": 32,
+    "shiftY": -0.17
   },
   "coral-bedroom": {
     "label": "Coral bedroom",
@@ -96,7 +96,7 @@
     "shiftY": -0.08
   },
   "upstairs-lounge": {
-    "label": "Upstairs lounge and courtyard",
+    "label": "Upper landing",
     "room": "lounge",
     "eye": [
       12.2,
@@ -109,22 +109,6 @@
       1.45
     ],
     "lens": 35,
-    "shiftY": -0.08
-  },
-  "study": {
-    "label": "Study / future fourth bedroom",
-    "room": "guest-bath",
-    "eye": [
-      17.2,
-      1.5,
-      1.45
-    ],
-    "target": [
-      20.9,
-      1.5,
-      1.45
-    ],
-    "lens": 40,
     "shiftY": -0.08
   },
   "shower-room": {
@@ -266,20 +250,20 @@
     "shiftY": -0.08
   },
   "laundry": {
-    "label": "Laundry \u00b7 detail",
-    "room": "laundry",
+    "label": "Family bathroom \u00b7 laundry",
+    "room": "family-bath",
     "eye": [
-      15.76,
-      2.26,
+      15.58,
+      3.34,
       1.45
     ],
     "target": [
-      16.33,
-      0.56,
+      16.52,
+      0.61,
       1.45
     ],
-    "lens": 35,
-    "shiftY": -0.08
+    "lens": 32,
+    "shiftY": -0.25
   },
   "basement-games": {
     "label": "Basement games and gym",
@@ -328,5 +312,21 @@
     ],
     "lens": 35,
     "shiftY": -0.1
+  },
+  "bed4": {
+    "label": "Fourth bedroom",
+    "room": "bed4",
+    "eye": [
+      18.34,
+      3.12,
+      1.45
+    ],
+    "target": [
+      19.86,
+      1.24,
+      1.45
+    ],
+    "lens": 32,
+    "shiftY": -0.08
   }
 }

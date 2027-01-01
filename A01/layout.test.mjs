@@ -87,18 +87,26 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
       assert.equal(blue[1][0]-blue[0][0],4.25);
       assert.equal((blue[2][1]-blue[1][1]).toFixed(3),'3.569');
       assert.equal((blue[0][1]-.1-(data.meta.court[3]+.1)).toFixed(2),'1.20');
-      assert.deepEqual(areas(data).report.slice(0,3).map(([,n])=>n.toFixed(2)),['248.39','142.11','106.28']);
+      assert.deepEqual(areas(data).report.slice(0,3).map(([,n])=>n.toFixed(2)),['248.28','142.11','106.17']);
       assert.equal(data.openings.find(o=>o.id==='shower-door').wallId,'shower-front');
       for(const variant of ['default','suite','mamad','suite-mamad']){
         const plan=load(variant,'structure');
         assert.ok(areas(plan).report[0][1]<250);
-        const study=plan.rooms.find(r=>r.id==='guest-bath');
-        assert.ok(study.name.includes('future bedroom 4'));
-        assert.ok(roomSize(study).area>=11);
-        assert.ok(study.vertices.every(([x,z])=>x>=16.8&&x<=21.52&&z>=.3&&z<=2.7));
-        const entry=plan.openings.find(o=>o.id==='guest-bath-door');
-        const wall=plan.walls.find(w=>w.id===entry.wallId);
-        assert.ok(wall.start[0]+entry.offset>=16.8&&wall.start[0]+entry.offset+entry.width<=17.68);
+        const fixtures=load(variant,'furniture');
+        const upper=plan.rooms.filter(r=>r.level==='upper');
+        const beds=fixtures.filter(i=>i.builder==='bed'&&upper.some(r=>r.id===i.roomId));
+        assert.deepEqual(beds.map(i=>i.roomId).sort(),['bed1','bed2','bed4','master']);
+        assert.equal(roomSize(upper.find(r=>r.id==='bed4')).area.toFixed(2),'12.34');
+        assert.ok(roomSize(upper.find(r=>r.id==='family-bath')).area>7);
+        assert.deepEqual(fixtures.filter(i=>i.roomId==='family-bath').map(i=>i.builder).sort(),
+          ['basin','dryer','shower','toilet','washer']);
+        assert.ok(!fixtures.some(i=>i.roomId==='laundry'&&['washer','dryer'].includes(i.builder)));
+        const objects=new Map(fixtures.map(i=>[i.id,{position:{x:i.position[0],z:i.position[2]},rotation:{y:i.rotationY},userData:i}]));
+        const model={furniture:{getObjectByName:id=>objects.get(id)},root:{name:'ground',getObjectByName:()=>({userData:{stackWidth:.276}})}};
+        const measures=()=>detailSpans(plan,model,true).map(s=>(s.to-s.from).toFixed(2));
+        assert.deepEqual(measures().slice(0,8),['1.01','1.80','1.63','1.25','3.87','3.59','2.42','0.81']);
+        objects.get('kitchen-island-11').position.x+=.1;
+        assert.equal(measures()[0],'1.11');
         assert.equal(plan.openings.find(o=>o.id==='ensuite-front-light').sillHeight,.9);
       }
     }
@@ -163,6 +171,6 @@ for(const design of ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'
 }
 
 import {areas} from './src/ui/areas.js';
-import {roomSize,wallSpans,planSpans} from './src/tools/dimensions.js';
+import {roomSize,wallSpans,planSpans,detailSpans} from './src/tools/dimensions.js';
 const span=wallSpans([0,3].map(x=>({start:[x,0],end:[x,4],thickness:.2})));
 assert.deepEqual(span,[{axis:0,from:.1,to:2.9,lo:0,hi:4}]);
