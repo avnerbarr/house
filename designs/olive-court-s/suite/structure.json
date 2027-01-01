@@ -505,7 +505,6 @@
         6.77
       ]
     },
-    "frontSuite": true,
     "exteriorFaces": [
       {
         "axis": "street",
@@ -514,12 +513,12 @@
         "battens": [
           [
             0.12,
-            0.72
+            0.98
           ]
         ],
         "piers": [
           [
-            6.36,
+            3.91,
             1.12
           ]
         ],
@@ -538,8 +537,8 @@
         "level": "ground",
         "battens": [
           [
-            20.025,
-            21.755
+            20.98,
+            22.71
           ]
         ],
         "shades": [
@@ -2449,7 +2448,8 @@
       "sofa": "living-sofa-2",
       "stool": "kitchen-stool-12",
       "exit": "O01"
-    }
+    },
+    "frontSuite": true
   },
   "rooms": [
     {
@@ -2695,11 +2695,19 @@
       "vertices": [
         [
           17.64,
-          3.2
+          2.8
+        ],
+        [
+          20.54,
+          2.8
+        ],
+        [
+          20.54,
+          4.4
         ],
         [
           24.14,
-          3.2
+          4.4
         ],
         [
           24.14,
@@ -2712,33 +2720,68 @@
       ],
       "floorMaterial": "oak",
       "eye": [
-        20.89,
-        4.22
+        19.45,
+        4.55
       ],
       "target": [
-        20.89,
-        7.7
+        21.84,
+        7.56
+      ],
+      "outside": false,
+      "lights": [
+        [
+          19.22,
+          4.2
+        ],
+        [
+          21.84,
+          5.5
+        ]
+      ]
+    },
+    {
+      "id": "unit-dressing",
+      "name": "Walk-in wardrobe",
+      "level": "ground",
+      "vertices": [
+        [
+          20.64,
+          0.3
+        ],
+        [
+          24.14,
+          0.3
+        ],
+        [
+          24.14,
+          4.3
+        ],
+        [
+          20.64,
+          4.3
+        ]
+      ],
+      "floorMaterial": "oak",
+      "eye": [
+        21.86,
+        2.83
+      ],
+      "target": [
+        22.54,
+        0.5
       ],
       "outside": false,
       "targetHeight": 1.35,
       "lights": [
         [
-          19.15,
-          5.1
-        ],
-        [
-          22.63,
-          5.1
-        ],
-        [
-          20.89,
-          7.1
+          22.38,
+          2.25
         ]
       ]
     },
     {
       "id": "unit-bath",
-      "name": "Shower & WC",
+      "name": "En suite",
       "level": "ground",
       "vertices": [
         [
@@ -2746,34 +2789,28 @@
           0.3
         ],
         [
-          20.09,
+          20.54,
           0.3
         ],
         [
-          20.09,
-          3.1
+          20.54,
+          2.7
         ],
         [
           17.64,
-          3.1
+          2.7
         ]
       ],
       "floorMaterial": "marble",
       "eye": [
-        19.05,
-        2.32
+        19.42,
+        1.84
       ],
       "target": [
-        19.51,
-        0.5
+        18.12,
+        1.13
       ],
-      "outside": false,
-      "lights": [
-        [
-          18.9,
-          1.64
-        ]
-      ]
+      "outside": false
     },
     {
       "id": "deck",
@@ -2849,7 +2886,7 @@
       "level": "ground",
       "vertices": [
         [
-          26.04,
+          24.44,
           4.18
         ],
         [
@@ -2893,7 +2930,7 @@
           5.79
         ],
         [
-          26.04,
+          24.44,
           5.79
         ]
       ],
@@ -3829,14 +3866,6 @@
       "vertices": [
         [
           24.44,
-          3.38
-        ],
-        [
-          26.04,
-          3.38
-        ],
-        [
-          26.04,
           5.79
         ],
         [
@@ -3859,84 +3888,6 @@
       "target": [
         28.39,
         6.82
-      ]
-    },
-    {
-      "id": "unit-dressing",
-      "name": "Walk-in wardrobe",
-      "level": "ground",
-      "vertices": [
-        [
-          21.69,
-          0.3
-        ],
-        [
-          24.14,
-          0.3
-        ],
-        [
-          24.14,
-          3.1
-        ],
-        [
-          21.69,
-          3.1
-        ]
-      ],
-      "floorMaterial": "oak",
-      "eye": [
-        22.4,
-        2.32
-      ],
-      "target": [
-        23.61,
-        1.1
-      ],
-      "outside": false,
-      "lights": [
-        [
-          22.85,
-          1.84
-        ]
-      ]
-    },
-    {
-      "id": "unit-foyer",
-      "name": "Open vanity",
-      "level": "ground",
-      "vertices": [
-        [
-          20.19,
-          0.3
-        ],
-        [
-          21.59,
-          0.3
-        ],
-        [
-          21.59,
-          3.2
-        ],
-        [
-          20.19,
-          3.2
-        ]
-      ],
-      "floorMaterial": "oak",
-      "eye": [
-        20.89,
-        2.68
-      ],
-      "target": [
-        20.89,
-        0.45
-      ],
-      "outside": false,
-      "lights": [
-        [
-          20.89,
-          1.42
-        ]
       ]
     },
     {
@@ -4134,12 +4085,12 @@
       "id": "W19",
       "level": "ground",
       "start": [
-        20.14,
-        0.3
+        20.54,
+        4.35
       ],
       "end": [
-        20.14,
-        3.2
+        24.14,
+        4.35
       ],
       "thickness": 0.1,
       "height": 2.8,
@@ -4149,12 +4100,12 @@
       "id": "W20",
       "level": "ground",
       "start": [
-        21.64,
+        20.59,
         0.3
       ],
       "end": [
-        21.64,
-        3.2
+        20.59,
+        4.3
       ],
       "thickness": 0.1,
       "height": 2.8,
@@ -4567,15 +4518,15 @@
       "type": "interior"
     },
     {
-      "id": "suite-closet-right",
+      "id": "unit-bath-return",
       "level": "ground",
       "start": [
-        21.69,
-        3.15
+        17.64,
+        2.75
       ],
       "end": [
-        24.14,
-        3.15
+        20.54,
+        2.75
       ],
       "thickness": 0.1,
       "height": 2.8,
@@ -4955,21 +4906,6 @@
       "thickness": 0.1,
       "height": 2.8,
       "type": "interior"
-    },
-    {
-      "id": "unit-bath-return",
-      "level": "ground",
-      "start": [
-        17.64,
-        3.15
-      ],
-      "end": [
-        20.09,
-        3.15
-      ],
-      "thickness": 0.1,
-      "height": 2.8,
-      "type": "interior"
     }
   ],
   "openings": [
@@ -5032,17 +4968,17 @@
       "id": "O07",
       "wallId": "W09",
       "type": "window",
-      "offset": 0.59,
-      "width": 1.44,
+      "offset": 2,
+      "width": 1.52,
       "height": 1.4,
       "sillHeight": 0.9,
       "swingDirection": null
     },
     {
       "id": "O13",
-      "wallId": "W19",
+      "wallId": "W20",
       "type": "door",
-      "offset": 1.78,
+      "offset": 1.35,
       "width": 0.9,
       "height": 2.16,
       "sillHeight": 0,
@@ -5120,13 +5056,23 @@
       "swingDirection": null
     },
     {
+      "id": "unit-bedroom-door",
+      "wallId": "W19",
+      "type": "door",
+      "offset": 0.73,
+      "width": 0.9,
+      "height": 2.16,
+      "sillHeight": 0,
+      "swingDirection": "start-"
+    },
+    {
       "id": "suite-window",
       "wallId": "W10",
       "type": "window",
-      "offset": 0.56,
-      "width": 1.55,
-      "height": 0.67,
-      "sillHeight": 1.78,
+      "offset": 0.77,
+      "width": 2.24,
+      "height": 1.52,
+      "sillHeight": 0.83,
       "swingDirection": null
     },
     {
@@ -5190,14 +5136,24 @@
       "height": 2.16
     },
     {
-      "id": "closet-light",
+      "id": "closet-window",
       "wallId": "W09",
-      "offset": 5.07,
-      "width": 1.44,
+      "offset": 0.76,
+      "width": 1,
       "swingDirection": null,
       "type": "window",
-      "sillHeight": 0.9,
-      "height": 1.4
+      "sillHeight": 1.15,
+      "height": 1.19
+    },
+    {
+      "id": "closet-light",
+      "wallId": "W09",
+      "offset": 5.47,
+      "width": 1.04,
+      "swingDirection": null,
+      "type": "window",
+      "sillHeight": 1.15,
+      "height": 1.19
     },
     {
       "id": "linen-door",
@@ -5304,7 +5260,7 @@
       "id": "unit-slider",
       "wallId": "W10",
       "type": "sliding",
-      "offset": 3.18,
+      "offset": 5.64,
       "width": 2.04,
       "height": 2.35,
       "sillHeight": 0,
@@ -5374,16 +5330,6 @@
       "height": 1.5,
       "sillHeight": 0.9,
       "swingDirection": null
-    },
-    {
-      "id": "suite-closet-door",
-      "wallId": "W20",
-      "type": "door",
-      "offset": 1.78,
-      "width": 0.9,
-      "height": 2.16,
-      "sillHeight": 0,
-      "swingDirection": "end-"
     }
   ],
   "materials": {
