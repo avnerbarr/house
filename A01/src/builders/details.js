@@ -65,24 +65,25 @@ export function panel(g,mat,x,y,z,w,h,d,cutout){
   return mesh(g,geo,mat,x,y,z);
 }
 
-export function sink(g,M,w,h,d,island,wallGap=.015,marble=false){
-  const x=island?-w*.25:0,steel=island?M.chrome:M.ceramic;
+export function sink(g,M,w,h,d,island,wallGap=.015,marble=false,bowl){
+  const [width,depth]=bowl??[.47,.32],a=width/2,b=depth/2;
+  const x=island&&!bowl?-w*.25:0,steel=island?M.chrome:M.ceramic;
   const hole=new T.Path();
-  hole.moveTo(x-.235,-.16);hole.lineTo(x-.235,.16);hole.lineTo(x+.235,.16);
-  hole.lineTo(x+.235,-.16);hole.closePath();
+  hole.moveTo(x-a,-b);hole.lineTo(x-a,b);hole.lineTo(x+a,b);
+  hole.lineTo(x+a,-b);hole.closePath();
   panel(g,marble&&M.marble?M.marble:M.ceramic,0,h-.02,0,w,.001+d,.04,hole).rotation.x=-Math.PI/2;
-  box(g,steel,x,h-.158,0,.5,.016,.352);
+  box(g,steel,x,h-.158,0,width+.03,.016,depth+.032);
   for(const sign of [-1,1]){
-    box(g,steel,x+sign*.243,h-.096,0,.017,.115,.352);
-    box(g,steel,x,h-.096,sign*.169,.47,.115,.018);
+    box(g,steel,x+sign*(a+.008),h-.096,0,.017,.115,depth+.032);
+    box(g,steel,x,h-.096,sign*(b+.009),width,.115,.018);
   }
   mesh(g,new T.CylinderGeometry(.031,.031,.005,24),M.chrome,x,h-.148,0);
-  const rise=island?.34:.22;
-  const path=new T.CatmullRomCurve3([[0,-.218],[rise-.09,-.218],[rise,-.165],[rise,-.07],[rise-.06,-.026]]
+  const rise=island?.34:.22,tap=-b-.058;
+  const path=new T.CatmullRomCurve3([[0,tap],[rise-.09,tap],[rise,-.165],[rise,-.07],[rise-.06,-.026]]
     .map(([y,z])=>new T.Vector3(x,h+y,z)));
   mesh(g,new T.TubeGeometry(path,40,.014,12,false),M.chrome,0,0,0);
-  mesh(g,new T.CylinderGeometry(.025,.026,.088,24),M.chrome,x,h+.044,-.218);
-  box(g,M.chrome,x+.046,h+.069,-.218,.065,.012,.013);
+  mesh(g,new T.CylinderGeometry(.025,.026,.088,24),M.chrome,x,h+.044,tap);
+  box(g,M.chrome,x+.046,h+.069,tap,.065,.012,.013);
   if(!island){
     const radius=Math.min(.43,w*.43),z=-d/2-wallGap;
     mesh(g,new T.CylinderGeometry(radius,radius,.035,64),M.metal,0,1.62,z+.0175).rotation.x=Math.PI/2;

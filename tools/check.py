@@ -231,6 +231,28 @@ if patio:
                 assert not overlaps(bounds(i),opening),i['id']
     assert math.isclose(area('mamad'),12.06)
     if rear=='S':
+        kitchen = {i['id']: i for i in items if i['roomId']=='kitchen'}
+        island, side, back, fridge, pantry, hob = [kitchen[data['meta']['planDetails'][key]]
+            for key in ('island','side','back','fridge','pantry','hob')]
+        assert island['style']['sink'] is False and .25 <= island['style']['kneeSpace'] <= .30
+        assert island['dimensions'][::2] == [2.42,.95]
+        l,_,_,b = bounds(island)
+        gaps = [l-bounds(side)[2],bounds(back)[1]-b,bounds(fridge)[1]-b]
+        assert all(abs(g-target)<=.005001 for g,target in zip(gaps,[1.16,1.38,1.21]))
+        for run in (side,back):
+            assert math.isclose(sum(run['style']['lowerUnits']),run['dimensions'][0])
+        bays = side['style']['lowerUnits']
+        dw = side['style']['dishwasherBay']
+        assert bays[dw]==.60 and bays[dw-1]>side['style']['sink'][0]
+        assert math.isclose(sum(bays[:dw])-bays[dw-1]/2,side['dimensions'][0]/2)
+        assert back['style']['oven']==0 and hob['position'][0]==back['position'][0]
+        assert 'dishwasher' not in back['style']
+        assert .05 <= pantry['style']['filler'] <= .08
+        assert abs(bounds(pantry)[0]-bounds(fridge)[2]-pantry['style']['filler'])<.001
+        window = next(o for o in data['openings'] if o['id']=='O03')
+        wall = next(w for w in data['walls'] if w['id']==window['wallId'])
+        assert math.isclose(wall['start'][0]+window['offset']+window['width']/2,
+                            next(i for i in items if i['id']=='kitchen-table-187')['position'][0])
         assert 'hall-terrace' not in rooms and rooms['primary-terrace']['outside']
         assert inside(upper,13,5) and not inside(upper,13,6)
         assert inside(rooms['hall']['vertices'],13,5)

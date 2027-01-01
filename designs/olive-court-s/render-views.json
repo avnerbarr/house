@@ -283,19 +283,19 @@
   },
   "dining": {
     "label": "Dining area",
-    "room": "dining",
+    "room": "living",
     "eye": [
       7.16,
-      8.03,
+      3.17,
       1.45
     ],
     "target": [
       7.16,
-      5.8,
+      6.13,
       1.45
     ],
     "lens": 35,
-    "shiftY": -0.1
+    "shiftY": -0.045
   },
   "bed4": {
     "label": "Fourth bedroom",

@@ -130,9 +130,15 @@
     ],
     "style": {
       "material": "oak",
-      "oven": -0.17,
-      "dishwasher": 0.88,
-      "hoodUnits": true
+      "oven": 0,
+      "hoodUnits": true,
+      "lowerUnits": [
+        0.48,
+        0.48,
+        0.82,
+        0.48,
+        0.48
+      ]
     }
   },
   {
@@ -170,7 +176,9 @@
       0.95
     ],
     "style": {
-      "material": "oak"
+      "material": "oak",
+      "sink": false,
+      "kneeSpace": 0.28
     }
   },
   {
@@ -216,7 +224,7 @@
     "roomId": "kitchen",
     "builder": "hob",
     "position": [
-      2.4555,
+      2.2857,
       0.91,
       7.676100000000001
     ],
@@ -651,7 +659,8 @@
     ],
     "style": {
       "material": "veneer",
-      "pantry": true
+      "pantry": true,
+      "filler": 0.0682
     }
   },
   {
@@ -1471,13 +1480,25 @@
     ],
     "rotationY": 1.5707963267948966,
     "dimensions": [
-      3.6230000000000007,
+      3.62,
       0.91,
       0.6
     ],
     "style": {
       "material": "oak",
-      "upper": true
+      "upper": true,
+      "sink": [
+        0.72,
+        0.38
+      ],
+      "lowerUnits": [
+        0.68,
+        0.68,
+        0.9,
+        0.6,
+        0.76
+      ],
+      "dishwasherBay": 3
     }
   },
   {

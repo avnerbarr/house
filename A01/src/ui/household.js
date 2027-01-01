@@ -128,7 +128,7 @@ export function household(models,items,M){
       books(-w/2+.22,y,.09);mug(-.25,y,.14);
     }
   }
-  option('daily-kitchen','Kitchen & dining',i=>['window-cabinet-left','unit-island','kitchen-island-11','kitchen-table-187'].includes(i.id),fill);
+  option('daily-kitchen','Kitchen & dining',i=>i.style.sink!==false&&['window-cabinet-left','unit-island','kitchen-island-11','kitchen-table-187'].includes(i.id),fill);
   option('daily-family','Books, study & coffee tables',i=>['desk','workstation','round'].includes(i.builder),fill);
   option('daily-clothes','Coats, shoes, laundry & toiletries',i=>['coatRack','bed','basin'].includes(i.builder)||i.id==='laundry-shelf',fill);
 
@@ -152,7 +152,7 @@ export function household(models,items,M){
       title.textContent=room.name;list.append(title);
       for(const i of pieces){
         const [w,h,d]=i.dimensions;
-        const name=i.style.linen?'Linen & cleaning supplies':i.style.wardrobe?'Wardrobe':i.style.pantry||i.style.tall?'Pantry':i.builder==='coatRack'?'4 hooks + shoe shelf':i.builder==='island'?'Sink run':i.style.upper?'Base units':'Cabinet';
+        const name=i.style.linen?'Linen & cleaning supplies':i.style.wardrobe?'Wardrobe':i.style.pantry||i.style.tall?'Pantry':i.builder==='coatRack'?'4 hooks + shoe shelf':i.style.sink===false?'Prep island':i.style.dishwasherBay!=null?'Sink & integrated dishwasher':i.builder==='island'?'Sink run':i.style.upper?'Base units':'Cabinet';
         const row=document.createElement('p');
         row.textContent=name+' · '+[w,d,h*objects.get(i.id).scale.y].map(n=>n.toFixed(2)).join(' × ');
         list.append(row);

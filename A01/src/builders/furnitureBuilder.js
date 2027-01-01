@@ -48,9 +48,9 @@ export function furnitureBuilder(root,items,M){
         cylinder('metal',i*(w/2-inset),height/2,j*(d/2-inset),.029,height,.022);
     }
     function counter(height){
-      const hasSink=builder==='island'||builder==='basin';
+      const hasSink=style.sink??(builder==='island'||builder==='basin');
       const body=height-(hasSink?.18:.04);
-      const overhang=style.overhang??0;
+      const overhang=style.kneeSpace!=null?style.kneeSpace-.022:style.overhang??0;
       part(mat,0,body/2,overhang/2,w-.015,body,d-.044-overhang);
       if(!hasSink)part(roomId==='kitchen'&&M.marble?'marble':'ceramic',0,height-.02,0,w,.04,d);
       else{
@@ -206,18 +206,34 @@ export function furnitureBuilder(root,items,M){
         // Leave a blind corner behind the perpendicular prep counter.
         const blind=style.blind??0;
         const run=w-blind;
-        const n=Math.ceil(run/.58);
+        const n=style.lowerUnits?.length??Math.ceil(run/.58);
+        let edge=blind-w/2;
         for(let i=0;i<n;i++){
-          const x=blind/2+run*((i+.5)/n-.5);
+          const span=style.lowerUnits?.[i]??run/n;
+          const x=edge+span/2;
+          edge+=span;
+          if(style.lowerUnits&&style.oven!=null&&Math.abs(x-style.oven)<.001)continue;
+          if(i===style.dishwasherBay){
+            panel(g,M[mat],x,.47,d/2-.008,span-.012,.788,.021);
+            part('metal',x,.806,d/2+.017,.44,.014,.032,.003);
+            continue;
+          }
+          if(style.sink&&Math.abs(x)<.001){
+            for(const sign of [-1,1]){
+              panel(g,M[mat],sign*span/4,.47,d/2-.008,span/2-.012,.788,.021);
+              part('metal',sign*.057,.66,d/2+.017,.014,.2,.032,.003);
+            }
+            continue;
+          }
           if(style.drawers||style.upper){
             for(let j=0;j<3;j++){
               const y=.095+(.5+j)*.255;
-              panel(g,M[mat],x,y,d/2-.008,run/n-.012,.239,.021);
+              panel(g,M[mat],x,y,d/2-.008,span-.012,.239,.021);
               part('metal',x,y+.067,d/2+.017,.24,.012,.032,.003);
             }
             continue;
           }
-          panel(g,M[mat],x,h*.49,d/2-.008,w/n-.012,h-.068,.021);
+          panel(g,M[mat],x,h*.49,d/2-.008,(style.lowerUnits?span:w/n)-.012,h-.068,.021);
           if(style.wardrobe||style.tall)part('metal',x+.14*(i%2?-1:1),h*.48,d/2+.016,.013,.46,.032,.004);
           else part('metal',x,h*.69,d/2+.014,.15,.014,.028,.004);
         }
@@ -248,11 +264,16 @@ export function furnitureBuilder(root,items,M){
           part('metal',x,.4,z+.049,.63,.5,.014);
           part('chrome',x,.68,z+.078,.62,.033,.064);
           for(const sign of [-1,1])cylinder('chrome',x+sign*.238,.783,z+.056,.034,.04).rotation.x=Math.PI/2;
+        }
+        if(style.dishwasher!==undefined){
+          const z=d/2+.048;
           part('chrome',style.dishwasher,.44,z,.605,.818,.083);
           part('metal',style.dishwasher,.76,z+.045,.472,.043,.009);
         }
         if(style.pantry)for(let i=0;i<5;i++)part('metal',0,.32+i*.32,d/2+.021,w-.04,.012,.012);
-        if(builder==='cabinet')break;
+        if(style.filler)part(mat,(w+style.filler)/2,h/2,0,style.filler,h,d,.002);
+        if(style.sink)sink(g,M,w,h,d,true,style.wallGap,true,style.sink);
+        if(builder==='cabinet'||style.sink===false)break;
       }
       // The island and bathroom vanities share the same sink fittings.
       case 'basin':{
