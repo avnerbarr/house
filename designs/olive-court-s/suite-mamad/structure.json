@@ -166,8 +166,8 @@
     },
     "trees": [
       [
-        -15.1,
-        2,
+        -15.12,
+        3.28,
         3.7
       ],
       [
@@ -2478,9 +2478,10 @@
       }
     ],
     "services": {
+      "hedges": [[-16.45, 6.96, 4], [-14.35, 0.68, 4, 2.65]],
       "shed": [
-        -8.17,
-        2.12
+        -15.78,
+        1.46
       ],
       "poolStation": [
         -15.99,
@@ -2499,7 +2500,7 @@
         "Climate · High supply slots and corridor returns mark the air zones. The roof groups the AC unit and heat-pump water heater beside the solar array.",
         "Power & data · Paired outlets and data ports serve desks and media walls. The upper gallery has a network cabinet. Ceiling discs mark Wi-Fi points.",
         "Rain · The canopies fall toward concealed gutters. A roof leader and threshold channels mark drainage points. Confirm discharge and overflow routes with the site levels.",
-        "Pool deck · The timber shed holds tools. The controller and three valves beside it serve lawn, hedge and drip zones. Across the pool are the pump, filter, controls and separate lockable storage for brushes and test gear.",
+        "Across the pool · Behind the hedge beside the pool station, the shed stores garden tools. The irrigation timer and hose are inside. The separate pool station has a pump, filter, controls and lockable storage for brushes and test gear.",
         "Concept only · Equipment sizes, supports, pipe and cable routes, chemicals storage and service clearances need specialist review."
       ]
     },
@@ -3368,8 +3369,8 @@
         4.84
       ],
       "target": [
-        -8.15,
-        2.1
+        -11.7,
+        6.7
       ],
       "outside": true
     },

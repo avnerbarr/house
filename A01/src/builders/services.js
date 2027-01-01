@@ -110,19 +110,21 @@ export function gardenServices(parent,blocks,M,{shed,poolStation}){
   part('chrome',-.74,.24,-.58,.215,.33,.05);
   part('metal',-.39,.24,-.58,.34,.052,.04);
   for(let i=-3;i<=3;i++)part('metal',-.39+.05*i,.16,-.58,.015,.15,.016);
-  // Irrigation timer and manifold on the accessible side of the shed.
-  part('sand',1.11,1.36,0,.16,.45,.47);
-  part('metal',1.2,1.4,0,.03,.19,.31);
-  part('blue',1.22,1.42,0,.015,.1,.21);
-  part('chrome',1.12,.51,0,.05,.05,.74);
+  // Keep the timer and hose behind the fixed panel, clear of the sliding panel.
+  const irrigation=fixture(g,.92,0,.18,Math.PI);
+  const fitting=(m,u,y,v,w,h,d)=>box(irrigation,M[m],u,y,v,w,h,d);
+  fitting('sand',.11,1.36,0,.16,.45,.47);
+  fitting('metal',.2,1.4,0,.03,.19,.31);
+  fitting('blue',.22,1.42,0,.015,.1,.21);
+  fitting('chrome',.12,.51,0,.05,.05,.74);
   for(const v of [-.26,0,.26]){
-    part('metal',1.12,.25,v,.043,.59,.043);
-    part('green',1.12,.57,v,.111,.14,.11);
+    fitting('metal',.12,.25,v,.043,.59,.043);
+    fitting('green',.12,.57,v,.111,.14,.11);
   }
   for(let i=0;i<5;i++)
-    mesh(g,new T.TorusGeometry(.191,.017,8,32),M.green,1.05+.035*i,.94,0).rotation.y=Math.PI/2;
-  part('metal',1.12,1.08,0,.2,.038,.084);
-  blocks.push([x+1,z-.4,x+1.24,z+.4]);
+    mesh(irrigation,new T.TorusGeometry(.191,.017,8,32),M.green,.05+.035*i,.94,0).rotation.y=Math.PI/2;
+  fitting('metal',.12,1.08,0,.2,.038,.084);
+  blocks.push([x+.68,z-.22,x+.92,z+.58]);
   const [a,b]=poolStation,p=fixture(parent,a,0,b,Math.PI/2);
   blocks.push([a-.46,b-1.06,a+.46,b+1.06]);
   box(p,M.stone,0,.005,0,2.12,.14,.92);

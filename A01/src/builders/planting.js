@@ -16,16 +16,17 @@ export function planting(ground,meta){
     dummy.updateMatrix();
     list.push([dummy.matrix.clone(),new T.Color(palette[Math.floor(rand()*5)])]);
   }
-  function hedge(x,z,n,vertical=false){
+  function hedge(x,z,n,vertical=false,minHeight=1.37){
     for(let i=0;i<n;i++){
-      const a=x+(vertical?0:i*.67),b=z+(vertical?i*.67:0),h=1.37+rand()*1.58;
+      const a=x+(vertical?0:i*.67),b=z+(vertical?i*.67:0),h=minHeight+rand()*(2.95-minHeight);
       for(let j=0;j<6;j++)
         add(shrubs,a+rand()*.23-.11,h*(.19+j*.115),b+rand()*.16-.08,.36+rand()*.12,h*.26,.39);
     }
     ground.blocks.push([x-.38,z-.38,x+.38+(vertical?0:(n-1)*.67),z+.38+(vertical?(n-1)*.67:0)]);
   }
   const sideAt=x=>meta.lot?meta.lot[2][1]+(x-left)*(front-meta.lot[2][1])/(meta.lot[1][0]-left):front;
-  hedge(left+(meta.lot?1.45:.73),.8,meta.lot?13:17,true);
+  const rearHedges=meta.services?.hedges??[[left+(meta.lot?1.45:.73),.8,meta.lot?13:17]];
+  for(const [x,z,n,h] of rearHedges)hedge(x,z,n,true,h);
   hedge(-12.9,.69,18);
   if(!meta.lot)hedge(-12.67,front-.72,21);
   hedge(16.55,sideAt(16.55)-.73,10);

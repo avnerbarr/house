@@ -249,6 +249,11 @@ if patio:
                 for b in [z-d/2,z+d/2]:
                     assert inside(data['meta']['lot'],a,b) and not inside(rooms['pool']['vertices'],a,b)
             assert not overlaps(rect(x,z,w,d),rect(*rooms['sun']['eye'],.56,.56))
+        # Screen the shed on the pool side without enclosing the access path.
+        x,z = services['shed']
+        pool_edge = min(u for u,v in rooms['pool']['vertices'])
+        assert any(x+1 < u < pool_edge and v <= z-.75 and v+.67*(n-1) >= z+.75 and h >= 2.4
+                   for u,v,n,h in (row for row in services['hedges'] if len(row)==4))
         entry = awnings['entrance']
         door = next(o for o in data['openings'] if o['id']=='O04')
         assert entry['mount'][1]-entry['drop']*door['width']/entry['projection']-.02>door['height']
