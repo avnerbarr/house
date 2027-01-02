@@ -3,7 +3,7 @@ import {skybox} from './sky.js';
 import {animate} from './motion.js';
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {mesh,group} from './builders/materials.js';
+import {mesh,group,box} from './builders/materials.js';
 
 function center(points){
   let area=0,x=0,z=0;
@@ -52,10 +52,10 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     const lamp=mesh(parent,globe,bulb,x,-drop-radius,z);
     lamp.scale.setScalar(radius/.116);lamp.castShadow=false;
   }
-  function glow(parent,x,y,z,power,range){
+  function glow(parent,x,y,z,power,range,zone="accent"){
     const point=new T.PointLight(0xffd4a0,0,range,2);
     point.position.set(x,y,z);parent.add(point);
-    lamps.push({point,power});
+    lamps.push({point,power,zone});
   }
   const [left,start,right,rear]=meta.stairs.opening;
   for(const model of Object.values(models)){
@@ -109,7 +109,7 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
         point.position.set(a,height-.21,b);
         point.target.position.set(a,0,b);
         model.root.add(point,point.target);
-        lamps.push({point,power:lower?9.6:6.8});
+        lamps.push({point,power:lower?9.6:6.8,zone:'ceiling'});
       }
     }
   }
@@ -137,6 +137,23 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     mesh(exterior,trim,M.metal,x,.845,z);
     glow(exterior,x,.75,z,3.8,4);
     models.ground.blocks.push([x-.085,z-.085,x+.085,z+.085]);
+  }
+  if(meta.services){
+    for(const [x,z] of meta.services.gardenLights){
+      mesh(exterior,trim,M.metal,x,.004,z);
+      mesh(exterior,disk,bulb,x,.016,z).castShadow=false;
+      glow(exterior,x,.33,z,2.6,3.3);
+    }
+    const ground=models.ground.root;
+    for(const [x,y,z] of meta.services.taskLights)glow(ground,x,y,z,2.5,2.45,'task');
+    for(const [x,y,z] of meta.services.pictureLights){
+      const rail=group(ground,'picture-light');
+      rail.position.set(x,y,z);
+      box(rail,brass,0,0,0,1.74,.028,.045);
+      for(const side of [-1,1])box(rail,brass,side*.62,0,.071,.021,.021,.142);
+      box(rail,M.strip,0,-.018,0,1.7,.009,.02);
+      glow(rail,0,-.16,-.15,1.12,1.65);
+    }
   }
   if(!meta.openTerraces){
     // Keep the brightest pool of light on the terrace, clear of the slider.
@@ -238,6 +255,18 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
   const sunset=new T.Vector3(-.93,.065,-.36).normalize();
   const lowSun=new T.Color(0xffab65);
   let solarPosition;
+  let sceneName='Warm Evening';
+  if(meta.services){
+    const label=document.createElement('label'),select=document.createElement('select');
+    select.id='evening-scene';
+    for(const name of [sceneName,'Dinner','Reading'])select.add(new Option(name,name));
+    select.onchange=()=>{
+      sceneName=select.value;
+      change(true,true);
+    };
+    label.append('Evening lights',select);
+    document.querySelector('#floors').parentElement.after(label);
+  }
   if(meta.tropical){
     const controls=solarControls(next=>{
       solarPosition=next;
@@ -288,15 +317,19 @@ export function lighting(renderer,scene,models,meta,M,enhanced){
     }
     M.strip.emissiveIntensity=.52+3*t;
     bulb.emissiveIntensity=3.2*t;
-    for(const {point,power} of lamps){
+    const dinner=sceneName==='Dinner',reading=sceneName==='Reading';
+    for(const {point,power,zone} of lamps){
       if(!t)point.visible=false;
-      point.intensity=power*t;
+      const scale=zone==='ceiling'?(dinner?.24:reading?.55:1):
+        zone==='task'?(dinner?1.35:reading?.25:1):
+        point.parent.userData.bedsideLight?(reading?4:1):1;
+      point.intensity=power*t*scale;
     }
   }
   function change(evening,instant=false){
     animate(sky,sky.material.uniforms.dusk.value,Number(evening),instant?0:1.4,illuminate,false);
     button.setAttribute('aria-pressed',evening);
-    button.textContent=evening?'☾  Warm Evening':'☀  Daylight';
+    button.textContent=evening?'☾  '+sceneName:'☀  Daylight';
   }
   button.onclick=()=>change(button.getAttribute('aria-pressed')!=='true');
   change(false);

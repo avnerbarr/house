@@ -147,5 +147,11 @@ export function gardenServices(parent,blocks,M,{shed,poolStation}){
   for(let i=0;i<10;i++)box(p,M.oak,.643,.157+.101*i,.35,.66,.091,.038);
   box(p,M.metal,.409,.87,.385,.048,.22,.04);
   mesh(p,new T.CylinderGeometry(.017,.017,.02,12),M.chrome,.41,.94,.41).rotation.x=Math.PI/2;
+  const screen=group(p,'pool-screen');
+  for(const u of [-.99,-.33,.33,.99])
+    box(screen,M.metal,u,.79,.443,.031,1.42,.035);
+  for(let i=0;i<24;i++)
+    box(screen,M.walnut,0,.112+i*.059,.462,2.03,.046,.043).rotation.x=-.31;
+  for(const side of [-1,1])box(screen,M.metal,side*.057,.81,.508,.018,.29,.028);
   return cap;
 }

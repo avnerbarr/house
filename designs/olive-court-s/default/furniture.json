@@ -1830,7 +1830,8 @@
     "rotationY": 0,
     "style": {
       "material": "walnut",
-      "wardrobe": false
+      "wardrobe": false,
+      "bedsideLight": true
     }
   },
   {
@@ -1850,7 +1851,8 @@
     "rotationY": 0,
     "style": {
       "material": "walnut",
-      "wardrobe": false
+      "wardrobe": false,
+      "bedsideLight": true
     }
   },
   {
@@ -1970,7 +1972,8 @@
     "rotationY": 0,
     "style": {
       "material": "walnut",
-      "wardrobe": false
+      "wardrobe": false,
+      "bedsideLight": true
     }
   },
   {

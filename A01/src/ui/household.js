@@ -9,14 +9,31 @@ export function household(models,items,M,services){
   panel.innerHTML='<h3>Belongings &amp; storage</h3>';
   document.querySelector('#library').after(panel);
   if(services){
-    const guide=document.createElement('details');
-    guide.innerHTML='<summary>Storage &amp; building services</summary>';
-    for(const note of services.notes){
-      const p=document.createElement('p');
-      p.textContent=note;
-      guide.append(p);
+    for(const [title,notes] of [['Storage & building services',services.notes],['Sun & design review',services.review]]){
+      const guide=document.createElement('details'),heading=document.createElement('summary');
+      heading.textContent=title;
+      guide.append(heading);
+      if(notes===services.review){
+        const table=document.createElement('table');
+        table.style.width='100%';
+        for(const [i,values] of services.sunHours.entries()){
+          const row=table.insertRow();
+          for(const [j,value] of values.entries()){
+            const cell=document.createElement(i&&j?'td':'th');
+            cell.textContent=value;
+            cell.style.textAlign=j?'right':'left';
+            row.append(cell);
+          }
+        }
+        guide.append(table);
+      }
+      for(const note of notes){
+        const p=document.createElement('p');
+        p.textContent=note;
+        guide.append(p);
+      }
+      panel.append(guide);
     }
-    panel.append(guide);
   }
   const objects=new Map();
   for(const model of Object.values(models))for(const obj of model.furniture.children)

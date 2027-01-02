@@ -512,8 +512,8 @@
         "level": "ground",
         "battens": [
           [
-            0.12,
-            0.98
+            0.15,
+            0.86
           ]
         ],
         "piers": [
@@ -525,7 +525,7 @@
         "shades": [
           [
             0.06,
-            9.12,
+            8.64,
             2.7,
             0.42
           ]
@@ -557,7 +557,11 @@
         "battens": [
           [
             0.15,
-            3.19
+            0.86
+          ],
+          [
+            2.54,
+            3.25
           ]
         ],
         "shades": [
@@ -2492,6 +2496,24 @@
       }
     ],
     "services": {
+      "review": [
+        "The kitchen side reaches 2.50 m from the modeled boundary. Confirm the 0.50 m encroachment into the assumed 3 m setback before fixing the footprint. Check the shed and canopy projections separately.",
+        "The room polygons total 248.28 m² above ground including stairs. Confirm how walls and covered outdoor areas count before relying on the remaining 1.72 m².",
+        "Review support at the 6.89 m courtyard opening, the double-height living room and the 3.66 m patio canopy. Coordinate roof equipment loads, service access and gutter overflow.",
+        "The upper bath and washer sit above the guest WC zone. Reserve a vertical service route there and check the adjacent bathroom connection and exhaust path.",
+        "Half-hour samples on 20 March, 21 June and 21 December 2026 use the model’s trees and estimated neighbor heights. Values average direct sun at three points per zone and at 16 panel centers. Weather and diffuse light are excluded.",
+        "Summer shade protects the covered deck. Check afternoon heat at the exposed upper windows and test airflow between open garden and courtyard glazing. Airflow, indoor temperatures and electrical yield have not been simulated."
+      ],
+      "sunHours": [
+        ["Direct sun (h)", "Mar", "Jun", "Dec"],
+        ["Pool", 4.5, 9.7, 2],
+        ["Covered deck", 3.2, 0.3, 4],
+        ["Courtyard", 0.3, 1.2, 0.7],
+        ["PV panels", 11.3, 12.3, 9.2]
+      ],
+      "gardenLights": [[-14.7, 3.14], [-14.76, 7.34], [-6.42, 1.64], [-5.24, 8.93]],
+      "taskLights": [[1.05, 1.48, 6.24], [2.32, 1.48, 7.34], [3.24, 2.36, 5.47]],
+      "pictureLights": [[13.64, 2.14, 5.04]],
       "hedges": [[-16.45, 6.96, 4], [-14.35, 0.68, 4, 2.65]],
       "shed": [
         -15.78,
@@ -2514,7 +2536,7 @@
         "Climate · High supply slots and corridor returns mark the air zones. The roof groups the AC unit and heat-pump water heater beside the solar array.",
         "Power & data · Paired outlets and data ports serve desks and media walls. The upper gallery has a network cabinet. Ceiling discs mark Wi-Fi points.",
         "Rain · The canopies fall toward concealed gutters. A roof leader and threshold channels mark drainage points. Confirm discharge and overflow routes with the site levels.",
-        "Across the pool · Behind the hedge beside the pool station, the shed stores garden tools. The irrigation timer and hose are inside. The separate pool station has a pump, filter, controls and lockable storage for brushes and test gear.",
+        "Across the pool · Behind the hedge beside the pool station, the shed stores garden tools. The irrigation timer and hose are inside. Behind the slatted doors, the pool station has a pump, filter, controls and lockable storage for brushes and test gear.",
         "Concept only · Equipment sizes, supports, pipe and cable routes, chemicals storage and service clearances need specialist review."
       ]
     },
@@ -3483,8 +3505,8 @@
       ],
       "floorMaterial": "oak",
       "eye": [
-        2.74,
-        4.22
+        2.36,
+        4.12
       ],
       "target": [
         0.75,
